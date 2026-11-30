@@ -213,10 +213,14 @@ class BaseCVM:
                             d["tipo"] = tipo
                             self.t[tab].append(d)
         self.t = {k: pd.concat(v, ignore_index=True) for k, v in self.t.items()}
-        # empresas sem demonstração consolidada (ex.: Sanepar) usam a individual
+        # consolidado quando a empresa publicou o consolidado daquele período; senão, o individual. A escolha é feita
+        # período a período porque há empresas que deixam de consolidar (ex.: Assaí desde 2021, sem controladas) e
+        # empresas que nunca consolidaram (ex.: Sanepar)
         dre = self.t.get("DRE")
-        com_con = set(dre[dre.tipo == "con"].cd) if dre is not None else set()
-        self.tipo_de = lambda cd: "con" if cd in com_con else "ind"
+        self._con = set(zip(dre[dre.tipo == "con"].cd, dre[dre.tipo == "con"].origem, dre[dre.tipo == "con"].DT_REFER)) if dre is not None else set()
+
+    def tipo_de(self, cd, origem, dt_refer) -> str:
+        return "con" if (cd, origem, dt_refer) in self._con else "ind"
 
     def _rows(self, tab, cd, origem, dt_refer, ordem, dt_ini="acumulado"):
         """Linhas de um período. Para contas de fluxo usa o acumulado do exercício (data inicial mais antiga),
@@ -224,7 +228,7 @@ class BaseCVM:
         d = self.t.get(tab)
         if d is None:
             return None
-        x = d[(d.cd == cd) & (d.tipo == self.tipo_de(cd)) & (d.origem == origem) & (d.DT_REFER == dt_refer) & (d.ordem == ordem)]
+        x = d[(d.cd == cd) & (d.tipo == self.tipo_de(cd, origem, dt_refer)) & (d.origem == origem) & (d.DT_REFER == dt_refer) & (d.ordem == ordem)]
         if tab in ("DRE", "DFC_MI", "DFC_MD") and len(x):
             ini = x.DT_INI_EXERC.dropna()
             if len(ini):
@@ -248,7 +252,7 @@ class BaseCVM:
         d = self.t.get(tab)
         if d is None:
             return []
-        return sorted(d[(d.cd == cd) & (d.tipo == self.tipo_de(cd)) & (d.origem == origem)].DT_REFER.unique())
+        return sorted(d[(d.cd == cd) & (d.origem == origem)].DT_REFER.unique())
 
     def anuais(self, cd, modelo) -> dict[int, dict]:
         """Exercícios fechados, indexados pelo ano da data de encerramento; '_fim' guarda a data exata."""

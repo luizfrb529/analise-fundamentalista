@@ -45,9 +45,14 @@ def ordem_tri(rotulo: str) -> tuple:
 def pendentes(universo: list, fundamentals: dict) -> list[tuple[str, str]]:
     """[(ticker, motivo)] em ordem de prioridade: resultado novo primeiro, depois perfis mais antigos."""
     novos, velhos = [], []
+    stocks = {x["ticker"] for x in universo if x["tipo"] == "STOCK_US"}   # o Sobre delas é escrito pela rotina das stocks
     for a in universo:
         t = a["ticker"]
         perfil = ler(PASTA / f"{t}.json", {}) or {}
+        # BDR de empresa estrangeira sem texto próprio usa o Sobre da stock (o site faz isso): a stock é revisada no lugar dele
+        if not perfil and a["tipo"] == "BDR_EXTERIOR" and a.get("ticker_exterior") and (
+                (PASTA / f"{a['ticker_exterior']}.json").exists() or a["ticker_exterior"] in stocks):
+            continue
         ult = ((fundamentals.get(t) or {}).get("agenda") or {}).get("ultima") or {}
         rotulo = ult.get("rotulo")
         revisado = perfil.get("revisado_em") or "2000-01-01"

@@ -1467,6 +1467,12 @@ def main():
         y, m = int(d[:4]), int(d[5:7])
         return f"{(m - 1) // 3 + 1}T{y}"
     ref_bal = max(set(trims), key=trims.count) if trims else None
+    # trava: empresa brasileira com balanço muito mais velho que o das demais indica leitura errada da CVM
+    if ref_bal:
+        lim = (dt.date.fromisoformat(ref_bal) - dt.timedelta(days=200)).isoformat()
+        velhos = sorted(t for t, r in resultados.items() if r.get("cd_cvm") and r.get("data_balanco") and r["data_balanco"] < lim)
+        if velhos:
+            print(f"ATENÇÃO: balanço da CVM mais de dois trimestres atrás de {ref_bal}: {velhos}")
 
     idx_px = {}
     for k in ("^BVSP", "^GSPC", "BTC-USD", *MERCADO_FAIXA):
