@@ -1021,4 +1021,6 @@ tr.sel td { background: var(--acento-fundo); }
 .mm2-barra i.neg { background: var(--neg); }
 @media (max-width: 640px) { .mm2-barra { width: 35%; } }
 .logo.mini, .mm2-tk .logo, .gu-tk .logo, .gu-top3 .logo { width: 24px; height: 24px; min-width: 24px; }
+.logo.mini { padding: 0; border: 0; border-radius: 50%; background: #fff; }
+.logo.mini.ini { background: var(--sup-3); border: 1px solid var(--borda); }
 .logo.mini img, .mm2-tk .logo img, .gu-tk .logo img, .gu-top3 .logo img { width: 24px; height: 24px; }
