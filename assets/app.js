@@ -302,6 +302,18 @@ function tip(k) {
   const m = meta(k), pq = porQue(k);
   return (m.formula ? `<i class="info" data-tip="${esc(m.nome + ": " + m.formula)}">i</i>` : "") + (pq ? `<i class="info porque" data-tip="${esc("Por que importa: " + pq)}">?</i>` : "");
 }
+// rola até o elemento descontando o cabeçalho fixo (barra do topo e atalhos do ativo), para o título ficar visível
+function irPara(el) {
+  if (!el) return;
+  // altura que fica presa no topo: para cada elemento fixo, a posição em que ele gruda mais a altura dele
+  const fixo = Math.max(0, ...[...document.querySelectorAll(".topo, .ativo-topo")].map((x) => {
+    const c = getComputedStyle(x);
+    return c.position === "sticky" || c.position === "fixed" ? (parseFloat(c.top) || 0) + x.offsetHeight : 0;
+  }));
+  const alvo = el.getBoundingClientRect().top + window.scrollY;
+  const quanto = Math.max(fixo, 0) + 20;
+  window.scrollTo({ top: Math.max(0, alvo - quanto), behavior: "smooth" });
+}
 function logo(t, cls = "") {
   if (D.logos.has(t)) return `<span class="logo ${cls}"><img src="assets/logos/${t}.svg" alt="" loading="lazy"></span>`;
   return `<span class="logo ini ${cls}">${esc(t.replace(/\d+$/, "").slice(0, 4))}</span>`;
@@ -1055,7 +1067,7 @@ function pgRankings(app, q) {
   $$("#rk-seg button").forEach((b) => b.onclick = () => { EST.rkSeg = b.dataset.s; $$("#rk-seg button").forEach((x) => x.classList.toggle("ativo", x === b)); desenhar(); });
   $("#rk-setor").onchange = (e) => { EST.rkSetor = e.target.value; desenhar(); };
   desenhar();
-  if (foco && $(`#rk-${foco}`)) setTimeout(() => $(`#rk-${foco}`).scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  if (foco && $(`#rk-${foco}`)) setTimeout(() => irPara($(`#rk-${foco}`)), 60);
 }
 
 /* =====================================================================
@@ -1208,7 +1220,7 @@ async function pgAtivo(app, t) {
   histTab(5);
   $$("#hist-anos button").forEach((b) => b.onclick = () => { $$("#hist-anos button").forEach((x) => x.classList.toggle("ativo", x === b)); histTab(+b.dataset.n); });
   $$(".ind .graf").forEach((b) => b.onclick = () => modalHistorico(t, b.dataset.k, h));
-  $$("#secoes a").forEach((l) => l.onclick = (e) => { e.preventDefault(); $(`#sec-${l.dataset.sec}`).scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $$("#secoes a").forEach((l) => l.onclick = (e) => { e.preventDefault(); irPara($(`#sec-${l.dataset.sec}`)); });
   blocoSobre(t);
   blocoDivida(t);
   $("#proventos").innerHTML = await blocoProventos(t);
@@ -1357,7 +1369,7 @@ async function blocoSobre(t) {
       <div class="cartao"><h3>Riscos do negócio</h3><ul class="lista-riscos">${(pf.riscos || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     </div>${blocoDr ? `<div style="margin-top:16px">${blocoDr}</div>` : ""}`;
     alterna0("#sobre-ver", "#sobre-mais", "Ver mais", "Ver menos");
-    $$("[data-sec-ir]").forEach((x) => x.onclick = (e) => { e.preventDefault(); $(`#sec-${x.dataset.secIr}`).scrollIntoView({ behavior: "smooth", block: "start" }); });
+    $$("[data-sec-ir]").forEach((x) => x.onclick = (e) => { e.preventDefault(); irPara($(`#sec-${x.dataset.secIr}`)); });
     return;
   }
   if (isStock(t) && !pf) {   // stocks americanas: sem perfil escrito por enquanto e sem os cenários do Brasil
@@ -1375,7 +1387,7 @@ async function blocoSobre(t) {
       ${porques.length ? `<div class="sobre-mais" id="sens-mais" hidden>${porques.map(([c, v]) => `<p><b>${CENARIOS[c]}:</b> ${esc(v.porque)}</p>`).join("")}</div><button class="btn peq" id="sens-ver">Ver motivos</button>` : ""}</div></div>`;
   const alterna = (bt, box, abrir, fechar) => { const b = $(bt); if (!b) return; b.onclick = () => { const x = $(box); x.hidden = !x.hidden; b.textContent = x.hidden ? abrir : fechar; }; };
   alterna("#sobre-ver", "#sobre-mais", "Ver mais", "Ver menos");
-  $$("[data-sec-ir]").forEach((a) => a.onclick = (e) => { e.preventDefault(); $(`#sec-${a.dataset.secIr}`).scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $$("[data-sec-ir]").forEach((a) => a.onclick = (e) => { e.preventDefault(); irPara($(`#sec-${a.dataset.secIr}`)); });
   alterna("#sens-ver", "#sens-mais", "Ver motivos", "Ocultar motivos");
 }
 function tabelaHistorica(t, h, nAnos) {
