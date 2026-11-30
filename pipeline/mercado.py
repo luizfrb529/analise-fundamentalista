@@ -16,7 +16,7 @@ import yfinance as yf
 ATIVOS = {"ibovespa": "^BVSP", "smll": "SMLL.SA", "ewz": "EWZ", "ifix": "IFIX.SA", "sp500": "^GSPC", "nasdaq": "^IXIC", "dolar": "BRL=X",
           "euro": "EURBRL=X", "brent": "BZ=F", "ouro": "GC=F", "_btc_usd": "BTC-USD",
           # aba Commodities (preço de tela; histórico e itens da LME e da B3 vêm do pipeline/commodities.py, diário)
-          "wti": "CL=F", "prata": "SI=F", "cobre": "HG=F", "aco": "HRC=F", "minerio": "TIO=F"}
+          "wti": "CL=F", "prata": "SI=F", "platina": "PL=F", "cobre": "HG=F", "aco": "HRC=F", "minerio": "TIO=F"}
 
 
 def cotacao(simbolo: str):
