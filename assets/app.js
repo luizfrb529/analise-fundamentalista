@@ -513,6 +513,7 @@ async function render() {
     else if (r === "gurus") await pgGurus(app);
     else if (r === "guru") await pgGuru(app, p, q);
     else if (r === "aluguel") await pgAluguel(app, q);
+    else if (r === "fluxo") await pgFluxo(app);
     else if (r === "tecnica") await pgTecnica(app, q);
     else app.innerHTML = '<div class="cartao"><h1>Página não encontrada</h1><p><a class="lk" href="#/">Voltar ao início</a></p></div>';
     preencherMM200();
@@ -3415,7 +3416,7 @@ async function pgGuru(app, id, q = {}) {
   app.innerHTML = `${trilha([["Carteira dos gurus", "#/gurus"], [g.nome]])}
     <div class="cartao gu-cab"><span class="gu-av grande">${esc(guIni(g.nome))}</span><div><h1>${esc(g.nome)}</h1><p class="muted">${esc(g.gestora)}</p><p>${esc(g.bio)}</p>
       ${g.aviso ? `<p class="gu-aviso">${esc(g.aviso)}</p>` : ""}
-      <div class="datas"><span class="pilula"><i></i>Posição em ${dataBR(g.periodo)}${g.divulgado_em ? `, entregue em ${dataBR(g.divulgado_em)}` : ""}</span><a class="pilula" href="${g.url}" target="_blank" rel="noopener">Fonte: ${esc(g.fonte)} ↗</a></div></div></div>
+      <div class="datas"><span class="pilula"><i></i>Posição em ${dataBR(g.periodo)}${g.divulgado_em ? `, entregue em ${dataBR(g.divulgado_em)}` : ""}</span><a class="pilula" href="${g.url}" target="_blank" rel="noopener">Fonte: ${esc(g.fonte)} ↗</a></div>${g.fundo ? `<p class="sub" style="margin-top:6px">Fundo usado: ${esc(g.fundo)}, o da casa com a carteira mais recente divulgada na CVM.</p>` : ""}</div></div>
     <div class="gu-kpis">
       <div class="cartao"><span>Patrimônio na carteira <i class="info" data-tip="${esc(GU_TIPS.aum)}">?</i></span><b>${mo} ${grande(g.total)}</b><small>${g.n} ativos${ok(g.pl_fundo) ? ` · patrimônio do fundo ${mo} ${grande(g.pl_fundo)}` : ""}</small></div>
       <div class="cartao"><span>Concentração no top 5 <i class="info" data-tip="${esc(GU_TIPS.top5)}">?</i></span><b>${nf2.format(g.top5 * 100)}%</b><small>${g.concentracao} concentração · ${g.top3.map(esc).join(", ")}</small></div>
@@ -3532,6 +3533,38 @@ const AL_TIPS = {
   dval: "Variação do valor alugado em reais sobre o pregão anterior.",
 };
 let AL_ROLAR = false;   // clique numa linha do ranking leva ao gráfico, que fica abaixo
+// ---------------------------------------------------------------- Fluxo da B3 (saldo por tipo de investidor)
+const FX_TIPOS = [["estrangeiro", "Investidor estrangeiro", "#f5c542"], ["institucional", "Institucional", "#5b8def"], ["pessoa_fisica", "Pessoa física", "#22b07d"],
+  ["instituicao_financeira", "Instituição financeira", "#a463f2"], ["outros", "Outros", "#8a94a6"]];
+const FX_MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+function fxValor(v) {
+  if (!ok(v)) return ND;
+  const a = Math.abs(v), sinal = v < 0 ? "-" : "";
+  const txt = a >= 1e9 ? `${nf2.format(a / 1e9)} bi` : `${nf2.format(a / 1e6)} mi`;
+  return `<span class="${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${sinal}R$ ${txt}</span>`;
+}
+async function pgFluxo(app) {
+  app.innerHTML = '<div class="carregando"><span></span>Carregando o fluxo da B3</div>';
+  const f = await j("data/mercado/fluxo_b3.json", null);
+  if (!f || !f.dia) { app.innerHTML = '<div class="cartao"><p class="vazio">Fluxo da B3 indisponível no momento.</p></div>'; return; }
+  const linhas = FX_TIPOS.map(([k, nome, cor]) => `<tr><td><span class="fx-ponto" style="background:${cor}"></span>${nome}</td><td class="n">${fxValor(f.dia[k])}</td><td class="n">${fxValor(f.mes[k])}</td><td class="n">${f.ano ? fxValor(f.ano[k]) : ND}</td></tr>`).join("");
+  const meses = Object.keys(f.por_mes || {}).sort();
+  const mesRot = (m) => `${FX_MESES[+m.slice(5, 7) - 1]}/${m.slice(2, 4)}`;
+  const tabMeses = meses.length ? `<div class="tabela-rolagem"><table class="fx-tab"><thead><tr><th>Mês</th>${FX_TIPOS.map(([, n]) => `<th class="n">${n}</th>`).join("")}</tr></thead><tbody>
+    ${[...meses].reverse().map((m) => `<tr><td>${mesRot(m)}${m === f.pregao.slice(0, 7) ? ' <span class="muted">(até ' + dataBR(f.pregao).slice(0, 5) + ")</span>" : ""}</td>${FX_TIPOS.map(([k]) => `<td class="n">${fxValor(f.por_mes[m][k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const tabDias = (f.diario || []).length ? `<div class="tabela-rolagem"><table class="fx-tab"><thead><tr><th>Pregão</th>${FX_TIPOS.map(([, n]) => `<th class="n">${n}</th>`).join("")}</tr></thead><tbody>
+    ${[...f.diario].reverse().map((d) => `<tr><td>${dataBR(d.data)}</td>${FX_TIPOS.map(([k]) => `<td class="n">${fxValor(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const falta = (f.meses_faltando || []).length ? `<p class="sub" style="margin-top:8px">Acumulado do ano indisponível: a B3 não publicou o fechamento de ${f.meses_faltando.map(mesRot).join(", ")}.</p>` : "";
+  app.innerHTML = `${trilha([["Fluxo da B3"]])}<div class="cab-pagina"><div><h1>Fluxo da B3</h1>
+      <p>Quem comprou e quem vendeu ações no mercado à vista da B3: saldo líquido em reais (compras menos vendas) de cada tipo de investidor. Saldo positivo indica que o grupo comprou mais do que vendeu.</p></div>
+      <div class="datas"><span class="pilula"><i></i>Último pregão: ${dataBR(f.pregao)}</span><span class="pilula">Fonte: B3, Boletim Diário</span></div></div>
+    <div class="cartao"><div class="cartao-cab"><h3>Saldo dos investidores no mercado à vista</h3></div>
+      <div class="tabela-rolagem"><table class="fx-tab fx-princ"><thead><tr><th>Tipo de investidor</th><th class="n">Último dia (${dataBR(f.pregao).slice(0, 5)})</th><th class="n">Acumulado no mês</th><th class="n">Acumulado no ano</th></tr></thead><tbody>${linhas}</tbody></table></div>${falta}</div>
+    ${tabMeses ? `<div class="cartao"><div class="cartao-cab"><h3>Mês a mês em ${f.pregao.slice(0, 4)}</h3></div>${tabMeses}</div>` : ""}
+    ${tabDias ? `<div class="cartao"><div class="cartao-cab"><h3>Últimos pregões</h3></div>${tabDias}</div>` : ""}
+    <p class="sub" style="margin-top:10px">Fonte: ${esc(f.fonte)} A B3 divulga esses números com cerca de dois pregões de atraso; o saldo do dia é a diferença entre os acumulados do mês de dois pregões seguidos. Atualizado diariamente.</p>`;
+}
+
 async function pgAluguel(app, q) {
   app.innerHTML = '<div class="carregando"><span></span>Carregando o aluguel de ações</div>';
   const ind = D.cache.alInd || (D.cache.alInd = await j("data/aluguel/indice.json", null));

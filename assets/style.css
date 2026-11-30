@@ -1024,3 +1024,13 @@ tr.sel td { background: var(--acento-fundo); }
 .logo.mini { padding: 0; border: 0; border-radius: 50%; background: #fff; }
 .logo.mini.ini { background: var(--sup-3); border: 1px solid var(--borda); }
 .logo.mini img, .mm2-tk .logo img, .gu-tk .logo img, .gu-top3 .logo img { width: 24px; height: 24px; }
+
+/* Fluxo da B3 */
+.fx-tab { width: 100%; border-collapse: collapse; }
+.fx-tab th { white-space: nowrap; }
+.fx-tab td { padding: 11px 12px; border-bottom: 1px solid var(--borda); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fx-tab td.n, .fx-tab th.n { text-align: right; }
+.fx-princ td { font-size: 1rem; padding: 15px 12px; }
+.fx-princ td:first-child { font-weight: 600; }
+.fx-tab td .pos, .fx-tab td .neg { font-weight: 600; }
+.fx-ponto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }

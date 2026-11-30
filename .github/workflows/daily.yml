@@ -88,6 +88,10 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/aluguel.py || echo "aluguel falhou; mantém os dados anteriores"
 
+      - name: Fluxo da B3 (saldo por tipo de investidor, Boletim Diário da B3)
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/fluxo_b3.py || echo "fluxo falhou; mantém os dados anteriores"
+
       - name: Dívida e vencimentos (FRE da CVM e 10-K da SEC)
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/divida.py || echo "dívida falhou; mantém os dados anteriores"

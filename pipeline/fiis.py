@@ -266,6 +266,32 @@ def rendimento_xml(doc_id: int) -> list[dict]:
                     out.append({"codigo": cod, "tipo": tipo, "valor": v, "data_base": base or None,
                                 "pagamento": pag or None, "referencia": (r.findtext("PeriodoReferencia") or "").strip().capitalize() or None,
                                 "isento_ir": (r.findtext("RendimentoIsentoIR") or "").strip().lower() == "sim", "doc": doc_id})
+    if not out:
+        out = _rendimento_xml_antigo(raiz, doc_id)
+    return out
+
+
+def _rendimento_xml_antigo(raiz, doc_id: int) -> list[dict]:
+    """Leiaute antigo do aviso estruturado (2016 a 2018): <InformeRendimentos> com <ValorProventoCota>, sem <Provento>,
+    e o código de negociação em <DadosGerais><CodNegociacaoCota> (às vezes com o sufixo BR, como TGAR11BR)."""
+    cod = re.sub(r"BR$", "", (raiz.findtext(".//CodNegociacaoCota") or "").strip().upper())
+    out = []
+    for inf in raiz.iter("InformeRendimentos"):
+        for tag, tipo in (("Rendimento", "Rendimento"), ("Amortizacao", "Amortização")):
+            for r in inf.iter(tag):
+                v = num(r.findtext("ValorProventoCota"))
+                if not v:
+                    continue
+                base, pag = (r.findtext("DataBase") or "")[:10], (r.findtext("DataPagamento") or "")[:10]
+                if base and pag and pag < base:      # data base com erro de digitação: usa o mês de referência do próprio aviso
+                    meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+                    m_ref, ano = (r.findtext("PeriodoReferencia") or "").strip().lower(), (r.findtext("Ano") or "").strip()
+                    if m_ref in meses and ano.isdigit():
+                        base = (pd.Timestamp(int(ano), meses.index(m_ref) + 1, 1) + pd.offsets.BMonthEnd(0)).date().isoformat()
+                ref = " ".join(x for x in [(r.findtext("PeriodoReferencia") or "").strip().capitalize(), (r.findtext("Ano") or "").strip()] if x)
+                out.append({"codigo": cod, "tipo": tipo, "valor": v, "data_base": base or None, "pagamento": pag or None,
+                            "referencia": ref or None, "isento_ir": (r.findtext("RendimentoIsentoIR") or "").strip().lower() in ("sim", "true"),
+                            "doc": doc_id})
     return out
 
 
@@ -394,7 +420,7 @@ def montar(fii: dict, cvm: dict, geral_todos: pd.DataFrame, px: pd.DataFrame | N
         setores_inq[s] = setores_inq.get(s, 0) + (num(r.get("Percentual_Receitas_FII")) or 0)
 
     # FundosNet: documentos e rendimentos
-    docs = fnet_documentos(cnpj)
+    docs = fnet_documentos(cnpj, maximo=3000)   # todos: os avisos antigos (2016 a 2018) completam o início do histórico
     rend = []
     for d in docs:
         if "rendimento" in f"{d.get('tipoDocumento')} {d.get('categoriaDocumento')}".lower() and "estruturado" in (d.get("categoriaDocumento") or "").lower():

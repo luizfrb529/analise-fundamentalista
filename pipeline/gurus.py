@@ -299,11 +299,21 @@ def main():
                     mantidos[g["id"]] = json.loads(velho.read_text(encoding="utf-8"))
                     print(f"{g['nome']}: mantida a carteira da CVM de {mantidos[g['id']]['periodo']}")
                     continue
-                ms = meses_cvm(g["cnpj"])
-                if not ms:
+                # a casa pode ter vários fundos de ações (master, previdência, institucional): vale o que tem a carteira
+                # aberta mais recente na CVM (empate: o de maior patrimônio), para usar sempre a última posição divulgada
+                melhor = None
+                for cnpj in g.get("cnpjs") or [g["cnpj"]]:
+                    m_ = meses_cvm(cnpj)
+                    if m_ and (not melhor or (m_[0][0], m_[0][2] or 0) > (melhor[1][0][0], melhor[1][0][2] or 0)):
+                        melhor = (cnpj, m_)
+                if not melhor:
                     print(f"{g['nome']}: sem carteira aberta na CVM")
                     continue
+                cnpj, ms = melhor
                 ym, pos, pl = ms[0]
+                plf = (cda_mes(ym.replace("-", "")) or {}).get("PL")
+                nm = plf[plf["CNPJ_FUNDO_CLASSE"] == cnpj]["DENOM_SOCIAL"].iloc[0] if plf is not None and (plf["CNPJ_FUNDO_CLASSE"] == cnpj).any() else None
+                g = {**g, "fundo": f"{nm.strip().title() if nm else 'Fundo'} (CNPJ {cnpj})"}
                 alvo_ant = (pd.Timestamp(ym + "-01") - pd.DateOffset(months=3)).strftime("%Y-%m")
                 ant = next((m for m in ms[1:] if m[0] <= alvo_ant), ms[1] if len(ms) > 1 else None)
                 brutos[g["id"]] = {"g": g, "atual": pos, "anterior": ant[1] if ant else None, "pl": pl,
@@ -352,7 +362,7 @@ def main():
                "periodo_anterior": (b.get("ref_ant") or {}).get("periodo"),
                "url": f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={g['cik']}&type=13F-HR" if sec else
                       "https://dados.cvm.gov.br/dataset/fi-doc-cda",
-               "pl_fundo": b.get("pl"),
+               "pl_fundo": b.get("pl"), "fundo": g.get("fundo"),
                **r,
                "posicoes": [{k: p.get(k) for k in ("ticker", "nome", "classe", "qtd", "valor", "peso", "mov", "var_qtd", "setor", "no_site", "etf")}
                             for p in pos],

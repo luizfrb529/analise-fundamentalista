@@ -1,0 +1,371 @@
+{
+ "atualizado_em": "2026-11-30T09:29:06",
+ "pregao": "2026-11-26",
+ "pregao_anterior": "2026-11-25",
+ "dia": {
+  "institucional": 190052000.0,
+  "instituicao_financeira": 2663358000.0,
+  "estrangeiro": -1462966000.0,
+  "pessoa_fisica": -1226326000.0,
+  "outros": -164118000.0
+ },
+ "mes": {
+  "institucional": -128197000.0,
+  "instituicao_financeira": 4551417000.0,
+  "estrangeiro": -10229236000.0,
+  "pessoa_fisica": 4062160000.0,
+  "outros": 1743856000.0
+ },
+ "ano": {
+  "institucional": -49035476000.0,
+  "instituicao_financeira": 2992330000.0,
+  "estrangeiro": 25334154000.0,
+  "pessoa_fisica": 19251210000.0,
+  "outros": 1457782000.0
+ },
+ "meses_faltando": [],
+ "por_mes": {
+  "2026-01": {
+   "institucional": -17538169000.0,
+   "instituicao_financeira": -4686354000.0,
+   "estrangeiro": 26313596000.0,
+   "pessoa_fisica": -3571473000.0,
+   "outros": -517601000.0
+  },
+  "2026-02": {
+   "institucional": -12788471000.0,
+   "instituicao_financeira": 1649246000.0,
+   "estrangeiro": 15395726000.0,
+   "pessoa_fisica": -2734582000.0,
+   "outros": -1521919000.0
+  },
+  "2026-03": {
+   "institucional": -9949229000.0,
+   "instituicao_financeira": -4767923000.0,
+   "estrangeiro": 11655508000.0,
+   "pessoa_fisica": 276786000.0,
+   "outros": 2784858000.0
+  },
+  "2026-04": {
+   "institucional": -9444606000.0,
+   "instituicao_financeira": 4987639000.0,
+   "estrangeiro": 3178723000.0,
+   "pessoa_fisica": 32990000.0,
+   "outros": 1245254000.0
+  },
+  "2026-05": {
+   "institucional": 13329085000.0,
+   "instituicao_financeira": -1528850000.0,
+   "estrangeiro": -14910000000.0,
+   "pessoa_fisica": 5820614000.0,
+   "outros": -2710849000.0
+  },
+  "2026-06": {
+   "institucional": 1788724000.0,
+   "instituicao_financeira": 2368177000.0,
+   "estrangeiro": -7785573000.0,
+   "pessoa_fisica": 3155406000.0,
+   "outros": 473266000.0
+  },
+  "2026-07": {
+   "institucional": -5367441000.0,
+   "instituicao_financeira": 2437525000.0,
+   "estrangeiro": 2558194000.0,
+   "pessoa_fisica": 1132407000.0,
+   "outros": -760685000.0
+  },
+  "2026-08": {
+   "institucional": 11388217000.0,
+   "instituicao_financeira": 716181000.0,
+   "estrangeiro": -18116810000.0,
+   "pessoa_fisica": 2093606000.0,
+   "outros": 3918807000.0
+  },
+  "2026-09": {
+   "institucional": -6899043000.0,
+   "instituicao_financeira": -1687778000.0,
+   "estrangeiro": 9106844000.0,
+   "pessoa_fisica": -449539000.0,
+   "outros": -70483000.0
+  },
+  "2026-10": {
+   "institucional": -13426346000.0,
+   "instituicao_financeira": -1046950000.0,
+   "estrangeiro": 8167182000.0,
+   "pessoa_fisica": 9432835000.0,
+   "outros": -3126722000.0
+  },
+  "2026-11": {
+   "institucional": -128197000.0,
+   "instituicao_financeira": 4551417000.0,
+   "estrangeiro": -10229236000.0,
+   "pessoa_fisica": 4062160000.0,
+   "outros": 1743856000.0
+  }
+ },
+ "diario": [
+  {
+   "data": "2026-10-30",
+   "institucional": -862810000.0,
+   "instituicao_financeira": 147865000.0,
+   "estrangeiro": -317077000.0,
+   "pessoa_fisica": 933580000.0,
+   "outros": 98441000.0
+  },
+  {
+   "data": "2026-11-03",
+   "institucional": -716916000.0,
+   "instituicao_financeira": 105703000.0,
+   "estrangeiro": -390808000.0,
+   "pessoa_fisica": 817120000.0,
+   "outros": 184902000.0
+  },
+  {
+   "data": "2026-11-04",
+   "institucional": 1243620000.0,
+   "instituicao_financeira": 46761000.0,
+   "estrangeiro": -1667398000.0,
+   "pessoa_fisica": 373428000.0,
+   "outros": 3586000.0
+  },
+  {
+   "data": "2026-11-05",
+   "institucional": 703666000.0,
+   "instituicao_financeira": 200524000.0,
+   "estrangeiro": -1734360000.0,
+   "pessoa_fisica": 789311000.0,
+   "outros": 40862000.0
+  },
+  {
+   "data": "2026-11-06",
+   "institucional": 28375000.0,
+   "instituicao_financeira": 196353000.0,
+   "estrangeiro": -459573000.0,
+   "pessoa_fisica": 80332000.0,
+   "outros": 154513000.0
+  },
+  {
+   "data": "2026-11-09",
+   "institucional": -478714000.0,
+   "instituicao_financeira": 599437000.0,
+   "estrangeiro": -85910000.0,
+   "pessoa_fisica": -34737000.0,
+   "outros": -78000.0
+  },
+  {
+   "data": "2026-11-10",
+   "institucional": -13614000.0,
+   "instituicao_financeira": 268712000.0,
+   "estrangeiro": -696807000.0,
+   "pessoa_fisica": 327984000.0,
+   "outros": 113726000.0
+  },
+  {
+   "data": "2026-11-11",
+   "institucional": 228036000.0,
+   "instituicao_financeira": 127117000.0,
+   "estrangeiro": -370021000.0,
+   "pessoa_fisica": 56889000.0,
+   "outros": -42020000.0
+  },
+  {
+   "data": "2026-11-12",
+   "institucional": -881354000.0,
+   "instituicao_financeira": 209827000.0,
+   "estrangeiro": -91207000.0,
+   "pessoa_fisica": 518371000.0,
+   "outros": 244363000.0
+  },
+  {
+   "data": "2026-11-13",
+   "institucional": -15030000.0,
+   "instituicao_financeira": 28062000.0,
+   "estrangeiro": -85052000.0,
+   "pessoa_fisica": 5664000.0,
+   "outros": 66355000.0
+  },
+  {
+   "data": "2026-11-16",
+   "institucional": -1045272000.0,
+   "instituicao_financeira": 57105000.0,
+   "estrangeiro": 241461000.0,
+   "pessoa_fisica": 489686000.0,
+   "outros": 257020000.0
+  },
+  {
+   "data": "2026-11-17",
+   "institucional": -633532000.0,
+   "instituicao_financeira": 26813000.0,
+   "estrangeiro": 322476000.0,
+   "pessoa_fisica": 110267000.0,
+   "outros": 173977000.0
+  },
+  {
+   "data": "2026-11-18",
+   "institucional": -269945000.0,
+   "instituicao_financeira": 449281000.0,
+   "estrangeiro": -840558000.0,
+   "pessoa_fisica": 408020000.0,
+   "outros": 253201000.0
+  },
+  {
+   "data": "2026-11-19",
+   "institucional": -1149629000.0,
+   "instituicao_financeira": -1663397000.0,
+   "estrangeiro": 1451711000.0,
+   "pessoa_fisica": 1142481000.0,
+   "outros": 218834000.0
+  },
+  {
+   "data": "2026-11-23",
+   "institucional": 1485452000.0,
+   "instituicao_financeira": 31329000.0,
+   "estrangeiro": -1499871000.0,
+   "pessoa_fisica": -104920000.0,
+   "outros": 88011000.0
+  },
+  {
+   "data": "2026-11-24",
+   "institucional": 268980000.0,
+   "instituicao_financeira": 729983000.0,
+   "estrangeiro": -1394847000.0,
+   "pessoa_fisica": 299507000.0,
+   "outros": 96377000.0
+  },
+  {
+   "data": "2026-11-25",
+   "institucional": 927628000.0,
+   "instituicao_financeira": 474449000.0,
+   "estrangeiro": -1465506000.0,
+   "pessoa_fisica": 9083000.0,
+   "outros": 54345000.0
+  },
+  {
+   "data": "2026-11-26",
+   "institucional": 190052000.0,
+   "instituicao_financeira": 2663358000.0,
+   "estrangeiro": -1462966000.0,
+   "pessoa_fisica": -1226326000.0,
+   "outros": -164118000.0
+  }
+ ],
+ "conferencia": {
+  "publicado": "2026-11-27",
+  "pdf_ate": "2026-11-25",
+  "regra": "2026-11-25",
+  "ok": true
+ },
+ "fonte": "B3, Boletim Diário do Mercado (BDI), tabela Participação dos investidores: compras e vendas acumuladas no mês, em R$ mil. Pregões recentes pela API do BDI; meses fechados pelos PDFs do BDI publicados logo após o fim de cada mês.",
+ "meses": {
+  "2026-01": {
+   "ate": "2026-01-30",
+   "publicado": "2026-02-03",
+   "saldo": {
+    "institucional": -17538169000.0,
+    "instituicao_financeira": -4686354000.0,
+    "estrangeiro": 26313596000.0,
+    "pessoa_fisica": -3571473000.0,
+    "outros": -517601000.0
+   }
+  },
+  "2026-02": {
+   "ate": "2026-02-27",
+   "publicado": "2026-03-03",
+   "saldo": {
+    "institucional": -12788471000.0,
+    "instituicao_financeira": 1649246000.0,
+    "estrangeiro": 15395726000.0,
+    "pessoa_fisica": -2734582000.0,
+    "outros": -1521919000.0
+   }
+  },
+  "2026-03": {
+   "ate": "2026-03-31",
+   "publicado": "2026-04-02",
+   "saldo": {
+    "institucional": -9949229000.0,
+    "instituicao_financeira": -4767923000.0,
+    "estrangeiro": 11655508000.0,
+    "pessoa_fisica": 276786000.0,
+    "outros": 2784858000.0
+   }
+  },
+  "2026-04": {
+   "ate": "2026-04-30",
+   "publicado": "2026-05-05",
+   "saldo": {
+    "institucional": -9444606000.0,
+    "instituicao_financeira": 4987639000.0,
+    "estrangeiro": 3178723000.0,
+    "pessoa_fisica": 32990000.0,
+    "outros": 1245254000.0
+   }
+  },
+  "2026-05": {
+   "ate": "2026-05-29",
+   "publicado": "2026-06-02",
+   "saldo": {
+    "institucional": 13329085000.0,
+    "instituicao_financeira": -1528850000.0,
+    "estrangeiro": -14910000000.0,
+    "pessoa_fisica": 5820614000.0,
+    "outros": -2710849000.0
+   }
+  },
+  "2026-06": {
+   "ate": "2026-06-30",
+   "publicado": "2026-07-02",
+   "saldo": {
+    "institucional": 1788724000.0,
+    "instituicao_financeira": 2368177000.0,
+    "estrangeiro": -7785573000.0,
+    "pessoa_fisica": 3155406000.0,
+    "outros": 473266000.0
+   }
+  },
+  "2026-07": {
+   "ate": "2026-07-31",
+   "publicado": "2026-08-04",
+   "saldo": {
+    "institucional": -5367441000.0,
+    "instituicao_financeira": 2437525000.0,
+    "estrangeiro": 2558194000.0,
+    "pessoa_fisica": 1132407000.0,
+    "outros": -760685000.0
+   }
+  },
+  "2026-08": {
+   "ate": "2026-08-31",
+   "publicado": "2026-09-02",
+   "saldo": {
+    "institucional": 11388217000.0,
+    "instituicao_financeira": 716181000.0,
+    "estrangeiro": -18116810000.0,
+    "pessoa_fisica": 2093606000.0,
+    "outros": 3918807000.0
+   }
+  },
+  "2026-09": {
+   "ate": "2026-09-30",
+   "publicado": "2026-10-02",
+   "saldo": {
+    "institucional": -6899043000.0,
+    "instituicao_financeira": -1687778000.0,
+    "estrangeiro": 9106844000.0,
+    "pessoa_fisica": -449539000.0,
+    "outros": -70483000.0
+   }
+  },
+  "2026-10": {
+   "ate": "2026-10-30",
+   "publicado": "2026-11-04",
+   "saldo": {
+    "institucional": -13426346000.0,
+    "instituicao_financeira": -1046950000.0,
+    "estrangeiro": 8167182000.0,
+    "pessoa_fisica": 9432835000.0,
+    "outros": -3126722000.0
+   }
+  }
+ }
+}
