@@ -593,7 +593,7 @@ async function mm200Home(tks, nomeSeg, link = (t) => `#/ativo/${t}`) {
   const box = $("#mm200-box"); if (!box) return;
   const m = D.cache.mm200 || (D.cache.mm200 = await j("data/tecnica/mm200.json", {}));
   const linhas = tks.map((t) => {
-    const x = m[t]; if (!x || !x.mm200) return null;
+    const x = m[t]; if (!x || !x.mm200 || isRec(t)) return null;
     const p = (D.prices[t] && D.prices[t].preco) || (D.vivoFii && D.vivoFii[t] && D.vivoFii[t].preco) || x.fech;
     return { t, dist: p / x.mm200 - 1, mm: x.mm200 };
   }).filter(Boolean);
