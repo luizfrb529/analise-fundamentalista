@@ -1,14 +1,14 @@
 {
- "atualizado_em": "2026-11-30T03:54:06",
+ "atualizado_em": "2026-11-30T15:21:54",
  "empresas": [
   {
    "ticker": "MSTR",
    "nome": "Strategy",
    "moeda": "USD",
-   "btc": 851305.0,
-   "data_btc": "2026-11-22",
-   "fonte_btc": "Strategy, 8-K de 23/11/2026 (SEC), tabela BTC Update",
-   "url_btc": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm",
+   "btc": 852500.0,
+   "data_btc": "2026-11-29",
+   "fonte_btc": "Strategy, 8-K de 30/11/2026 (SEC), tabela BTC Update",
+   "url_btc": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
    "acoes": 425458835.0,
    "divida_bruta": 6715414000,
    "caixa": 2501456000,

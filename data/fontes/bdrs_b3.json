@@ -1,16 +1,6 @@
 {
-"atualizado_em": "2026-11-30T09:26:31",
-"conferidos": [
-{
-"ext": "STNE",
-"bdr": "STOC34",
-"proporcao": 1,
-"calculada": 1.015,
-"pregoes": 5,
-"volume": 46999818.39,
-"ultimo": "2026-11-27"
-}
-],
+"atualizado_em": "2026-11-30T14:04:23",
+"conferidos": [],
 "sem_bdr_liquido": [
 "AAOI",
 "ACHR",

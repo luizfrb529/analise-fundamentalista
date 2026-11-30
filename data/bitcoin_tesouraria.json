@@ -3,10 +3,10 @@
  "empresas": [
   {
    "ticker": "MSTR",
-   "btc": 851305.0,
-   "data": "2026-11-22",
-   "fonte": "Strategy, 8-K de 23/11/2026 (SEC), tabela BTC Update",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm"
+   "btc": 852500.0,
+   "data": "2026-11-29",
+   "fonte": "Strategy, 8-K de 30/11/2026 (SEC), tabela BTC Update",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
   },
   {
    "ticker": "OBTC3",
