@@ -1,0 +1,46 @@
+{
+ "ticker": "PDTC3",
+ "revisado_em": "2026-11-29",
+ "resumo": "Fabricante brasileira de equipamentos para redes de fibra óptica (transmissão de dados em alta capacidade), vendidos a operadoras de telecom, provedores de internet e empresas. Lucro em alta no 3T26, com alavancagem em queda.",
+ "modelo": "A Padtec desenvolve e fabrica em Campinas (SP) sistemas de transmissão óptica (DWDM) que multiplicam a capacidade das redes de fibra, além de serviços de instalação, manutenção e soluções para redes submarinas e de data centers. Vende para grandes operadoras, provedores regionais de internet, empresas de energia e governo, no Brasil e em outros países da América Latina. A receita depende de ciclos de investimento das operadoras; parte dos componentes é importada.",
+ "segmentos": [
+  {"nome": "Equipamentos de transmissão óptica", "peso_receita": null, "periodo": "3T26", "obs": "Principal negócio."},
+  {"nome": "Serviços (instalação, manutenção e suporte)", "peso_receita": null, "periodo": "3T26", "obs": null}
+ ],
+ "segmentos_base": "Receita líquida (divisão por segmento não confirmada em duas fontes)",
+ "geografia": {"brasil_pct": null, "exterior_pct": null, "periodo": "3T26", "base": null, "texto": "A maior parte da receita é no Brasil, com vendas também em outros países da América Latina; a divisão exata não foi confirmada."},
+ "moeda": {"receita_em_dolar": "baixa", "divida_em_dolar": "nenhuma", "texto": "Receita principalmente em reais; parte dos componentes eletrônicos é importada e tem custo ligado ao dólar."},
+ "momento": "No 3T26, a receita líquida foi de R$ 87,5 mi (alta de 14,3% sobre o 3T25), o lucro bruto de R$ 36,0 mi (+25,9%) e o Ebitda de R$ 17,3 mi (+37,3%), com margem de 19,7%. O lucro líquido chegou a R$ 7,1 mi (+73,2%). Em 12 meses, o Ebitda soma R$ 57,9 mi (margem de 20%) e o lucro, R$ 21,1 mi. A alavancagem caiu para 2,7 vezes o Ebitda, ante 3,2 vezes no fim de 2025.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita líquida de R$ 87,5 mi no 3T26, alta de 14,3% sobre o 3T25.",
+   "Ebitda de R$ 17,3 mi, alta de 37,3%, com margem de 19,7%.",
+   "Lucro líquido de R$ 7,1 mi, alta de 73,2% sobre o 3T25."
+  ],
+  "negativos": [
+   "Alavancagem ainda em 2,7 vezes o Ebitda, elevada para o porte da empresa.",
+   "Receita pequena e concentrada em poucos grandes clientes, sujeita a ciclos de investimento das operadoras."
+  ],
+  "atencao": [
+   "Continuidade da redução da dívida.",
+   "Custo de componentes importados com o câmbio."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {"nota": 1, "porque": "Juro menor reduz a despesa financeira de uma empresa alavancada e estimula o investimento das operadoras."},
+  "dolar_subindo": {"nota": -1, "porque": "Parte dos componentes é importada; dólar alto encarece o custo antes do repasse."},
+  "commodities_subindo": {"nota": 0, "porque": "O negócio não depende de commodities."},
+  "pib_acelerando": {"nota": 1, "porque": "Mais atividade aumenta a demanda por capacidade de dados e o investimento em redes."},
+  "inflacao_subindo": {"nota": 0, "porque": "Efeito pequeno e indireto, pelos contratos e custos."},
+  "risco_fiscal_subindo": {"nota": -1, "porque": "Risco fiscal mantém o juro alto e o dólar pressionado, os dois ruins para a empresa."}
+ },
+ "fontes": [
+  {"titulo": "Padtec: release de resultados do 3T26 (comunicado à CVM)", "url": "https://investidor10.com.br/acoes/link_comunicado/PDTC3/51786/", "data": "2026-11-04"},
+  {"titulo": "Acionista: Padtec (PDTC3) apresenta resultados financeiros positivos no 3T26", "url": "https://acionista.com.br/padtec-pdtc3-apresenta-resultados-financeiros-positivos-no-3t26/", "data": "2026-11"},
+  {"titulo": "TradeMap: notícia do resultado da Padtec no 3T26", "url": "https://trademap.com.br/noticias/news-8559942", "data": "2026-11"}
+ ],
+ "pendencias": "Divisão da receita por segmento e por país não confirmada em duas fontes.",
+ "ultimo_resultado": "3T26"
+}

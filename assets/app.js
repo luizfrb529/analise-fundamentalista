@@ -23,7 +23,7 @@ const CENARIOS = {
   pib_acelerando: "PIB acelerando", inflacao_subindo: "Inflação subindo", risco_fiscal_subindo: "Risco fiscal subindo",
 };
 const TIPO_CURTO = { ACAO_BR: "Ação", BDR_EXPOSICAO_BR: "BDR (empresa brasileira)", BDR_EXTERIOR: "BDR", STOCK_US: "Stock (bolsa americana)" };
-const SIMBOLO_MOEDA = { USD: "US$", BRL: "R$", EUR: "€", TWD: "NT$", KRW: "₩", CAD: "C$" };
+const SIMBOLO_MOEDA = { USD: "US$", BRL: "R$", EUR: "€", TWD: "NT$", KRW: "₩", CAD: "C$", MXN: "MX$" };
 const SEGMENTO_B3 = { NM: "Novo Mercado", N1: "Nível 1", N2: "Nível 2", MA: "Bovespa Mais", M2: "Bovespa Mais Nível 2", BOLSA: "Tradicional", DR3: "BDR Nível III" };
 const NAO_FIN = new Set(["divida_bruta", "divida_liquida", "ev", "p_ebitda", "p_ebit", "psr", "p_capital_giro", "p_acl", "ev_ebitda", "ev_ebit",
   "ev_receita", "earnings_yield", "fcf_yield", "divliq_pl", "divliq_ebitda", "divliq_ebit", "liquidez_corrente", "liquidez_seca",
@@ -498,6 +498,8 @@ async function render() {
     else if (r === "saudaveis") pgSaudaveis(app, q);
     else if (r === "commodities") await pgCommodities(app);
     else if (r === "bitcoin") await pgBitcoin(app);
+    else if (r === "gurus") await pgGurus(app);
+    else if (r === "guru") await pgGuru(app, p, q);
     else if (r === "aluguel") await pgAluguel(app, q);
     else if (r === "tecnica") await pgTecnica(app, q);
     else app.innerHTML = '<div class="cartao"><h1>Página não encontrada</h1><p><a class="lk" href="#/">Voltar ao início</a></p></div>';
@@ -586,6 +588,32 @@ async function feedNoticias() {
   }
   return D.cache.feed;
 }
+/* página inicial: ativos acima e abaixo da média de 200 dias (data/tecnica/mm200.json) */
+async function mm200Home(tks, nomeSeg, link = (t) => `#/ativo/${t}`) {
+  const box = $("#mm200-box"); if (!box) return;
+  const m = D.cache.mm200 || (D.cache.mm200 = await j("data/tecnica/mm200.json", {}));
+  const linhas = tks.map((t) => {
+    const x = m[t]; if (!x || !x.mm200) return null;
+    const p = (D.prices[t] && D.prices[t].preco) || (D.vivoFii && D.vivoFii[t] && D.vivoFii[t].preco) || x.fech;
+    return { t, dist: p / x.mm200 - 1, mm: x.mm200 };
+  }).filter(Boolean);
+  if (!linhas.length) { box.innerHTML = '<p class="vazio">Sem histórico de 200 pregões neste recorte.</p>'; return; }
+  const acima = linhas.filter((l) => l.dist >= 0).sort((a, b) => b.dist - a.dist), abaixo = linhas.filter((l) => l.dist < 0).sort((a, b) => a.dist - b.dist);
+  EST.mm200Aba = EST.mm200Aba || "abaixo";
+  const lista = EST.mm200Aba === "acima" ? acima : abaixo, todos = !!EST.mm200Todos, mostra = todos ? lista : lista.slice(0, 10);
+  const mx = Math.max(...lista.map((l) => Math.abs(l.dist)), 0.0001);
+  $("#sub-mm200").innerHTML = `${acima.length} de ${linhas.length} ${nomeSeg} estão acima da média de 200 dias. A distância mostra quanto o preço está acima ou abaixo da média. <i class="info" data-tip="${esc(TEC_TIPS.mm200)}">?</i>`;
+  box.innerHTML = `<div class="segmentado" id="mm200-abas"><button data-a="acima" class="${EST.mm200Aba === "acima" ? "ativo" : ""}">Acima da média <span class="muted">${acima.length}</span></button><button data-a="abaixo" class="${EST.mm200Aba === "abaixo" ? "ativo" : ""}">Abaixo da média <span class="muted">${abaixo.length}</span></button></div>
+    <div class="tabela-wrap"><table class="mm2-tab"><thead><tr><th>#</th><th>Ativo</th><th>Distância da média</th><th class="n">Distância</th></tr></thead><tbody>
+    ${mostra.map((l, k) => `<tr class="clicavel" data-ir="${link(l.t)}"><td class="muted">${k + 1}</td><td><a href="${link(l.t)}" class="mm2-tk">${logo(l.t, "mini")}<b>${l.t}</b></a></td>
+      <td class="mm2-barra"><span><i class="${l.dist >= 0 ? "pos" : "neg"}" style="width:${(Math.abs(l.dist) / mx) * 100}%"></i></span></td>
+      <td class="n"><b class="${l.dist >= 0 ? "pos" : "neg"}">${l.dist >= 0 ? "+" : "−"}${nf2.format(Math.abs(l.dist) * 100)}%</b></td></tr>`).join("") || '<tr><td colspan="4" class="vazio">Nenhum ativo neste lado.</td></tr>'}
+    </tbody></table></div>
+    ${lista.length > 10 ? `<div class="linha centro" style="margin-top:12px"><button class="btn-contorno" id="mm200-todos">${todos ? "Mostrar só os 10 primeiros" : `Ver todos (${lista.length})`}</button></div>` : ""}`;
+  $$("#mm200-abas button").forEach((b) => b.onclick = () => { EST.mm200Aba = b.dataset.a; EST.mm200Todos = false; mm200Home(tks, nomeSeg, link); });
+  const bt = $("#mm200-todos"); if (bt) bt.onclick = () => { EST.mm200Todos = !todos; mm200Home(tks, nomeSeg, link); };
+  $$("#mm200-box tr[data-ir]").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.hash = tr.dataset.ir; });
+}
 function pgHome(app) {
   const nome = () => EST.homeSeg === "BDR" ? "BDRs" : EST.homeSeg === "FII" ? "FIIs" : EST.homeSeg === "STOCK" ? "stocks" : "ações";
   EST.homeSetores = EST.homeSetores || [];
@@ -614,6 +642,11 @@ function pgHome(app) {
     <div class="secao-cab"><h2 class="titulo-barra" id="tit-listas"></h2></div>
     <div class="listas" id="listas"></div>
     <div class="linha centro" style="margin-top:22px"><a class="btn-contorno" id="link-tabela" href="#/ativos">Ver tabela completa ›</a></div>
+  </section>
+  <section class="secao" id="sec-mm200">
+    <div class="secao-cab"><h2 class="titulo-barra" id="tit-mm200">Acima e abaixo da média de 200 dias</h2></div>
+    <p class="sub" id="sub-mm200" style="margin:-6px 0 12px"></p>
+    <div class="cartao" id="mm200-box"><div class="carregando"><span></span>Carregando</div></div>
   </section>
   <section class="secao">
     <div class="secao-cab"><h2 class="titulo-barra" id="tit-agenda">Próximos resultados</h2><div class="linha" id="home-ag-acoes"><button class="btn peq" id="home-ag-xls">Baixar Excel</button><a class="lk" href="#/calendario">Ver calendário completo →</a></div></div>
@@ -703,6 +736,7 @@ function pgHome(app) {
         <div class="lista-lins">${top.map(([f, v]) => `<div class="lin"><div>${fundoHtml(f)}<div class="valor">${M.fmt(v)}</div></div><a class="btn-ver" href="#/fii/${f.ticker}">Ver fundo</a></div>`).join("")}</div>
         <a class="btn-contorno" href="#/fiis?ordem=${k}${um ? "&setor=" + encodeURIComponent(um) : ""}">Ver lista ›</a></div>`;
     }).join("") || '<p class="vazio">Sem fundos neste recorte.</p>';
+    mm200Home(lista.map((f) => f.ticker), "FIIs", (t) => `#/fii/${t}`);
     const por = {};
     for (const f of lista) (por[f.setor || "Outros"] = por[f.setor || "Outros"] || []).push(f);
     $("#setores").innerHTML = Object.entries(por).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "pt-BR")).map(([s0, l]) => {
@@ -755,6 +789,7 @@ function pgHome(app) {
         <div class="lista-lins">${top.map(([t, v]) => `<div class="lin"><div>${empresa(t, { semBadge: true })}<div class="valor">${fmt(t, L.k, v)}</div></div><a class="btn-ver" href="#/ativo/${t}">Ver ativo</a></div>`).join("")}</div>
         <a class="btn-contorno" href="${L.link}${L.link.includes("?") ? "&" : "?"}seg=${seg}">Ver lista ›</a></div>`;
     }).join("") || '<p class="vazio">Sem empresas neste recorte.</p>';
+    mm200Home(lista, nome());
     const por = {};
     for (const t of lista) (por[A(t).setor_macro] = por[A(t).setor_macro] || []).push(t);
     $("#setores").innerHTML = Object.entries(por).sort((a, b) => b[1].length - a[1].length).map(([s, l]) => {
@@ -1067,6 +1102,14 @@ function proxResultado(t, comLink = true) {
   const conf = pr.criterio && pr.criterio.includes("Yahoo") ? "data informada" : "estimada";
   return `<span class="prox-res" data-tip="${esc(`Próxima divulgação (${pr.rotulo || ""}): ${dataBR(pr.data)}, ${conf}. Critério: ${pr.criterio}.${pr.prazo_legal ? ` Prazo legal: ${dataBR(pr.prazo_legal)}.` : ""}`)}">${comLink ? '<a href="#/calendario">' : ""}Próximo resultado: <b>${esc(pr.rotulo || "")} · ${dataBR(pr.data)}</b> <small>${conf}</small>${comLink ? "</a>" : ""}</span>`;
 }
+/* liquidez média diária em destaque no quadro de cotação */
+function liqLinha(v, moeda = "R$") {
+  if (!ok(v) || v <= 0) return "";
+  const k = moeda === "US$" ? 5 : 1;   // stocks: escala em dólar (mercado americano é muito mais líquido)
+  const [n, c] = v >= 50e6 * k ? ["Liquidez alta", "pos"] : v >= 5e6 * k ? ["Liquidez boa", "pos"] : v >= 1e6 * k ? ["Liquidez moderada", "aten"] : ["Liquidez baixa", "neg"];
+  const tip = `Média do volume financeiro negociado por dia nos últimos 21 pregões. Quanto maior, mais fácil comprar e vender sem mexer no preço. Referência usada aqui${moeda === "US$" ? " (em dólar)" : ""}: alta acima de ${moeda} ${grande(50e6 * k)} por dia; boa acima de ${moeda} ${grande(5e6 * k)}; moderada acima de ${moeda} ${grande(1e6 * k)}; abaixo disso, baixa (pode ser difícil sair de uma posição grande).`;
+  return `<div class="sub liq-linha">Liquidez média diária: <b>${moeda} ${grande(v)}</b> <span class="liq-tag ${c}">${n}</span> <i class="info" data-tip="${esc(tip)}">?</i></div>`;
+}
 async function pgAtivo(app, t) {
   if (!D.univMap[t] || !D.fund[t]) { app.innerHTML = `<div class="cartao"><h1>${esc(t)}</h1><p>Ativo não encontrado.</p><p><a class="lk" href="#/">Voltar ao início</a></p></div>`; return; }
   const a = A(t), f = D.fund[t], i = f.ind, p = D.prices[t] || {}, n = D.notes[t] || {}, mo = moedaDe(t), st = f.setor || {};
@@ -1094,6 +1137,7 @@ async function pgAtivo(app, t) {
       ${a.fator_cotacao && ok(p.preco) ? `<div class="sub">Preço por ação. Na B3, ${t} é cotado por lote de ${a.fator_cotacao.fator}: R$ ${nf2.format(p.preco * a.fator_cotacao.fator)}.</div>` : ""}
       <div class="sub" style="margin-top:6px">${p.ao_vivo ? `Atualizada às ${new Date(p.ao_vivo).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : `Fechamento de ${dataBR(p.data)}`}</div>
       <div class="sub mm200-linha" data-mm200="${t}"></div>
+      ${liqLinha(ok(p.liquidez_21) ? p.liquidez_21 : i.liquidez_21, pm)}
       <div class="sub">No ano ${varHtml(p.var_ano)} · 12 meses ${varHtml(p.var_12m)}</div>
       ${pos52 !== null ? `<div class="faixa52"><div class="trilho"><span class="marc" style="left:${pos52}%"></span></div><div class="ext"><span>Mín. 52 semanas ${pm} ${nf2.format(p.min_52s)}</span><span>Máx. ${pm} ${nf2.format(p.max_52s)}</span></div></div>` : ""}</div>
       <div class="linha" style="gap:8px"><a class="btn peq" href="#/retorno?t=${t}&p=10&m=ambos&b=${stk ? "sp500" : "cdi,ipca6"}">Retorno total com ${stk ? "dividendos" : "proventos"}</a><div class="chips" id="px-per"><button class="chip ativo" data-p="1">1A</button><button class="chip" data-p="5">5A</button><button class="chip" data-p="10">10A</button></div></div></div>
@@ -1133,6 +1177,8 @@ async function pgAtivo(app, t) {
       <div class="grafico"><canvas id="g-lucro"></canvas></div></div>
   </section>
 
+  ${isFin(t) ? "" : `<section class="secao" id="sec-divida"><div class="secao-cab"><h2 class="titulo-barra">Dívida e capacidade de pagamento</h2></div><div id="divida"><div class="carregando"><span></span>Carregando</div></div></section>`}
+
   <section class="secao" id="sec-proventos"><div class="secao-cab"><h2 class="titulo-barra">Proventos</h2></div><div id="proventos"></div></section>
 
   ${stk ? "" : `<section class="secao" id="sec-governanca"><div class="secao-cab"><h2 class="titulo-barra">Governança</h2></div>
@@ -1164,14 +1210,101 @@ async function pgAtivo(app, t) {
   $$(".ind .graf").forEach((b) => b.onclick = () => modalHistorico(t, b.dataset.k, h));
   $$("#secoes a").forEach((l) => l.onclick = (e) => { e.preventDefault(); $(`#sec-${l.dataset.sec}`).scrollIntoView({ behavior: "smooth", block: "start" }); });
   blocoSobre(t);
+  blocoDivida(t);
   $("#proventos").innerHTML = await blocoProventos(t);
   graficoProventos(t);
   $("#noticias").innerHTML = await abaNoticias(t);
 }
 function alterna0(bt, box, abrir, fechar) { const b = $(bt); if (!b) return; b.onclick = () => { const x = $(box); x.hidden = !x.hidden; b.textContent = x.hidden ? abrir : fechar; }; }
+/* ---------------------------------------------------------------- Dívida e capacidade de pagamento */
+const DV_TIPS = {
+  cp: "Parte da dívida que vence nos próximos 12 meses, pelo balanço (empréstimos, financiamentos e debêntures de curto prazo).",
+  cobre: "Caixa e aplicações ÷ dívida que vence em 12 meses. Acima de 1 vez: o dinheiro em caixa já paga tudo o que vence no ano, sem depender de novos empréstimos.",
+  anos: "Dívida líquida ÷ fluxo de caixa livre dos últimos 12 meses: quantos anos a empresa levaria para quitar a dívida líquida usando só o caixa que sobra depois dos investimentos, sem pagar dividendos.",
+  alav: "Dívida líquida ÷ Ebitda de 12 meses. Até 2 vezes costuma ser confortável; acima de 3,5 vezes, apertado (bancos e credores olham esse número).",
+  juros: "Lucro operacional (EBIT) ÷ despesa com juros. Abaixo de 1,5 vez, o resultado da operação mal paga os juros.",
+  crono: "Quanto da dívida vence no curto, no médio e no longo prazo. No Brasil: debêntures, notas comerciais, CRI/CRA e bonds que a empresa informa à CVM no Formulário de Referência, pelo vencimento final; empréstimos bancários e do BNDES não têm prazo público estruturado e aparecem à parte. Nos EUA: principal da dívida de longo prazo por ano, do relatório anual (10-K) na SEC.",
+};
+const DV_PRAZO = { "12 meses": "Curto prazo (até 12 meses)", "2º ano": "Médio prazo (1 a 3 anos)", "3º ano": "Médio prazo (1 a 3 anos)", "4º ano": "Longo prazo (mais de 3 anos)", "5º ano": "Longo prazo (mais de 3 anos)", "Depois do 5º ano": "Longo prazo (mais de 3 anos)" };
+const DV_FAIXAS = ["Curto prazo (até 12 meses)", "Médio prazo (1 a 3 anos)", "Longo prazo (mais de 3 anos)"];
+async function blocoDivida(t) {
+  const box = $("#divida"); if (!box) return;
+  const i = ind(t), mo = moedaDe(t), din = (v) => ok(v) ? `${mo} ${grande(v)}` : ND, vz = (v) => ok(v) ? `${nf2.format(v)}x` : ND;
+  const d = await j(`data/divida/${t}.json`, null);
+  const bruta = i.divida_bruta, caixa = i.caixa, dl = i.divida_liquida, fcl = i.fcl;
+  if (!ok(bruta) || bruta <= 0) { box.innerHTML = `<div class="cartao"><p class="muted">A empresa não informa dívida financeira no último balanço.</p></div>`; return; }
+  // dívida de 12 meses: cronograma da SEC quando houver; senão, o curto prazo do balanço
+  const sec12 = d && d.faixas_sec ? (d.faixas_sec.find((x) => x.faixa === "12 meses") || {}).valor : null;
+  const cp = ok(i.divida_cp_pct) ? i.divida_cp_pct * bruta : sec12;
+  const cobre = ok(cp) && cp > 0 && ok(caixa) ? caixa / cp : null;
+  const anos = ok(dl) && dl > 0 && ok(fcl) && fcl > 0 ? dl / fcl : null;
+  const alav = i.divliq_ebitda, juros = i.cobertura_juros;
+  // situação
+  let sit, cls;
+  if (ok(dl) && dl <= 0) { sit = "Confortável: mais caixa do que dívida"; cls = "pos"; }
+  else {
+    const ruim = (ok(alav) && alav > 3.5) || (ok(juros) && juros < 1.5) || (ok(cobre) && cobre < 0.5 && !(ok(fcl) && fcl > 0)) || (ok(i.ebitda) && i.ebitda <= 0);
+    const bom = (!ok(alav) || alav <= 2) && (!ok(cobre) || cobre >= 1) && (!ok(juros) || juros >= 3) && ok(fcl) && fcl > 0;
+    if (ruim) { sit = "Apertada"; cls = "neg"; } else if (bom) { sit = "Confortável"; cls = "pos"; } else { sit = "Atenção"; cls = "aten"; }
+  }
+  // leitura em linguagem simples
+  const L = [];
+  L.push(ok(dl) && dl <= 0
+    ? `A dívida bruta é de ${din(bruta)}, mas a empresa tem ${din(caixa)} em caixa: sobra um caixa líquido de ${din(-dl)}.`
+    : `A dívida bruta é de ${din(bruta)} e o caixa, de ${din(caixa)}: a dívida líquida é de ${din(dl)}${ok(alav) ? `, ${nf2.format(alav)} vezes o Ebitda de 12 meses` : ""}.`);
+  if (ok(cp)) L.push(cp <= 0 ? "Não há dívida vencendo nos próximos 12 meses." : ok(cobre) && cobre >= 1
+    ? `Vencem ${din(cp)} nos próximos 12 meses, e o caixa cobre ${nf2.format(cobre)} vezes esse valor.`
+    : `Vencem ${din(cp)} nos próximos 12 meses, e o caixa cobre só ${ok(cobre) ? nf2.format(cobre * 100) + "%" : "parte"} disso: a diferença precisa vir da geração de caixa ou de novos empréstimos.`);
+  if (ok(fcl)) L.push(fcl > 0 ? (anos ? `Com o fluxo de caixa livre dos últimos 12 meses (${din(fcl)}), levaria cerca de ${nf2.format(anos)} anos para quitar a dívida líquida.` : `O fluxo de caixa livre dos últimos 12 meses foi de ${din(fcl)}.`)
+    : `O fluxo de caixa livre dos últimos 12 meses foi negativo (${din(fcl)}): a empresa consumiu caixa e depende do caixa atual ou de refinanciamento para os vencimentos.`);
+  if (ok(juros)) L.push(juros >= 1.5 ? `O lucro operacional cobre ${nf2.format(juros)} vezes a despesa com juros.` : `O lucro operacional cobre só ${nf2.format(juros)} vez a despesa com juros: margem pequena para pagar o custo da dívida.`);
+  // cronograma
+  let crono = "", tabela = "", fonte = "";
+  if (d) {
+    const fx = {};
+    if (d.faixas_sec) d.faixas_sec.forEach((x) => { const k = DV_PRAZO[x.faixa]; fx[k] = (fx[k] || 0) + x.valor; });
+    if (d.titulos) {   // Brasil: curto prazo pelo balanço (todas as dívidas); médio e longo pelos títulos com data; o resto sem prazo informado
+      d.titulos.forEach((x) => { const k = DV_PRAZO[x.faixa]; if (x.faixa !== "12 meses") fx[k] = (fx[k] || 0) + x.saldo; });
+      if (ok(cp)) fx[DV_FAIXAS[0]] = cp;
+      const resto = bruta - DV_FAIXAS.reduce((a, k) => a + (fx[k] || 0), 0);
+      if (resto > bruta * 0.02) fx.sem = resto;
+    } else if (ok(cp) && !fx[DV_FAIXAS[0]]) fx[DV_FAIXAS[0]] = cp;
+    const cores = { [DV_FAIXAS[0]]: "curto", [DV_FAIXAS[1]]: "medio", [DV_FAIXAS[2]]: "longo", sem: "sem" };
+    const nomes = { ...Object.fromEntries(DV_FAIXAS.map((k) => [k, k])), sem: "Acima de 12 meses, prazo não informado (bancos, BNDES e outros)" };
+    const linhas = [...DV_FAIXAS, "sem"].filter((k) => fx[k] > 0).map((k) => [k, fx[k]]);
+    const tot = linhas.reduce((a, l) => a + l[1], 0);
+    const mx = Math.max(...linhas.map((l) => l[1]), ok(fcl) && fcl > 0 ? fcl : 0, ok(caixa) ? caixa : 0, ok(i.ebitda) ? i.ebitda : 0);
+    const ref = (n, v, c) => ok(v) && v > 0 ? `<div class="dv-ref ${c}"><span>${n}</span><i style="width:${(v / mx) * 100}%"></i><b>${din(v)}</b></div>` : "";
+    crono = `<div class="dv-pilha">${linhas.map(([k, v]) => `<i class="${cores[k]}" style="width:${(v / tot) * 100}%" data-tip="${esc(nomes[k])}: ${din(v)}"></i>`).join("")}</div>
+      <div class="dv-crono">${linhas.map(([k, v]) => `<div><span><em class="dv-pt ${cores[k]}"></em>${esc(nomes[k])}</span><i class="${cores[k]}" style="width:${(v / mx) * 100}%"></i><b>${din(v)}<small> · ${nf0.format((v / tot) * 100)}%</small></b></div>`).join("")}
+      <div class="dv-sep"></div><h4 class="dv-sub">Para pagar</h4>${ref("Caixa hoje", caixa, "caixa")}${ref("Ebitda em 12 meses", i.ebitda, "ebitda")}${ref("Caixa livre gerado em 12 meses", fcl, "fcl")}</div>`;
+    fonte = `${esc(d.fonte)}${d.referencia_rotulo ? `, ${esc(d.referencia_rotulo)}` : d.referencia ? `, relatório anual de ${dataBR(d.referencia)}` : ""}.`;
+
+  }
+  box.innerHTML = `<div class="grade dv-grade">
+    <div class="cartao"><div class="cartao-cab"><h3>Capacidade de pagamento</h3><span class="badge dv-sit ${cls}">${sit}</span></div>
+      <div class="dv-kpis">
+        <div><span>Dívida que vence em 12 meses <i class="info" data-tip="${esc(DV_TIPS.cp)}">?</i></span><b>${din(cp)}</b><small>${ok(cp) ? nf2.format((cp / bruta) * 100) + "% da dívida bruta" : ""}</small></div>
+        <div><span>Caixa cobre os vencimentos de 12 meses <i class="info" data-tip="${esc(DV_TIPS.cobre)}">?</i></span><b class="${ok(cobre) ? (cobre >= 1 ? "pos" : "neg") : ""}">${vz(cobre)}</b><small>caixa de ${din(caixa)}</small></div>
+        <div><span>Anos para pagar com o caixa livre <i class="info" data-tip="${esc(DV_TIPS.anos)}">?</i></span><b>${ok(dl) && dl <= 0 ? "Caixa líquido" : anos ? nf2.format(anos) : ok(fcl) && fcl <= 0 ? "Caixa livre negativo" : ND}</b><small>caixa livre de 12 meses: ${din(fcl)}</small></div>
+        <div><span>Dívida líquida / Ebitda <i class="info" data-tip="${esc(DV_TIPS.alav)}">?</i></span><b>${ok(dl) && dl <= 0 ? "Caixa líquido" : vz(alav)}</b><small>dívida líquida de ${din(dl)}</small></div>
+        <div><span>Ebitda em 12 meses</span><b>${din(i.ebitda)}</b><small>${ok(i.margem_ebitda) ? "margem de " + nf2.format(i.margem_ebitda * 100) + "%" : "geração de caixa operacional"}</small></div>
+        <div><span>Cobertura de juros <i class="info" data-tip="${esc(DV_TIPS.juros)}">?</i></span><b class="${ok(juros) ? (juros >= 3 ? "pos" : juros < 1.5 ? "neg" : "") : ""}">${vz(juros)}</b><small>EBIT ÷ juros</small></div>
+      </div>
+      <ul class="dv-leitura">${L.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+    <div class="cartao"><div class="cartao-cab"><h3>Quando a dívida vence <i class="info" data-tip="${esc(DV_TIPS.crono)}">?</i></h3></div>
+      ${crono || (ok(cp) ? `<div class="dv-pilha"><i class="curto" style="width:${(cp / bruta) * 100}%"></i><i class="sem" style="width:${100 - (cp / bruta) * 100}%"></i></div><p class="sub">Curto prazo (até 12 meses): ${din(cp)}; acima de 12 meses: ${din(bruta - cp)}. A empresa não informa o prazo detalhado em formato estruturado.</p>` : '<p class="muted">Prazo da dívida não informado em formato estruturado.</p>')}
+      ${fonte ? `<p class="sub" style="margin-top:8px">Fonte: ${fonte}</p>` : ""}${tabela}</div>
+  </div>
+  <p class="sub" style="margin-top:8px">Dados do último balanço (${baseResultado(t)}). Situação descritiva, calculada pelos números da empresa; conteúdo informativo, não é recomendação.</p>`;
+}
 async function blocoSobre(t) {
   const a = A(t), n = D.notes[t] || {};
-  const pf = await j(`data/perfis/${t}.json`, null);
+  let pf = await j(`data/perfis/${t}.json`, null);
+  if (!pf && String(a.tipo || "").startsWith("BDR") && a.ticker_exterior) {   // BDR sem texto próprio: usa o Sobre da stock (mesma empresa)
+    pf = await j(`data/perfis/${a.ticker_exterior}.json`, null);
+    if (pf) pf._daStock = true;
+  }
   const sens = {};
   for (const [c, v] of Object.entries(a.sensibilidade || {})) if (CENARIOS[c]) sens[c] = { nota: v, porque: "" };
   if (pf && pf.sensibilidade) for (const [c, v] of Object.entries(pf.sensibilidade)) if (CENARIOS[c] && v && ok(v.nota)) sens[c] = { nota: v.nota, porque: v.porque || "" };
@@ -1200,7 +1333,7 @@ async function blocoSobre(t) {
   const lista = (itens, cls, titulo) => itens && itens.length ? `<div class="dr-col ${cls}"><h4>${titulo}</h4><ul>${itens.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const blocoDr = dr ? `<div class="cartao dr-cartao"><div class="cartao-cab"><div><h3>Último resultado: ${esc(dr.trimestre)}</h3><p class="sub">${dr.divulgado_em ? `Divulgado em ${esc(dataBR(dr.divulgado_em))}. ` : ""}Fatos do trimestre segundo o release e o ITR da empresa; a comparação de cada item vem indicada no texto.</p></div></div>
     <div class="dr-grade">${lista(dr.positivos, "pos", "Pontos positivos")}${lista(dr.negativos, "neg", "Pontos negativos")}${lista(dr.atencao, "aten", "Pontos de atenção")}</div></div>` : "";
-  if (isStock(t) && pf) {    // stocks americanas: atuação, temas, diferencial, potencial e saúde (pipeline/brief_perfil_stock.md)
+  if ((isStock(t) || (pf && pf._daStock)) && pf) {    // stocks americanas (e BDRs que usam o texto da stock): atuação, temas, diferencial, potencial e saúde (pipeline/brief_perfil_stock.md)
     const sd = pf.saude || {}, dif = pf.diferencial || {}, pot = pf.potencial || {};
     const corSaude = { "lucrativa": "pos", "lucro recente": "pos", "prejuízo com caixa": "aten", "prejuízo e queima de caixa": "neg" }[sd.situacao] || "";
     const geo = pf.geografia || {};
@@ -2595,6 +2728,7 @@ async function pgFii(app, t) {
     <div class="preco-grande">${reais(preco)}${ok(vivo ? vivo.var_dia : i.var_dia) ? ` <span class="preco-var">(${varHtml(vivo ? vivo.var_dia : i.var_dia)})</span>` : ""}</div>
     <div class="sub" style="margin-top:6px">${vivo ? `Atualizada às ${new Date(vivo.ao_vivo).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : `Fechamento de ${dataBR(i.data_preco)}`}</div>
     <div class="sub mm200-linha" data-mm200="${t}"></div>
+    ${liqLinha(i.liquidez_21, "R$")}
     <div class="sub">No ano ${varHtml(i.var_ano)} · 12 meses ${varHtml(i.var_12m)}</div>
     ${ok(i.min_52s) && ok(i.max_52s) && i.max_52s > i.min_52s ? `<div class="faixa52"><div class="trilho"><span class="marc" style="left:${Math.max(0, Math.min(100, (preco - i.min_52s) / (i.max_52s - i.min_52s) * 100))}%"></span></div><div class="ext"><span>Mín. 52 semanas ${reais(i.min_52s)}</span><span>Máx. ${reais(i.max_52s)}</span></div></div>` : ""}</div>
     <div class="linha" style="gap:8px"><a class="btn peq" href="#/retorno?t=${t}&p=3&m=ambos&b=${ehInfra ? "cdi,ipca5" : "ifix,cdi"}">Retorno total x ${ehInfra ? "CDI e IPCA+5%" : "IFIX e CDI"}</a><div class="chips" id="fii-per"><button class="chip ativo" data-p="1">1A</button><button class="chip" data-p="3">3A</button><button class="chip" data-p="10">Máx.</button></div></div></div>
@@ -3210,6 +3344,96 @@ async function pgCommodities(app) {
    EMPRESAS COM BITCOIN: mNAV com o preço de tela da ação e do bitcoin
    (posição em BTC: data/mercado/bitcoin.json, pipeline/bitcoin_tesouraria.py)
    ===================================================================== */
+/* ---------------------------------------------------------------- Carteira dos gurus (13F da SEC e CDA da CVM) */
+const GU_TIPS = {
+  aum: "Soma das posições informadas no relatório, a preço da data do relatório. No 13F entram só ações e ETFs listados nos EUA (sem opções, títulos, caixa ou ativos de fora); no fundo brasileiro, só a carteira de ações.",
+  top5: "Quanto as 5 maiores posições representam da carteira. Acima de 60%: carteira concentrada; entre 35% e 60%: concentração média; abaixo de 35%: diversificada.",
+  setor: "Setor com maior peso na carteira. Nos EUA, setor pelo código de atividade (SIC) que a empresa declara à SEC; no Brasil, o setor usado no site.",
+  mov: "Comparação com o relatório anterior: nova (não existia), aumentou ou reduziu (quantidade de ações), mantida ou zerada (vendida toda).",
+  fonte: "Nos EUA, gestoras com mais de US$ 100 milhões em ações entregam o 13F à SEC até 45 dias depois de cada trimestre. No Brasil, a CVM publica a carteira mensal dos fundos; o gestor pode manter a carteira em sigilo por alguns meses.",
+};
+const GU_MOV = { nova: ["Nova", "pos"], aumentou: ["Aumentou", "pos"], reduziu: ["Reduziu", "neg"], mantida: ["Mantida", "muted"] };
+const guMoeda = (g) => (g.moeda === "USD" ? "US$" : "R$");
+const guIni = (n) => n.split(" ").filter(Boolean).map((p) => p[0]).filter((c) => /[A-ZÀ-Ú]/.test(c)).slice(0, 2).join("");
+function guAtivo(p, g) {
+  if (!p.ticker) return `<span class="muted">${esc(p.nome || "")}</span>`;
+  if (p.etf) return `<span class="gu-tk"><b>${p.ticker}</b><span class="gu-fundo">fundo</span></span>`;
+  const lg = D.logos.has(p.ticker) ? logo(p.ticker, "mini") : "";
+  return p.no_site ? `<a class="gu-tk" href="#/ativo/${p.ticker}">${lg}<b>${p.ticker}</b></a>` : `<span class="gu-tk">${lg}<b>${p.ticker}</b></span>`;
+}
+async function pgGurus(app) {
+  app.innerHTML = '<div class="carregando"><span></span>Carregando as carteiras</div>';
+  const ix = D.cache.guIx || (D.cache.guIx = await j("data/gurus/indice.json", null));
+  if (!ix || !(ix.gurus || []).length) { app.innerHTML = '<div class="cartao"><p class="vazio">Carteiras indisponíveis no momento.</p></div>'; return; }
+  const linha = (g) => `<tr class="clicavel" data-gu="${g.id}">
+      <td><div class="gu-pessoa"><span class="gu-av">${esc(guIni(g.nome))}</span><span><b>${esc(g.nome)}</b><small class="muted">${esc(g.gestora)}</small></span></div></td>
+      <td class="n" data-label="Patrimônio na carteira"><b>${guMoeda(g)} ${grande(g.total)}</b><small class="muted">${g.n} ativos</small></td>
+      <td data-label="3 maiores posições"><div class="gu-top3">${g.top3.map((t) => `<span>${D.logos.has(t) ? logo(t, "mini") : ""}${esc(t)}</span>`).join("")}</div></td>
+      <td class="n" data-label="Top 5">${nf2.format(g.top5 * 100)}%<small class="muted">${g.concentracao} concentração</small></td>
+      <td class="n" data-label="Relatório">${dataBR(g.periodo)}${g.aviso ? ' <i class="info" data-tip="' + esc(g.aviso) + '">!</i>' : ""}</td>
+      <td class="n"><a class="btn-ver" href="#/guru/${g.id}">Ver carteira →</a></td></tr>`;
+  const grupo = (pais, tit) => {
+    const gs = ix.gurus.filter((g) => g.pais === pais);
+    return gs.length ? `<div class="cartao" style="margin-top:16px"><div class="cartao-cab"><h3>${tit}</h3></div>
+      <div class="tabela-wrap"><table class="resp gu-lista"><thead><tr><th>Investidor</th><th class="n">Patrimônio na carteira <i class="info" data-tip="${esc(GU_TIPS.aum)}">?</i></th><th>3 maiores posições</th><th class="n">Top 5 <i class="info" data-tip="${esc(GU_TIPS.top5)}">?</i></th><th class="n">Posição em</th><th></th></tr></thead>
+      <tbody>${gs.map(linha).join("")}</tbody></table></div></div>` : "";
+  };
+  app.innerHTML = `${trilha([["Carteira dos gurus"]])}<div class="cab-pagina"><div><h1>Carteira dos gurus</h1>
+      <p>O que grandes investidores têm na carteira, pelo último relatório oficial: 13F da SEC (EUA) e carteira mensal dos fundos na CVM (Brasil). Clique num investidor para ver todas as posições, a divisão por setor e o que ele comprou e vendeu. <i class="info" data-tip="${esc(GU_TIPS.fonte)}">?</i></p>
+      <div class="datas"><span class="pilula"><i></i>Atualizado em ${dataBR(ix.atualizado_em)}</span></div></div></div>
+    ${grupo("EUA", "Estados Unidos (13F da SEC, em dólar)")}${grupo("Brasil", "Brasil (carteira do fundo na CVM, em reais)")}
+    <p class="sub" style="margin-top:14px">Relatórios oficiais, com atraso: o 13F sai até 45 dias depois do fim de cada trimestre e mostra só ações e ETFs listados nos EUA; a CVM permite que o fundo mantenha a carteira em sigilo por alguns meses. Conteúdo informativo, não é recomendação.</p>`;
+  $$("tr[data-gu]").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.hash = `#/guru/${tr.dataset.gu}`; });
+}
+async function pgGuru(app, id, q = {}) {
+  app.innerHTML = '<div class="carregando"><span></span>Carregando a carteira</div>';
+  const g = D.cache["gu" + id] || (D.cache["gu" + id] = await j(`data/gurus/${id}.json`, null));
+  if (!g) { app.innerHTML = '<div class="cartao"><p class="vazio">Carteira não encontrada.</p></div>'; return; }
+  const mo = guMoeda(g), filtro = q.f || "todas", busca = (q.b || "").toUpperCase(), todas = q.todas === "1";
+  const ir = (o) => { const x = { f: filtro, b: busca, todas: todas ? "1" : "0", ...o }; location.hash = `#/guru/${id}?f=${x.f}&b=${encodeURIComponent(x.b)}&todas=${x.todas}`; };
+  const setorTop = g.setores[0];
+  let lista = g.posicoes.filter((p) => filtro === "todas" || (filtro === "compras" ? ["nova", "aumentou"].includes(p.mov) : filtro === "vendas" ? p.mov === "reduziu" : p.mov === filtro));
+  if (busca) lista = lista.filter((p) => (p.ticker || "").includes(busca) || (p.nome || "").toUpperCase().includes(busca));
+  const mostra = todas || busca ? lista : lista.slice(0, 50);
+  const movCel = (p) => p.mov ? `<span class="${GU_MOV[p.mov][1]}">${GU_MOV[p.mov][0]}${ok(p.var_qtd) && p.mov !== "mantida" ? ` (${p.var_qtd > 0 ? "+" : ""}${nf2.format(p.var_qtd * 100)}%)` : ""}</span>` : ND;
+  const compras = g.posicoes.filter((p) => p.mov === "nova" || p.mov === "aumentou").sort((a, b) => b.valor - a.valor).slice(0, 8);
+  const vendas = [...g.posicoes.filter((p) => p.mov === "reduziu").map((p) => ({ ...p, z: false })), ...(g.zeradas || []).map((p) => ({ ...p, mov: "zerada", z: true }))].sort((a, b) => b.valor - a.valor).slice(0, 8);
+  const miniLista = (xs, vazio) => xs.length ? xs.map((p) => `<div class="gu-mini"><span>${guAtivo(p, g)}<small class="muted">${esc(p.nome || "")}</small></span><span class="${p.mov === "zerada" || p.mov === "reduziu" ? "neg" : "pos"}">${p.mov === "zerada" ? "Zerou" : p.mov === "nova" ? "Nova" : `${p.var_qtd > 0 ? "+" : ""}${nf2.format((p.var_qtd || 0) * 100)}%`}</span></div>`).join("") : `<p class="muted">${vazio}</p>`;
+  const mv = g.movimentos || {};
+  app.innerHTML = `${trilha([["Carteira dos gurus", "#/gurus"], [g.nome]])}
+    <div class="cartao gu-cab"><span class="gu-av grande">${esc(guIni(g.nome))}</span><div><h1>${esc(g.nome)}</h1><p class="muted">${esc(g.gestora)}</p><p>${esc(g.bio)}</p>
+      ${g.aviso ? `<p class="gu-aviso">${esc(g.aviso)}</p>` : ""}
+      <div class="datas"><span class="pilula"><i></i>Posição em ${dataBR(g.periodo)}${g.divulgado_em ? `, entregue em ${dataBR(g.divulgado_em)}` : ""}</span><a class="pilula" href="${g.url}" target="_blank" rel="noopener">Fonte: ${esc(g.fonte)} ↗</a></div></div></div>
+    <div class="gu-kpis">
+      <div class="cartao"><span>Patrimônio na carteira <i class="info" data-tip="${esc(GU_TIPS.aum)}">?</i></span><b>${mo} ${grande(g.total)}</b><small>${g.n} ativos${ok(g.pl_fundo) ? ` · patrimônio do fundo ${mo} ${grande(g.pl_fundo)}` : ""}</small></div>
+      <div class="cartao"><span>Concentração no top 5 <i class="info" data-tip="${esc(GU_TIPS.top5)}">?</i></span><b>${nf2.format(g.top5 * 100)}%</b><small>${g.concentracao} concentração · ${g.top3.map(esc).join(", ")}</small></div>
+      <div class="cartao"><span>Setor dominante <i class="info" data-tip="${esc(GU_TIPS.setor)}">?</i></span><b>${setorTop ? nf2.format(setorTop.peso * 100) + "%" : ND}</b><small>${setorTop ? esc(setorTop.setor) : ""}</small></div>
+    </div>
+    <div class="gu-dupla">
+      <div class="cartao"><div class="cartao-cab"><h3>Alocação por setor</h3></div>
+        <div class="gu-setores">${g.setores.slice(0, 10).map((s) => `<div><span>${esc(s.setor)}</span><i style="width:${(s.peso / g.setores[0].peso) * 100}%"></i><b>${nf2.format(s.peso * 100)}%</b></div>`).join("")}
+        ${g.setores.length > 10 ? `<div><span>Outros</span><i style="width:${(g.setores.slice(10).reduce((a, s) => a + s.peso, 0) / g.setores[0].peso) * 100}%"></i><b>${nf2.format(g.setores.slice(10).reduce((a, s) => a + s.peso, 0) * 100)}%</b></div>` : ""}</div></div>
+      <div class="cartao"><div class="cartao-cab"><h3>O que mudou ${g.periodo_anterior ? `desde ${dataBR(g.periodo_anterior)}` : ""} <i class="info" data-tip="${esc(GU_TIPS.mov)}">?</i></h3></div>
+        ${g.periodo_anterior ? `<div class="gu-movs"><div><b class="pos">${mv.nova || 0}</b><span>Novas</span></div><div><b class="pos">${mv.aumentou || 0}</b><span>Aumentou</span></div><div><b class="neg">${mv.reduziu || 0}</b><span>Reduziu</span></div><div><b class="neg">${(g.zeradas || []).length}</b><span>Zerou</span></div><div><b>${mv.mantida || 0}</b><span>Mantidas</span></div></div>
+        <div class="gu-dupla mini"><div><h4>Maiores compras</h4>${miniLista(compras, "Nenhuma compra.")}</div><div><h4>Maiores vendas</h4>${miniLista(vendas, "Nenhuma venda.")}</div></div>` : '<p class="muted">Sem relatório anterior para comparar.</p>'}</div>
+    </div>
+    <div class="cartao" style="margin-top:16px"><div class="cartao-cab al-cab"><h3>Todas as posições <span class="muted">(${lista.length})</span></h3>
+        <div class="linha al-ctrl"><input id="gu-busca" placeholder="Buscar ativo" value="${esc(busca)}" aria-label="Buscar ativo">
+        <select id="gu-f" aria-label="Movimento">${[["todas", "Todas"], ["compras", "Compras (novas e aumentos)"], ["nova", "Só novas"], ["vendas", "Reduziu"], ["mantida", "Mantidas"]].map(([v, n]) => `<option value="${v}" ${v === filtro ? "selected" : ""}>${n}</option>`).join("")}</select>
+        <button class="btn peq" id="gu-xls">Baixar Excel</button></div></div>
+      <div class="tabela-wrap alta"><table class="resp"><thead><tr><th>Ativo</th><th>Empresa</th><th class="n">Quantidade</th><th class="n">Valor (${mo})</th><th class="n">Mudança no período <i class="info" data-tip="${esc(GU_TIPS.mov)}">?</i></th><th class="n">% da carteira</th><th>Setor</th></tr></thead><tbody>
+      ${mostra.map((p) => `<tr><td>${guAtivo(p, g)}</td><td class="muted al-nome">${esc(p.nome || "")}${p.classe && !/^COM/i.test(p.classe) ? ` <small>(${esc(p.classe)})</small>` : ""}</td><td class="n">${new Intl.NumberFormat("pt-BR").format(Math.round(p.qtd))}</td><td class="n">${mo} ${grande(p.valor)}</td><td class="n">${movCel(p)}</td><td class="n"><b>${nf2.format(p.peso * 100)}%</b></td><td class="muted">${p.etf ? "" : esc(p.setor || "")}</td></tr>`).join("") || '<tr><td colspan="7" class="vazio">Nenhuma posição neste filtro.</td></tr>'}
+      </tbody></table></div>
+      ${!todas && !busca && lista.length > 50 ? `<p style="margin-top:10px"><button class="btn-contorno" id="gu-todas">Ver as ${lista.length} posições</button></p>` : ""}
+      ${(g.zeradas || []).length ? `<details style="margin-top:12px"><summary>Posições zeradas desde ${dataBR(g.periodo_anterior)} (${g.zeradas.length})</summary><div class="gu-zeradas">${g.zeradas.map((p) => `<span>${p.ticker ? `<b>${p.ticker}</b> ` : ""}<small class="muted">${esc(p.nome || "")}</small></span>`).join("")}</div></details>` : ""}
+      <p class="sub" style="margin-top:10px">Valores na data da posição (${dataBR(g.periodo)}), como informados no relatório. Ativos com link já têm página no site. Conteúdo informativo, não é recomendação.</p></div>`;
+  $("#gu-f").onchange = (e) => ir({ f: e.target.value });
+  $("#gu-busca").onchange = (e) => ir({ b: e.target.value.trim().toUpperCase() });
+  const bt = $("#gu-todas"); if (bt) bt.onclick = () => ir({ todas: "1" });
+  $("#gu-xls").onclick = () => baixarExcel(`carteira_${id}_${g.periodo}`, [{ nome: "Carteira", cab: ["Ticker", "Empresa", "Quantidade", `Valor (${mo})`, "Movimento", "Variação da quantidade (%)", "% da carteira", "Setor"],
+    linhas: g.posicoes.map((p) => [p.ticker || "", p.nome || "", p.qtd, p.valor, p.mov ? GU_MOV[p.mov][0] : "", ok(p.var_qtd) ? p.var_qtd * 100 : "", p.peso * 100, p.etf ? "Fundo" : p.setor || ""]) }]);
+}
+
 async function pgBitcoin(app) {
   app.innerHTML = '<div class="carregando"><span></span>Carregando</div>';
   const d = D.cache.btcTes || (D.cache.btcTes = await j("data/mercado/bitcoin.json", null));

@@ -1,0 +1,51 @@
+{
+ "ticker": "PCAR3",
+ "revisado_em": "2026-11-29",
+ "resumo": "Rede de supermercados premium e de proximidade (Pão de Açúcar, Extra Mercado, Minuto Pão de Açúcar). Em recuperação extrajudicial, com plano homologado em outubro de 2026 e prejuízo nas operações continuadas.",
+ "modelo": "O GPA opera supermercados e lojas de proximidade, com foco em São Paulo e em público de renda mais alta, além de venda online e entrega rápida. Ganha na margem de varejo de alimentos e itens de casa, com receita recorrente e sensível à renda do consumidor. Nos últimos anos vendeu ativos (Éxito, Stix, participação na FIC) e encerrou formatos para reduzir a dívida.",
+ "segmentos": [
+  {"nome": "Pão de Açúcar (supermercados premium)", "peso_receita": null, "periodo": "3T26", "obs": "Principal bandeira."},
+  {"nome": "Proximidade (Minuto Pão de Açúcar e Mini Extra)", "peso_receita": null, "periodo": "3T26", "obs": null},
+  {"nome": "Extra Mercado", "peso_receita": null, "periodo": "3T26", "obs": null}
+ ],
+ "segmentos_base": "Receita líquida (divisão por bandeira não confirmada em duas fontes)",
+ "geografia": {"brasil_pct": 1.0, "exterior_pct": 0.0, "periodo": "3T26", "base": null, "texto": "Opera só no Brasil, com concentração no estado de São Paulo."},
+ "moeda": {"receita_em_dolar": "nenhuma", "divida_em_dolar": "nenhuma", "texto": "Receita, custo e dívida em reais."},
+ "momento": "No 3T26, a receita líquida foi de R$ 4,12 bi (queda de 9,6% sobre o 3T25), com o fim do formato Aliados, o encerramento da parceria de fulfillment e a venda da Stix; as vendas em mesmas lojas caíram 1,4%. O Ebitda ajustado foi de R$ 482 mi, com margem de 11,7% (alta de 2,7 pontos). As operações continuadas tiveram prejuízo de R$ 220 mi; com as descontinuadas, que incluem provisão de R$ 467 mi ligada à arbitragem com a Casas Bahia, o prejuízo dos controladores chegou a R$ 731 mi. A dívida líquida, com recebíveis de cartão não antecipados, era de R$ 3,76 bi (3,7 vezes o Ebitda). O plano de recuperação extrajudicial, homologado em outubro de 2026, reestrutura R$ 4,57 bi em dívidas e, segundo a empresa, levaria a dívida pro forma a cerca de R$ 1,25 bi (1,2 vez), efeito que só aparece a partir do 4T26.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Ebitda ajustado de R$ 482 mi, com margem de 11,7%, alta de 2,7 pontos sobre o 3T25.",
+   "Plano de recuperação extrajudicial homologado em outubro, reestruturando R$ 4,57 bi em dívidas.",
+   "Dívida pro forma de cerca de R$ 1,25 bi (1,2 vez o Ebitda) após o plano e a venda da FIC, segundo a empresa."
+  ],
+  "negativos": [
+   "Prejuízo de R$ 220 mi nas operações continuadas, ante lucro no 3T25, que teve crédito tributário de R$ 418 mi.",
+   "Prejuízo consolidado dos controladores de R$ 731 mi, com provisão de R$ 467 mi nas operações descontinuadas.",
+   "Receita líquida de R$ 4,12 bi, queda de 9,6%, e vendas em mesmas lojas 1,4% menores."
+  ],
+  "atencao": [
+   "Execução do plano de recuperação extrajudicial e emissão das novas debêntures.",
+   "Disputa arbitral com a Casas Bahia.",
+   "Retomada das vendas em mesmas lojas."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {"nota": 2, "porque": "Empresa endividada e em reestruturação: juro menor reduz a despesa financeira e ajuda o consumo."},
+  "dolar_subindo": {"nota": 0, "porque": "Receita, custo e dívida em reais; o câmbio afeta pouco os alimentos vendidos."},
+  "commodities_subindo": {"nota": 0, "porque": "Alta de alimentos é repassada ao preço, com efeito pequeno na margem."},
+  "pib_acelerando": {"nota": 1, "porque": "Mais renda favorece o varejo de alimentos premium e de proximidade."},
+  "inflacao_subindo": {"nota": 0, "porque": "Inflação de alimentos eleva a receita nominal, mas aperta a renda do cliente."},
+  "risco_fiscal_subindo": {"nota": -2, "porque": "Risco fiscal mantém o juro alto, o que pesa numa empresa em recuperação extrajudicial."}
+ },
+ "fontes": [
+  {"titulo": "Visno Invest: GPA (PCAR3) registra prejuízo de R$ 220 mi nas operações continuadas do 3T26", "url": "https://visnoinvest.com.br/news/16100/gpa-pcar3-registra-prejuizo-de-r-220-mi-nas-operacoes-continuadas-do-3t26", "data": "2026-11"},
+  {"titulo": "Mercado & Consumo: GPA tem prejuízo líquido de R$ 220 milhões nas operações continuadas no 3º trimestre", "url": "https://mercadoeconsumo.com.br/05/11/2026/mc-capital/gpa-tem-prejuizo-liquido-de-r-220-milhoes-nas-operacoes-continuadas-no-3o-trimestre/", "data": "2026-11-05"},
+  {"titulo": "Análise de Ações: GPA (PCAR3) tem prejuízo de R$ 220 milhões nas operações continuadas do 3º trimestre", "url": "https://www.analisedeacoes.com/noticias/gpa-pcar3-tem-prejuizo-de-220-milhoes-nas-operacoes-continuadas-do-3-trimestre/", "data": "2026-11"},
+  {"titulo": "NeoFeed: O GPA encolheu e o prejuízo subiu, mas a margem salvou o trimestre", "url": "https://neofeed.com.br/negocios/o-gpa-encolheu-e-o-prejuizo-subiu-mas-a-margem-salvou-o-trimestre/", "data": "2026-11"},
+  {"titulo": "Capital Aberto: Justiça homologa recuperação extrajudicial do GPA", "url": "https://capitalaberto.com.br/empresas/2026/10/justica-homologa-recuperacao-extrajudicial-do-gpa", "data": "2026-10"}
+ ],
+ "pendencias": "Divisão da receita por bandeira não confirmada; margem bruta diverge entre fontes (27,6% e 30,7%) e foi omitida.",
+ "ultimo_resultado": "3T26"
+}

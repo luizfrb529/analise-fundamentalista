@@ -57,6 +57,10 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: cd pipeline && python -m pytest -q
 
+      - name: BDRs das stocks (cadastra na aba BDRs toda stock que tem BDR negociado na B3)
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/bdrs.py || echo "bdrs falhou; mantém o cadastro anterior"
+
       - name: Rodar pipeline
         if: steps.checar.outputs.pular != 'sim'
         env:
@@ -83,6 +87,14 @@ jobs:
       - name: Aluguel de ações (Boletim Diário da B3, todos os papéis)
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/aluguel.py || echo "aluguel falhou; mantém os dados anteriores"
+
+      - name: Dívida e vencimentos (FRE da CVM e 10-K da SEC)
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/divida.py || echo "dívida falhou; mantém os dados anteriores"
+
+      - name: Carteira dos gurus (13F da SEC; carteira dos fundos na CVM às segundas)
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/gurus.py || echo "gurus falhou; mantém os dados anteriores"
 
       - name: Preços diários para a análise técnica
         if: steps.checar.outputs.pular != 'sim'

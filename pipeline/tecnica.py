@@ -45,6 +45,25 @@ def main():
                                                     separators=(",", ":")), encoding="utf-8")
         n += 1
     print(f"tecnica: {n} ativos gravados")
+    resumo_mm200()
+
+
+def resumo_mm200():
+    """data/tecnica/mm200.json: média de 200 pregões e último fechamento de cada ativo (ranking da página inicial)."""
+    out = {}
+    for arq in SAIDA.glob("*.json"):
+        if arq.name == "mm200.json":
+            continue
+        try:
+            d = json.loads(arq.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        c = [r[3] for r in d.get("d", []) if r[3]]
+        if len(c) < 200:
+            continue
+        out[d["t"]] = {"mm200": round(sum(c[-200:]) / 200, 4), "fech": c[-1], "data": d["d"][-1][0]}
+    (SAIDA / "mm200.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    print(f"mm200: {len(out)} ativos")
 
 
 if __name__ == "__main__":

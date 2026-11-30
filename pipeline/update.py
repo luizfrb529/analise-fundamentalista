@@ -12,6 +12,7 @@ Saídas:
 from __future__ import annotations
 
 import datetime as dt
+import time
 import json
 import math
 import re
@@ -62,7 +63,15 @@ def limpo(x):
 
 def gravar(caminho: Path, obj):
     caminho.parent.mkdir(parents=True, exist_ok=True)
-    caminho.write_text(json.dumps(limpo(obj), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    txt = json.dumps(limpo(obj), ensure_ascii=False, separators=(",", ":"))
+    for tentativa in range(5):   # OneDrive às vezes trava o arquivo por um instante (OSError 22)
+        try:
+            caminho.write_text(txt, encoding="utf-8")
+            return
+        except OSError:
+            if tentativa == 4:
+                raise
+            time.sleep(2 * (tentativa + 1))
 
 
 def r4(x, n=6):
