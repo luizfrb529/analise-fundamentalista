@@ -1,0 +1,45 @@
+{
+ "ticker": "RSUL4",
+ "revisado_em": "2026-11-30",
+ "resumo": "Fabricante catarinense de componentes para motores, como guias e sedes de válvula e camisas de cilindro. No 3T26, receita estável e lucro um pouco menor, com caixa maior que a dívida.",
+ "modelo": "A Metalúrgica Riosulense (marca RIO), fundada em 1946 em Rio do Sul (SC), fabrica guias de válvula, sedes de válvula, tuchos e camisas de cilindro para motores. Vende para montadoras e fabricantes de motores e para o mercado de reposição, no Brasil e no exterior. A receita acompanha a produção de veículos e motores e a demanda de manutenção da frota.",
+ "segmentos": [
+  {"nome": "Componentes de motor (guias e sedes de válvula, tuchos, camisas de cilindro)", "peso_receita": null, "periodo": "3T26", "obs": "Principal negócio."}
+ ],
+ "segmentos_base": "Receita líquida (divisão por produto e por canal não confirmada em duas fontes)",
+ "geografia": {"brasil_pct": null, "exterior_pct": null, "periodo": "3T26", "base": null, "texto": "A maior parte da receita é no Brasil, com exportação para dezenas de países; a divisão atual não foi confirmada."},
+ "moeda": {"receita_em_dolar": "baixa", "divida_em_dolar": "nenhuma", "texto": "Receita principalmente em reais, com uma parcela de exportação ligada ao dólar."},
+ "momento": "No 3T26, a receita líquida foi de R$ 119,9 mi, praticamente igual à do 3T25 (R$ 119,0 mi). O Ebitda caiu para R$ 27,8 mi (R$ 31,4 mi no 3T25), com margem de 23,2%, e o lucro líquido foi de R$ 19,1 mi, ante R$ 20,2 mi. A empresa tem mais caixa do que dívida: caixa de R$ 99,9 mi e dívida bruta de R$ 49,9 mi em 30/09/2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita líquida de R$ 119,9 mi, a maior dos últimos cinco trimestres.",
+   "Caixa de R$ 99,9 mi, o dobro da dívida bruta de R$ 49,9 mi."
+  ],
+  "negativos": [
+   "Ebitda de R$ 27,8 mi, abaixo dos R$ 31,4 mi do 3T25, com margem menor (23,2% ante 26,4%).",
+   "Lucro líquido de R$ 19,1 mi, ante R$ 20,2 mi no 3T25."
+  ],
+  "atencao": [
+   "Ritmo de produção de veículos e motores no Brasil.",
+   "Recuperação da margem nos próximos trimestres.",
+   "Liquidez baixa das ações na bolsa."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {"nota": 1, "porque": "Juro menor estimula a venda de veículos e o investimento das montadoras."},
+  "dolar_subindo": {"nota": 1, "porque": "Parte da receita vem de exportação; dólar alto ajuda essas vendas."},
+  "commodities_subindo": {"nota": -1, "porque": "Aço e ligas metálicas são insumos; alta encarece o custo antes do repasse."},
+  "pib_acelerando": {"nota": 1, "porque": "Mais atividade aumenta a produção de veículos e a demanda de reposição."},
+  "inflacao_subindo": {"nota": 0, "porque": "Efeito pequeno e indireto, pelos custos e preços."},
+  "risco_fiscal_subindo": {"nota": 0, "porque": "Empresa sem dívida líquida; o efeito vem só pela atividade econômica."}
+ },
+ "fontes": [
+  {"titulo": "CVM: ITR do 3T26 da Metalúrgica Riosulense", "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162368", "data": "2026-11-12"},
+  {"titulo": "TradeMap: notícia do resultado da Riosulense no 3T26", "url": "https://trademap.com.br/noticias/news-8591423", "data": "2026-11"},
+  {"titulo": "NSC Total: o plano da empresa de SC para estar em todos os motores fabricados no Brasil", "url": "https://www.nsctotal.com.br/?p=7148882", "data": null}
+ ],
+ "pendencias": "Divisão da receita por produto, canal e país não confirmada em duas fontes; fatia de exportação citada em fontes antigas (cerca de 10% em 2024) foi omitida.",
+ "ultimo_resultado": "3T26"
+}

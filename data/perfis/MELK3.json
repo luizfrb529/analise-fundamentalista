@@ -1,0 +1,47 @@
+{
+ "ticker": "MELK3",
+ "revisado_em": "2026-11-30",
+ "resumo": "Incorporadora de imóveis residenciais e comerciais de média e alta renda em Porto Alegre e região. Vendas e lançamentos em queda no 3T26, com lucro bem menor.",
+ "modelo": "A Melnick compra terrenos, desenvolve, constrói e vende empreendimentos residenciais de média e alta renda, além de loteamentos e projetos comerciais, concentrada na região metropolitana de Porto Alegre (RS). A receita é reconhecida conforme a obra avança e depende do ritmo de lançamentos e vendas, do crédito imobiliário e da renda das famílias de maior poder aquisitivo.",
+ "segmentos": [
+  {"nome": "Incorporação residencial (média e alta renda)", "peso_receita": null, "periodo": "3T26", "obs": "Principal negócio."},
+  {"nome": "Loteamentos e projetos comerciais", "peso_receita": null, "periodo": "3T26", "obs": null}
+ ],
+ "segmentos_base": "Receita líquida (divisão por segmento não confirmada em duas fontes)",
+ "geografia": {"brasil_pct": 1.0, "exterior_pct": 0.0, "periodo": "3T26", "base": null, "texto": "Atua só no Brasil, concentrada em Porto Alegre e região."},
+ "moeda": {"receita_em_dolar": "nenhuma", "divida_em_dolar": "nenhuma", "texto": "Receita, custo e dívida em reais."},
+ "momento": "No 3T26, as vendas líquidas foram de R$ 91 mi, ante R$ 147 mi no 3T25, e os lançamentos somaram só R$ 23 mi, cerca de 80% abaixo do ano anterior: a empresa reduziu o ritmo diante da desaceleração das vendas de média e alta renda em Porto Alegre. O lucro atribuído aos controladores caiu 76%, para cerca de R$ 6 mi. Nos nove meses de 2026, os lançamentos somam VGV bruto de R$ 493 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Lançamentos de VGV bruto de R$ 493 mi nos nove meses de 2026.",
+   "Empresa reduziu lançamentos para não acumular estoque num mercado mais lento."
+  ],
+  "negativos": [
+   "Lucro atribuído aos controladores de cerca de R$ 6 mi, queda de 76% sobre o 3T25.",
+   "Vendas líquidas de R$ 91 mi, ante R$ 147 mi no 3T25.",
+   "Lançamentos de só R$ 23 mi no trimestre, cerca de 80% abaixo do ano anterior."
+  ],
+  "atencao": [
+   "Retomada das vendas de média e alta renda em Porto Alegre.",
+   "Ritmo de lançamentos nos próximos trimestres."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {"nota": 2, "porque": "Juro menor barateia o financiamento imobiliário e estimula a compra de imóveis."},
+  "dolar_subindo": {"nota": 0, "porque": "Receita, custo e dívida em reais."},
+  "commodities_subindo": {"nota": 0, "porque": "Insumos de obra pesam no custo, mas o efeito é indireto e repassado ao longo dos contratos."},
+  "pib_acelerando": {"nota": 2, "porque": "Mais renda e emprego aumentam a demanda por imóveis de média e alta renda."},
+  "inflacao_subindo": {"nota": -1, "porque": "Inflação eleva o custo de obra (INCC) e tende a manter o juro alto."},
+  "risco_fiscal_subindo": {"nota": -2, "porque": "Risco fiscal mantém o juro alto, ruim para o crédito imobiliário e para as vendas."}
+ },
+ "fontes": [
+  {"titulo": "Acionista: Melnick (MELK3) divulga resultados do 3T26", "url": "https://acionista.com.br/melnick-melk3-divulga-resultados-do-3t26/", "data": "2026-11"},
+  {"titulo": "Visno Invest: Melnick (MELK3) registra lucro líquido de R$ 6 mi no 3T26", "url": "https://visnoinvest.com.br/news/16434/melnick-melk3-registra-lucro-liquido-de-r-6-mi-no-3t26", "data": "2026-11"},
+  {"titulo": "Jornal do Comércio: Lucro da Melnick cai 76% e incorporadora freia lançamentos no terceiro trimestre", "url": "https://www.jornaldocomercio.com/economia/2026/11/1270367-lucro-da-melnick-cai-76-e-incorporadora-freia-lancamentos-no-terceiro-trimestre.html", "data": "2026-11"},
+  {"titulo": "Visno Invest: Melnick (MELK3) registra vendas líquidas de R$ 91 mi no 3T26", "url": "https://visnoinvest.com.br/news/15727/melnick-melk3-registra-vendas-liquidas-de-r-91-mi-no-3t26", "data": "2026-10"}
+ ],
+ "pendencias": "Receita líquida do 3T26 em uma só fonte (R$ 199 mi), omitida; lucro consolidado diverge entre fontes (R$ 6 mi controladores e R$ 14,3 mi consolidado). Data exata de divulgação a confirmar pela agenda da CVM.",
+ "ultimo_resultado": "3T26"
+}
