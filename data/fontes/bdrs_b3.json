@@ -1,6 +1,43 @@
 {
-"atualizado_em": "2026-11-30T14:04:23",
-"conferidos": [],
+"atualizado_em": "2026-12-01T00:32:42",
+"conferidos": [
+{
+"ext": "KMB",
+"bdr": "KMBB34",
+"proporcao": 1,
+"calculada": 1.001,
+"pregoes": 1,
+"volume": 13058.04,
+"ultimo": "2026-11-30"
+},
+{
+"ext": "KOF",
+"bdr": "C2CA34",
+"proporcao": 5,
+"calculada": 5.024,
+"pregoes": 1,
+"volume": 1176.89,
+"ultimo": "2026-11-30"
+},
+{
+"ext": "SCCO",
+"bdr": "SCCO34",
+"proporcao": 3,
+"calculada": 2.956,
+"pregoes": 1,
+"volume": 506900.0,
+"ultimo": "2026-11-30"
+},
+{
+"ext": "ZETA",
+"bdr": "Z1TA34",
+"proporcao": 2,
+"calculada": 2.056,
+"pregoes": 1,
+"volume": 40768.46,
+"ultimo": "2026-11-27"
+}
+],
 "sem_bdr_liquido": [
 "AAOI",
 "ACHR",
@@ -57,9 +94,7 @@
 "IFNNY",
 "IONQ",
 "IREN",
-"KMB",
 "KMX",
-"KOF",
 "KTOS",
 "LAES",
 "LEU",
@@ -93,7 +128,6 @@
 "QSR",
 "RDDT",
 "RKLB",
-"SCCO",
 "SIRI",
 "SLM",
 "SMCI",
@@ -118,7 +152,6 @@
 "VRSN",
 "WDAY",
 "WFC",
-"ZENA",
-"ZETA"
+"ZENA"
 ]
 }
