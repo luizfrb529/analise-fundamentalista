@@ -1,0 +1,110 @@
+{
+ "ticker": "MOH",
+ "ultimo_resultado": "3T26",
+ "resumo": "Operadora de planos de saúde focada em programas do governo americano, como Medicaid e Medicare. No 3T26, lucro caiu 52%, e vai sair de um produto do Medicare em 2027.",
+ "modelo": "A Molina administra planos de saúde para pessoas de baixa renda (Medicaid), idosos (Medicare) e para o mercado individual, em contratos com estados americanos. Recebe um prêmio por pessoa e paga as despesas médicas; o lucro depende de manter o custo médico abaixo do prêmio.",
+ "segmentos": [
+  {
+   "nome": "Medicaid",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Maior segmento."
+  },
+  {
+   "nome": "Medicare",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Marketplace (planos individuais)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita de prêmios (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Opera apenas nos Estados Unidos."
+ },
+ "temas": [
+  {
+   "tema": "Saúde pública americana",
+   "relacao": "Receita depende de contratos com estados e de regras do governo federal."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Molina é especializada em programas do governo, com experiência em licitações estaduais e custo administrativo baixo. Os contratos são renovados por licitação e as margens são estreitas, sujeitas a mudanças de regras.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Especialização em contratos públicos de saúde, mas margens estreitas e contratos renovados por licitação."
+  },
+  "concorrentes": [
+   "Centene",
+   "UnitedHealth",
+   "Elevance Health",
+   "CVS (Aetna)"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a receita de prêmios de 2026 deve ficar em cerca de US$ 42 bi, com lucro por ação de pelo menos US$ 2,38 (ajustado de pelo menos US$ 5,25). A previsão inclui perda com o novo contrato de Medicaid da Flórida no 4T26 e com o produto do Medicare do qual vai sair em 2027.",
+  "metricas": [
+   {
+    "rotulo": "Receita de prêmios prevista 2026",
+    "valor": "US$ 42 bi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Ainda lucrativa, mas com margem muito baixa: lucro de US$ 38 mi no 3T26. Tem caixa maior que a dívida financeira.",
+  "caixa": "US$ 4,5 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Custo médico acima do previsto.",
+  "Mudanças nas regras do Medicaid.",
+  "Perda de contratos estaduais."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 11,1 bi, um pouco abaixo de um ano antes. O lucro líquido caiu 52%, para US$ 38 mi (US$ 0,73 por ação), e o ajustado caiu 53%. A empresa manteve a previsão de 2026, que inclui perdas com o novo contrato da Flórida e com o produto do Medicare que deixará em 2027.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-21",
+  "positivos": [
+   "Previsão de 2026 mantida."
+  ],
+  "negativos": [
+   "Lucro líquido de US$ 38 mi, queda de 52%.",
+   "Lucro ajustado por ação de US$ 0,89, queda de 53%."
+  ],
+  "atencao": [
+   "Início do contrato de Medicaid da Flórida.",
+   "Saída do produto do Medicare em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1179929/000117992926000042/moh3q26_er.htm",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1179929/000117992926000042/",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "Molina: relações com investidores",
+   "url": "https://investors.molinahealthcare.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

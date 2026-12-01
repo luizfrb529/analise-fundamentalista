@@ -1,0 +1,108 @@
+{
+ "ticker": "GTX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante de turbocompressores e tecnologias para motores de carros, caminhões e equipamentos industriais. No 3T26, lucro de US$ 97 mi e novo programa de recompra.",
+ "modelo": "A Garrett Motion projeta e fabrica turbocompressores, que aumentam a eficiência de motores a combustão e híbridos, e desenvolve tecnologias para veículos elétricos e células de combustível. Vende para montadoras e fabricantes de caminhões e máquinas, em contratos ligados aos programas de cada veículo.",
+ "segmentos": [
+  {
+   "nome": "Veículos leves",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Veículos comerciais e industriais",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Puxaram o crescimento do trimestre."
+  }
+ ],
+ "segmentos_base": "Vendas (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Fábricas e vendas na Europa, Ásia e Américas."
+ },
+ "temas": [
+  {
+   "tema": "Eletrificação",
+   "relacao": "Turbocompressores ganham espaço em híbridos; a empresa desenvolve produtos para elétricos."
+  },
+  {
+   "tema": "Eficiência de motores",
+   "relacao": "Regras de emissão favorecem motores menores com turbo."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Garrett é uma das líderes mundiais em turbocompressores, com tecnologia e escala que poucos concorrentes têm. A transição para carros 100% elétricos, que não usam turbo, é o principal risco de longo prazo.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Liderança tecnológica e escala em turbocompressores; o risco é a troca de motores a combustão por elétricos."
+  },
+  "concorrentes": [
+   "BorgWarner",
+   "IHI",
+   "Mitsubishi Heavy Industries",
+   "Cummins Turbo Technologies"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa deu previsão para 2026 e aprovou recompra de até US$ 250 mi em ações em 2027. Espera crescer com híbridos e veículos comerciais.",
+  "metricas": [
+   {
+    "rotulo": "Recompra aprovada para 2027",
+    "valor": "US$ 250 mi",
+    "periodo": "2027"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro de US$ 97 mi no 3T26. Tinha liquidez de US$ 841 mi em 30/09/2026 (US$ 211 mi em caixa e US$ 630 mi de crédito não usado) e dívida líquida de cerca de US$ 1,2 bi.",
+  "caixa": "US$ 0,2 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Avanço de carros 100% elétricos.",
+  "Produção de veículos na Europa e na China.",
+  "Câmbio."
+ ],
+ "momento": "No 3T26, as vendas foram de US$ 930 mi, alta de 3% em moeda constante, puxadas por veículos comerciais e industriais. O lucro líquido subiu para US$ 97 mi, ante US$ 77 mi, com lucro bruto maior. A empresa recomprou US$ 57 mi em ações, aprovou novo programa de US$ 250 mi para 2027 e declarou dividendo de US$ 0,08.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-29",
+  "positivos": [
+   "Lucro líquido de US$ 97 mi, ante US$ 77 mi no 3T25.",
+   "Novo programa de recompra de US$ 250 mi para 2027."
+  ],
+  "negativos": [
+   "Vendas com alta de só 3% em moeda constante."
+  ],
+  "atencao": [
+   "Ritmo da eletrificação.",
+   "Demanda de veículos comerciais."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1735707/000173570726000033/exhibit99_1-2026q3.htm",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1735707/000173570726000033/",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "Garrett Motion: relações com investidores",
+   "url": "https://investors.garrettmotion.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

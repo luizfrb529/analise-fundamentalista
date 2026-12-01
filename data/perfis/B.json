@@ -1,0 +1,112 @@
+{
+ "ticker": "B",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores mineradoras de ouro do mundo, também produtora de cobre. No 3T26, produziu 816 mil onças de ouro, com lucro de US$ 1,32 bi.",
+ "modelo": "A Barrick explora e opera minas de ouro e cobre na América do Norte (Nevada), na África, na América Latina e na Ásia. Vende ouro e concentrado de cobre a preços de mercado, então o lucro depende do preço dos metais e do custo de produção. Está preparando a oferta inicial de ações da American Barrick, subsidiária que reúne ativos na América do Norte.",
+ "segmentos": [
+  {
+   "nome": "Ouro",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "816 mil onças atribuíveis no 3T26."
+  },
+  {
+   "nome": "Cobre",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Cerca de 50 mil toneladas no 3T26."
+  }
+ ],
+ "segmentos_base": "Produção (receita por metal não confirmada)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "No 3T26, 497 mil onças vieram da América do Norte (400 mil de Nevada Gold Mines) e 319 mil do restante do mundo."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "Lucro sobe fortemente com o preço do ouro, já que o custo por onça é mais estável."
+  },
+  {
+   "tema": "Eletrificação",
+   "relacao": "O cobre é usado em redes elétricas, carros elétricos e data centers."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Barrick tem minas grandes e de longa vida, como as de Nevada, operadas em parceria. Escala e reservas de alta qualidade reduzem o custo por onça frente a mineradoras menores. Por outro lado, opera em países de maior risco político, como Mali, e os custos subiram em 2026.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Reservas de ouro grandes e de longa vida em distritos de classe mundial, difíceis de replicar."
+  },
+  "concorrentes": [
+   "Newmont",
+   "Agnico Eagle",
+   "AngloGold Ashanti",
+   "Kinross",
+   "Freeport-McMoRan"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar entre 2,90 e 3,25 milhões de onças de ouro e entre 190 e 220 mil toneladas de cobre, com o 4T26 um pouco acima do 3T26. O avanço de Goldrush (Nevada) e de Loulo-Gounkoto sustenta a produção.",
+  "metricas": [
+   {
+    "rotulo": "Produção de ouro prevista 2026",
+    "valor": "2,90 a 3,25 milhões de onças",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa, com caixa maior que a dívida: caixa líquido de cerca de US$ 0,9 bi em 30/09/2026. O lucro líquido do 3T26 foi de US$ 1,32 bi.",
+  "caixa": "US$ 5,6 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda do preço do ouro.",
+  "Risco político e regulatório em países africanos.",
+  "Alta de custos: custo total por onça de US$ 1.911 no 3T26, ante US$ 1.538."
+ ],
+ "momento": "No 3T26, a Barrick produziu 816 mil onças de ouro, 3% mais que no 2T26 e 6% mais que um ano antes, excluindo ativos vendidos. A receita foi de US$ 5,07 bi, alta de 22%, e o lucro líquido somou US$ 1,32 bi (US$ 0,80 por ação). O custo total de manutenção subiu para US$ 1.911 por onça. Em novembro, a empresa registrou na SEC a oferta de ações da American Barrick.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-10",
+  "positivos": [
+   "Produção de ouro de 816 mil onças, alta de 3% sobre o 2T26.",
+   "Receita de US$ 5,07 bi, alta de 22%.",
+   "Caixa líquido de cerca de US$ 0,9 bi."
+  ],
+  "negativos": [
+   "Custo total de manutenção de US$ 1.911 por onça, ante US$ 1.538 no 3T25.",
+   "Produção atribuível 2% menor que no 3T25, em base reportada."
+  ],
+  "atencao": [
+   "Oferta de ações da American Barrick.",
+   "Preço do ouro e do cobre.",
+   "Situação das operações na África."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000756894/000119312526453391/d141003dex991.htm",
+   "data": "2026-11-10"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000756894/000119312526453391/",
+   "data": "2026-11-10"
+  },
+  {
+   "titulo": "Barrick: relações com investidores",
+   "url": "https://www.barrick.com/English/investors/default.aspx",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,99 @@
+{
+ "ticker": "SLM",
+ "ultimo_resultado": "3T26",
+ "resumo": "Sallie Mae, líder em crédito estudantil privado nos EUA. No 3T26, originou US$ 3,4 bi em empréstimos, alta de 15%, mas teve prejuízo por provisões.",
+ "modelo": "A Sallie Mae é um banco que concede empréstimos a estudantes universitários e suas famílias para pagar a faculdade, além de outros produtos de crédito e depósitos. Ganha com a diferença entre os juros dos empréstimos e o custo de captação, e vende parte da carteira a investidores.",
+ "segmentos": [
+  {
+   "nome": "Empréstimos educacionais privados",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Originação de US$ 3,4 bi no 3T26."
+  }
+ ],
+ "segmentos_base": "Carteira de crédito",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Opera apenas nos Estados Unidos."
+ },
+ "temas": [
+  {
+   "tema": "Crédito estudantil",
+   "relacao": "Mudança no programa federal PLUS abriu espaço para mais crédito privado, segundo a empresa."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Sallie Mae é a maior financiadora privada de estudantes nos EUA, com marca conhecida e relacionamento com universidades. Depende de regras do governo para crédito estudantil e da inadimplência dos tomadores.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Liderança e marca no crédito estudantil privado, com parceria com universidades."
+  },
+  "concorrentes": [
+   "SoFi",
+   "Navient",
+   "Discover (crédito estudantil)",
+   "Bancos regionais"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa cita o maior crescimento de originações de sua história no ano, após a reforma do programa federal PLUS. Recomprou US$ 415,6 mi em ações nos 9M26 e tinha US$ 111 mi restantes no programa.",
+  "metricas": [
+   {
+    "rotulo": "Originações",
+    "valor": "US$ 3,4 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa no ano, mas com prejuízo no 3T26 (US$ 0,19 por ação), por provisões e despesas ligadas ao crescimento recorde das originações. Como banco, a medida principal é o capital e a qualidade da carteira.",
+  "caixa": "US$ 2,2 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Aumento da inadimplência.",
+  "Mudanças nas regras federais de crédito estudantil.",
+  "Custo de captação."
+ ],
+ "momento": "No 3T26, as originações de crédito estudantil privado somaram US$ 3,4 bi, alta de 15%. O resultado foi prejuízo de US$ 0,19 por ação, por provisões e despesas da temporada de pico. As baixas líquidas de crédito chegaram a US$ 90 mi, maiores que um ano antes, e as despesas não financeiras a US$ 221 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-22",
+  "positivos": [
+   "Originações de US$ 3,4 bi, alta de 15%.",
+   "Recompra de US$ 415,6 mi em ações nos 9M26."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 0,19 por ação no 3T26.",
+   "Baixas líquidas de crédito de US$ 90 mi, maiores que no 3T25."
+  ],
+  "atencao": [
+   "Inadimplência da carteira.",
+   "Efeito da reforma do PLUS em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1032033/000103203326000051/slm102226ex991.htm",
+   "data": "2026-10-22"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1032033/000103203326000051/",
+   "data": "2026-10-22"
+  },
+  {
+   "titulo": "Sallie Mae: relações com investidores",
+   "url": "https://www.salliemae.com/investors/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

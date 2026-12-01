@@ -1,0 +1,113 @@
+{
+ "ticker": "MTN",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior operadora de estações de esqui do mundo, dona de Vail, Whistler e outras, com o passe Epic. Teve um ano fiscal de 2026 fraco por falta de neve.",
+ "modelo": "A Vail Resorts opera estações de esqui nos EUA, Canadá, Austrália e Suíça e vende o passe de temporada Epic, que dá acesso a várias estações. Ganha com passes, ingressos diários, escolas de esqui, aluguel, restaurantes e hospedagem. A maior parte do lucro vem do inverno do hemisfério norte.",
+ "segmentos": [
+  {
+   "nome": "Montanha (estações de esqui)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Hospedagem",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Imóveis",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026 fiscal",
+  "texto": "Maior parte nos EUA e Canadá, com estações também na Austrália e na Suíça."
+ },
+ "temas": [
+  {
+   "tema": "Turismo e lazer",
+   "relacao": "Demanda depende da renda das famílias de alta renda e do clima."
+  },
+  {
+   "tema": "Clima",
+   "relacao": "Pouca neve reduz visitas e vendas de passes."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Vail tem estações icônicas e o passe Epic, que vende antecipadamente boa parte da temporada e cria receita previsível. Novas estações são praticamente impossíveis de construir. Depende de neve e enfrenta concorrência do passe Ikon (Alterra).",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Estações de esqui únicas e passe Epic vendido com antecedência, mas o resultado depende do clima."
+  },
+  "concorrentes": [
+   "Alterra Mountain Company (Ikon)",
+   "Boyne Resorts",
+   "Aspen Skiing Company"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o ano fiscal de 2027 deve ter lucro líquido entre US$ 158 e 233 mi e Ebitda das estações entre US$ 805 e 865 mi. As vendas de passes para a temporada 2026/2027 caíram cerca de 12% em unidades até setembro.",
+  "metricas": [
+   {
+    "rotulo": "Ebitda das estações previsto 2027 fiscal",
+    "valor": "US$ 805 a 865 mi",
+    "periodo": "2027 fiscal"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa no ano (US$ 147,5 mi em 2026 fiscal), mas tem prejuízo nos trimestres de verão. A dívida líquida é de cerca de US$ 3,0 bi.",
+  "caixa": "US$ 0,2 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Invernos com pouca neve.",
+  "Queda nas vendas de passes.",
+  "Dívida elevada."
+ ],
+ "momento": "No 4T fiscal de 2026 (encerrado em 31/07/2026), a Vail teve prejuízo de US$ 190,2 mi, típico do verão, com receita de US$ 278,1 mi. No ano fiscal, o lucro caiu para US$ 147,5 mi, ante US$ 280,0 mi, e o Ebitda das estações para US$ 745,7 mi, por um dos invernos mais difíceis da história no oeste dos EUA. As vendas de passes para 2026/2027 caíram cerca de 12% em unidades.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-09-28",
+  "positivos": [
+   "Previsão de Ebitda de US$ 805 a 865 mi em 2027 fiscal, acima dos US$ 745,7 mi de 2026."
+  ],
+  "negativos": [
+   "Lucro de US$ 147,5 mi no ano fiscal, ante US$ 280,0 mi.",
+   "Vendas de passes 12% menores em unidades."
+  ],
+  "atencao": [
+   "Neve na temporada 2026/2027.",
+   "Vendas finais de passes."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-09-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000048/a20260731pressrelease.htm",
+   "data": "2026-09-28"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000812011/000081201126000048/",
+   "data": "2026-09-28"
+  },
+  {
+   "titulo": "Vail Resorts: relações com investidores",
+   "url": "https://investors.vailresorts.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Resultado do 1T27 fiscal sai em dezembro.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

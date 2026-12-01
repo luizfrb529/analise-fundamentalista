@@ -1,0 +1,104 @@
+{
+ "ticker": "STNE",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa brasileira de pagamentos e serviços financeiros para pequenas e médias empresas (maquininhas Stone e TON, conta digital e crédito). No 3T26, lucro ajustado de R$ 542 mi, queda de 15,5%.",
+ "modelo": "A StoneCo oferece maquininhas e soluções de pagamento, conta digital, crédito e outros serviços financeiros para lojistas e empreendedores no Brasil. Ganha com taxas sobre transações, antecipação de recebíveis, juros do crédito e depósitos. Vendeu a Linx, de software, e pagou dividendo com o dinheiro em 2026.",
+ "segmentos": [
+  {
+   "nome": "Serviços financeiros (pagamentos, conta, crédito)",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Operações continuadas após a venda da Linx."
+  }
+ ],
+ "segmentos_base": "Receita e renda das operações continuadas",
+ "geografia": {
+  "eua_pct": 0.0,
+  "exterior_pct": 1.0,
+  "periodo": "3T26",
+  "texto": "Opera no Brasil; é listada na Nasdaq e reporta em reais."
+ },
+ "temas": [
+  {
+   "tema": "Pagamentos digitais",
+   "relacao": "Cresce com a digitalização de pequenos negócios no Brasil."
+  },
+  {
+   "tema": "Crédito a pequenas empresas",
+   "relacao": "Produto de crédito puxou o crescimento da receita."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Stone tem marca forte entre pequenos e médios lojistas, atendimento local e oferta integrada de pagamentos, conta e crédito. O setor é muito competitivo, com bancos, PagSeguro, Mercado Pago e Cielo, e o Pix reduz o uso de cartões.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Marca e atendimento local fortes entre pequenos lojistas, em um setor muito competitivo."
+  },
+  "concorrentes": [
+   "PagSeguro",
+   "Mercado Pago",
+   "Cielo",
+   "Getnet",
+   "InfinitePay"
+  ]
+ },
+ "potencial": {
+  "texto": "O crescimento vem do produto de crédito e da recuperação gradual do volume de pagamentos. A empresa recomprou R$ 2,8 bi em ações nos últimos 12 meses.",
+  "metricas": [
+   {
+    "rotulo": "ROE ajustado",
+    "valor": "23,5%",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro ajustado de R$ 542,1 mi no 3T26 e ROE de 23,5%. Usa recursos próprios e captações para antecipar recebíveis e financiar o crédito.",
+  "caixa": "R$ 6,4 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Concorrência e queda das taxas de pagamento.",
+  "Inadimplência no crédito.",
+  "Juros altos, que encarecem a captação."
+ ],
+ "momento": "No 3T26, a receita das operações continuadas foi de R$ 3,69 bi, alta de 3,3%, puxada pelo crédito. O lucro bruto ajustado caiu 8,0%, por provisões para perdas e custos maiores, e o lucro ajustado somou R$ 542,1 mi, queda de 15,5%. O ROE ajustado subiu para 23,5%, com patrimônio menor após o dividendo da venda da Linx.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita de R$ 3,69 bi, alta de 3,3%, puxada pelo crédito.",
+   "ROE ajustado de 23,5%."
+  ],
+  "negativos": [
+   "Lucro ajustado de R$ 542,1 mi, queda de 15,5%.",
+   "Margem bruta ajustada de 40,0%, ante 45,0% no 3T25."
+  ],
+  "atencao": [
+   "Qualidade da carteira de crédito.",
+   "Volume de pagamentos e efeito do Pix."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1745431/000207097926000294/stonecoearningsrelease3q26.htm",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1745431/000207097926000294/",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "StoneCo: relações com investidores",
+   "url": "https://investors.stone.co/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

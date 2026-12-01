@@ -1,0 +1,105 @@
+{
+ "ticker": "VNOM",
+ "ultimo_resultado": "3T26",
+ "resumo": "Dona de direitos minerais (royalties) de petróleo e gás na Bacia Permiana, controlada pela Diamondback. Recebe parte da produção sem pagar custos de perfuração.",
+ "modelo": "A Viper Energy compra direitos de royalties sobre terras onde operadoras, principalmente a Diamondback, extraem petróleo e gás. Recebe uma fatia da receita da produção sem arcar com investimento ou custo operacional, o que dá margens altas. Distribui grande parte do caixa em dividendos e recompras.",
+ "segmentos": [
+  {
+   "nome": "Royalties de petróleo",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Royalties de gás e líquidos",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Ativos na Bacia Permiana, no Texas e no Novo México."
+ },
+ "temas": [
+  {
+   "tema": "Petróleo",
+   "relacao": "Receita acompanha o preço do petróleo e a produção nas suas terras."
+  }
+ ],
+ "diferencial": {
+  "texto": "O modelo de royalties não tem custo de perfuração nem de operação, e a relação com a Diamondback dá visibilidade sobre a atividade futura nas suas terras. Depende do preço do petróleo e da decisão das operadoras de perfurar.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Royalties sem custo de produção em áreas nobres da Bacia Permiana, com perfuração visível pela controladora."
+  },
+  "concorrentes": [
+   "Texas Pacific Land",
+   "Sitio Royalties",
+   "Black Stone Minerals",
+   "Kimbell Royalty"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou de novo a previsão de produção de 2026, para 67.500 barris de petróleo por dia no ponto médio. Aquisições recentes adicionam anos de desenvolvimento ao portfólio, segundo a empresa.",
+  "metricas": [
+   {
+    "rotulo": "Produção prevista 2026",
+    "valor": "67.500 barris de petróleo por dia",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro consolidado de US$ 300 mi no 3T26. A dívida líquida é de US$ 2,4 bi. Pagou dividendo base de US$ 0,50 por ação e recomprou US$ 90 mi em ações no trimestre.",
+  "caixa": "US$ 0,01 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda do preço do petróleo.",
+  "Menor ritmo de perfuração das operadoras.",
+  "Dependência da Diamondback."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 0,66 bi, ante US$ 0,39 bi um ano antes, e o lucro consolidado de US$ 300 mi. O preço realizado do petróleo foi de US$ 87,65 por barril. A empresa elevou a previsão de produção, declarou dividendo de US$ 0,50 por ação e recomprou 2,1 milhões de ações.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Receita de cerca de US$ 0,66 bi, ante US$ 0,39 bi.",
+   "Previsão de produção de 2026 elevada.",
+   "Dividendo base elevado para US$ 0,50 por ação."
+  ],
+  "negativos": [
+   "Dívida líquida de US$ 2,4 bi após aquisições."
+  ],
+  "atencao": [
+   "Preço do petróleo.",
+   "Ritmo de perfuração da Diamondback."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/2074176/000207417626000062/viperex991-11x2x26.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/2074176/000207417626000062/",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "Viper Energy: relações com investidores",
+   "url": "https://ir.viperenergy.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

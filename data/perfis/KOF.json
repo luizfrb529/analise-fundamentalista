@@ -1,0 +1,106 @@
+{
+ "ticker": "KOF",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior engarrafadora de produtos Coca-Cola do mundo em volume, com operações no México, Brasil e outros países da América Latina. No 3T26, receita 10,9% maior.",
+ "modelo": "A Coca-Cola FEMSA produz, distribui e vende refrigerantes, águas, sucos e outras bebidas da Coca-Cola Company em territórios exclusivos. Compra o concentrado da Coca-Cola e ganha com a escala de produção e distribuição a milhões de pontos de venda. Reporta em pesos mexicanos.",
+ "segmentos": [
+  {
+   "nome": "México e América Central",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "América do Sul (inclui Brasil)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Lucro operacional 51,2% maior no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 0.0,
+  "exterior_pct": 1.0,
+  "periodo": "3T26",
+  "texto": "Opera no México, Brasil, Colômbia, Argentina, Guatemala e outros países da América Latina; não vende nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Consumo na América Latina",
+   "relacao": "Volume acompanha renda e clima na região; o Brasil é um dos maiores mercados."
+  }
+ ],
+ "diferencial": {
+  "texto": "A KOF tem direito exclusivo de engarrafar e distribuir produtos Coca-Cola em seus territórios, com rede de distribuição muito capilar. É difícil para um concorrente igualar a marca e a distribuição. O lucro é afetado por câmbio e custo de açúcar e embalagens.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Franquia exclusiva da Coca-Cola em grandes territórios da América Latina e rede de distribuição capilar."
+  },
+  "concorrentes": [
+   "Arca Continental",
+   "Ambev",
+   "PepsiCo (engarrafadores)",
+   "Marcas locais"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa não deu previsão para o 4T26. O crescimento vem de volume, preço e expansão de capacidade no Brasil e no México.",
+  "metricas": [
+   {
+    "rotulo": "Volume no trimestre",
+    "valor": "1,09 bilhão de caixas unitárias",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro atribuído de 6,2 bilhões de pesos no 3T26, alta de 5,5%. Tem caixa elevado (cerca de 47 bilhões de pesos) e dívida líquida de cerca de 38 bilhões de pesos.",
+  "caixa": "47 bilhões de pesos",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Câmbio na América Latina.",
+  "Impostos sobre bebidas açucaradas.",
+  "Custo de açúcar e embalagens."
+ ],
+ "momento": "No 3T26, a receita subiu 10,9%, para 79,7 bilhões de pesos, com volume recorde de 1,09 bilhão de caixas unitárias, alta de 5,3%. O lucro operacional cresceu 15,4%, para 11,9 bilhões de pesos, incluindo 1,06 bilhão de pesos de indenização de seguro no Brasil; sem ela, a alta foi de 7,4%. O lucro atribuído subiu 5,5%.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-26",
+  "positivos": [
+   "Receita de 79,7 bilhões de pesos, alta de 10,9%.",
+   "Volume recorde de 1,09 bilhão de caixas, alta de 5,3%.",
+   "América do Sul com lucro operacional 51,2% maior."
+  ],
+  "negativos": [
+   "México e América Central com lucro operacional 3,1% menor.",
+   "Despesa financeira e imposto maiores reduziram o lucro."
+  ],
+  "atencao": [
+   "Margem no México.",
+   "Câmbio do real e do peso."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Quartr: resumo do resultado do 3T26 da Coca-Cola FEMSA",
+   "url": "https://quartr.com/events/coca-cola-femsa-kof-q3-2026_oCWxlGIk",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "ESM Magazine: Coca-Cola FEMSA e OXXO com receita quase 10% maior no 3T",
+   "url": "https://www.esmmagazine.com/retail/coca-cola-femsa-oxxo-deliver-almost-10-revenue-growth-in-q3-325262",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Rio Times: resultado do 3T26 da Coca-Cola FEMSA",
+   "url": "https://www.riotimesonline.com/?p=769029",
+   "data": "2026-10-27"
+  }
+ ],
+ "pendencias": "Números conferidos em resumos de busca de três fontes; páginas não abertas.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

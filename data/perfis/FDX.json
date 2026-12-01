@@ -1,0 +1,109 @@
+{
+ "ticker": "FDX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores empresas de entregas expressas e logística do mundo. No 3T26, separou a FedEx Freight e recomprou US$ 2 bi em ações.",
+ "modelo": "A FedEx transporta encomendas e cargas aéreas e terrestres nos EUA e em mais de 200 países, para empresas e consumidores, e oferece serviços de comércio eletrônico. Ganha por volume e preço por pacote, com custo fixo alto em aviões, centros de triagem e veículos. Em 2026 separou a FedEx Freight (cargas fracionadas) em empresa independente.",
+ "segmentos": [
+  {
+   "nome": "Federal Express (doméstico e internacional)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Outros serviços",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Opera globalmente, com a maior parte da receita nos Estados Unidos."
+ },
+ "temas": [
+  {
+   "tema": "Comércio eletrônico",
+   "relacao": "Volume de pacotes acompanha o comércio online."
+  },
+  {
+   "tema": "Comércio global",
+   "relacao": "Exportações e tarifas afetam o volume internacional."
+  }
+ ],
+ "diferencial": {
+  "texto": "A FedEx tem uma das maiores redes aéreas e terrestres do mundo, difícil e cara de replicar, e marca forte em entregas expressas. Concorre com UPS, com a Amazon, que montou logística própria, e com correios nacionais.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Rede aérea e terrestre global de grande escala, cara e demorada de construir."
+  },
+  "concorrentes": [
+   "UPS",
+   "DHL",
+   "Amazon Logistics",
+   "USPS"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a previsão de lucro do ano-calendário de 2026. O plano de transformação de custos e o aumento de preços por pacote sustentam a margem.",
+  "metricas": [
+   {
+    "rotulo": "Recompra de ações (jun a set)",
+    "valor": "US$ 2,0 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa, mas o lucro do 3T26 caiu para US$ 0,29 bi. Usou o dividendo de US$ 4,1 bi recebido da FedEx Freight e caixa próprio para recomprar US$ 4,9 bi em títulos de dívida. Tem caixa de cerca de US$ 13 bi.",
+  "caixa": "US$ 13,1 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda do volume de comércio internacional por tarifas.",
+  "Concorrência da Amazon.",
+  "Custos de mão de obra e combustível."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 22,9 bi, alta de cerca de 3%, com lucro operacional maior no segmento doméstico e no internacional. O lucro líquido foi de US$ 0,29 bi, ante US$ 0,82 bi um ano antes. A empresa concluiu a separação da FedEx Freight, recomprou US$ 4,9 bi em dívida e US$ 2 bi em ações, e elevou a previsão de lucro de 2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Lucro operacional maior no doméstico, com preço e volume de pacotes maiores.",
+   "Recompra de US$ 2 bi em ações.",
+   "Previsão de lucro de 2026 elevada."
+  ],
+  "negativos": [
+   "Lucro líquido de US$ 0,29 bi, ante US$ 0,82 bi no 3T25."
+  ],
+  "atencao": [
+   "Efeito da separação da FedEx Freight.",
+   "Volume internacional com tarifas."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000128/fdx-earningsreleasety2026q3.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000128/",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "FedEx: relações com investidores",
+   "url": "https://investors.fedex.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

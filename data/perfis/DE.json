@@ -1,0 +1,121 @@
+{
+ "ticker": "DE",
+ "ultimo_resultado": "4T26",
+ "resumo": "Maior fabricante mundial de máquinas agrícolas, com tratores e colheitadeiras John Deere, além de máquinas de construção e financiamento. Lucrou US$ 4,86 bi no ano fiscal de 2026.",
+ "modelo": "A Deere fabrica e vende máquinas agrícolas, de construção e florestais por meio de uma rede de concessionários, e financia as vendas pelo braço financeiro. Investe em tecnologia de precisão, automação e assinaturas de software para agricultores. A demanda acompanha a renda do agricultor, os preços de grãos e os juros.",
+ "segmentos": [
+  {
+   "nome": "Agricultura de grande porte",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Agricultura de pequeno porte e gramados",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Construção e florestal",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Serviços financeiros",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Vende no mundo todo; a América do Norte liderou a melhora em 2026."
+ },
+ "temas": [
+  {
+   "tema": "Agricultura de precisão",
+   "relacao": "Máquinas com GPS, sensores e software que reduzem custos do agricultor."
+  },
+  {
+   "tema": "Automação",
+   "relacao": "Tratores autônomos e assinaturas digitais."
+  }
+ ],
+ "diferencial": {
+  "texto": "A John Deere tem a maior rede de concessionários e a marca mais forte do setor, além de liderança em tecnologia embarcada. A base instalada gera receita de peças e serviços. É sensível ao ciclo agrícola e a juros altos.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Marca, rede de concessionários e tecnologia de precisão que prendem o agricultor ao ecossistema John Deere."
+  },
+  "concorrentes": [
+   "CNH Industrial",
+   "AGCO",
+   "Kubota",
+   "Caterpillar",
+   "CLAAS"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o lucro líquido do ano fiscal de 2027 deve ficar entre US$ 4,50 e US$ 5,25 bi. A empresa diz que a melhora moderada da agricultura de grande porte é liderada pela América do Norte, com mercados globais começando a estabilizar.",
+  "metricas": [
+   {
+    "rotulo": "Lucro previsto 2027 fiscal",
+    "valor": "US$ 4,50 a 5,25 bi",
+    "periodo": "2027 fiscal"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro de US$ 4,86 bi no ano fiscal de 2026. A dívida alta (cerca de US$ 64 bi) é em grande parte do braço financeiro, que financia máquinas para clientes.",
+  "caixa": "US$ 8,9 bi",
+  "queima_anual": null,
+  "periodo": "4T26"
+ },
+ "riscos": [
+  "Queda da renda do agricultor e dos preços de grãos.",
+  "Juros altos, que encarecem financiamentos.",
+  "Tarifas comerciais."
+ ],
+ "momento": "No 4T fiscal de 2026, a Deere lucrou US$ 1,051 bi, e no ano fiscal o lucro somou US$ 4,860 bi. A empresa diz que a melhora da agricultura de grande porte é liderada pela América do Norte e que os mercados globais começam a estabilizar. Para 2027 fiscal, prevê lucro de US$ 4,50 a US$ 5,25 bi.",
+ "destaques_resultado": {
+  "trimestre": "4T26",
+  "divulgado_em": "2026-11-25",
+  "positivos": [
+   "Lucro de US$ 1,051 bi no 4T fiscal.",
+   "Previsão de lucro de até US$ 5,25 bi em 2027 fiscal."
+  ],
+  "negativos": [
+   "Ponto baixo da previsão de 2027 (US$ 4,50 bi) abaixo do lucro de 2026."
+  ],
+  "atencao": [
+   "Ciclo agrícola e preços de grãos.",
+   "Juros e crédito ao agricultor."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm",
+   "data": "2026-11-25"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/",
+   "data": "2026-11-25"
+  },
+  {
+   "titulo": "Deere: relações com investidores",
+   "url": "https://investor.deere.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

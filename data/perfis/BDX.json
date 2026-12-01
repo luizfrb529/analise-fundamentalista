@@ -1,0 +1,122 @@
+{
+ "ticker": "BDX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores empresas de tecnologia médica do mundo, com seringas, cateteres, sistemas de medicação e intervenção. Fechou 2026 fiscal após separar a área de ciências da vida.",
+ "modelo": "A BD fabrica produtos médicos de uso contínuo, como seringas, agulhas e cateteres, além de sistemas de dispensação de medicamentos, produtos para cirurgia e intervenção. Vende para hospitais, laboratórios e farmacêuticas. Em 2026 separou o negócio de biociências e diagnóstico, combinado com a Waters.",
+ "segmentos": [
+  {
+   "nome": "Produtos médicos essenciais",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Cuidado conectado",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Sistemas para biofarmacêuticas",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Intervenção",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Opera globalmente, com mais de 60 mil funcionários."
+ },
+ "temas": [
+  {
+   "tema": "Saúde",
+   "relacao": "Demanda de insumos médicos cresce com o envelhecimento e o volume de procedimentos."
+  },
+  {
+   "tema": "Produção nos EUA",
+   "relacao": "Anunciou investimento de US$ 19 bi nos EUA ao longo de vários anos, com alívio de futuras tarifas sobre produtos cobertos."
+  }
+ ],
+ "diferencial": {
+  "texto": "A BD tem escala e posição líder em seringas, agulhas e sistemas de infusão, com fábricas e logística difíceis de replicar e contratos de longo prazo com hospitais. Produtos de baixo valor unitário mas uso diário criam receita estável. O crescimento é mais lento que o de empresas de dispositivos inovadores.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Escala industrial e liderança em insumos médicos de uso diário, com contratos hospitalares longos."
+  },
+  "concorrentes": [
+   "Baxter",
+   "Medtronic",
+   "Terumo",
+   "Cardinal Health",
+   "B. Braun"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o ano fiscal de 2027 deve ter crescimento de receita de um dígito baixo e lucro ajustado por ação entre US$ 13,10 e US$ 13,30, ante US$ 12,70 em 2026.",
+  "metricas": [
+   {
+    "rotulo": "Lucro ajustado por ação previsto 2027 fiscal",
+    "valor": "US$ 13,10 a US$ 13,30",
+    "periodo": "2027 fiscal"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: caixa das operações de US$ 3,6 bi e fluxo de caixa livre de US$ 2,9 bi no ano fiscal de 2026, alta de 42,5%. A dívida líquida é alta, de cerca de US$ 15,6 bi.",
+  "caixa": "US$ 0,7 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dívida elevada.",
+  "Tarifas e cadeia de suprimentos.",
+  "Execução após a separação da área de ciências da vida."
+ ],
+ "momento": "No 4T fiscal de 2026 (encerrado em 30/09/2026), a receita foi de US$ 5,3 bi, alta de 5,4%. O lucro por ação foi de US$ 2,52 (ajustado de US$ 4,15). No ano fiscal, a receita somou US$ 19,5 bi, alta de 4,9%. A empresa concluiu a separação de biociências e diagnóstico, combinados com a Waters.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Receita de US$ 5,3 bi no 4T fiscal, alta de 5,4%.",
+   "Fluxo de caixa livre de US$ 2,9 bi no ano, alta de 42,5%."
+  ],
+  "negativos": [
+   "Previsão de crescimento de receita de só um dígito baixo em 2027 fiscal.",
+   "Dívida líquida de cerca de US$ 15,6 bi."
+  ],
+  "atencao": [
+   "Execução do investimento de US$ 19 bi nos EUA.",
+   "Crescimento da nova BD após a separação."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/10795/000162828026070511/ex9919302026.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/10795/000162828026070511/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "BD: relações com investidores",
+   "url": "https://investors.bd.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

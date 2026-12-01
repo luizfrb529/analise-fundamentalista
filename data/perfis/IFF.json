@@ -1,0 +1,117 @@
+{
+ "ticker": "IFF",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores empresas de sabores, fragrâncias e ingredientes do mundo. No 3T26, vendas 4% maiores e piso da previsão do ano elevado.",
+ "modelo": "A IFF cria e fabrica sabores para alimentos e bebidas, fragrâncias para perfumes e produtos de limpeza, e ingredientes de biociências (enzimas, probióticos). Vende para grandes empresas de consumo, que usam as fórmulas em produtos de marca. As fórmulas são personalizadas, o que cria relação de longo prazo.",
+ "segmentos": [
+  {
+   "nome": "Sabores (Taste)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Vendas de US$ 687 mi no 3T26."
+  },
+  {
+   "nome": "Saúde e biociências",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Fragrâncias (Scent)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Vendas 6% maiores."
+  }
+ ],
+ "segmentos_base": "Vendas (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Vende no mundo todo, com grande parte da receita fora dos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Consumo",
+   "relacao": "Demanda acompanha o consumo de alimentos, bebidas e produtos de higiene."
+  },
+  {
+   "tema": "Biotecnologia",
+   "relacao": "Enzimas e probióticos para alimentos e indústria."
+  }
+ ],
+ "diferencial": {
+  "texto": "A IFF tem bibliotecas de fórmulas, especialistas e relações antigas com grandes marcas, que raramente trocam o fornecedor de um sabor ou fragrância. Teve dívida alta após a compra da DuPont Nutrition e vendeu negócios para reduzi-la.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Fórmulas personalizadas integradas aos produtos dos clientes, que raramente trocam de fornecedor."
+  },
+  "concorrentes": [
+   "Givaudan",
+   "Symrise",
+   "DSM-Firmenich",
+   "Kerry",
+   "Novonesis"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou o piso da previsão de 2026 no 3T26, apoiada pelo desempenho do ano, e concluiu recompra acelerada de US$ 500 mi.",
+  "metricas": [
+   {
+    "rotulo": "Recompra acelerada concluída",
+    "valor": "US$ 500 mi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Teve prejuízo contábil no 3T26 (cerca de US$ 0,06 bi), mas gera caixa: a empresa destacou forte fluxo de caixa nos 9M26. A dívida líquida é de 2,75 vezes o Ebitda ajustado.",
+  "caixa": "US$ 0,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dívida elevada.",
+  "Volumes fracos de clientes de consumo.",
+  "Custo de matérias-primas."
+ ],
+ "momento": "No 3T26, as vendas foram de US$ 1,94 bi, alta de 4%, com crescimento em todos os segmentos (Fragrâncias +6%, Sabores +4%). O resultado contábil foi prejuízo de cerca de US$ 0,06 bi. A dívida líquida estava em 2,75 vezes o Ebitda ajustado. A empresa elevou o piso da previsão de 2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Vendas de US$ 1,94 bi, alta de 4%.",
+   "Fragrâncias com vendas 6% maiores.",
+   "Recompra acelerada de US$ 500 mi concluída."
+  ],
+  "negativos": [
+   "Prejuízo contábil de cerca de US$ 0,06 bi no 3T26.",
+   "Saúde e biociências com alta de só 1%."
+  ],
+  "atencao": [
+   "Redução da dívida.",
+   "Volumes de consumo em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/51253/000005125326000039/q32026991pressreleaseofiff.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/51253/000005125326000039/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "IFF: relações com investidores",
+   "url": "https://ir.iff.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,96 @@
+{
+ "ticker": "BIOM3",
+ "ultimo_resultado": "2T26",
+ "resumo": "Biotecnológica brasileira que produz e vende insulina, inclusive para o SUS. A prévia do 3T26 mostrou receita cinco vezes maior e lucro; o ITR oficial foi adiado para dezembro.",
+ "modelo": "A Biomm desenvolve e vende medicamentos para doenças crônicas, com destaque para a insulina glargina, que começou a produzir no Brasil. Vende para o Ministério da Saúde, que distribui pelo SUS, e para o mercado privado. A receita depende de contratos públicos de grande volume, o que deixa os trimestres irregulares.",
+ "segmentos": [
+  {
+   "nome": "Insulinas e outros medicamentos",
+   "peso_receita": 1.0,
+   "periodo": "2T26",
+   "obs": "Principal cliente: Ministério da Saúde (SUS)."
+  }
+ ],
+ "segmentos_base": "Receita líquida",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "2T26",
+  "base": null,
+  "texto": "Vende no Brasil."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "baixa",
+  "texto": "Receita em reais; parte dos insumos e da compra de produtos de parceiros é ligada ao dólar."
+ },
+ "momento": "No 2T26, último ITR entregue à CVM, a receita líquida foi de R$ 89,4 mi, ante R$ 27,2 mi no 2T25, e o prejuízo caiu para R$ 7,5 mi, ante R$ 13,7 mi. Em novembro, a empresa divulgou uma prévia não auditada do 3T26, com receita de R$ 188,1 mi, Ebitda de R$ 38,9 mi e lucro de R$ 22,1 mi. O ITR do 3T26 foi adiado para dezembro, segundo a empresa por causa da implantação de um novo sistema de gestão.",
+ "destaques_resultado": {
+  "trimestre": "2T26",
+  "divulgado_em": "2026-08-14",
+  "positivos": [
+   "Receita líquida de R$ 89,4 mi no 2T26, ante R$ 27,2 mi no 2T25.",
+   "Prévia do 3T26: receita de R$ 188,1 mi e lucro de R$ 22,1 mi, números ainda não auditados."
+  ],
+  "negativos": [
+   "Prejuízo de R$ 7,5 mi no 2T26, menor que o de R$ 13,7 mi no 2T25.",
+   "ITR do 3T26 adiado para dezembro."
+  ],
+  "atencao": [
+   "Publicação do ITR do 3T26 e confirmação dos números da prévia.",
+   "Dependência de compras do Ministério da Saúde.",
+   "Meta de Ebitda de 2026 divulgada pela empresa."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz o custo da dívida de cerca de R$ 93 mi."
+  },
+  "dolar_subindo": {
+   "nota": -1,
+   "porque": "Parte dos insumos e produtos é importada."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Sem relação direta."
+  },
+  "pib_acelerando": {
+   "nota": 0,
+   "porque": "Demanda de insulina não depende do ciclo econômico."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Preços dos contratos públicos seguem regras próprias."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "O principal cliente é o governo; aperto fiscal pode atrasar compras."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 2T26 da Biomm",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160808",
+   "data": "2026-08-14"
+  },
+  {
+   "titulo": "Biomm: site institucional",
+   "url": "https://biomm.com/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "brapi: Biomm lucra R$ 22,1 mi no 3º tri (prévia)",
+   "url": "https://brapi.dev/news/biomm-lucra-r-22-1-mi-no-3-tri-e-receita-salta-9c65c4c9",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "Acionista: Biomm divulga prévia operacional do 3T26 e 9M26",
+   "url": "https://acionista.com.br/biomm-biom3-divulga-previa-operacional-do-3t26-e-9m26/",
+   "data": "2026-11"
+  }
+ ],
+ "pendencias": "Números do 3T26 são prévia não auditada; página do Acionista não foi aberta (dados confirmados pelo resumo de busca).",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

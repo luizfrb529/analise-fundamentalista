@@ -1,0 +1,104 @@
+{
+ "ticker": "KMX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior varejista de carros usados dos EUA, com lojas e vendas online, e braço de financiamento próprio. No 2T27 fiscal, receita 19,5% maior e lucro por ação 81% maior.",
+ "modelo": "A CarMax compra carros de pessoas e revendedores, recondiciona e revende em lojas e pela internet, com preço fixo. Ganha a margem por carro vendido, com leilões de atacado e com o braço CarMax Auto Finance, que financia parte das compras dos clientes.",
+ "segmentos": [
+  {
+   "nome": "Varejo e atacado de carros usados",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "CarMax Auto Finance",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "2T27 fiscal",
+  "texto": "Opera apenas nos Estados Unidos."
+ },
+ "temas": [
+  {
+   "tema": "Consumo e crédito",
+   "relacao": "Vendas dependem da renda das famílias e do custo do financiamento de carros."
+  }
+ ],
+ "diferencial": {
+  "texto": "A CarMax tem a maior rede de carros usados dos EUA, marca conhecida, dados de preços e escala de recondicionamento. O braço financeiro dá controle do crédito. Concorre com concessionárias tradicionais e com Carvana, que cresce no online.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Escala e marca em carros usados, mas o setor é competitivo e a Carvana ganha espaço online."
+  },
+  "concorrentes": [
+   "Carvana",
+   "AutoNation",
+   "Lithia Motors",
+   "Concessionárias independentes"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa planeja retomar recompras no 3T27 fiscal e apresentou atualização estratégica em 03/11/2026. Tinha US$ 1,31 bi disponíveis no programa de recompra em 31/08/2026.",
+  "metricas": [
+   {
+    "rotulo": "Recompra disponível",
+    "valor": "US$ 1,31 bi",
+    "periodo": "2T27 fiscal"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro de cerca de US$ 0,17 bi no 2T27 fiscal. A dívida alta (cerca de US$ 16,8 bi) é principalmente do braço financeiro, lastreada nos financiamentos de clientes.",
+  "caixa": "US$ 0,2 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Inadimplência no crédito de carros.",
+  "Concorrência da Carvana.",
+  "Juros altos."
+ ],
+ "momento": "No 2T27 fiscal (encerrado em 31/08/2026), a receita líquida subiu 19,5%, para US$ 7,9 bi. O lucro por ação diluído foi de US$ 1,16, ante US$ 0,64 um ano antes, alta de 81,3%. A empresa não recomprou ações no trimestre, mas pretende retomar no 3T27 fiscal.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-09-29",
+  "positivos": [
+   "Receita de US$ 7,9 bi, alta de 19,5%.",
+   "Lucro por ação de US$ 1,16, alta de 81,3%."
+  ],
+  "negativos": [
+   "Recompras paradas no trimestre."
+  ],
+  "atencao": [
+   "Retomada das recompras.",
+   "Inadimplência da CarMax Auto Finance."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000102/q2fy27earningsrelease.htm",
+   "data": "2026-09-29"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000102/",
+   "data": "2026-09-29"
+  },
+  {
+   "titulo": "CarMax: relações com investidores",
+   "url": "https://investors.carmax.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Resultado do 3T27 fiscal sai em dezembro.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

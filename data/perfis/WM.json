@@ -1,0 +1,111 @@
+{
+ "ticker": "WM",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior empresa de coleta e destinação de resíduos da América do Norte, com aterros, reciclagem e resíduos de saúde. No 3T26, receita 6,3% maior e lucro de US$ 820 mi.",
+ "modelo": "A WM coleta lixo de residências, empresas e indústrias, opera aterros sanitários e centros de reciclagem e produz gás renovável a partir de aterros. Com a compra da Stericycle, passou a tratar resíduos de saúde (Healthcare Solutions). A receita é recorrente, com contratos e reajustes anuais de preço.",
+ "segmentos": [
+  {
+   "nome": "Coleta e destinação",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Healthcare Solutions (resíduos de saúde)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita 3,7% maior."
+  },
+  {
+   "nome": "Reciclagem e energia renovável",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Opera nos Estados Unidos e no Canadá."
+ },
+ "temas": [
+  {
+   "tema": "Sustentabilidade",
+   "relacao": "Reciclagem e gás natural renovável de aterros."
+  }
+ ],
+ "diferencial": {
+  "texto": "A WM tem a maior rede de aterros da América do Norte; novos aterros são muito difíceis de licenciar, o que dá poder de preço. A densidade de rotas reduz custos. Concorre com Republic Services e Waste Connections.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Rede de aterros licenciados, quase impossíveis de replicar, que dá poder de preço."
+  },
+  "concorrentes": [
+   "Republic Services",
+   "Waste Connections",
+   "GFL Environmental",
+   "Clean Harbors"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa manteve as faixas de previsão de 2026 e espera recomprar US$ 2 bi em ações no ano. O crescimento vem de reajuste de preços, do negócio de saúde e de energia renovável.",
+  "metricas": [
+   {
+    "rotulo": "Preço médio na coleta (core price)",
+    "valor": "5,8%",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa e geradora de caixa: lucro de US$ 820 mi no 3T26 e caixa das operações 12% maior nos 9M26. Devolveu US$ 957 mi aos acionistas no trimestre. A dívida líquida é de cerca de US$ 23 bi.",
+  "caixa": "US$ 0,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Integração da Stericycle.",
+  "Custos de mão de obra e combustível.",
+  "Preço de materiais recicláveis."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 6,85 bi, alta de 6,3%, com preço médio 5,8% maior na coleta. O lucro líquido subiu para US$ 820 mi, ante US$ 603 mi, e o Ebitda operacional ajustado cresceu 5,8%. Healthcare Solutions aumentou o lucro operacional em US$ 41 mi. A empresa devolveu US$ 957 mi aos acionistas.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Receita de US$ 6,85 bi, alta de 6,3%.",
+   "Lucro líquido de US$ 820 mi, ante US$ 603 mi.",
+   "US$ 957 mi devolvidos aos acionistas no trimestre."
+  ],
+  "negativos": [
+   "Margem Ebitda ajustada estável (31,0% ante 31,1%)."
+  ],
+  "atencao": [
+   "Integração da Stericycle.",
+   "Reajustes de preço em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926119188/tm2628322d1_ex99-1.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/823768/000110465926119188/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "WM: relações com investidores",
+   "url": "https://investors.wm.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

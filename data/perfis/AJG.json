@@ -1,0 +1,109 @@
+{
+ "ticker": "AJG",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores corretoras de seguros do mundo, presente em cerca de 130 países. No 3T26, receita 18% maior e lucro 25% maior, com aquisições.",
+ "modelo": "A Gallagher intermedeia seguros e resseguros para empresas e pessoas, ganhando comissões e honorários, sem assumir o risco das apólices. Tem também uma divisão de gestão de riscos, que administra sinistros para empresas e seguradoras. Cresce de forma orgânica e com muitas aquisições de corretoras menores.",
+ "segmentos": [
+  {
+   "nome": "Corretagem",
+   "peso_receita": 0.88,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 3,47 bi no 3T26."
+  },
+  {
+   "nome": "Gestão de riscos",
+   "peso_receita": 0.12,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 457 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita antes de reembolsos",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede em Illinois; atua em cerca de 130 países, com operações próprias e uma rede de correspondentes."
+ },
+ "temas": [
+  {
+   "tema": "Seguros e preços de apólices",
+   "relacao": "Comissões acompanham o valor dos prêmios; ciclos de alta de preços de seguro elevam a receita."
+  },
+  {
+   "tema": "Consolidação do setor",
+   "relacao": "Faz dezenas de aquisições por ano, o que soma receita além do crescimento orgânico."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Gallagher tem escala global, rede de especialistas por setor e relacionamento antigo com clientes médios e grandes, o que dificulta a troca de corretora. O modelo não assume risco de sinistro, então a receita é mais estável que a de seguradoras. A estratégia de aquisições é uma vantagem de execução. É menor que Marsh e Aon nas maiores contas globais.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Escala, especialização setorial e relacionamento de longo prazo com clientes; receita por comissão sem risco de sinistro."
+  },
+  "concorrentes": [
+   "Marsh McLennan",
+   "Aon",
+   "Willis Towers Watson",
+   "Brown & Brown"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa cita crescimento orgânico de 5% em corretagem e gestão de riscos no 3T26 e 26 trimestres seguidos de alta de dois dígitos no Ebitdac ajustado. O crescimento futuro depende de preços de seguros, da economia dos clientes e de novas aquisições.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento orgânico",
+    "valor": "5%",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro líquido de US$ 0,40 bi no 3T26, alta de 25%. Gera caixa de forma consistente e usa dívida e emissão de ações para financiar aquisições; a dívida bruta é de cerca de US$ 12,7 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda dos preços de seguros, que reduz comissões.",
+  "Integração de aquisições grandes.",
+  "Concorrência por talentos e clientes com as maiores corretoras."
+ ],
+ "momento": "No 3T26, a receita de corretagem chegou a US$ 3,47 bi, ante US$ 2,92 bi no 3T25, e a de gestão de riscos a US$ 457 mi. Somados, os dois segmentos cresceram 18%, com 5% de crescimento orgânico. O lucro líquido cresceu 25%, e o Ebitdac ajustado também, com nova melhora de margem.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-29",
+  "positivos": [
+   "Receita dos segmentos 18% maior que no 3T25.",
+   "Lucro líquido 25% maior.",
+   "Ebitdac ajustado 25% maior, 26º trimestre seguido de alta de dois dígitos."
+  ],
+  "negativos": [
+   "Crescimento orgânico de 5%, abaixo do crescimento total puxado por aquisições."
+  ],
+  "atencao": [
+   "Preços de seguros em 2027.",
+   "Integração das aquisições recentes."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/354190/000162828026068263/a3rdquarter2026earningsrel.htm",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/354190/000162828026068263/",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "Gallagher: relações com investidores",
+   "url": "https://investor.ajg.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

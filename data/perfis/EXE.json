@@ -1,0 +1,110 @@
+{
+ "ticker": "EXE",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior produtora de gás natural dos EUA, formada pela fusão de Chesapeake e Southwestern. No 3T26, receita 11% maior e recompra de US$ 305 mi em ações.",
+ "modelo": "A Expand Energy extrai gás natural e líquidos de gás nas bacias de Haynesville e Appalachia e vende para distribuidoras, indústrias, geradoras de energia e terminais de exportação de gás liquefeito (GNL). O lucro depende do preço do gás no mercado americano (Henry Hub) e do custo de produção. Tem também uma área de comercialização, ampliada com a compra da Twin Eagle.",
+ "segmentos": [
+  {
+   "nome": "Produção de gás natural e líquidos",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Comercialização",
+   "peso_receita": null,
+   "periodo": "9M26",
+   "obs": "Ebitda ajustado de US$ 150 mi nos 9M26."
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Produz nos Estados Unidos; parte do gás é exportada como GNL por terceiros."
+ },
+ "temas": [
+  {
+   "tema": "Energia para data centers",
+   "relacao": "Data centers de IA aumentam a demanda por geração a gás nos EUA."
+  },
+  {
+   "tema": "Exportação de GNL",
+   "relacao": "Novos terminais de exportação elevam a procura pelo gás americano."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Expand tem escala, grandes reservas de baixo custo perto de mercados consumidores e de terminais de GNL, e flexibilidade para ajustar a produção ao preço. Como produtora de commodity, não controla o preço de venda.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Escala e reservas de baixo custo próximas dos maiores mercados de gás e dos terminais de exportação."
+  },
+  "concorrentes": [
+   "EQT",
+   "Coterra",
+   "Antero Resources",
+   "Range Resources",
+   "CNX"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o investimento de 2026 deve ficar em cerca de US$ 3 bi, com 11 a 12 sondas. Para o 4T26, a área de comercialização deve gerar cerca de US$ 80 mi de Ebitda, já com a Twin Eagle.",
+  "metricas": [
+   {
+    "rotulo": "Investimento previsto 2026",
+    "valor": "US$ 3 bi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro de US$ 0,52 bi e caixa das operações de US$ 1,18 bi no 3T26. A dívida líquida é de cerca de US$ 4,5 bi, e a empresa paga dividendo base de US$ 0,575 por ação por trimestre.",
+  "caixa": "US$ 0,1 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda do preço do gás natural.",
+  "Atrasos em terminais de GNL.",
+  "Custos de perfuração."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 3,29 bi, alta de cerca de 11%, e o lucro líquido de US$ 0,52 bi, ante US$ 0,55 bi um ano antes. O caixa das operações somou US$ 1,18 bi. A empresa recomprou US$ 305 mi em ações e ainda tem US$ 1 bi autorizados para recompra.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Receita de cerca de US$ 3,29 bi, alta de cerca de 11%.",
+   "Caixa das operações de US$ 1,18 bi.",
+   "Recompra de US$ 305 mi em ações."
+  ],
+  "negativos": [
+   "Lucro de US$ 0,52 bi, um pouco abaixo dos US$ 0,55 bi do 3T25."
+  ],
+  "atencao": [
+   "Preço do gás no inverno.",
+   "Integração da Twin Eagle."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/895126/000089512626000067/exe-ex_991x20260930x8kxpr.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/895126/000089512626000067/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "Expand Energy: relações com investidores",
+   "url": "https://investors.expandenergy.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

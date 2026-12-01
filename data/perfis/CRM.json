@@ -1,0 +1,110 @@
+{
+ "ticker": "CRM",
+ "ultimo_resultado": "3T26",
+ "resumo": "Líder mundial em software de gestão de clientes (CRM) em nuvem, com Sales Cloud, Service Cloud, Slack e Tableau. No 2T27 fiscal, elevou a previsão de receita do ano.",
+ "modelo": "A Salesforce vende software por assinatura para empresas gerenciarem vendas, atendimento, marketing e dados de clientes, além de Slack, Tableau e MuleSoft. A receita é quase toda recorrente, de contratos anuais e plurianuais. Agora vende agentes de inteligência artificial (Agentforce) integrados à plataforma.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas e suporte",
+   "peso_receita": 0.94,
+   "periodo": "2T27 fiscal",
+   "obs": "Quase toda a receita."
+  },
+  {
+   "nome": "Serviços profissionais",
+   "peso_receita": 0.06,
+   "periodo": "2T27 fiscal",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Vende no mundo todo, com maior parte da receita nas Américas."
+ },
+ "temas": [
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Vende agentes de IA (Agentforce) que automatizam vendas e atendimento; a empresa diz que a IA gera valor em toda a plataforma."
+  },
+  {
+   "tema": "Software em nuvem",
+   "relacao": "Modelo de assinatura com receita recorrente e previsível."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Salesforce é a maior empresa de CRM do mundo, com dados de clientes e integrações profundas nos processos das empresas, o que torna a troca cara e demorada. Tem ecossistema grande de parceiros e aplicativos. Enfrenta concorrência de Microsoft e de novas empresas de IA, e o crescimento desacelerou em relação ao passado.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Custo de troca alto: os dados e processos de vendas e atendimento dos clientes ficam dentro da plataforma."
+  },
+  "concorrentes": [
+   "Microsoft Dynamics",
+   "Oracle",
+   "SAP",
+   "HubSpot",
+   "ServiceNow"
+  ]
+ },
+ "potencial": {
+  "texto": "No 2T27 fiscal, a empresa elevou a previsão de receita do ano fiscal de 2027 em US$ 200 mi (US$ 300 mi em moeda constante), incluindo duas aquisições ainda pendentes. A receita contratada para os próximos 12 meses (cRPO) acelerou para 14% em moeda constante. Anunciou recompra acelerada de US$ 25 bi.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento do cRPO",
+    "valor": "14% em moeda constante",
+    "periodo": "2T27 fiscal"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa e grande geradora de caixa, com fluxo de caixa livre de cerca de US$ 15 bi em 12 meses. Usa caixa e dívida para recomprar ações e fazer aquisições; a dívida bruta é de cerca de US$ 39 bi.",
+  "caixa": "US$ 8,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Concorrência de IA de Microsoft e novas empresas.",
+  "Integração de aquisições.",
+  "Desaceleração dos gastos de software das empresas."
+ ],
+ "momento": "No 2T27 fiscal (encerrado em 31/07/2026), a receita foi de cerca de US$ 11,3 bi, alta de cerca de 11% sobre um ano antes, e o lucro líquido de US$ 3,5 bi. A empresa chamou o trimestre de um dos melhores de sua história e elevou a previsão de receita do ano. Executa recompra acelerada de US$ 25 bi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-08-26",
+  "positivos": [
+   "Receita de cerca de US$ 11,3 bi, alta de cerca de 11%.",
+   "cRPO com alta de 14% em moeda constante.",
+   "Previsão de receita do ano elevada em US$ 200 mi."
+  ],
+  "negativos": [
+   "Dólar mais forte reduziu o ganho cambial esperado."
+  ],
+  "atencao": [
+   "Conclusão das duas aquisições pendentes.",
+   "Adoção do Agentforce."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-08-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-q2fy27xexhibit991.htm",
+   "data": "2026-08-26"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/",
+   "data": "2026-08-26"
+  },
+  {
+   "titulo": "Salesforce: relações com investidores",
+   "url": "https://investor.salesforce.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Resultado do 3T27 fiscal sai em dezembro.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

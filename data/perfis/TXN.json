@@ -1,0 +1,115 @@
+{
+ "ticker": "TXN",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior fabricante mundial de chips analógicos e processadores embarcados, com fábricas próprias. No 3T26, receita de US$ 6,06 bi e lucro de US$ 2,43 bi.",
+ "modelo": "A Texas Instruments projeta e fabrica chips analógicos (gerenciamento de energia, sinais) e processadores embarcados usados em indústrias, carros, eletrônicos e equipamentos de comunicação. Vende dezenas de milhares de produtos para mais de 100 mil clientes, grande parte pelo próprio site. Investe pesado em fábricas de 300 mm nos EUA para ter custo menor.",
+ "segmentos": [
+  {
+   "nome": "Analógicos",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Maior parte da receita."
+  },
+  {
+   "nome": "Processamento embarcado",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Outros",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Vende no mundo todo, com forte presença na Ásia."
+ },
+ "temas": [
+  {
+   "tema": "Eletrificação e automação",
+   "relacao": "Chips de energia para carros elétricos, indústria e robôs."
+  },
+  {
+   "tema": "Data centers",
+   "relacao": "Chips de gerenciamento de energia para servidores."
+  }
+ ],
+ "diferencial": {
+  "texto": "A TI tem a maior escala em chips analógicos, fábricas próprias de 300 mm que reduzem o custo por chip e um catálogo amplo vendido a muitos clientes. Chips analógicos ficam anos nos produtos e não ficam obsoletos rápido. O alto investimento em fábricas pesa no fluxo de caixa no curto prazo.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Fábricas próprias de 300 mm e escala que dão o menor custo do setor em chips analógicos."
+  },
+  "concorrentes": [
+   "Analog Devices",
+   "Infineon",
+   "STMicroelectronics",
+   "NXP",
+   "Microchip"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a receita do 4T26 deve ficar entre US$ 5,80 e 6,30 bi, com lucro por ação entre US$ 2,45 e 2,79.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista 4T26",
+    "valor": "US$ 5,80 a 6,30 bi",
+    "periodo": "4T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Muito lucrativa: lucro de US$ 2,43 bi no 3T26 e fluxo de caixa livre de cerca de US$ 7,3 bi em 12 meses. A dívida líquida é de cerca de US$ 9,3 bi.",
+  "caixa": "US$ 4,2 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Ciclo de estoques de chips.",
+  "Concorrência de fabricantes chineses.",
+  "Investimento alto em fábricas."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 6,06 bi, alta de cerca de 28% sobre um ano antes, e o lucro líquido de US$ 2,43 bi (US$ 2,62 por ação). Para o 4T26, a empresa prevê receita de US$ 5,80 a 6,30 bi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-21",
+  "positivos": [
+   "Receita de US$ 6,06 bi, alta de cerca de 28%.",
+   "Lucro de US$ 2,43 bi, ante US$ 1,36 bi."
+  ],
+  "negativos": [
+   "Previsão do 4T26 com ponto médio abaixo da receita do 3T26."
+  ],
+  "atencao": [
+   "Recuperação industrial e automotiva.",
+   "Ritmo do investimento em fábricas."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "Texas Instruments: relações com investidores",
+   "url": "https://investor.ti.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

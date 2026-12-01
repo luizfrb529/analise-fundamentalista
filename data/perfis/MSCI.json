@@ -1,0 +1,117 @@
+{
+ "ticker": "MSCI",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fornecedora de índices de ações, ferramentas de análise de risco e dados para investidores. No 3T26, receita orgânica 12,3% maior e lucro de US$ 351 mi.",
+ "modelo": "A MSCI cria índices de mercado usados como referência por fundos e ETFs e cobra assinaturas e taxas sobre os ativos que acompanham seus índices. Vende também ferramentas de análise de risco e carteira, dados de sustentabilidade e de imóveis e mercados privados. A receita é majoritariamente recorrente.",
+ "segmentos": [
+  {
+   "nome": "Índices",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita orgânica 18% maior."
+  },
+  {
+   "nome": "Análise de risco e carteira",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Sustentabilidade e clima",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Mercados privados",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Clientes no mundo todo; recorde de vendas na Ásia-Pacífico no 3T26."
+ },
+ "temas": [
+  {
+   "tema": "Investimento passivo e ETFs",
+   "relacao": "Taxas crescem com os ativos de ETFs ligados aos índices MSCI, que bateram recorde no 3T26."
+  }
+ ],
+ "diferencial": {
+  "texto": "Os índices MSCI são referência global para fundos e ETFs; trocar de índice custa caro e exige aprovação de investidores. A marca e o histórico de dados criam forte efeito de rede. Concorre com S&P Dow Jones Indices e FTSE Russell.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Índices que são padrão global de referência, com alto custo de troca para gestores e ETFs."
+  },
+  "concorrentes": [
+   "S&P Dow Jones Indices",
+   "FTSE Russell",
+   "Bloomberg",
+   "Morningstar"
+  ]
+ },
+ "potencial": {
+  "texto": "O crescimento recorrente das assinaturas foi de 8,7% orgânico no 3T26, puxado por gestores, fundos de hedge e bancos, e pelos ativos recordes de ETFs ligados aos índices MSCI.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento orgânico da receita",
+    "valor": "12,3%",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Muito lucrativa, com margem líquida de cerca de 40%. Lucro de US$ 351 mi no 3T26. A dívida líquida é de cerca de US$ 6,5 bi, usada também para recompra de ações.",
+  "caixa": "US$ 0,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda dos mercados, que reduz as taxas sobre ativos.",
+  "Pressão de custos nos gestores de recursos.",
+  "Concorrência em índices."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 0,89 bi, alta de cerca de 13%, com crescimento orgânico de 12,3%. A área de índices cresceu 18% organicamente. O lucro líquido subiu 7,9%, para US$ 351,0 mi. A empresa teve o melhor trimestre da história com donos de recursos e na Ásia-Pacífico.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-20",
+  "positivos": [
+   "Receita orgânica 12,3% maior.",
+   "Índices com crescimento orgânico de 18%.",
+   "Lucro de US$ 351 mi, alta de 7,9%."
+  ],
+  "negativos": [
+   "Lucro cresceu menos que a receita."
+  ],
+  "atencao": [
+   "Ativos de ETFs ligados aos índices MSCI.",
+   "Renovação de assinaturas."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000054/exhibit991earningsrelease-.htm",
+   "data": "2026-10-20"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000054/",
+   "data": "2026-10-20"
+  },
+  {
+   "titulo": "MSCI: relações com investidores",
+   "url": "https://ir.msci.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

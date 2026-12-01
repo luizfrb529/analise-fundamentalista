@@ -1,0 +1,121 @@
+{
+ "ticker": "TMO",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior fornecedora mundial de instrumentos, reagentes e serviços para laboratórios, pesquisa e farmacêuticas. No 3T26, receita 9% maior, a US$ 12,14 bi.",
+ "modelo": "A Thermo Fisher vende equipamentos de análise, reagentes e consumíveis de laboratório, e presta serviços de pesquisa clínica e de fabricação de medicamentos para farmacêuticas. Os clientes são laboratórios, farmacêuticas, hospitais, universidades e indústrias; boa parte da receita vem de consumíveis e serviços recorrentes.",
+ "segmentos": [
+  {
+   "nome": "Ciências da vida",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Instrumentos analíticos",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Diagnósticos especializados",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Produtos e serviços de laboratório",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": "Inclui pesquisa clínica e fabricação para farmacêuticas."
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Vende no mundo todo, com a maior parte da receita na América do Norte."
+ },
+ "temas": [
+  {
+   "tema": "Saúde e biotecnologia",
+   "relacao": "Acompanha investimentos de farmacêuticas em novos remédios."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Equipamentos e dados de laboratório usados em pesquisa com IA."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Thermo Fisher tem escala sem igual, catálogo enorme e presença em quase todos os laboratórios do mundo, com contratos e consumíveis que geram compras recorrentes. Um cliente compra dela de pipetas a pesquisa clínica, o que cria custo de troca. Depende do orçamento de pesquisa de farmacêuticas e do governo americano.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Escala e catálogo completo para laboratórios, com consumíveis recorrentes e custo de troca alto."
+  },
+  "concorrentes": [
+   "Danaher",
+   "Agilent",
+   "Waters",
+   "IQVIA",
+   "Merck KGaA"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa diz estar bem posicionada para 2026 e lança novos produtos, como o espectrômetro Orbitrap Isora. O crescimento orgânico foi de 6% no 3T26, mais 3% de aquisições.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento orgânico",
+    "valor": "6%",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro de US$ 1,72 bi no 3T26 e fluxo de caixa livre de cerca de US$ 7,6 bi em 12 meses. A dívida líquida é de cerca de US$ 38 bi, usada em aquisições.",
+  "caixa": "US$ 5,5 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Cortes no orçamento de pesquisa do governo americano.",
+  "Investimento menor de farmacêuticas.",
+  "Tarifas comerciais."
+ ],
+ "momento": "No 3T26, a receita cresceu 9%, para US$ 12,14 bi, com 6% de crescimento orgânico. O lucro por ação foi de US$ 4,64, alta de 9%, e o ajustado de US$ 6,68, alta de 15%. A empresa lançou novos produtos e diz estar bem posicionada para 2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-21",
+  "positivos": [
+   "Receita de US$ 12,14 bi, alta de 9%.",
+   "Lucro ajustado por ação de US$ 6,68, alta de 15%."
+  ],
+  "negativos": [
+   "Crescimento orgânico de 6%, parte do crescimento veio de aquisições."
+  ],
+  "atencao": [
+   "Demanda de farmacêuticas e biotecnológicas.",
+   "Orçamento de pesquisa nos EUA."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/q32026earnings8kex99_1.htm",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000173/",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "Thermo Fisher: relações com investidores",
+   "url": "https://ir.thermofisher.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

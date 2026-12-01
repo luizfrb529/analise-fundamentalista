@@ -1,0 +1,109 @@
+{
+ "ticker": "TLN",
+ "ultimo_resultado": "3T26",
+ "resumo": "Geradora independente de energia nos EUA, com usinas nucleares e a gás na região PJM, e contratos para data centers. No 3T26, Ebitda ajustado de US$ 669 mi e recompra ampliada.",
+ "modelo": "A Talen Energy opera usinas de energia, incluindo a nuclear de Susquehanna, e vende eletricidade e capacidade no mercado atacadista da PJM, no leste dos EUA, além de contratos de longo prazo com grandes clientes, como data centers. O lucro depende do preço da energia, dos leilões de capacidade e da disponibilidade das usinas.",
+ "segmentos": [
+  {
+   "nome": "Geração nuclear",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Geração a gás e outras",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Opera nos Estados Unidos, principalmente na região da PJM."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "Vende energia nuclear para data centers, com contratos de longo prazo."
+  },
+  {
+   "tema": "Energia",
+   "relacao": "Preços e capacidade na PJM subiram com a demanda."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Talen tem usinas nucleares e a gás em uma região com demanda crescente e oferta limitada, onde novas usinas levam anos para ficar prontas. Os contratos com data centers dão receita previsível. Depende de preços de mercado e de regras da PJM.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Usinas nucleares e a gás em mercado com oferta apertada, difíceis de replicar no curto prazo."
+  },
+  "concorrentes": [
+   "Constellation Energy",
+   "Vistra",
+   "NRG Energy",
+   "PSEG"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o Ebitda ajustado deve ficar entre US$ 2,05 e 2,20 bi em 2026 e entre US$ 2,50 e 2,85 bi em 2027, com contribuição integral das usinas compradas recentemente. O fluxo de caixa livre ajustado previsto para 2027 é de US$ 1,50 a 1,75 bi.",
+  "metricas": [
+   {
+    "rotulo": "Ebitda ajustado previsto 2027",
+    "valor": "US$ 2,50 a 2,85 bi",
+    "periodo": "2027"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro de US$ 138 mi para os acionistas no 3T26 e fluxo de caixa livre ajustado de US$ 433 mi. A dívida líquida subiu para cerca de US$ 9,2 bi com a compra de usinas.",
+  "caixa": "US$ 0,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda dos preços de energia.",
+  "Mudanças de regras na PJM.",
+  "Dívida elevada após aquisições."
+ ],
+ "momento": "No 3T26, a Talen lucrou US$ 138 mi, com Ebitda ajustado de US$ 669 mi e fluxo de caixa livre ajustado de US$ 433 mi. A receita subiu com as usinas a gás compradas, preços de energia e receita de capacidade maiores. A empresa ampliou o programa de recompra para US$ 3,0 bi, com recompra acelerada de US$ 1,5 bi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Ebitda ajustado de US$ 669 mi.",
+   "Previsão de Ebitda de até US$ 2,85 bi em 2027.",
+   "Recompra ampliada para US$ 3,0 bi."
+  ],
+  "negativos": [
+   "Lucro de US$ 138 mi, menor que um ano antes."
+  ],
+  "atencao": [
+   "Leilões de capacidade da PJM.",
+   "Novos contratos com data centers."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Talen Energy: relações com investidores",
+   "url": "https://ir.talenenergy.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

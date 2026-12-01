@@ -1,0 +1,128 @@
+{
+ "ticker": "ADI",
+ "ultimo_resultado": "4T26",
+ "resumo": "Fabricante de chips analógicos e de sinal misto, usados em indústria, carros, comunicações e data centers. Fechou o ano fiscal de 2026 com receita recorde de US$ 15,2 bi, alta de 38%.",
+ "modelo": "A Analog Devices projeta e fabrica semicondutores que convertem sinais do mundo físico (temperatura, som, movimento, energia) em dados digitais, além de chips de gerenciamento de energia. Vende para milhares de clientes industriais, montadoras, fabricantes de equipamentos de comunicação e de data centers. Os chips ficam anos em produção nos produtos dos clientes, o que dá receita recorrente.",
+ "segmentos": [
+  {
+   "nome": "Industrial",
+   "peso_receita": null,
+   "periodo": "4T26",
+   "obs": "Maior mercado da empresa."
+  },
+  {
+   "nome": "Automotivo",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Comunicações e data center",
+   "peso_receita": null,
+   "periodo": "4T26",
+   "obs": "Puxou o crescimento do trimestre."
+  },
+  {
+   "nome": "Consumo",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos por mercado não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Vende no mundo todo, com forte presença na Ásia, Europa e Estados Unidos."
+ },
+ "temas": [
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Investimentos em data centers de IA e em equipamentos de teste de chips aceleraram as vendas; mais de dois terços do crescimento de 2026 vieram, segundo a empresa, de mercados fora da IA."
+  },
+  {
+   "tema": "Eletrificação e automação",
+   "relacao": "Chips para baterias, carros elétricos e automação industrial."
+  }
+ ],
+ "diferencial": {
+  "texto": "A ADI é líder em conversores e chips analógicos de alto desempenho, mercado em que o projeto depende de engenheiros experientes e de processos de fabricação próprios. Os chips são escolhidos no início do projeto do cliente e trocados raramente, o que cria custo de troca. Tem um catálogo amplo, com dezenas de milhares de produtos. Perde em escala de chips analógicos mais simples para a Texas Instruments, que tem custo de produção menor.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Catálogo amplo de chips analógicos de alto desempenho, difíceis de copiar, e custo de troca alto: o chip fica anos no produto do cliente."
+  },
+  "concorrentes": [
+   "Texas Instruments",
+   "Infineon",
+   "NXP",
+   "STMicroelectronics",
+   "Microchip",
+   "Renesas"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a receita do 1T27 fiscal deve ficar em US$ 4,4 bi, com variação de US$ 150 mi para mais ou para menos, e margem operacional ajustada de cerca de 50,5%. O crescimento vem da recuperação do ciclo industrial e automotivo e da demanda de data centers e equipamentos de teste ligados à IA.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista 1T27 fiscal",
+    "valor": "US$ 4,4 bi",
+    "periodo": "1T27 fiscal"
+   },
+   {
+    "rotulo": "Receita do ano fiscal 2026",
+    "valor": "US$ 15,2 bi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa e grande geradora de caixa: fluxo de caixa livre de US$ 5,5 bi no ano fiscal de 2026, 36% da receita. Devolveu US$ 5,4 bi aos acionistas em dividendos e recompras no ano. A dívida líquida é de cerca de US$ 6,2 bi.",
+  "caixa": "US$ 4,9 bi",
+  "queima_anual": null,
+  "periodo": "4T26"
+ },
+ "riscos": [
+  "Ciclo de estoques de chips na indústria e nos carros.",
+  "Concentração de parte do crescimento em data centers ligados à IA.",
+  "Tensões comerciais entre Estados Unidos e China."
+ ],
+ "momento": "No 4T26 (4T fiscal, encerrado em 31/10/2026), a receita foi de US$ 4,37 bi, alta de 42% sobre um ano antes, liderada por data center e indústria. O lucro líquido chegou a US$ 1,65 bi, ante US$ 0,79 bi. No ano fiscal, a receita somou US$ 15,2 bi, alta de 38%. A empresa declarou dividendo trimestral de US$ 1,10 por ação.",
+ "destaques_resultado": {
+  "trimestre": "4T26",
+  "divulgado_em": "2026-11-24",
+  "positivos": [
+   "Receita de US$ 4,37 bi no 4T fiscal, alta de 42% sobre um ano antes.",
+   "Lucro líquido de US$ 1,65 bi, ante US$ 0,79 bi.",
+   "Fluxo de caixa livre de US$ 5,5 bi no ano fiscal de 2026."
+  ],
+  "negativos": [
+   "Previsão do 1T27 fiscal (US$ 4,4 bi) praticamente igual à receita do 4T26."
+  ],
+  "atencao": [
+   "Ritmo da recuperação industrial e automotiva.",
+   "Demanda de data centers e testes de chips para IA."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm",
+   "data": "2026-11-24"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/",
+   "data": "2026-11-24"
+  },
+  {
+   "titulo": "Analog Devices: relações com investidores",
+   "url": "https://investor.analog.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

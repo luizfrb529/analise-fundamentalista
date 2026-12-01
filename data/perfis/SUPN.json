@@ -1,0 +1,105 @@
+{
+ "ticker": "SUPN",
+ "ultimo_resultado": "3T26",
+ "resumo": "Farmacêutica de sistema nervoso central formada pela fusão de Supernus e Indivior, concluída em 02/11/2026. Principal produto: Sublocade, para dependência de opioides.",
+ "modelo": "A Supernus, Inc. vende medicamentos para dependência de opioides (Sublocade, de aplicação mensal), TDAH, epilepsia, Parkinson e outras doenças neurológicas e psiquiátricas, principalmente nos EUA. A receita vem de vendas a distribuidores e farmácias, com preços negociados com planos de saúde e programas do governo.",
+ "segmentos": [
+  {
+   "nome": "Sublocade (dependência de opioides)",
+   "peso_receita": 0.75,
+   "periodo": "3T26",
+   "obs": "US$ 267 mi no 3T26, na Indivior antes da fusão."
+  },
+  {
+   "nome": "Outros produtos",
+   "peso_receita": 0.25,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida da Indivior no 3T26, antes da fusão",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Maior parte das vendas nos Estados Unidos; a empresa vende o negócio de Subutex na França e na Alemanha."
+ },
+ "temas": [
+  {
+   "tema": "Saúde e dependência química",
+   "relacao": "Tratamentos de longa ação para opioides ganham espaço nos EUA."
+  }
+ ],
+ "diferencial": {
+  "texto": "O Sublocade tem posição forte no tratamento de longa duração da dependência de opioides, com patentes e relação com clínicas. A fusão diversifica o portfólio com os produtos neurológicos da antiga Supernus. Enfrenta concorrência de genéricos e do Brixadi.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Produto líder em tratamento injetável de longa duração para opioides, protegido por patentes."
+  },
+  "concorrentes": [
+   "Braeburn (Brixadi)",
+   "Alkermes",
+   "Teva",
+   "Jazz Pharmaceuticals"
+  ]
+ },
+ "potencial": {
+  "texto": "Antes da fusão, a Indivior dizia estar no caminho da previsão de 2026 como empresa isolada. A combinação busca crescimento com o Sublocade e com produtos neurológicos e economias de custos.",
+  "metricas": [
+   {
+    "rotulo": "Receita do Sublocade",
+    "valor": "US$ 267 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: a Indivior lucrou US$ 137 mi no 3T26. Na conclusão da fusão, os antigos acionistas da Indivior receberam dividendo especial de cerca de US$ 1,0 bi.",
+  "caixa": "US$ 0,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Integração das duas empresas.",
+  "Concorrência e perda de patentes.",
+  "Preços de medicamentos nos EUA."
+ ],
+ "momento": "No 3T26, último trimestre antes da fusão, a Indivior teve receita de US$ 356 mi, alta de 13%, com Sublocade recorde de US$ 267 mi (+22%), e lucro líquido recorde de US$ 137 mi, ante US$ 42 mi. A fusão com a Supernus foi concluída em 02/11/2026, e a empresa combinada passou a negociar como SUPN em 03/11/2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-29",
+  "positivos": [
+   "Receita de US$ 356 mi, alta de 13%.",
+   "Sublocade recorde de US$ 267 mi, alta de 22%.",
+   "Lucro líquido de US$ 137 mi, ante US$ 42 mi."
+  ],
+  "negativos": [
+   "Dividendo especial de cerca de US$ 1,0 bi reduziu o caixa na fusão."
+  ],
+  "atencao": [
+   "Primeiros resultados da empresa combinada.",
+   "Venda do Subutex na França e na Alemanha."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1625297/000119312526436953/d169609dex991.htm",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1625297/000119312526436953/",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "Supernus: relações com investidores",
+   "url": "https://ir.supernus.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Números do 3T26 são da Indivior, antes da fusão.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

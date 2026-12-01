@@ -1,0 +1,110 @@
+{
+ "ticker": "SHOP",
+ "ultimo_resultado": "3T26",
+ "resumo": "Plataforma de comércio eletrônico que permite a empresas de todos os tamanhos criar lojas online e vender em vários canais. No 3T26, receita 32% maior e US$ 119 bi em vendas processadas.",
+ "modelo": "A Shopify cobra assinaturas mensais de lojistas pelo software de loja virtual e ganha taxas sobre os pagamentos processados (Shopify Payments), além de serviços de logística, crédito e marketing. A maior parte da receita vem das soluções para lojistas, que crescem com o volume vendido (GMV).",
+ "segmentos": [
+  {
+   "nome": "Soluções para lojistas (pagamentos e serviços)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Assinaturas",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita recorrente mensal de US$ 230 mi."
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Lojistas no mundo todo, com a maior parte das vendas na América do Norte."
+ },
+ "temas": [
+  {
+   "tema": "Comércio eletrônico",
+   "relacao": "Cresce com a migração das vendas para o online e para redes sociais."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Integra compras a agentes de IA e assistentes, segundo a empresa."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Shopify é a principal plataforma independente de lojas online, com ecossistema de aplicativos, temas e parceiros. Mudar de plataforma é trabalhoso para o lojista, e o volume processado dá escala em pagamentos. Concorre com Amazon, que atrai os mesmos lojistas para seu marketplace, e com outras plataformas.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Ecossistema de aplicativos e pagamentos integrado, que torna a troca de plataforma cara para o lojista."
+  },
+  "concorrentes": [
+   "Amazon",
+   "WooCommerce",
+   "BigCommerce",
+   "Wix",
+   "Salesforce Commerce Cloud"
+  ]
+ },
+ "potencial": {
+  "texto": "O crescimento vem do aumento do volume vendido pelos lojistas, de clientes grandes e da expansão internacional. A empresa destacou mercado endereçável crescente e vários motores de crescimento.",
+  "metricas": [
+   {
+    "rotulo": "Vendas processadas (GMV)",
+    "valor": "US$ 119 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa e geradora de caixa: lucro de cerca de US$ 0,46 bi e fluxo de caixa livre de US$ 816 mi no 3T26, margem de 22%. Tem caixa elevado e pouca dívida.",
+  "caixa": "US$ 1,9 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Desaceleração do consumo.",
+  "Concorrência da Amazon.",
+  "Tarifas de importação nos EUA que afetam lojistas."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 3,74 bi, alta de 32%, e as vendas processadas (GMV) chegaram a US$ 119 bi, ante US$ 92 bi. O lucro operacional subiu para US$ 568 mi, ante US$ 343 mi, e o fluxo de caixa livre para US$ 816 mi, margem de 22%.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Receita de US$ 3,74 bi, alta de 32%.",
+   "GMV de US$ 119 bi, alta de 29%.",
+   "Lucro operacional de US$ 568 mi, ante US$ 343 mi."
+  ],
+  "negativos": [
+   "Margem bruta menor que a de um ano antes (47,6% ante 48,9%)."
+  ],
+  "atencao": [
+   "Vendas da temporada de fim de ano.",
+   "Adoção de comércio por IA."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Shopify: relações com investidores",
+   "url": "https://investors.shopify.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

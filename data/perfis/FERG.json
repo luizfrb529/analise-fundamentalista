@@ -1,0 +1,110 @@
+{
+ "ticker": "FERG",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior distribuidora de materiais hidráulicos, de aquecimento e de infraestrutura dos EUA. No 3T26, vendas de US$ 9,0 bi, alta de 9,5%, e previsão do ano elevada.",
+ "modelo": "A Ferguson distribui tubos, conexões, válvulas, louças, equipamentos de aquecimento e ar-condicionado e materiais de infraestrutura hídrica para instaladores, construtoras e indústrias. Ganha a margem de distribuição com uma rede de lojas e centros de distribuição. Cresce também com aquisições de distribuidores menores.",
+ "segmentos": [
+  {
+   "nome": "Estados Unidos",
+   "peso_receita": 0.95,
+   "periodo": "3T26",
+   "obs": "Vendas 10,2% maiores no 3T26."
+  },
+  {
+   "nome": "Canadá",
+   "peso_receita": 0.05,
+   "periodo": "3T26",
+   "obs": "Vendas 4,5% menores no 3T26."
+  }
+ ],
+ "segmentos_base": "Vendas líquidas",
+ "geografia": {
+  "eua_pct": 0.95,
+  "exterior_pct": 0.05,
+  "periodo": "3T26",
+  "texto": "Quase toda a receita vem dos Estados Unidos; o restante do Canadá."
+ },
+ "temas": [
+  {
+   "tema": "Construção e infraestrutura",
+   "relacao": "Demanda de obras residenciais, comerciais e de infraestrutura hídrica."
+  },
+  {
+   "tema": "Data centers",
+   "relacao": "Projetos grandes, como data centers, usam muita tubulação e climatização."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Ferguson tem a maior rede de distribuição do setor nos EUA, com escala de compra e logística que distribuidores menores não alcançam. Atende instaladores profissionais com estoque, entrega rápida e crédito. Depende do ciclo da construção.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Escala de compra e logística em distribuição hidráulica e de infraestrutura nos EUA."
+  },
+  "concorrentes": [
+   "Core & Main",
+   "Home Depot (Pro)",
+   "Watsco",
+   "Winsupply"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a previsão de 2026, com o desempenho do ano e a compra da FloWorks, concluída em 31/08/2026. Fez onze aquisições em 2026, com receita anual de cerca de US$ 1,5 bi.",
+  "metricas": [
+   {
+    "rotulo": "Receita anual das aquisições de 2026",
+    "valor": "US$ 1,5 bi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro operacional de US$ 885 mi no 3T26. Suspendeu temporariamente as recompras para pagar a FloWorks e quer voltar quando a dívida líquida ficar perto de 1 vez o Ebitda.",
+  "caixa": "US$ 0,4 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Desaceleração da construção residencial.",
+  "Integração de aquisições.",
+  "Margem bruta pressionada."
+ ],
+ "momento": "No 3T26, as vendas foram de US$ 9,0 bi, alta de 9,5%, com 7,0% de crescimento orgânico. A margem bruta caiu 0,4 ponto, para 30,9%, e o lucro operacional subiu 4,9%, para US$ 885 mi. O lucro ajustado por ação foi de US$ 3,43, alta de 7,9%. A empresa elevou a previsão do ano.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Vendas de US$ 9,0 bi, alta de 9,5%, com 7% orgânico.",
+   "Lucro ajustado por ação de US$ 3,43, alta de 7,9%.",
+   "Previsão de 2026 elevada."
+  ],
+  "negativos": [
+   "Margem bruta de 30,9%, queda de 0,4 ponto.",
+   "Vendas no Canadá 4,5% menores."
+  ],
+  "atencao": [
+   "Retomada das recompras.",
+   "Mercado de construção em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/2011641/000201164126000042/exhibit991pressreleasesept.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/2011641/000201164126000042/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Ferguson: relações com investidores",
+   "url": "https://corporate.ferguson.com/investors",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

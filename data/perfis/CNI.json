@@ -1,0 +1,118 @@
+{
+ "ticker": "CNI",
+ "ultimo_resultado": "3T26",
+ "resumo": "Ferrovia canadense com cerca de 32 mil km de linhas, ligando as costas leste e oeste do Canadá ao Meio-Oeste e ao Golfo dos EUA. No 3T26, receita 14,5% maior.",
+ "modelo": "A CN transporta grãos, petróleo e derivados, produtos florestais, minérios, carros e contêineres intermodais. Cobra fretes por tonelada e distância, com contratos de longo prazo com clientes industriais. Ferrovias têm custo fixo alto, então mais volume aumenta a margem.",
+ "segmentos": [
+  {
+   "nome": "Grãos e fertilizantes",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Petróleo e produtos químicos",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Intermodal (contêineres)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Florestais, metais e minérios, automotivo",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Opera no Canadá e nos Estados Unidos; reporta em dólares canadenses."
+ },
+ "temas": [
+  {
+   "tema": "Comércio na América do Norte",
+   "relacao": "Volumes dependem do comércio entre Canadá e EUA e das exportações por portos do Pacífico e do Atlântico."
+  }
+ ],
+ "diferencial": {
+  "texto": "Ferrovias são monopólios naturais regionais: construir uma linha concorrente é praticamente impossível. A CN é a única ferrovia que liga três costas da América do Norte. Concorre com a CPKC e com caminhões em distâncias curtas.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Rede ferroviária única e impossível de replicar, ligando três costas da América do Norte."
+  },
+  "concorrentes": [
+   "CPKC",
+   "Union Pacific",
+   "BNSF",
+   "CSX",
+   "Transportadoras rodoviárias"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa espera crescimento baixo de um dígito nas toneladas-milha de 2026 e melhora contínua na conversão de caixa. O crescimento vem de grãos, energia e do programa de eficiência Fast Track.",
+  "metricas": [
+   {
+    "rotulo": "Fluxo de caixa livre 9M26",
+    "valor": "C$ 2,92 bi",
+    "periodo": "9M26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa e grande geradora de caixa: fluxo de caixa livre de C$ 2,92 bi nos 9M26, alta de 25%. Recomprou C$ 676 mi em ações no 3T26. A dívida líquida é de cerca de C$ 22 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda de volumes por tarifas comerciais entre Canadá e EUA.",
+  "Greves e eventos climáticos.",
+  "Regulação de fretes."
+ ],
+ "momento": "No 3T26, a receita foi de C$ 4,77 bi, alta de C$ 606 mi sobre o 3T25, com toneladas-milha 4% maiores. O lucro por ação diluído foi de C$ 2,00, alta de 9%, e o ajustado de C$ 2,16, alta de 18%. A empresa recomprou 3,9 milhões de ações e declarou dividendo trimestral de C$ 0,915.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-30",
+  "positivos": [
+   "Receita de C$ 4,77 bi, alta de 14,5%.",
+   "Lucro por ação ajustado de C$ 2,16, alta de 18%.",
+   "Recorde de eficiência de combustível em um terceiro trimestre."
+  ],
+  "negativos": [
+   "Crescimento de volume (toneladas-milha) de só 4%."
+  ],
+  "atencao": [
+   "Efeito de tarifas comerciais nos volumes.",
+   "Safra de grãos do Canadá."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3pressreleasestatssu.htm",
+   "data": "2026-10-30"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/",
+   "data": "2026-10-30"
+  },
+  {
+   "titulo": "CN: relações com investidores",
+   "url": "https://www.cn.ca/en/investors/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,116 @@
+{
+ "ticker": "EQIX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior operadora mundial de data centers de interconexão. No 3T26, reservas brutas recorde e previsão de 2026 elevada.",
+ "modelo": "A Equinix aluga espaço, energia e conexões em data centers para empresas, provedores de nuvem e redes. Cobra mensalidades recorrentes e conexões entre clientes (interconexão), o que forma ecossistemas difíceis de deixar. É estruturada como fundo imobiliário (REIT) e distribui dividendos.",
+ "segmentos": [
+  {
+   "nome": "Colocation (espaço e energia)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Interconexão",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "xScale (data centers de hiperescala)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Opera nas Américas, Europa e Ásia-Pacífico."
+ },
+ "temas": [
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Demanda de capacidade para IA e nuvem levou a reservas recorde de US$ 533 mi anualizados no 3T26."
+  },
+  {
+   "tema": "Data centers",
+   "relacao": "Expansão de capacidade em mercados globais."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Equinix tem os data centers mais conectados do mundo, onde redes, nuvens e empresas se interligam; cada novo cliente aumenta o valor para os outros (efeito de rede). Mudar de data center é caro e arriscado. Concorre com Digital Realty e com os próprios provedores de nuvem.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Efeito de rede: data centers onde nuvens, redes e empresas se conectam, o que torna a saída cara."
+  },
+  "concorrentes": [
+   "Digital Realty",
+   "NTT",
+   "CyrusOne",
+   "Iron Mountain",
+   "Amazon Web Services"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a previsão de 2026 no 3T26, com reservas brutas recorde de US$ 533 mi anualizados, alta de 35%, e receita recorrente mensal crescendo dois dígitos pelo quarto trimestre seguido. Projetos xScale atendem grandes provedores de nuvem e IA.",
+  "metricas": [
+   {
+    "rotulo": "Reservas brutas anualizadas",
+    "valor": "US$ 533 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro líquido de US$ 0,49 bi no 3T26. Investe pesado em novos data centers, com dívida líquida de cerca de US$ 20 bi, e paga dividendos como REIT.",
+  "caixa": "US$ 2,4 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Custo e disponibilidade de energia.",
+  "Juros altos, que encarecem a expansão.",
+  "Concorrência dos provedores de nuvem."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 2,57 bi, alta de cerca de 11% sobre um ano antes, e o lucro líquido de US$ 0,49 bi. As reservas brutas anualizadas chegaram ao recorde de US$ 533 mi, alta de 35%, com preços mais fortes. A empresa elevou a previsão de 2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Reservas brutas recorde de US$ 533 mi anualizados, alta de 35%.",
+   "Receita de cerca de US$ 2,57 bi, alta de cerca de 11%.",
+   "Previsão de 2026 elevada."
+  ],
+  "negativos": [
+   "Dívida líquida de cerca de US$ 20 bi para financiar a expansão."
+  ],
+  "atencao": [
+   "Entrega de nova capacidade para IA.",
+   "Custo de energia."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/a991eqix-q326xpr.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000178/",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Equinix: relações com investidores",
+   "url": "https://investor.equinix.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

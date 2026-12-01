@@ -1,0 +1,106 @@
+{
+ "ticker": "BAX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante americana de equipamentos e produtos hospitalares, como bombas de infusão, soluções injetáveis e camas. No 3T26, vendas 5% maiores e previsão do ano elevada.",
+ "modelo": "A Baxter vende produtos médicos para hospitais, clínicas e consultórios: soluções e bombas de infusão, produtos cirúrgicos, nutrição e equipamentos conectados. A receita é recorrente, porque hospitais compram insumos de forma contínua. Vendeu a divisão de rins (Kidney Care), hoje tratada como operação descontinuada.",
+ "segmentos": [
+  {
+   "nome": "Produtos e terapias médicas",
+   "peso_receita": 0.71,
+   "periodo": "3T26",
+   "obs": "Vendas de cerca de US$ 2,1 bi no 3T26."
+  },
+  {
+   "nome": "Sistemas e tecnologias de saúde",
+   "peso_receita": 0.27,
+   "periodo": "3T26",
+   "obs": "Vendas de cerca de US$ 806 mi."
+  }
+ ],
+ "segmentos_base": "Vendas",
+ "geografia": {
+  "eua_pct": 0.54,
+  "exterior_pct": 0.46,
+  "periodo": "3T26",
+  "texto": "Vendas de cerca de US$ 1,6 bi nos EUA e US$ 1,4 bi no exterior no 3T26."
+ },
+ "temas": [
+  {
+   "tema": "Saúde",
+   "relacao": "Demanda hospitalar estável, ligada ao envelhecimento da população."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Baxter tem marca e base instalada grandes em hospitais, com contratos de fornecimento e equipamentos integrados aos sistemas dos clientes. Isso dá algum custo de troca. Teve problemas de qualidade e recolhimentos de bombas de infusão nos últimos anos, o que pesa na reputação.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Base instalada em hospitais e contratos de fornecimento de insumos de uso contínuo."
+  },
+  "concorrentes": [
+   "Becton Dickinson",
+   "Fresenius Kabi",
+   "B. Braun",
+   "ICU Medical",
+   "Medtronic"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a previsão de 2026 no 3T26. O crescimento esperado vem de produtos de infusão, nutrição e equipamentos conectados, com foco em estabilizar o negócio e reduzir dívida.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento orgânico",
+    "valor": "5%",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucro recente",
+  "texto": "Voltou ao lucro: lucro líquido de US$ 298 mi no 3T26, ante prejuízo um ano antes. A dívida bruta é de cerca de US$ 8,6 bi e o caixa de US$ 2,0 bi; a empresa diz que está fortalecendo o balanço.",
+  "caixa": "US$ 2,0 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Problemas de qualidade e recolhimento de produtos.",
+  "Dívida ainda elevada.",
+  "Pressão de preços de compradores hospitalares."
+ ],
+ "momento": "No 3T26, as vendas mundiais foram de cerca de US$ 2,98 bi, alta de 5% em base reportada e orgânica, com crescimento em todas as divisões. O lucro líquido somou US$ 298 mi (US$ 0,57 por ação); o lucro ajustado por ação caiu 16%, por imposto maior. A empresa elevou a previsão de 2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-29",
+  "positivos": [
+   "Vendas de US$ 2,98 bi, alta de 5%, com crescimento em todas as divisões.",
+   "Vendas no exterior 7% maiores.",
+   "Previsão de 2026 elevada."
+  ],
+  "negativos": [
+   "Lucro ajustado por ação de US$ 0,58, queda de 16%, por imposto maior."
+  ],
+  "atencao": [
+   "Redução da dívida.",
+   "Qualidade dos produtos de infusão."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/10456/000001045626000004/bax-20260930xex991.htm",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/10456/000001045626000004/",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "Baxter: relações com investidores",
+   "url": "https://investor.baxter.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

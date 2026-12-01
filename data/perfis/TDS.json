@@ -1,0 +1,110 @@
+{
+ "ticker": "TDS",
+ "ultimo_resultado": "3T26",
+ "resumo": "Grupo americano de telecomunicações com banda larga por fibra (TDS Telecom) e torres de celular (Array). No 3T26, ampliou a fibra e recomprou ações.",
+ "modelo": "A TDS controla a TDS Telecom, que oferece internet, TV e telefone em cidades menores dos EUA, com foco em fibra óptica, e a Array, dona de torres alugadas para operadoras de celular. A receita é recorrente, de assinaturas e aluguéis.",
+ "segmentos": [
+  {
+   "nome": "TDS Telecom (banda larga)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Array (torres de celular)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Opera apenas nos Estados Unidos."
+ },
+ "temas": [
+  {
+   "tema": "Fibra óptica",
+   "relacao": "Troca de redes antigas de cobre por fibra em cidades menores."
+  },
+  {
+   "tema": "Torres de celular",
+   "relacao": "Aluguel de espaço em torres para operadoras."
+  }
+ ],
+ "diferencial": {
+  "texto": "A TDS tem redes próprias em mercados menores, com pouca concorrência de fibra, e torres com contratos longos. As receitas de serviços antigos caem e a empresa vendeu ativos, o que reduz a escala.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Redes em mercados menores com pouca concorrência, mas receita antiga em queda."
+  },
+  "concorrentes": [
+   "Charter",
+   "Frontier",
+   "American Tower",
+   "Crown Castle"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a TDS Telecom deve ter receita de US$ 990 mi a 1,01 bi em 2026. O crescimento vem da fibra residencial, que cresceu 14% no 3T26.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista TDS Telecom 2026",
+    "valor": "US$ 990 mi a 1,01 bi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucro recente",
+  "texto": "Lucro de US$ 29,6 mi para os acionistas no 3T26, ante US$ 40,2 mi. Tem caixa maior que a dívida após vender ativos e usa o caixa para recomprar ações (mais de US$ 520 mi em 2026).",
+  "caixa": "US$ 1,6 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda das receitas antigas.",
+  "Custo de construção da fibra.",
+  "Concorrência em banda larga."
+ ],
+ "momento": "No 3T26, o lucro atribuído aos acionistas foi de US$ 29,6 mi, ante US$ 40,2 mi. A TDS Telecom levou fibra a cerca de 76 mil novos endereços e somou 17 mil clientes; a receita de serviços caiu 3%, com venda de ativos e queda de serviços antigos, apesar da alta de 14% na fibra. A TDS recomprou cerca de 6 milhões de ações e aprovou mais US$ 250 mi em recompras.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-06",
+  "positivos": [
+   "Fibra residencial com receita 14% maior.",
+   "Cerca de 76 mil novos endereços com fibra.",
+   "Novo programa de recompra de US$ 250 mi."
+  ],
+  "negativos": [
+   "Receita de serviços 3% menor.",
+   "Lucro atribuído de US$ 29,6 mi, ante US$ 40,2 mi."
+  ],
+  "atencao": [
+   "Expansão da fibra.",
+   "Uso do caixa em recompras."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000077/tdsq320268kex991.htm",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1051512/000105151226000077/",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "TDS: relações com investidores",
+   "url": "https://investors.tdsinc.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

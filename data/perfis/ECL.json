@@ -1,0 +1,122 @@
+{
+ "ticker": "ECL",
+ "ultimo_resultado": "3T26",
+ "resumo": "Líder mundial em produtos e serviços de higiene, tratamento de água e controle de infecção. No 3T26, o segmento de alta tecnologia cresceu 63%, com resfriamento de data centers.",
+ "modelo": "A Ecolab vende produtos químicos, equipamentos e serviços de limpeza, sanitização, tratamento de água e controle de pragas para restaurantes, hotéis, hospitais, indústrias e data centers. O modelo combina produtos de consumo contínuo com técnicos que visitam os clientes, criando relação de longo prazo.",
+ "segmentos": [
+  {
+   "nome": "Industrial (água, alimentos, alta tecnologia)",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Institucional e especialidades",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Saúde e ciências da vida",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  },
+  {
+   "nome": "Controle de pragas",
+   "peso_receita": null,
+   "periodo": null,
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (pesos não confirmados)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2026",
+  "texto": "Opera globalmente; a divisão entre EUA e exterior não foi confirmada."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "Fornece tratamento de água e resfriamento líquido para data centers; o segmento de alta tecnologia cresceu 63% organicamente no 3T26 e comprou a CoolIT."
+  },
+  {
+   "tema": "Água",
+   "relacao": "Tratamento e reuso de água na indústria."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Ecolab tem escala global, força de vendas e técnicos em campo e produtos patenteados, além de contratos de serviço que tornam a troca custosa. Os clientes pagam pelo resultado (higiene, economia de água), não só pelo produto. A margem bruta é pressionada quando matérias-primas sobem.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Rede de técnicos em campo e contratos de serviço que entregam resultados mensuráveis, difíceis de replicar."
+  },
+  "concorrentes": [
+   "Diversey",
+   "Veolia",
+   "Kurita",
+   "Xylem",
+   "Rentokil"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o lucro ajustado por ação de 2026 deve ficar entre US$ 8,10 e US$ 8,20, alta de 8% a 9%. As aquisições recentes devem somar dois pontos percentuais ao crescimento orgânico anual um ano após o fechamento.",
+  "metricas": [
+   {
+    "rotulo": "Lucro ajustado por ação previsto 2026",
+    "valor": "US$ 8,10 a 8,20",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucrativa: lucro líquido de US$ 0,55 bi no 3T26. A dívida líquida é de cerca de US$ 12,5 bi, financiando aquisições como a CoolIT.",
+  "caixa": "US$ 0,7 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Alta de matérias-primas.",
+  "Integração de aquisições.",
+  "Desaceleração industrial."
+ ],
+ "momento": "No 3T26, a receita foi de cerca de US$ 4,69 bi, alta de cerca de 12%, e o lucro operacional ajustado cresceu 14%. O lucro ajustado por ação foi de US$ 2,18, alta de 5%, com efeito negativo de cerca de 10% da amortização e do financiamento da compra da CoolIT. O segmento de alta tecnologia cresceu 63% organicamente.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Lucro operacional ajustado 14% maior.",
+   "Alta tecnologia com crescimento orgânico de 63%."
+  ],
+  "negativos": [
+   "Margem bruta ajustada 0,7 ponto menor, por efeito das aquisições.",
+   "Lucro ajustado por ação de só +5%, pressionado pela CoolIT."
+  ],
+  "atencao": [
+   "Integração da CoolIT.",
+   "Demanda de data centers."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026067418/ecl_ex99x1.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026067418/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "Ecolab: relações com investidores",
+   "url": "https://investor.ecolab.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}
