@@ -1,0 +1,98 @@
+{
+ "ticker": "CBAV3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Produtora integrada de alumínio, da mineração de bauxita aos produtos transformados, com energia renovável própria. No 3T26, lucro recorde de R$ 616 mi, com ganho não recorrente.",
+ "modelo": "A CBA, fundada em 1955, é a única empresa do setor no Brasil que atua em toda a cadeia do alumínio: mina bauxita, produz alumina e alumínio primário e fabrica produtos transformados, como chapas e perfis. Gera boa parte da energia que consome em usinas hidrelétricas próprias. O preço de venda segue a cotação do alumínio na bolsa de Londres (LME), em dólar.",
+ "segmentos": [
+  {
+   "nome": "Alumínio primário e produtos transformados",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Mix com mais produtos de maior valor agregado."
+  },
+  {
+   "nome": "Energia",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Unidades em sete estados brasileiros; vende no Brasil e exporta."
+ },
+ "moeda": {
+  "receita_em_dolar": "alta",
+  "divida_em_dolar": "alta",
+  "texto": "Preços em dólar pela LME; cerca de 80% da dívida é em dólar."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 2,65 bi, alta de 17,9% sobre o 3T25, e o Ebitda ajustado chegou a R$ 565 mi, alta de 142%, com margem de 21%. O lucro foi recorde, de R$ 616 mi segundo a empresa, com ganho não recorrente de R$ 315 mi, após impostos, na renegociação de obrigações de uso do bem público (UBP). A dívida líquida caiu para R$ 2,8 bi, 1,38 vez o Ebitda. A venda do controle pela Votorantim à joint venture de Chalco e Rio Tinto ainda está pendente.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Lucro líquido recorde de R$ 616 mi, segundo a empresa, ante R$ 132 mi no 3T25.",
+   "Ebitda ajustado de R$ 565 mi, alta de 142%, com margem de 21% (10% no 3T25).",
+   "Receita líquida de R$ 2,65 bi, alta de 17,9%."
+  ],
+  "negativos": [
+   "Parte do lucro (R$ 315 mi após impostos) veio de ganho não recorrente com a renegociação do UBP.",
+   "Preço médio do alumínio de US$ 3.226 por tonelada, 9,7% abaixo do 2T26."
+  ],
+  "atencao": [
+   "Conclusão da venda do controle à joint venture de Chalco e Rio Tinto.",
+   "Preço do alumínio na LME.",
+   "Custo de energia e derivativos."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 2,
+   "porque": "Preço do alumínio em dólar; dólar alto eleva a receita em reais."
+  },
+  "commodities_subindo": {
+   "nota": 2,
+   "porque": "Alumínio mais caro aumenta diretamente a receita."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais atividade aumenta a demanda por alumínio."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Dólar alto compensa juros maiores."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da CBA",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161995",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "CBA: quem somos",
+   "url": "https://ri.cba.com.br/a-cba/quem-somos/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "DGABC: CBA tem lucro recorde de R$ 616 milhões no 3º trimestre",
+   "url": "https://www.dgabc.com.br/Noticia/4366913/cba-tem-lucro-recorde-de-r-616-milhoes-no-3-trimestre-alta-de-366",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "O ITR consolidado traz lucro de R$ 579,2 mi; a empresa e a imprensa citam R$ 616 mi. Pesos de receita não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

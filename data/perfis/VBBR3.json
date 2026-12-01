@@ -1,0 +1,98 @@
+{
+ "ticker": "VBBR3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior distribuidora de combustíveis do Brasil, dona da rede Postos Petrobras. No 3T26, lucro de R$ 2,46 bi e alavancagem em 1,0 vez o Ebitda.",
+ "modelo": "A Vibra compra combustíveis de refinarias e importadores e os distribui para a rede de postos com a marca Petrobras e para grandes clientes (indústria, aviação, transporte, mineração). Ganha a margem entre compra e venda, que depende de volume e da gestão de estoques. Também investe em energia renovável e comercialização de energia.",
+ "segmentos": [
+  {
+   "nome": "Rede de postos",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "6,1 bilhões de litros no 3T26, cerca de 63% do volume."
+  },
+  {
+   "nome": "Grandes clientes (B2B)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "3,5 bilhões de litros no 3T26, cerca de 37% do volume."
+  }
+ ],
+ "segmentos_base": "Volume vendido (receita por canal não confirmada)",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera no Brasil."
+ },
+ "moeda": {
+  "receita_em_dolar": "baixa",
+  "divida_em_dolar": "baixa",
+  "texto": "Vende em reais, mas o preço dos combustíveis acompanha o mercado internacional, em dólar."
+ },
+ "momento": "No 3T26, a receita líquida ajustada foi de R$ 56,9 bi, alta de 17% sobre o 3T25, e o volume vendido chegou a 9,6 bilhões de litros, alta de 4%. O Ebitda ajustado foi de R$ 4,29 bi, alta de 137%, e o lucro líquido somou R$ 2,46 bi, ante R$ 407 mi no 3T25. A dívida líquida caiu para R$ 14,4 bi, 1,0 vez o Ebitda. A empresa aprovou R$ 499 mi em JCP referentes ao trimestre.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Lucro líquido de R$ 2,46 bi no 3T26, ante R$ 407 mi no 3T25.",
+   "Ebitda ajustado de R$ 4,29 bi, alta de 137%.",
+   "Dívida líquida de R$ 14,4 bi, queda de 23% em um ano; alavancagem de 1,0 vez."
+  ],
+  "negativos": [
+   "Volume de 9,6 bilhões de litros, alta de só 4% sobre o 3T25.",
+   "Margens dependem de ganhos de estoque, que podem não se repetir."
+  ],
+  "atencao": [
+   "Sustentação das margens com preços de combustíveis mais estáveis.",
+   "Expansão da rede: 210 postos embandeirados no 3T26.",
+   "Pagamento de proventos (R$ 1,5 bi em JCP em 2026)."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Preço segue o mercado internacional, com repasse ao consumidor."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Petróleo mais caro eleva receita e capital de giro; efeito na margem é neutro."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais atividade aumenta o consumo de diesel e gasolina."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Repasse de preços acompanha a inflação."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Dívida moderada; efeito pequeno."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Vibra",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162001",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Cenário Energia: Vibra registra Ebitda ajustado de R$ 4,3 bi no 3T26",
+   "url": "https://cenarioenergia.com.br/2026/11/05/vibra-ebitda-3t26-alavancagem-postos-petrobras-divida-liquida/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "NovaCana: Vibra tem lucro de R$ 2,46 bilhões no 3º trimestre",
+   "url": "https://www.novacana.com/noticias/vibra-tem-lucro-de-r-2-46-bilhoes-no-3-trimestre-de-2026-alta-de-504",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "Motivo detalhado do salto do lucro não explicado nas fontes lidas.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,104 @@
+{
+ "ticker": "CLSC4",
+ "resumo": "Holding de energia de Santa Catarina, controlada pelo estado, com distribuição em 285 municípios, geração própria e gás. No 3T26, lucro de R$ 278 mi, alta de 63,5%.",
+ "modelo": "A Celesc atua pela Celesc Distribuição, que atende total ou parcialmente 285 municípios catarinenses e mais de 3,7 milhões de unidades consumidoras, e pela Celesc Geração, com 135,89 MW em operação. Controla a SCGÁS (51%), distribuidora de gás natural de Santa Catarina, e tem participações na ECTE, na DFESA e na Casan. A receita da distribuição é regulada pela Aneel e corrigida em reajustes e revisões tarifárias.",
+ "segmentos": [
+  {
+   "nome": "Distribuição de energia (Celesc Distribuição)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Principal negócio; energia faturada de 7.183 GWh no 3T26."
+  },
+  {
+   "nome": "Geração (Celesc Geração)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Energia faturada de 222 GWh no 3T26, alta de 15%."
+  },
+  {
+   "nome": "Gás natural (SCGÁS, 51%)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita operacional líquida (divisão percentual não publicada no destaque do release)",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera apenas em Santa Catarina."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Receita regulada em reais; sem exposição relevante ao dólar confirmada."
+ },
+ "momento": "No 3T26, a receita operacional líquida foi de R$ 2,93 bi, queda de 1,1% sobre o 3T25, e o Ebitda subiu 26,4%, para R$ 531,5 mi. O lucro líquido chegou a R$ 278,1 mi, alta de 63,5%; sem efeitos não recorrentes, foi de R$ 201,6 mi, alta de 18,5%. A dívida líquida consolidada era de R$ 5,18 bi em 30/09/2026. O reajuste tarifário do ciclo 2026/2027 teve efeito médio de 10,82%.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-13",
+  "positivos": [
+   "Lucro líquido de R$ 278,1 mi no 3T26, alta de 63,5% sobre o 3T25 (ajustado: R$ 201,6 mi, alta de 18,5%).",
+   "Ebitda de R$ 531,5 mi, alta de 26,4%, com margem de 18,1% (14,2% no 3T25).",
+   "Energia faturada pela geração de 222 GWh, alta de 15%."
+  ],
+  "negativos": [
+   "Receita operacional líquida de R$ 2,93 bi, queda de 1,1% sobre o 3T25.",
+   "Ebitda ajustado de R$ 413,8 mi, queda de 1,6% sobre o 3T25."
+  ],
+  "atencao": [
+   "Efeito do reajuste tarifário de 10,82% do ciclo 2026/2027.",
+   "Investimentos de R$ 1,17 bi em 9M26 e o reflexo na dívida.",
+   "Influência do estado de Santa Catarina, controlador, nas decisões."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Dívida de R$ 5,2 bi; juro menor reduz a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Receita e dívida em reais."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno e indireto."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais consumo de energia pela indústria catarinense."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Tarifa corrigida nos reajustes, com defasagem até o próximo ciclo."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros mais altos encarecem a dívida; empresa controlada pelo estado."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Celesc",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162597",
+   "data": "2026-11-13"
+  },
+  {
+   "titulo": "Celesc: release de resultados do 3T26",
+   "url": "https://filemanager-cdn.mziq.com/published/137b4414-3d0c-493e-8b59-0d02bc3e4072/6444860d-19ce-42a5-a6ac-53ed48ffbf77",
+   "data": "2026-11-13"
+  },
+  {
+   "titulo": "Celesc: perfil corporativo",
+   "url": "https://ri.celesc.com.br/a-celesc/perfil-corporativo/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Peso de cada segmento na receita não confirmado.",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

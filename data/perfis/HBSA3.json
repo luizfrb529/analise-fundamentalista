@@ -1,0 +1,108 @@
+{
+ "ticker": "HBSA3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Operadora de logística hidroviária, com barcaças e terminais no Arco Norte, na hidrovia Paraná-Paraguai e em Santos. No 3T26, receita estável e lucro menor.",
+ "modelo": "A Hidrovias do Brasil transporta grãos, fertilizantes, minério e outras cargas em barcaças pelos rios e opera terminais de transbordo e portuários. Tem mais de 30 empurradores e 450 barcaças, com contratos de longo prazo com tradings e mineradoras. Atua no Corredor Norte (Arco Norte), no Corredor Sul (hidrovia Paraná-Paraguai) e em Santos.",
+ "segmentos": [
+  {
+   "nome": "Corredor Norte (grãos e fertilizantes)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  },
+  {
+   "nome": "Corredor Sul (hidrovia Paraná-Paraguai)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Inclui joint venture no Paraguai."
+  },
+  {
+   "nome": "Operação de Santos",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera no Brasil e na hidrovia Paraná-Paraguai, que passa por Paraguai, Argentina e Uruguai."
+ },
+ "moeda": {
+  "receita_em_dolar": "média",
+  "divida_em_dolar": "média",
+  "texto": "Contratos do Corredor Sul e parte da dívida são em dólar."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 653 mi, estável sobre o 3T25, e o Ebitda ajustado caiu 10%, para R$ 298 mi, com margem de 46%. O lucro líquido somou R$ 79,4 mi, ante R$ 116,3 mi no 3T25, com menor resultado da joint venture no Paraguai e efeito cambial. A dívida líquida caiu para cerca de R$ 2,0 bi, 2,3 vezes o Ebitda.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Dívida líquida de cerca de R$ 2,0 bi, queda de 8%, com alavancagem de 2,3 vezes.",
+   "Ebitda no Brasil de R$ 185 mi, alta de 5%, com mais volume em Santos."
+  ],
+  "negativos": [
+   "Lucro líquido de R$ 79,4 mi, ante R$ 116,3 mi no 3T25.",
+   "Ebitda ajustado de R$ 298 mi, queda de 10%, com margem de 46%."
+  ],
+  "atencao": [
+   "Nível dos rios e efeito das secas sobre os volumes.",
+   "Rentabilidade da hidrovia do Paraguai.",
+   "Renovação de contratos de frota para 2027."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Empresa endividada; juro menor reduz a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 1,
+   "porque": "Parte da receita é em dólar."
+  },
+  "commodities_subindo": {
+   "nota": 1,
+   "porque": "Mais exportação de grãos e minério aumenta o volume transportado."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais atividade aumenta a movimentação de cargas."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Contratos têm reajuste, com efeito neutro."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros altos encarecem a dívida."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Hidrovias do Brasil",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162168",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Hidrovias do Brasil: nossas soluções",
+   "url": "https://www.hbsa.com.br/nossas-solucoes/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "Agência iNFRA: resultado do 3T26 da Hidrovias do Brasil",
+   "url": "https://agenciainfra.com/blog/?p=49987",
+   "data": "2026-11-10"
+  },
+  {
+   "titulo": "brapi: Hidrovias do Brasil fecha 3º tri com lucro de R$ 79 milhões",
+   "url": "https://brapi.dev/news/hidrovias-do-brasil-fecha-3-tri-com-lucro-de-r-79-milhoes-7a4045b8",
+   "data": "2026-11-10"
+  }
+ ],
+ "pendencias": "Pesos de receita por corredor e fatia do exterior não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

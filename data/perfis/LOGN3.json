@@ -1,0 +1,104 @@
+{
+ "ticker": "LOGN3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de logística intermodal, com navegação de cabotagem, o Terminal de Vila Velha (ES) e operações rodoviárias. No 3T26, prejuízo por perdas na controlada Tecmar.",
+ "modelo": "A Log-In transporta contêineres por navios ao longo da costa brasileira e do Mercosul (cabotagem), integrando com transporte rodoviário de curta distância. Opera o Terminal de Vila Velha (TVV), no Espírito Santo, e terminais intermodais. Atende cerca de 1,5 mil clientes, e a receita vem de fretes e tarifas portuárias.",
+ "segmentos": [
+  {
+   "nome": "Navegação de cabotagem",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Maior negócio do grupo."
+  },
+  {
+   "nome": "Terminal de Vila Velha (TVV)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita 35,7% maior no 3T26."
+  },
+  {
+   "nome": "Transporte rodoviário (Tecmar)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados em duas fontes)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera no Brasil e em rotas para o Mercosul."
+ },
+ "moeda": {
+  "receita_em_dolar": "baixa",
+  "divida_em_dolar": "baixa",
+  "texto": "Receita principalmente em reais; combustível de navios segue preços internacionais."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 803,5 mi, alta de 1,2% sobre o 3T25, mas o Ebitda ajustado caiu 58,5%, para R$ 64,3 mi. A Tecmar teve Ebitda negativo de R$ 75,6 mi, com R$ 71,9 mi em perdas de crédito, avarias e baixas. O resultado foi prejuízo de R$ 92,3 mi, ante lucro de R$ 19,2 mi no 3T25. O Terminal de Vila Velha cresceu: receita 35,7% e Ebitda 53,6% maiores.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-11",
+  "positivos": [
+   "Terminal de Vila Velha com receita 35,7% maior e Ebitda 53,6% maior que no 3T25.",
+   "Receita líquida consolidada de R$ 803,5 mi, alta de 1,2%."
+  ],
+  "negativos": [
+   "Prejuízo líquido de R$ 92,3 mi, ante lucro de R$ 19,2 mi no 3T25.",
+   "Ebitda ajustado de R$ 64,3 mi, queda de 58,5%, com margem de 8,0%.",
+   "Tecmar com Ebitda negativo de R$ 75,6 mi."
+  ],
+  "atencao": [
+   "Recuperação da Tecmar ou decisão sobre o negócio.",
+   "Dívida líquida de R$ 1,36 bi frente ao Ebitda menor.",
+   "Volumes da cabotagem."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz a despesa com a dívida."
+  },
+  "dolar_subindo": {
+   "nota": 1,
+   "porque": "Fretes ligados a cargas de comércio exterior ganham com o dólar alto."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Combustível mais caro pesa, mas tende a ser repassado."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais atividade aumenta o volume de contêineres."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Fretes reajustados com a inflação."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros altos encarecem a dívida."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Log-In",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162324",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "Log-In: quem somos",
+   "url": "https://ri.loginlogistica.com.br/a-log-in/quem-somos/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "ad-hoc-news: Log-In reports R$ 92.3 million third quarter loss",
+   "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/log-in-stock-reports-r-92-3-million-third-quarter-loss/70523363",
+   "data": "2026-11-12"
+  }
+ ],
+ "pendencias": "Pesos de receita por segmento não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

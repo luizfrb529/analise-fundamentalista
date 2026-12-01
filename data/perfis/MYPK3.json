@@ -1,0 +1,98 @@
+{
+ "ticker": "MYPK3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior fabricante mundial de rodas e de peças estruturais para veículos, com fábricas em vários países. No 3T26, receita 15,8% maior e prejuízo por provisão antitruste na Alemanha.",
+ "modelo": "A Iochpe-Maxion fabrica rodas de aço e alumínio para automóveis, caminhões e máquinas, e chassis e peças estruturais para veículos comerciais. Vende para montadoras em contratos ligados aos programas de cada modelo. A maior parte da receita vem do exterior, com destaque para América do Norte, Europa e Ásia.",
+ "segmentos": [
+  {
+   "nome": "Rodas",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  },
+  {
+   "nome": "Componentes estruturais",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera em vários continentes; no 3T26, as vendas na América do Norte (caminhões) e na Ásia se destacaram."
+ },
+ "moeda": {
+  "receita_em_dolar": "alta",
+  "divida_em_dolar": "média",
+  "texto": "Grande parte da receita é em dólar e euro; a receita cresceu 22% em moeda constante e 15,8% em reais no 3T26."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 4,40 bi, alta de 15,8% sobre o 3T25 (22% sem efeito do câmbio). O Ebitda recorrente foi de R$ 481 mi, alta de 22,6%, com margem de 10,9%. O resultado foi prejuízo de R$ 16,1 mi, ante lucro de R$ 35,1 mi, por provisão de € 15 mi para multa antitruste na Alemanha e despesa financeira maior. A dívida líquida era de R$ 3,7 bi em 30/09/2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita líquida de R$ 4,40 bi, alta de 15,8% sobre o 3T25 (22% em moeda constante).",
+   "Ebitda recorrente de R$ 481 mi, alta de 22,6%, com margem de 10,9%."
+  ],
+  "negativos": [
+   "Prejuízo líquido de R$ 16,1 mi, ante lucro de R$ 35,1 mi no 3T25.",
+   "Provisão de € 15 mi (R$ 88,7 mi) para multa antitruste na Alemanha.",
+   "Despesa financeira de R$ 193,1 mi, ante R$ 144,6 mi."
+  ],
+  "atencao": [
+   "Desfecho do processo antitruste na Alemanha.",
+   "Produção de caminhões na América do Norte.",
+   "Dívida líquida de R$ 3,7 bi."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz a despesa financeira no Brasil."
+  },
+  "dolar_subindo": {
+   "nota": 1,
+   "porque": "Maior parte da receita é em moeda estrangeira."
+  },
+  "commodities_subindo": {
+   "nota": -1,
+   "porque": "Aço e alumínio são os principais insumos."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais produção de veículos aumenta a demanda por rodas."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Contratos repassam o custo de matérias-primas com defasagem."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Efeito misto: dívida em reais sofre, receita externa ganha."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Iochpe-Maxion",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161972",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "brapi: Iochpe-Maxion sobe após receita crescer 15,8%",
+   "url": "https://brapi.dev/news/iochpe-maxion-sobe-9-9-apos-receita-crescer-15-8-e-margem-6fc11941",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Rio Times: Iochpe-Maxion shares jump after third quarter 2026 results",
+   "url": "https://www.riotimesonline.com/iochpe-maxion-shares-jump-third-quarter-2026-results/",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "Pesos de receita por segmento e por região não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

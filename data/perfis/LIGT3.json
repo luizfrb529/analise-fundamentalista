@@ -1,0 +1,97 @@
+{
+ "ticker": "LIGT3",
+ "resumo": "Distribuidora de energia do Rio de Janeiro, com geração própria. Saiu da recuperação judicial em 09/09/2026, com concessão renovada até 2056.",
+ "modelo": "A Light distribui energia elétrica em municípios do estado do Rio de Janeiro, incluindo a capital, pela Light SESA, e tem usinas hidrelétricas pela Light Energia. A receita da distribuição é regulada pela Aneel: a tarifa cobre custos, investimentos e remunera a base de ativos. Perdas não técnicas (furto de energia) e inadimplência são os principais desafios da área de concessão.",
+ "segmentos": [
+  {
+   "nome": "Distribuição (Light SESA)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Principal negócio."
+  },
+  {
+   "nome": "Geração (Light Energia)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (divisão por segmento não confirmada em duas fontes)",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera apenas no estado do Rio de Janeiro."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "baixa",
+  "texto": "Receita em reais, regulada. A dívida foi reestruturada na recuperação judicial; a parcela em moeda estrangeira não foi confirmada."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 3,78 bi, alta de 4,1% sobre o 3T25, e o Ebitda caiu 44,2%, para R$ 276 mi, pesado por despesas ligadas à recuperação judicial. O prejuízo foi de R$ 56,1 mi, ante lucro de R$ 32,6 mi no 3T25. Nos 9M26, o lucro foi positivo por causa do reconhecimento de cerca de R$ 2,9 bi em créditos fiscais no 1T26. A recuperação judicial terminou em 09/09/2026, depois de aumento de capital e conversão de dívida em ações.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita líquida de R$ 3,78 bi no 3T26, alta de 4,1% sobre o 3T25.",
+   "Recuperação judicial encerrada em 09/09/2026, com concessão de distribuição renovada até 2056."
+  ],
+  "negativos": [
+   "Ebitda de R$ 276 mi, queda de 44,2% sobre o 3T25, com despesas não recorrentes da recuperação judicial.",
+   "Prejuízo líquido de R$ 56,1 mi, ante lucro de R$ 32,6 mi no 3T25."
+  ],
+  "atencao": [
+   "Revisão tarifária de 2027, que define o plano de investimentos.",
+   "Evolução das perdas de energia e da inadimplência na área de concessão.",
+   "Custo da dívida após a reestruturação."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Empresa endividada; juro menor reduz bastante a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": -1,
+   "porque": "Encarece equipamentos e parte da energia comprada, com repasse só na revisão tarifária."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno e indireto."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais consumo de energia e menor inadimplência."
+  },
+  "inflacao_subindo": {
+   "nota": 1,
+   "porque": "Tarifas e base de ativos são corrigidas pela inflação."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -2,
+   "porque": "Juros altos encarecem a dívida e dificultam o refinanciamento."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Light",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162438",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Light: site de Relações com Investidores",
+   "url": "https://ri.light.com.br/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "Quartr: resumo do resultado do 3T26 da Light",
+   "url": "https://quartr.com/events/light-s-a-ligt3-q3-2026_FVe5XRwb",
+   "data": "2026-11-13"
+  }
+ ],
+ "pendencias": "Divisão da receita entre distribuição e geração e parcela da dívida em moeda estrangeira não confirmadas.",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

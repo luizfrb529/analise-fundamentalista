@@ -1,0 +1,109 @@
+{
+ "ticker": "VLID3",
+ "resumo": "Maior emissora de documentos oficiais do Brasil e grande fornecedora global de SIM cards e cartões. No 3T26, receita estável, Ebitda maior e dívida quase zerada.",
+ "modelo": "A Valid emite documentos de identificação (RG, CNH e outros) para governos, fabrica SIM cards para operadoras de telefonia e cartões para bancos, e oferece serviços digitais como biometria e segurança digital. Os clientes são governos e grandes empresas, como bancos e operadoras. A receita digital respondeu por 24% do total no 3T26.",
+ "segmentos": [
+  {
+   "nome": "ID (identificação)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Principal vetor de crescimento no 3T26 (+13% sobre o 3T25)."
+  },
+  {
+   "nome": "Mobile (SIM cards)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Queda de 12% sobre o 3T25."
+  },
+  {
+   "nome": "Pay (cartões)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Queda de 17% sobre o 3T25, por causa da Argentina."
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos de cada unidade não confirmados)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "A identificação é no Brasil; SIM cards e cartões são vendidos também no exterior, com operação na Argentina."
+ },
+ "moeda": {
+  "receita_em_dolar": "média",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Mobile e parte de Pay têm receita em moeda estrangeira; a dívida emitida recentemente é em reais (CDI)."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 534 mi, estável sobre o 3T25 e 5,7% maior que no 2T26. O Ebitda foi de R$ 119 mi, alta de 3%, com margem de 22%, e o lucro líquido somou R$ 47 mi, queda de 9%, por imposto maior. A dívida líquida era de R$ 48 mi, 0,1 vez o Ebitda de 12 meses. A empresa aprovou dividendos de R$ 0,18 por ação, pagos em 30/11/2026, e emitiu R$ 200 mi em debêntures em outubro.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-11",
+  "positivos": [
+   "Ebitda de R$ 119 mi no 3T26, alta de 3% sobre o 3T25, com margem de 22%.",
+   "Unidade de ID com receita 13% maior que no 3T25, puxada pela emissão de carteiras profissionais.",
+   "Dívida líquida de R$ 48 mi, 0,1 vez o Ebitda, e conversão de 136% do Ebitda em caixa no trimestre."
+  ],
+  "negativos": [
+   "Lucro líquido de R$ 47 mi, queda de 9% sobre o 3T25, por despesa de IR maior.",
+   "Mobile com receita 12% menor e Pay 17% menor que no 3T25."
+  ],
+  "atencao": [
+   "Recuperação das unidades Mobile e Pay.",
+   "Crescimento da receita digital, que chegou a 24% do total.",
+   "Contratos com governos, que respondem por parte relevante de ID."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor estimula o investimento de clientes e reduz o custo das debêntures."
+  },
+  "dolar_subindo": {
+   "nota": 1,
+   "porque": "Parte da receita de SIM cards e cartões é em moeda estrangeira."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais demanda de bancos e operadoras por cartões e serviços."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Contratos tendem a ter reajuste, com defasagem."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Dívida baixa; efeito vem pelo orçamento dos governos clientes."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Valid",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162329",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "Valid: release de resultados do 3T26",
+   "url": "https://filemanager-cdn.mziq.com/published/ccf34606-5a99-4212-8d37-db3832d70e01/58e0af72-e207-4464-b5a0-9fc205297a0c",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "Valid: site de Relações com Investidores",
+   "url": "https://ri.valid.com/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "Valid: proventos",
+   "url": "https://ri.valid.com/informacoes-financeiras/proventos/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Peso de cada unidade e divisão Brasil e exterior não confirmados.",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

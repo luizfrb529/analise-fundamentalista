@@ -1,0 +1,104 @@
+{
+ "ticker": "MBRF3",
+ "resumo": "Empresa de alimentos formada pela união de Marfrig e BRF, com carne bovina nos EUA (National Beef) e aves, suínos e processados (Sadia, Perdigão). No 3T26, lucro de R$ 210 mi.",
+ "modelo": "A MBRF produz e vende carnes in natura e alimentos processados no Brasil e no exterior. Marcas citadas pela empresa: Sadia, Perdigão, Qualy, Sadia Bassi, National Beef, Banvit e Paty. Os produtos chegam a 117 países, e a margem depende do preço do gado, do milho e do farelo de soja e do preço de venda das proteínas.",
+ "segmentos": [
+  {
+   "nome": "BRF (aves, suínos e processados)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Ebitda ajustado de R$ 2,57 bi no 3T26."
+  },
+  {
+   "nome": "Carne bovina na América do Norte (National Beef)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  },
+  {
+   "nome": "Carne bovina na América do Sul",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos por segmento não confirmados em duas fontes)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera no Brasil, nos Estados Unidos (National Beef), na Turquia (Banvit), no Oriente Médio (Sadia Halal) e na América do Sul; a maior parte da receita vem de fora do Brasil ou de exportações."
+ },
+ "moeda": {
+  "receita_em_dolar": "alta",
+  "divida_em_dolar": "alta",
+  "texto": "A receita de National Beef e das exportações é em dólar, assim como boa parte da dívida. O efeito líquido de alta do dólar tende a ser positivo na operação."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 41,4 bi, praticamente estável sobre o 3T25, e o lucro líquido chegou a R$ 210 mi, alta de 123,5%. O Ebitda ajustado foi de cerca de R$ 3,6 bi, com margem de 8,6%. A empresa informou R$ 679 mi em sinergias no trimestre, somando a fusão e o programa MBRF+. A dívida líquida estava em R$ 45,7 bi em 30/09/2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Lucro líquido de R$ 210 mi no 3T26, alta de 123,5% sobre o 3T25.",
+   "Sinergias de R$ 679 mi no trimestre, segundo a empresa (R$ 179 mi da fusão e R$ 500 mi do MBRF+).",
+   "Sadia Halal com receita recorde de US$ 621 mi no 3T26."
+  ],
+  "negativos": [
+   "Receita líquida de R$ 41,4 bi, praticamente estável sobre o 3T25 (R$ 42,0 bi).",
+   "Margem líquida de 0,5%, ainda baixa para o tamanho da operação."
+  ],
+  "atencao": [
+   "Dívida líquida de R$ 45,7 bi e ritmo de redução da alavancagem.",
+   "Ciclo do gado nos EUA, que define a margem da National Beef.",
+   "Captura das sinergias prometidas na fusão."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Dívida alta; juro menor reduz bastante a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 2,
+   "porque": "Maior parte da receita é em dólar, pelas operações nos EUA e pelas exportações."
+  },
+  "commodities_subindo": {
+   "nota": -1,
+   "porque": "Milho e farelo de soja são o principal custo da produção de aves e suínos."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais renda aumenta o consumo de proteínas e processados no Brasil."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Custos e preços de venda tendem a subir juntos."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Juros maiores pesam na dívida, mas o dólar mais alto ajuda a receita."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da MBRF",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162437",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "MBRF: quem somos",
+   "url": "https://ri.mbrf.com/grupo-mbrf/quem-somos/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "Giro News: MBRF registra lucro de R$ 210 milhões e captura R$ 679 milhões em sinergias",
+   "url": "https://gironews.com/informacoes-de-fornecedores/mbrf-registra-lucro-de-r-210-milhoes-e-captura-r-679-milhoes-em-sinergias/",
+   "data": "2026-11-13"
+  }
+ ],
+ "pendencias": "Pesos de receita por segmento e por país não confirmados em duas fontes.",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,103 @@
+{
+ "ticker": "IRBR3",
+ "resumo": "Maior resseguradora do Brasil, com atuação também na América Latina. No 3T26 teve prejuízo contábil por baixa de créditos fiscais após a nova lei do IR, sem efeito no caixa.",
+ "modelo": "O IRB(Re) aceita parte dos riscos que as seguradoras subscrevem e recebe em troca uma fatia dos prêmios. Atua em propriedade, rural, responsabilidade civil, transportes, vida, óleo e gás, garantia, riscos financeiros e engenharia. O lucro vem do resultado de subscrição (prêmios menos sinistros e custos) e do resultado financeiro das reservas aplicadas.",
+ "segmentos": [
+  {
+   "nome": "Resseguro no Brasil",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Principal mercado."
+  },
+  {
+   "nome": "Resseguro no exterior (América Latina e outros)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Escritório em Buenos Aires; sinistralidade mais alta no 3T26 após terremoto na Colômbia."
+  }
+ ],
+ "segmentos_base": "Prêmios emitidos (divisão percentual não confirmada em duas fontes)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "A maior parte dos prêmios vem do Brasil; a empresa tem foco também na América Latina, com licença para riscos de propriedade em quase todos os países da região."
+ },
+ "moeda": {
+  "receita_em_dolar": "baixa",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Os contratos do exterior são em moeda estrangeira, mas a maior parte dos prêmios é em reais. A empresa não tem dívida financeira relevante."
+ },
+ "momento": "No 3T26, o ITR registrou prejuízo líquido de R$ 426,3 mi, ante lucro de R$ 112,3 mi no 3T25. O resultado foi causado pela baixa de créditos fiscais diferidos depois da Lei 15.525/2026, que reduziu a CSLL e diminuiu o valor desses créditos; a baixa não afeta o caixa. Sem esse efeito, a empresa informou lucro recorrente de R$ 74 mi no trimestre. A sinistralidade no exterior subiu por causa de um terremoto na Colômbia.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Lucro recorrente de R$ 74 mi no 3T26, segundo a empresa, excluindo a baixa de créditos fiscais.",
+   "Resultado de subscrição de R$ 120,5 mi, alta de 4,3% sobre o 3T25."
+  ],
+  "negativos": [
+   "Prejuízo líquido de R$ 426,3 mi no ITR do 3T26, ante lucro de R$ 112,3 mi no 3T25, por baixa de créditos fiscais diferidos.",
+   "Prêmios emitidos de R$ 1,68 bi, queda de 12,8% sobre o 3T25.",
+   "Sinistralidade no exterior de 111% no 3T26, ante 65% um ano antes, após terremoto na Colômbia."
+  ],
+  "atencao": [
+   "Efeito da nova lei do IR sobre os créditos fiscais que ainda restam no balanço.",
+   "Volume de prêmios no Brasil, em queda no 3T26.",
+   "Sinistros de eventos climáticos e catástrofes."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": -1,
+   "porque": "Parte do lucro vem da aplicação das reservas; juro menor reduz o resultado financeiro."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Prêmios e sinistros do exterior em moeda estrangeira tendem a se compensar."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito indireto, pelo seguro rural e de óleo e gás."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais atividade aumenta a contratação de seguros e, com ela, de resseguros."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Encarece sinistros, mas também eleva os prêmios e o retorno das reservas."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Juros mais altos ajudam o resultado financeiro e pesam na atividade; efeitos se compensam."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 do IRB(Re)",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162482",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "IRB(Re): o que fazemos",
+   "url": "https://www.irbre.com/o-que-fazemos/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "brapi: prejuízo do IRB no 3º trimestre por efeito fiscal",
+   "url": "https://brapi.dev/news/prejuizo-do-irb-no-3-trimestre-soma-r-456-milhoes-por-efeito-099453ee",
+   "data": "2026-11-13"
+  },
+  {
+   "titulo": "Reinsurance News: resultado do 3T25 do IRB(Re)",
+   "url": "https://www.reinsurancene.ws/irbre-posts-dip-in-q325-net-income-but-9m-result-up-39/",
+   "data": "2025-11-14"
+  }
+ ],
+ "pendencias": "Divisão dos prêmios entre Brasil e exterior não confirmada. O release cita prejuízo de R$ 456 mi; o site usa o número do ITR consolidado (R$ 426,3 mi).",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

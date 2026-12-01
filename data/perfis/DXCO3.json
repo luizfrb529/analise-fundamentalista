@@ -1,0 +1,104 @@
+{
+ "ticker": "DXCO3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante de painéis de madeira (Duratex), metais e louças sanitárias (Deca, Hydra) e revestimentos (Portinari, Ceusa). No 3T26, receita em alta e prejuízo por reestruturação.",
+ "modelo": "A Dexco vende painéis de madeira para a indústria moveleira e materiais de construção e acabamento para lojas e construtoras. Tem três divisões: Madeira, Metais e Louças, e Revestimentos Cerâmicos. Também tem florestas plantadas e participação na LD Celulose.",
+ "segmentos": [
+  {
+   "nome": "Madeira (painéis)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita 16,2% maior no 3T26."
+  },
+  {
+   "nome": "Metais e Louças (Deca, Hydra)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita 2,1% menor."
+  },
+  {
+   "nome": "Revestimentos Cerâmicos (Portinari, Ceusa)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita 5,2% menor; fábricas fechadas ou vendidas em 2026."
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera principalmente no Brasil, com exportações e operação de painéis na Colômbia."
+ },
+ "moeda": {
+  "receita_em_dolar": "baixa",
+  "divida_em_dolar": "baixa",
+  "texto": "Receita majoritariamente em reais."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 2,34 bi, alta de 9,8% sobre o 3T25, puxada pela divisão Madeira. O Ebitda ajustado e recorrente subiu 31,6%, para R$ 585,4 mi, mas o resultado foi prejuízo de R$ 161,9 mi para os controladores, por R$ 136,7 mi em itens não recorrentes sem efeito no caixa (reestruturação e fechamento de fábricas). A dívida líquida caiu para R$ 4,78 bi, 2,36 vezes o Ebitda, com fluxo de caixa livre de R$ 636 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita líquida de R$ 2,34 bi, alta de 9,8% sobre o 3T25.",
+   "Ebitda ajustado e recorrente de R$ 585,4 mi, alta de 31,6%, com margem de 25,1%.",
+   "Fluxo de caixa livre de R$ 636 mi e alavancagem de 2,36 vezes (2,72 no 3T25)."
+  ],
+  "negativos": [
+   "Prejuízo de R$ 161,9 mi para os controladores, ante lucro de R$ 11 mi no 3T25.",
+   "Revestimentos com receita 5,2% menor e Metais e Louças 2,1% menor."
+  ],
+  "atencao": [
+   "Efeito do fechamento e da venda de fábricas de revestimentos.",
+   "Demanda da construção civil e da indústria moveleira.",
+   "Redução da dívida."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Juro menor estimula a construção e reduz a despesa da dívida."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Receita e custos majoritariamente em reais."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "pib_acelerando": {
+   "nota": 2,
+   "porque": "Construção e reforma dependem da atividade e da renda."
+  },
+  "inflacao_subindo": {
+   "nota": -1,
+   "porque": "Custos sobem antes do repasse de preços."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros altos travam a construção."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Dexco",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161991",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Times Brasil: Dexco eleva receita em 9,8% e registra Ebitda recorrente de R$ 585,4 milhões",
+   "url": "https://timesbrasil.com.br/brasil/dexco-eleva-receita-em-98-e-registra-ebitda-recorrente-de-r-5854-milhoes/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Rio Times: Dexco third quarter loss on factory closures",
+   "url": "https://www.riotimesonline.com/dexco-q3-loss-us26-million-factory-closures-2026/",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "Pesos de receita por divisão e fatia do exterior não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

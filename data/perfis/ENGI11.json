@@ -1,0 +1,104 @@
+{
+ "ticker": "ENGI11",
+ "ultimo_resultado": "3T26",
+ "resumo": "Grupo de energia com distribuidoras em vários estados, transmissão, geração e gás. No 3T26, lucro de R$ 951 mi, ajudado pela venda de ativos de transmissão à Taesa.",
+ "modelo": "A Energisa controla distribuidoras de energia em vários estados, que respondem pela maior parte da receita, com tarifas reguladas pela Aneel. Atua também em transmissão, geração solar distribuída, comercialização de energia e distribuição de gás natural (ES Gás). A unit ENGI11 reúne 1 ação ON e 4 PN.",
+ "segmentos": [
+  {
+   "nome": "Distribuição de energia",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita ajustada de R$ 6,99 bi no 3T26, a maior parte do grupo."
+  },
+  {
+   "nome": "Transmissão",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Cinco ativos vendidos à Taesa em agosto de 2026."
+  },
+  {
+   "nome": "Gás natural (ES Gás) e outros",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida ajustada",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera no Brasil, em vários estados."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "baixa",
+  "texto": "Receita regulada em reais; dívida em moeda estrangeira, quando existe, costuma ter proteção."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 9,45 bi, alta de 3,0% sobre o 3T25, e o Ebitda ajustado recorrente comparável chegou a R$ 2,40 bi, alta de 20%. O lucro líquido consolidado foi de R$ 951 mi, alta de 47%, com efeito da venda de cinco ativos de transmissão à Taesa por R$ 2,3 bi, concluída em agosto; o lucro ajustado recorrente foi de R$ 792 mi. A alavancagem pelo critério dos contratos de dívida caiu para 2,95 vezes, ante 3,15 vezes.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-10",
+  "positivos": [
+   "Lucro líquido consolidado de R$ 951 mi, alta de 47% sobre o 3T25.",
+   "Lucro ajustado recorrente de R$ 792 mi, alta de 85%.",
+   "Alavancagem de 2,95 vezes, ante 3,15 vezes."
+  ],
+  "negativos": [
+   "Ebitda da transmissão de R$ 75 mi, queda de 58%, após a venda de ativos.",
+   "Receita líquida ajustada de R$ 7,8 bi, alta de só 2%."
+  ],
+  "atencao": [
+   "Uso dos recursos da venda de ativos à Taesa.",
+   "Revisões tarifárias das distribuidoras.",
+   "Dívida líquida de R$ 32,4 bi no balanço."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Dívida elevada; juro menor reduz bastante a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Receita e dívida em reais, na maior parte."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais consumo de energia."
+  },
+  "inflacao_subindo": {
+   "nota": 1,
+   "porque": "Tarifas e base de ativos corrigidas pela inflação."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros altos encarecem a dívida."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Energisa",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162254",
+   "data": "2026-11-10"
+  },
+  {
+   "titulo": "DGABC: Energisa registra lucro líquido consolidado de R$ 951 milhões no 3º trimestre",
+   "url": "https://www.dgabc.com.br/Noticia/4368034/energisa-registra-lucro-liquido-consolidado-de-r-951-milhoes-no-3-trimestre-alta-de-47",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "BP Money: resultado do 3T26 da Energisa",
+   "url": "https://bpmoney.com.br/?p=435692",
+   "data": "2026-11-11"
+  }
+ ],
+ "pendencias": "Pesos de receita por segmento não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

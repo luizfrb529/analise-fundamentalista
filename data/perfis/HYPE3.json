@@ -1,0 +1,114 @@
+{
+ "ticker": "HYPE3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores farmacêuticas do Brasil, dona de marcas como Neosaldina, Benegrip e Neo Química. No 3T26, receita e lucro em alta e lançamento da semaglutida Semavy.",
+ "modelo": "A Hypera fabrica e vende medicamentos em cinco frentes: prescrição (Mantecorp Farmasa), skincare (Mantecorp Skincare, Simple, Bioage), produtos sem prescrição (Benegrip, Engov, Buscopan, Neosaldina, Doril), similares e genéricos (Neo Química) e mercado institucional. Vende principalmente para farmácias e distribuidores. Produz no complexo de Anápolis (GO), com capacidade acima de 1,4 bilhão de unidades por ano.",
+ "segmentos": [
+  {
+   "nome": "Prescrição",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  },
+  {
+   "nome": "Produtos sem prescrição (OTC)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Líder nesse mercado, segundo a empresa."
+  },
+  {
+   "nome": "Similares e genéricos (Neo Química)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  },
+  {
+   "nome": "Skincare e institucional",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados em duas fontes)",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Atuação nacional, no Brasil."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Receita em reais; parte dos insumos farmacêuticos é importada, então o dólar alto encarece custos."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 2,44 bi, alta de 9,4% sobre o 3T25, e o Ebitda de R$ 782,3 mi, alta de 3,4%, com margem de 32,1%, pressionada por marketing e vendas. O lucro das operações continuadas foi de R$ 527 mi, alta de 16,1%. A dívida líquida caiu para R$ 5,61 bi, 2,0 vezes o Ebitda; a meta citada é chegar a cerca de 1,5 vez até o fim de 2027. Em setembro a empresa lançou o Semavy, à base de semaglutida.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Receita líquida de R$ 2,44 bi, alta de 9,4% sobre o 3T25.",
+   "Lucro das operações continuadas de R$ 527 mi, alta de 16,1%.",
+   "Dívida líquida R$ 293 mi menor no trimestre, a R$ 5,61 bi (2,0 vezes o Ebitda)."
+  ],
+  "negativos": [
+   "Margem Ebitda de 32,1%, queda de 1,9 ponto percentual sobre o 3T25, com mais gastos de marketing e vendas."
+  ],
+  "atencao": [
+   "Vendas do Semavy (semaglutida), lançado em setembro.",
+   "Ritmo de redução da dívida até a meta de 1,5 vez o Ebitda.",
+   "Retomada da remuneração ao acionista depois da desalavancagem."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz a despesa com a dívida de R$ 5,6 bi."
+  },
+  "dolar_subindo": {
+   "nota": -1,
+   "porque": "Parte dos insumos é importada e cotada em dólar."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais renda aumenta o consumo de medicamentos sem prescrição e dermocosméticos."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Preços de medicamentos são reajustados uma vez por ano pela CMED."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros mais altos encarecem a dívida."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Hypera",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161863",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "Hypera: perfil corporativo",
+   "url": "https://ri.hypera.com.br/hypera-pharma/perfil-corporativo/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "Investidor10: Hypera lucra R$ 527 milhões no 3T26",
+   "url": "https://investidor10.com.br/noticias/so-na-canetinha-hypera-hype3-lucra-r-527-milhoes-no-3t26-alta-de-16-123554/",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Quartr: resumo do resultado do 3T26 da Hypera",
+   "url": "https://quartr.com/events/hypera-s-a-hype3-q3-2026_330nCLfp",
+   "data": "2026-10-28"
+  }
+ ],
+ "pendencias": "Pesos de receita por unidade de negócio não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

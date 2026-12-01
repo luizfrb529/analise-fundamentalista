@@ -1,0 +1,98 @@
+{
+ "ticker": "TOTS3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior empresa de software de gestão do Brasil, com receita 93% recorrente. No 3T26, receita e Ebitda em alta e lucro menor, pelo custo da dívida da compra da Linx.",
+ "modelo": "A Totvs vende sistemas de gestão (ERP) e outros softwares para empresas de vários setores, principalmente por assinatura e manutenção, o que torna a receita recorrente. Tem também a Techfin, que oferece serviços financeiros aos clientes. Em 2026 comprou a Linx, de software para o varejo.",
+ "segmentos": [
+  {
+   "nome": "Gestão (ERP e software)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Principal negócio; receita em nuvem cresceu 31% sobre o 3T25."
+  },
+  {
+   "nome": "Techfin (serviços financeiros)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (93% recorrente no 3T26)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Quase toda a receita vem do Brasil; a divisão exata não foi confirmada."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Receita e dívida em reais."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 1,98 bi, alta de 13,2% sobre o 3T25, com receita recorrente de R$ 1,84 bi (93% do total). O Ebitda ajustado passou de R$ 500 mi pela primeira vez, com margem de 25,3%. O lucro líquido ajustado caiu 8,8%, para R$ 237,2 mi, pelas despesas financeiras da dívida usada na compra da Linx. A dívida líquida era de R$ 3,1 bi, 1,6 vez o Ebitda.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita líquida de R$ 1,98 bi, alta de 13,2% sobre o 3T25.",
+   "Ebitda ajustado de R$ 500,9 mi, alta de 17%, com margem de 25,3%.",
+   "Receita anual recorrente (ARR) de R$ 7,95 bi, alta de 13,7%."
+  ],
+  "negativos": [
+   "Lucro líquido ajustado de R$ 237,2 mi, queda de 8,8%, por despesas financeiras da compra da Linx.",
+   "Provisão para perdas da Techfin de R$ 30,9 mi, alta de 87,2%."
+  ],
+  "atencao": [
+   "Integração da Linx e redução da dívida.",
+   "Inadimplência na Techfin.",
+   "Crescimento da receita em nuvem e de produtos de inteligência artificial."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor reduz a despesa da dívida e estimula investimento dos clientes."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Receita e custos em reais."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Sem relação direta."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Empresas em expansão compram mais software."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Contratos têm reajuste anual pela inflação."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros altos encarecem a dívida e a Techfin."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Totvs",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161966",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Bloomberg Línea: lucro da Totvs cede com custo financeiro da Linx",
+   "url": "https://www.bloomberglinea.com.br/tech/lucro-da-totvs-cede-com-custo-financeiro-da-linx-mas-caixa-sustenta-apetite-por-mas/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "ITSitio: Totvs cresce 15% em receita recorrente no 3T26",
+   "url": "https://www.itsitio.com/soluciones/totvs-crece-un-15-en-ingresos-recurrentes-y-supera-los-r-500-millones-de-ebitda-en-el-3t26/",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "Peso da Techfin na receita e fatia do exterior não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

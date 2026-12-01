@@ -1,0 +1,104 @@
+{
+ "ticker": "ORVR3",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de gestão de resíduos, com 30 ecoparques em 15 estados, biogás, biometano e créditos de carbono. Em 2026 incorporou a Vital Engenharia e quadruplicou a receita.",
+ "modelo": "A Orizon recebe resíduos de prefeituras e empresas em ecoparques (aterros com tratamento) e cobra por tonelada. Do lixo extrai biogás, que vira energia e biometano, gera créditos de carbono e recicla materiais. Com a Vital, passou a fazer também coleta e limpeza urbana, por contratos longos com prefeituras.",
+ "segmentos": [
+  {
+   "nome": "Tratamento de resíduos em ecoparques",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Ecoparques receberam 3,9 milhões de toneladas no 3T26."
+  },
+  {
+   "nome": "Coleta e limpeza urbana (Vital)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Incorporada em junho de 2026."
+  },
+  {
+   "nome": "Biogás, biometano e créditos de carbono",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita líquida (pesos não confirmados)",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera no Brasil, em 15 estados."
+ },
+ "moeda": {
+  "receita_em_dolar": "baixa",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Receita em reais; créditos de carbono podem ter preço ligado a referências externas."
+ },
+ "momento": "O 3T26 foi o primeiro trimestre completo com a Vital: a receita líquida contábil foi de R$ 1,09 bi, ante R$ 281 mi no 3T25, e o Ebitda contábil chegou a R$ 323 mi. O lucro atribuído aos acionistas foi de R$ 28,3 mi, alta de 21,7%, reduzido pela amortização de ativos da Vital; o lucro ajustado foi de R$ 136,8 mi. A produção de biometano subiu para 189 mil m³ por dia, ante 12,5 mil um ano antes.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita líquida de R$ 1,09 bi, ante R$ 281 mi no 3T25, com a incorporação da Vital.",
+   "Biometano de 189 mil m³ por dia, ante 12,5 mil no 3T25.",
+   "Venda de 929 mil toneladas de créditos de carbono (R$ 28,8 mi)."
+  ],
+  "negativos": [
+   "Margem líquida de 2,6%, pressionada pela amortização dos ativos da Vital.",
+   "Dívida líquida de R$ 2,7 bi no balanço de 30/09/2026."
+  ],
+  "atencao": [
+   "Integração da Vital e captura de sinergias.",
+   "Renovação de contratos de coleta com prefeituras.",
+   "Preço dos créditos de carbono e do biometano."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Empresa endividada e em expansão; juro menor reduz a despesa financeira."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Receita e custos em reais."
+  },
+  "commodities_subindo": {
+   "nota": 1,
+   "porque": "Energia e combustíveis mais caros valorizam o biogás e o biometano."
+  },
+  "pib_acelerando": {
+   "nota": 1,
+   "porque": "Mais atividade gera mais resíduos."
+  },
+  "inflacao_subindo": {
+   "nota": 1,
+   "porque": "Contratos com prefeituras são reajustados pela inflação."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Juros altos encarecem a dívida; clientes públicos podem atrasar pagamentos."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Orizon",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162506",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "brapi: Orizon tem lucro de R$ 28,3 mi no 3º tri",
+   "url": "https://brapi.dev/news/orizon-tem-lucro-de-r-28-3-mi-no-3-tri-alta-90afae48",
+   "data": "2026-11-13"
+  },
+  {
+   "titulo": "NeoFeed: nova Orizon chega a Ebitda de R$ 1 bilhão",
+   "url": "https://neofeed.com.br/negocios/nova-orizon-chega-a-ebitda-de-r-1-bilhao-e-valida-tese-de-fusao-com-a-vital/en/",
+   "data": "2026-03-26"
+  }
+ ],
+ "pendencias": "Pesos de receita por negócio não confirmados.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

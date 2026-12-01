@@ -1,0 +1,91 @@
+{
+ "ticker": "BRAP4",
+ "ultimo_resultado": "3T26",
+ "resumo": "Holding sem operação própria cujo principal ativo é uma fatia de 3,68% da Vale. O resultado acompanha o lucro e os proventos da mineradora.",
+ "modelo": "A Bradespar não tem operação própria: seu resultado vem da equivalência patrimonial e dos proventos da participação na Vale. Repassa aos acionistas a maior parte do que recebe da Vale em dividendos e juros sobre capital próprio. A ação costuma ser negociada com desconto em relação ao valor de mercado da fatia na Vale.",
+ "segmentos": [
+  {
+   "nome": "Participação na Vale",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "3,68% do capital da Vale em 30/09/2026."
+  }
+ ],
+ "segmentos_base": "Receita operacional (equivalência patrimonial e proventos da Vale)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Exposição indireta à Vale, que vende a maior parte do minério para o exterior, principalmente para a China."
+ },
+ "moeda": {
+  "receita_em_dolar": "alta",
+  "divida_em_dolar": "nenhuma",
+  "texto": "O resultado da Vale é em dólar; a Bradespar não tem dívida e tem caixa líquido."
+ },
+ "momento": "No 3T26, a Bradespar lucrou R$ 173,1 mi, queda de 61,4% sobre o 3T25, e a receita operacional caiu 54%, para R$ 250,5 mi, acompanhando o resultado mais fraco da Vale. Nos 9M26, o lucro somou R$ 978,9 mi, queda de 19,5%. A holding tinha caixa líquido de R$ 511,7 mi em 30/09/2026 e aprovou R$ 321 mi em proventos.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Caixa líquido de R$ 511,7 mi, sem dívida.",
+   "Proventos aprovados de R$ 321 mi (R$ 76 mi em dividendos e R$ 245 mi em JCP)."
+  ],
+  "negativos": [
+   "Lucro líquido de R$ 173,1 mi, queda de 61,4% sobre o 3T25.",
+   "Receita operacional de R$ 250,5 mi, queda de 54%, pelo resultado menor da Vale."
+  ],
+  "atencao": [
+   "Preço do minério de ferro e resultado da Vale.",
+   "Desconto da ação em relação ao valor da fatia na Vale.",
+   "Proventos que a Vale distribuir."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 0,
+   "porque": "Holding sem dívida; efeito pequeno."
+  },
+  "dolar_subindo": {
+   "nota": 2,
+   "porque": "O resultado da Vale é em dólar."
+  },
+  "commodities_subindo": {
+   "nota": 2,
+   "porque": "Minério mais caro aumenta o lucro e os proventos da Vale."
+  },
+  "pib_acelerando": {
+   "nota": 0,
+   "porque": "Depende mais da China do que do PIB brasileiro."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 1,
+   "porque": "Dólar alto em momentos de estresse fiscal valoriza a Vale em reais."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Bradespar",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162365",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Quartr: resumo do resultado do 3T26 da Bradespar",
+   "url": "https://quartr.com/events/bradespar-s-a-brap3-q3-2026_FVL9y7cj",
+   "data": "2026-11-13"
+  },
+  {
+   "titulo": "Euqueroinvestir: Bradespar, balanço do 3T26 e proventos",
+   "url": "https://euqueroinvestir.com/mercados/bradespar-balanco-3t26-proventos",
+   "data": "2026-11-13"
+  }
+ ],
+ "pendencias": "Página do Euqueroinvestir não foi aberta; proventos confirmados por resumo de busca e pela Quartr parcialmente.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,104 @@
+{
+ "ticker": "GOAU4",
+ "ultimo_resultado": "3T26",
+ "resumo": "Holding que controla a Gerdau, maior produtora de aço longo das Américas. No 3T26, Ebitda forte na América do Norte e lucro ajustado da Gerdau de R$ 1,5 bi.",
+ "modelo": "A Metalúrgica Gerdau tem como principal ativo o controle da Gerdau S.A., que produz aço a partir de sucata e minério em usinas no Brasil, nos Estados Unidos, no Canadá e em outros países das Américas. Vende vergalhões, perfis, aços especiais e planos para construção, indústria e agro. Comprar a ação da holding dá exposição indireta à Gerdau, com desconto ou prêmio em relação à controlada.",
+ "segmentos": [
+  {
+   "nome": "América do Norte",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Cerca de 76% do Ebitda consolidado no 3T26."
+  },
+  {
+   "nome": "Brasil",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Ebitda de R$ 741 mi no 3T26, queda de 2,8%."
+  },
+  {
+   "nome": "Aços especiais e América do Sul",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Ebitda ajustado (receita por segmento não confirmada)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "A maior parte do resultado vem da América do Norte; o Brasil é o segundo maior mercado."
+ },
+ "moeda": {
+  "receita_em_dolar": "alta",
+  "divida_em_dolar": "alta",
+  "texto": "Operações nos EUA e no Canadá geram receita em dólar; parte da dívida é em dólar."
+ },
+ "momento": "No 3T26, a receita líquida consolidada foi de R$ 18,7 bi, alta de 3,9% sobre o 3T25. Na Gerdau S.A., o Ebitda ajustado foi de R$ 3,8 bi, com margem de 20,2%, e o lucro ajustado chegou a R$ 1,5 bi, alta de 40%, puxado pelos preços na América do Norte. No ITR da Metalúrgica Gerdau, o lucro atribuído aos acionistas da holding foi de R$ 556 mi, alta de 45,4%. A Gerdau aprovou R$ 0,34 por ação em dividendos, pagos em 15/12/2026.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-26",
+  "positivos": [
+   "Lucro atribuído aos acionistas da holding de R$ 556 mi, alta de 45,4% sobre o 3T25.",
+   "Ebitda ajustado da Gerdau de R$ 3,8 bi, margem de 20,2%.",
+   "América do Norte com Ebitda de R$ 2,9 bi, alta de 60%."
+  ],
+  "negativos": [
+   "Ebitda no Brasil de R$ 741 mi, queda de 2,8%.",
+   "Vendas de aço 5,6% menores que no 3T25."
+  ],
+  "atencao": [
+   "Concorrência do aço importado no Brasil.",
+   "Preços do aço nos Estados Unidos e tarifas de importação americanas.",
+   "Programa de recompra e dividendos da Gerdau."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Juro menor estimula a construção no Brasil."
+  },
+  "dolar_subindo": {
+   "nota": 1,
+   "porque": "Grande parte do resultado é em dólar."
+  },
+  "commodities_subindo": {
+   "nota": 1,
+   "porque": "Aço mais caro eleva a receita, mas sucata e minério também sobem."
+  },
+  "pib_acelerando": {
+   "nota": 2,
+   "porque": "Construção e indústria consomem mais aço."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno."
+  },
+  "risco_fiscal_subindo": {
+   "nota": 0,
+   "porque": "Dólar alto compensa juros maiores."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Metalúrgica Gerdau",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161846",
+   "data": "2026-10-26"
+  },
+  {
+   "titulo": "PR Newswire: Gerdau S.A., informações consolidadas do 3T26",
+   "url": "https://www.prnewswire.com/br/comunicados-para-a-imprensa/gerdau-sa--informacoes-consolidadas-302919957.html",
+   "data": "2026-10-26"
+  },
+  {
+   "titulo": "Análise de Ações: Gerdau registra lucro de R$ 1,52 bilhão no 3º trimestre de 2026",
+   "url": "https://www.analisedeacoes.com/noticias/gerdau-ggbr4-registra-lucro-de-1-52-bilhao-no-3-trimestre-de-2026-alta-de-39-7/",
+   "data": "2026-10-26"
+  }
+ ],
+ "pendencias": "Receita por região não confirmada.",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}
