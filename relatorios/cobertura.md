@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços até 3T2026
+Gerado em 02/12/2026 13:59 | Preços de fechamento de 2026-12-01 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -107,7 +107,7 @@ Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços at�
 | RADL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
 | PGMN3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
 | PNVL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
-| VIVT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 98/102 | 4 |
+| VIVT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 97/102 | 5 |
 | TIMS3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 87/102 | 15 |
 | FIQE3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
 | COGN3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 94/102 | 8 |
@@ -173,7 +173,7 @@ Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços at�
 | C1BL34 | SEGURADORA | 2026-09-30 | SEC EDGAR (XBRL) | 55/63 | 8 |
 | C1BR34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | C1RB34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 54/101 | 47 |
-| C1CJ34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 79/101 | 22 |
+| C1CJ34 | GERAL | None | SEC EDGAR (XBRL) | 30/101 | 71 |
 | CEGG34 | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 80/101 | 21 |
 | CHCM34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | CMCS34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/101 | 12 |
@@ -240,7 +240,7 @@ Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços at�
 | RYTT34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/101 | 14 |
 | S2EA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 65/101 | 36 |
 | SKHY34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 66/101 | 35 |
-| SK1D34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 69/101 | 32 |
+| SK1D34 | GERAL | None | None | 0/101 | 101 |
 | S2NW34 | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 69/101 | 32 |
 | S1NP34 | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 93/101 | 8 |
 | T1SO34 | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 73/101 | 28 |
@@ -280,7 +280,7 @@ Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços at�
 | STOC34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 69/101 | 32 |
 | KMBB34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 85/101 | 16 |
 | C2CA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 65/101 | 36 |
-| SCCO34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 92/101 | 9 |
+| SCCO34 | GERAL | None | None | 0/101 | 101 |
 | Z1TA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 79/101 | 22 |
 | MULT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
 | IGTI11 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 86/102 | 16 |
@@ -378,7 +378,7 @@ Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços at�
 | PWR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 92/96 | 4 |
 | FPS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 71/96 | 25 |
 | BWXT | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/96 | 7 |
-| CCJ | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 77/96 | 19 |
+| CCJ | GERAL | None | SEC EDGAR (XBRL) | 28/96 | 68 |
 | UEC | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 49/96 | 47 |
 | RKLB | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 62/96 | 34 |
 | ASTS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 56/96 | 40 |
@@ -440,7 +440,7 @@ Gerado em 02/12/2026 06:37 | Preços de fechamento de 2026-12-01 | Balanços at�
 | LEN | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 61/96 | 35 |
 | NEE | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 75/96 | 21 |
 | SO | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 70/96 | 26 |
-| DUK | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 74/96 | 22 |
+| DUK | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 68/96 | 28 |
 | ETN | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/96 | 7 |
 | DVA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/96 | 14 |
 | XOM | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 67/96 | 29 |
@@ -1202,6 +1202,8 @@ Indicadores sem valor e motivo:
 
 ## RANI3
 
+Avisos do pipeline:
+- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Irani%22+OR+RANI3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -2124,6 +2126,7 @@ Indicadores sem valor e motivo:
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
 
 ## TIMS3
@@ -3636,20 +3639,57 @@ Indicadores sem valor e motivo:
 
 ## C1CJ34
 
-Avisos do pipeline:
-- SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 
 Indicadores sem valor e motivo:
 
+- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
+- P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
+- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
+- % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
 - Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 10 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
@@ -3658,8 +3698,18 @@ Indicadores sem valor e motivo:
 - CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 10 exercícios ou extremos negativos
 - Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
+- Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
+- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
+- Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
+- WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -3715,7 +3765,7 @@ Indicadores sem valor e motivo:
 ## CMCS34
 
 Avisos do pipeline:
-- proporção declarada 5 difere da implícita pelo preço 4.47
+- proporção declarada 5 difere da implícita pelo preço 4.48
 
 Indicadores sem valor e motivo:
 
@@ -4723,7 +4773,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- proporção declarada 6 difere da implícita pelo preço 5.37
+- proporção declarada 6 difere da implícita pelo preço 5.39
 
 Indicadores sem valor e motivo:
 
@@ -5379,7 +5429,7 @@ Indicadores sem valor e motivo:
 ## Q1UA34
 
 Avisos do pipeline:
-- proporção declarada 12 difere da implícita pelo preço 13.58
+- proporção declarada 12 difere da implícita pelo preço 13.64
 
 Indicadores sem valor e motivo:
 
@@ -5394,7 +5444,7 @@ Indicadores sem valor e motivo:
 ## REGN34
 
 Avisos do pipeline:
-- proporção declarada 62 difere da implícita pelo preço 54.51
+- proporção declarada 62 difere da implícita pelo preço 54.73
 
 Indicadores sem valor e motivo:
 
@@ -5529,41 +5579,112 @@ Indicadores sem valor e motivo:
 
 ## SK1D34
 
+Avisos do pipeline:
+- sem preço no yfinance
 
 Indicadores sem valor e motivo:
 
+- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 21 pregões (`liquidez_21`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 63 pregões (`liquidez_63`): conta não encontrada na fonte ou não aplicável ao modelo
+- Volatilidade anualizada (`volatilidade`): conta não encontrada na fonte ou não aplicável ao modelo
+- Beta (`beta`): histórico de preço curto
+- Maior queda em 5 anos (`drawdown_5a`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
 - TIR implícita por lucro (`tir_lucro`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita (principal) (`tir_implicita`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Taxa de desconto de referência (`taxa_referencia`): conta não encontrada na fonte ou não aplicável ao modelo
+- g (crescimento de longo prazo) (`g`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
+- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
+- Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
+- % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
-- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 0 exercícios ou extremos negativos
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
-- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 0 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
-- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 0 exercícios ou extremos negativos
 - CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
-- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com lucro crescendo (`consist_lucro`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
 - Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
+- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
+- DY médio 5a (`dy_medio_5a`): sem proventos suficientes nos últimos 5 anos
 - Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos seguidos pagando (`anos_pagando`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com corte (`anos_corte`): sem proventos suficientes nos últimos 5 anos
+- % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
+- Número de ações (`acoes`): conta não encontrada na fonte ou não aplicável ao modelo
 - Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
 - Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
 - Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
+- Nota por critérios (`nota_criterios`): conta não encontrada na fonte ou não aplicável ao modelo
+- WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
+- Preço justo do BDR (`bdr_preco_justo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Ágio/deságio do BDR (`bdr_agio`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## S2NW34
 
@@ -6481,24 +6602,118 @@ Indicadores sem valor e motivo:
 
 ## SCCO34
 
+Avisos do pipeline:
+- sem preço no yfinance
 
 Indicadores sem valor e motivo:
 
+- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 21 pregões (`liquidez_21`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 63 pregões (`liquidez_63`): conta não encontrada na fonte ou não aplicável ao modelo
 - Volatilidade anualizada (`volatilidade`): conta não encontrada na fonte ou não aplicável ao modelo
+- Beta (`beta`): histórico de preço curto
 - Maior queda em 5 anos (`drawdown_5a`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
+- P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
+- EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
+- TIR implícita por lucro (`tir_lucro`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita (principal) (`tir_implicita`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Taxa de desconto de referência (`taxa_referencia`): conta não encontrada na fonte ou não aplicável ao modelo
+- g (crescimento de longo prazo) (`g`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
+- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Prazo médio de estoque (`pme`): empresa sem estoques relevantes
+- Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
+- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
+- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
+- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
+- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
+- Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com lucro crescendo (`consist_lucro`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
+- Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
+- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
+- DY médio 5a (`dy_medio_5a`): sem proventos suficientes nos últimos 5 anos
+- Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos seguidos pagando (`anos_pagando`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com corte (`anos_corte`): sem proventos suficientes nos últimos 5 anos
+- % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
+- Número de ações (`acoes`): conta não encontrada na fonte ou não aplicável ao modelo
+- Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
+- Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
+- Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
+- Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
+- Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
+- Nota por critérios (`nota_criterios`): conta não encontrada na fonte ou não aplicável ao modelo
+- WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
+- Preço justo do BDR (`bdr_preco_justo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Ágio/deságio do BDR (`bdr_agio`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## Z1TA34
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- proporção declarada 2 difere da implícita pelo preço 2.22
+- proporção declarada 2 difere da implícita pelo preço 2.23
 
 Indicadores sem valor e motivo:
 
@@ -7244,6 +7459,8 @@ Indicadores sem valor e motivo:
 
 ## LAES
 
+Avisos do pipeline:
+- ações da SEC (191,525,129) incompatíveis com o valor de mercado do Yahoo; usadas 246,207,766 (fator 1.286, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -7399,7 +7616,7 @@ Indicadores sem valor e motivo:
 ## SNDK
 
 Avisos do pipeline:
-- ações da SEC (142,289,365) incompatíveis com o valor de mercado do Yahoo; usadas 1,131,983,956 (fator 7.956, classes ou ADR)
+- ações da SEC (142,289,365, em 2026-10-26) ajustadas por desdobramento/grupamento posterior (fator 8)
 
 Indicadores sem valor e motivo:
 
@@ -7894,7 +8111,7 @@ Indicadores sem valor e motivo:
 ## IREN
 
 Avisos do pipeline:
-- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 424,357,385 (fator 1.187, classes ou ADR)
+- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 438,610,193 (fator 1.227, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -8307,8 +8524,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 200,982,970 (fator 4.185, classes ou ADR)
-- notícias: HTTP 404 em https://news.google.com/rss/search?q=%28%22ZenaTech%22+OR+ZENA%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
+- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 208,460,796 (fator 4.341, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -8803,7 +9019,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 267,894,232 (fator 5.881, classes ou ADR)
+- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 271,856,964 (fator 5.968, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9072,20 +9288,57 @@ Indicadores sem valor e motivo:
 
 ## CCJ
 
-Avisos do pipeline:
-- SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 
 Indicadores sem valor e motivo:
 
+- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
+- P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
+- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
+- % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
 - Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 10 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
@@ -9094,8 +9347,18 @@ Indicadores sem valor e motivo:
 - CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 10 exercícios ou extremos negativos
 - Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
+- Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
+- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
+- Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
+- WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## UEC
 
@@ -9194,7 +9457,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 400,728,012 (fator 1.287, classes ou ADR)
+- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 400,081,142 (fator 1.285, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10265,7 +10528,7 @@ Indicadores sem valor e motivo:
 ## USAR
 
 Avisos do pipeline:
-- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 375,319,951 (fator 2.83, classes ou ADR)
+- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 420,368,612 (fator 3.169, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10851,13 +11114,13 @@ Indicadores sem valor e motivo:
 
 ## DUK
 
-Avisos do pipeline:
-- SEC em XBRL só até 2026-03-31; LTM até 2026-09-30 pelo yfinance
 
 Indicadores sem valor e motivo:
 
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
 - TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
@@ -10865,6 +11128,10 @@ Indicadores sem valor e motivo:
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
 - Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
@@ -11413,7 +11680,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2016-06-30); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 179,051,552 (fator 1.564, classes ou ADR)
+- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 185,940,019 (fator 1.625, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -11615,7 +11882,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 174,215,932 (fator 1.317, classes ou ADR)
+- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 173,831,339 (fator 1.314, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12737,7 +13004,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,901,959,952 (fator 10.71, classes ou ADR)
+- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,731,147,461 (fator 10.62, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13065,7 +13332,7 @@ Indicadores sem valor e motivo:
 ## KMB
 
 Avisos do pipeline:
-- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 613,675,333 (fator 1.845, classes ou ADR)
+- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 618,073,386 (fator 1.858, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13111,7 +13378,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2024-04-23); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 457,703,622 (fator 1.314, classes ou ADR)
+- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 472,381,019 (fator 1.356, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13145,7 +13412,7 @@ Indicadores sem valor e motivo:
 ## SKYD
 
 Avisos do pipeline:
-- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,044,222,310 (fator 4.707, classes ou ADR)
+- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 4,917,541,200 (fator 4.589, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13816,7 +14083,7 @@ Indicadores sem valor e motivo:
 ## LOOP
 
 Avisos do pipeline:
-- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 87,551,691 (fator 1.794, classes ou ADR)
+- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 86,537,933 (fator 1.773, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15016,7 +15283,7 @@ Indicadores sem valor e motivo:
 ## SUPN
 
 Avisos do pipeline:
-- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 207,724,099 (fator 1.76, classes ou ADR)
+- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 212,001,771 (fator 1.796, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15138,7 +15405,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (191,949,230) incompatíveis com o valor de mercado do Yahoo; usadas 521,528,914 (fator 2.717, classes ou ADR)
+- ações da SEC (191,949,230) incompatíveis com o valor de mercado do Yahoo; usadas 527,730,405 (fator 2.749, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15283,4 +15550,5 @@ Empresas fora do modelo RECUPERACAO com dois ou mais entre PL negativo, Dív.lí
 | MEDS | GERAL | patrimônio líquido negativo; dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-6.22x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 
 ## Geral
+- cdi: HTTP 304 em https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json&_=1796230778
 - sem histórico: ['BPAC4.SA', 'MGLU4.SA', 'RAIZ3.SA', 'RSUL3.SA', 'TFCO3.SA']

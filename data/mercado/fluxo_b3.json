@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T10:39:26",
+ "atualizado_em": "2026-12-02T18:02:36",
  "pregao": "2026-11-30",
  "pregao_anterior": "2026-11-27",
  "dia": {
@@ -104,14 +104,6 @@
   }
  },
  "diario": [
-  {
-   "data": "2026-11-04",
-   "institucional": 1243620000.0,
-   "instituicao_financeira": 46761000.0,
-   "estrangeiro": -1667398000.0,
-   "pessoa_fisica": 373428000.0,
-   "outros": 3586000.0
-  },
   {
    "data": "2026-11-05",
    "institucional": 703666000.0,
