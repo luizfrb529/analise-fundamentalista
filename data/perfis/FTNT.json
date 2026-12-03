@@ -1,0 +1,115 @@
+{
+ "ticker": "FTNT",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de segurança de redes, líder em firewalls, com chips próprios (FortiASIC) que reduzem o custo do equipamento. Receita de US$ 2,08 bi no 3T26 (+20%) e margem operacional de 34%.",
+ "modelo": "A Fortinet vende firewalls FortiGate e outros equipamentos de rede, além de assinaturas de proteção e suporte. Tudo roda no mesmo sistema operacional, o FortiOS, o que integra rede e segurança. Também oferece segurança na nuvem (SASE) para filiais e trabalho remoto.",
+ "segmentos": [
+  {
+   "nome": "Produtos",
+   "peso_receita": 0.37,
+   "periodo": "3T26",
+   "obs": "US$ 765 mi no 3T26."
+  },
+  {
+   "nome": "Serviços e assinaturas",
+   "peso_receita": 0.63,
+   "periodo": "3T26",
+   "obs": "US$ 1,31 bi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede na Califórnia; clientes em todo o mundo."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Proteção de empresas e governos contra ataques digitais."
+  },
+  {
+   "tema": "Segurança para IA",
+   "relacao": "Proteção de aplicações e agentes de inteligência artificial."
+  }
+ ],
+ "diferencial": {
+  "texto": "Os chips próprios dão à Fortinet desempenho alto com custo menor que o de rivais, e a base instalada de firewalls é uma das maiores do mundo. A empresa é muito lucrativa, mas depende de ciclos de troca de equipamentos.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Chips próprios, grande base instalada e margens altas."
+  },
+  "concorrentes": [
+   "Palo Alto Networks",
+   "Check Point",
+   "Cisco",
+   "Zscaler"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou pela terceira vez no ano a projeção de faturamento e espera receita de US$ 2,155 a 2,245 bi no 4T26 e de US$ 8,125 a 8,215 bi em 2026. Aumentou em US$ 1,2 bi a autorização para recompra de ações.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "US$ 8,125 a 8,215 bi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Faturamento (billings)",
+    "valor": "US$ 2,34 bi (+29%)",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Margem operacional contábil de 34% no 3T26. Gerou US$ 946 mi de caixa operacional e US$ 865 mi de caixa livre no trimestre.",
+  "caixa": "não informado no comunicado",
+  "queima_anual": "não se aplica",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Ciclos de troca de equipamentos.",
+  "Concorrência de plataformas na nuvem.",
+  "Pressão de preços em firewalls.",
+  "Dependência de fabricação terceirizada de chips."
+ ],
+ "momento": "No 3T26, a receita cresceu 20%, para US$ 2,08 bi, com produtos crescendo 37%. O faturamento subiu 29%, para US$ 2,34 bi, e o lucro por ação foi de US$ 0,86. O caixa livre foi de US$ 865 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Receita 20% maior.",
+   "Vendas de produtos 37% maiores.",
+   "Projeção de faturamento elevada pela terceira vez."
+  ],
+  "negativos": [
+   "Margem bruta de produtos menor com o aumento das vendas de equipamentos."
+  ],
+  "atencao": [
+   "Ritmo de troca de firewalls.",
+   "Crescimento do SASE."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000024/ftntq3-2026ex991.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000024/",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Fortinet: relações com investidores",
+   "url": "https://investor.fortinet.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

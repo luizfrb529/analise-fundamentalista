@@ -1,0 +1,110 @@
+{
+ "ticker": "CHKP",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa israelense pioneira em firewalls, com sede em Tel Aviv. Cresce pouco (receita de US$ 670 mi no 3T26, queda de 1%), mas é muito lucrativa e gera caixa: margem operacional de 26% e caixa livre de 38% da receita.",
+ "modelo": "A Check Point vende firewalls, assinaturas de segurança e serviços para redes, nuvem, e-mail e dispositivos móveis. A receita vem de produtos, assinaturas de segurança, que crescem mais, e contratos de suporte e atualização.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas de segurança",
+   "peso_receita": 0.51,
+   "periodo": "3T26",
+   "obs": "US$ 339 mi no 3T26, alta de 11%."
+  },
+  {
+   "nome": "Produtos, licenças e suporte",
+   "peso_receita": 0.49,
+   "periodo": "3T26",
+   "obs": "Restante da receita."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede em Tel Aviv; clientes em todo o mundo."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Proteção de empresas e governos contra ataques digitais."
+  },
+  {
+   "tema": "Segurança para IA",
+   "relacao": "Proteção de aplicações e agentes de inteligência artificial."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Check Point tem marca antiga, base grande de clientes e margens altas. Mas perdeu espaço para rivais que crescem mais rápido em nuvem e plataformas, e a receita total parou de crescer.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Marca e base de clientes antigas, com margens altas, mas crescimento fraco."
+  },
+  "concorrentes": [
+   "Palo Alto Networks",
+   "Fortinet",
+   "Cisco",
+   "Zscaler"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa diz acreditar que a receita chegou ao ponto mais baixo e aposta em assinaturas de e-mail, gestão de exposição (CTEM) e segurança para IA, que crescem 11%. As obrigações contratadas a cumprir somam US$ 2,5 bi, alta de 5%.",
+  "metricas": [
+   {
+    "rotulo": "Obrigações contratadas a cumprir",
+    "valor": "US$ 2,5 bi (+5%)",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro operacional de US$ 177 mi no 3T26 e caixa livre ajustado de US$ 258 mi. Tem US$ 4,1 bi em caixa e aplicações, reforçado por emissão de US$ 2 bi em notas conversíveis.",
+  "caixa": "US$ 4,1 bi",
+  "queima_anual": "não se aplica",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Receita estagnada.",
+  "Perda de espaço para rivais em nuvem.",
+  "Riscos geopolíticos em Israel.",
+  "Diluição pelas notas conversíveis."
+ ],
+ "momento": "No 3T26, a receita caiu 1%, para US$ 670 mi, mas as assinaturas de segurança cresceram 11%, para US$ 339 mi. O lucro por ação foi de US$ 1,82, 45% menor por causa de um benefício fiscal pontual no 3T25; sem ele, subiu 1%. O caixa livre ajustado foi de US$ 258 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Assinaturas de segurança 11% maiores.",
+   "Caixa livre de 38% da receita."
+  ],
+  "negativos": [
+   "Receita total 1% menor.",
+   "Lucro por ação 45% menor, por base de comparação com benefício fiscal."
+  ],
+  "atencao": [
+   "Retomada do crescimento da receita.",
+   "Uso do caixa das notas conversíveis."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/zk2636310.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1015922/000117891326004953/",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "Check Point: relações com investidores",
+   "url": "https://investors.checkpoint.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

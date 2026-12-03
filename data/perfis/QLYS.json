@@ -1,0 +1,104 @@
+{
+ "ticker": "QLYS",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de gestão de vulnerabilidades e riscos cibernéticos, que mostra às empresas quais falhas corrigir primeiro. Receita de US$ 188 mi no 3T26 (+11%) e margem líquida de 30%.",
+ "modelo": "A Qualys vende assinaturas de uma plataforma na nuvem que encontra falhas de segurança em computadores, servidores e aplicações, avalia o risco e ajuda a corrigir. Cobra por ativo monitorado e por módulo, e vende cada vez mais por parceiros.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas da plataforma",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 188,0 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede na Califórnia; clientes em todo o mundo."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Proteção de empresas e governos contra ataques digitais."
+  },
+  {
+   "tema": "Software como serviço",
+   "relacao": "Receita recorrente por assinatura."
+  }
+ ],
+ "diferencial": {
+  "texto": "A plataforma da Qualys roda toda na nuvem e tem margens entre as mais altas do setor. O crescimento é moderado e a concorrência é forte, inclusive de plataformas maiores que incluem esse serviço.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Plataforma na nuvem com margens muito altas, mas crescimento moderado."
+  },
+  "concorrentes": [
+   "Tenable",
+   "Rapid7",
+   "CrowdStrike",
+   "Microsoft"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a projeção de receita de 2026 para US$ 736,9 a 738,9 mi, alta de 10%, puxada pelo Risk Operations Center com IA e pela venda por parceiros.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "US$ 736,9 a 738,9 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 57,2 mi no 3T26, 14% maior, e Ebitda ajustado de US$ 89,9 mi. Margem operacional de 35%.",
+  "caixa": "não informado no comunicado",
+  "queima_anual": "não se aplica",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Crescimento moderado.",
+  "Concorrência de plataformas maiores.",
+  "Pressão de preços.",
+  "Dependência de renovações de contratos."
+ ],
+ "momento": "No 3T26, a receita cresceu 11%, para US$ 188,0 mi, e o lucro subiu 14%, para US$ 57,2 mi. A margem operacional ficou em 35% e a projeção de receita do ano foi elevada.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Receita 11% maior.",
+   "Lucro 14% maior.",
+   "Projeção de 2026 elevada."
+  ],
+  "negativos": [
+   "Margem bruta caiu de 84% para 83%."
+  ],
+  "atencao": [
+   "Adoção do Risk Operations Center.",
+   "Crescimento por parceiros."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000043/qlys-20261109xex991.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000043/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Qualys: relações com investidores",
+   "url": "https://investor.qualys.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,114 @@
+{
+ "ticker": "OKTA",
+ "ultimo_resultado": "3T fiscal 27",
+ "resumo": "Maior empresa independente de gestão de identidade e acesso, que controla quem (pessoas e agentes de IA) entra em cada sistema. Receita de US$ 834 mi no trimestre até 31/10/2026 (+12%) e lucro de US$ 121 mi.",
+ "modelo": "A Okta vende assinaturas de software que permitem a funcionários, clientes e agentes de IA entrar em aplicativos com segurança, com login único e autenticação em várias etapas. Cobra por usuário e por produto, e 98% da receita vem de assinaturas.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas",
+   "peso_receita": 0.98,
+   "periodo": "3T fiscal 27",
+   "obs": "US$ 819 mi no trimestre."
+  },
+  {
+   "nome": "Serviços profissionais",
+   "peso_receita": 0.02,
+   "periodo": "3T fiscal 27",
+   "obs": "Restante da receita."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T fiscal 27",
+  "texto": "Maior parte nos EUA, com clientes em todo o mundo."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Proteção de empresas e governos contra ataques digitais."
+  },
+  {
+   "tema": "Segurança para IA",
+   "relacao": "Proteção de aplicações e agentes de inteligência artificial."
+  },
+  {
+   "tema": "Software como serviço",
+   "relacao": "Receita recorrente por assinatura."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Okta é independente das grandes plataformas e se integra a milhares de aplicativos, o que a torna difícil de trocar. Concorre com a Microsoft, que oferece identidade junto com outros produtos, e com plataformas que passaram a incluir identidade.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Líder independente em identidade, com muitas integrações, frente à concorrência da Microsoft."
+  },
+  "concorrentes": [
+   "Microsoft (Entra ID)",
+   "Palo Alto Networks (CyberArk)",
+   "Ping Identity",
+   "SailPoint"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o ano fiscal de 2027 (até janeiro), a empresa projeta receita de US$ 3,241 a 3,245 bi, alta de 11%. As obrigações contratadas a cumprir passaram de US$ 5 bi, com alta de 17%.",
+  "metricas": [
+   {
+    "rotulo": "Obrigações contratadas a cumprir",
+    "valor": "US$ 5,02 bi (+17%)",
+    "periodo": "3T fiscal 27"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucro recente",
+  "texto": "Lucro de US$ 121 mi no trimestre, ante US$ 43 mi um ano antes, e caixa livre de US$ 225 mi. Tem US$ 2,25 bi em caixa e aplicações.",
+  "caixa": "US$ 2,25 bi",
+  "queima_anual": "não se aplica",
+  "periodo": "3T fiscal 27"
+ },
+ "riscos": [
+  "Concorrência da Microsoft.",
+  "Crescimento mais lento.",
+  "Ataques à própria Okta afetando a confiança.",
+  "Plataformas maiores somando identidade aos produtos."
+ ],
+ "momento": "No 3º trimestre fiscal de 2027 (até 31/10/2026), a receita cresceu 12%, para US$ 834 mi, e o lucro subiu para US$ 121 mi, ante US$ 43 mi. O caixa livre foi de US$ 225 mi e as obrigações a cumprir no próximo ano subiram 15%.",
+ "destaques_resultado": {
+  "trimestre": "3T fiscal 27",
+  "divulgado_em": "2026-12-01",
+  "positivos": [
+   "Lucro de US$ 121 mi, quase o triplo de um ano antes.",
+   "Obrigações a cumprir 17% maiores.",
+   "Caixa livre de US$ 225 mi."
+  ],
+  "negativos": [
+   "Receita crescendo 12%, abaixo de concorrentes."
+  ],
+  "atencao": [
+   "Venda de produtos para agentes de IA.",
+   "Projeção de US$ 837 a 841 mi no 4º trimestre fiscal."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-12-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-10312026_ex991.htm",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "Okta: relações com investidores",
+   "url": "https://investor.okta.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

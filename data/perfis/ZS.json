@@ -1,0 +1,118 @@
+{
+ "ticker": "ZS",
+ "ultimo_resultado": "1T fiscal 27",
+ "resumo": "Empresa americana de segurança em nuvem com arquitetura de confiança zero (zero trust). Em 23/11/2026 aceitou ser comprada pela CrowdStrike, em troca de ações, por cerca de US$ 43,9 bi.",
+ "modelo": "A Zscaler opera uma rede global na nuvem que fica entre usuários, aplicativos e agentes de IA, inspecionando o tráfego e liberando só o acesso necessário. Vende assinaturas, cobradas por usuário e por serviço, a grandes empresas e governos.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas de segurança em nuvem",
+   "peso_receita": 1.0,
+   "periodo": "1T fiscal 27",
+   "obs": "Receita de US$ 949,3 mi no trimestre até 31/10/2026."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "1T fiscal 27",
+  "texto": "Clientes em todo o mundo, com a maior parte nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Proteção de empresas e governos contra ataques digitais."
+  },
+  {
+   "tema": "Segurança para IA",
+   "relacao": "Proteção de aplicações e agentes de inteligência artificial."
+  },
+  {
+   "tema": "Software como serviço",
+   "relacao": "Receita recorrente por assinatura."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Zscaler foi pioneira em segurança de acesso pela nuvem e tem uma das maiores redes do setor, com cerca de 8.000 clientes. O acordo com a CrowdStrike indica o valor dessa posição, mas o futuro da ação passa a depender da conclusão da compra.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Pioneira em confiança zero na nuvem, com rede global e clientes grandes."
+  },
+  "concorrentes": [
+   "Palo Alto Networks",
+   "Netskope",
+   "Cloudflare",
+   "Cisco"
+  ]
+ },
+ "potencial": {
+  "texto": "Pelo acordo, cada ação da Zscaler será trocada por 1,135 ação da CrowdStrike. A conclusão é esperada no segundo semestre do ano fiscal de 2028 da CrowdStrike, depende de aprovação dos acionistas e de órgãos reguladores, e a empresa combinada deve começar com mais de US$ 10 bi em receita anual recorrente.",
+  "metricas": [
+   {
+    "rotulo": "Troca prevista na compra",
+    "valor": "1,135 ação CRWD por ação ZS",
+    "periodo": "1T fiscal 27"
+   },
+   {
+    "rotulo": "Receita anual recorrente (ARR)",
+    "valor": "US$ 3,88 bi (+21%)",
+    "periodo": "1T fiscal 27"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo contábil de US$ 27,4 mi no trimestre, por remuneração em ações e custos de aquisição, mas caixa livre recorde de US$ 416 mi. Tem US$ 3,9 bi em caixa e aplicações.",
+  "caixa": "US$ 3,9 bi",
+  "queima_anual": "não se aplica (caixa livre positivo)",
+  "periodo": "1T fiscal 27"
+ },
+ "riscos": [
+  "Compra não ser aprovada por acionistas ou reguladores.",
+  "Preço da ação passa a seguir o da CrowdStrike.",
+  "Saída de clientes e funcionários durante a integração.",
+  "Concorrência de Palo Alto e Netskope."
+ ],
+ "momento": "No 1º trimestre fiscal de 2027 (até 31/10/2026), a receita cresceu 20%, para US$ 949,3 mi, e a receita anual recorrente subiu 21%, para US$ 3,88 bi. O prejuízo contábil foi de US$ 27,4 mi e o caixa livre, recorde, de US$ 416 mi. No mesmo dia, anunciou o acordo de venda para a CrowdStrike.",
+ "destaques_resultado": {
+  "trimestre": "1T fiscal 27",
+  "divulgado_em": "2026-11-23",
+  "positivos": [
+   "Receita 20% maior.",
+   "Caixa livre recorde de US$ 416 mi.",
+   "Acordo de compra pela CrowdStrike, de cerca de US$ 43,9 bi."
+  ],
+  "negativos": [
+   "Prejuízo contábil de US$ 27,4 mi, maior que um ano antes."
+  ],
+  "atencao": [
+   "Aprovações da compra pelos acionistas e reguladores.",
+   "Prazo de conclusão do negócio."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526470942/d255961dex991.htm",
+   "data": "2026-11-23"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526470942/",
+   "data": "2026-11-23"
+  },
+  {
+   "titulo": "Zscaler: relações com investidores",
+   "url": "https://ir.zscaler.com/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "SEC: anúncio da compra pela CrowdStrike (8-K, Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex991.htm",
+   "data": "2026-11-23"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}
