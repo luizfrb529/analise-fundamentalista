@@ -1,0 +1,101 @@
+{
+ "ticker": "NTLA",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de edição genética com CRISPR aplicada dentro do corpo. Aguarda decisão da FDA, até 10/03/2027, sobre o lonvo-z, tratamento de dose única para angioedema hereditário.",
+ "modelo": "A Intellia desenvolve terapias de edição genética aplicadas direto no paciente. O lonvo-z, para angioedema hereditário (HAE), está em análise na FDA com revisão prioritária, e o nex-z, para amiloidose por transtirretina, está em fase 3 com a Regeneron. A receita atual vem de colaborações.",
+ "segmentos": [
+  {
+   "nome": "Colaborações (Regeneron e outras)",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "US$ 7,2 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Sede em Cambridge, Massachusetts; lançamento previsto primeiro nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Edição genética",
+   "relacao": "Terapias que corrigem ou desligam genes com uma única aplicação."
+  }
+ ],
+ "diferencial": {
+  "texto": "Se aprovado, o lonvo-z será a primeira terapia CRISPR aplicada dentro do corpo e o único tratamento de dose única para HAE, segundo a empresa. Concorre com remédios crônicos já aprovados para HAE e, na amiloidose, com medicamentos de Alnylam e Pfizer.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Liderança em edição genética aplicada no corpo, com produto em análise na FDA."
+  },
+  "concorrentes": [
+   "CRISPR Therapeutics",
+   "Beam Therapeutics",
+   "Alnylam",
+   "Takeda (Takhzyro)",
+   "BioCryst"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa prepara o lançamento do lonvo-z no 1T27, se aprovado. O nex-z terminou o recrutamento de um estudo de fase 3 em polineuropatia e avança em outro em cardiomiopatia.",
+  "metricas": [
+   {
+    "rotulo": "Data de decisão da FDA (lonvo-z)",
+    "valor": "10/03/2027",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 127,5 mi no 3T26. Tinha US$ 614,8 mi em caixa e aplicações e um empréstimo com a OrbiMed de até US$ 400 mi, e diz ter recursos ao menos até 2028.",
+  "caixa": "US$ 614,8 mi",
+  "queima_anual": "cerca de US$ 358 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Rejeição ou atraso na aprovação do lonvo-z.",
+  "Lançamento comercial abaixo do esperado.",
+  "Segurança de longo prazo das terapias."
+ ],
+ "momento": "No 3T26, a receita de colaborações caiu para US$ 7,2 mi, ante US$ 13,8 mi, e o prejuízo subiu para US$ 127,5 mi, ante US$ 101,3 mi, com mais despesas de preparação do lançamento. A FDA aceitou o pedido do lonvo-z com revisão prioritária.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "FDA aceitou o pedido do lonvo-z com revisão prioritária e decisão até 10/03/2027.",
+   "Recrutamento completo de um estudo de fase 3 do nex-z.",
+   "Empréstimo de até US$ 400 mi reforça o caixa."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 127,5 mi, maior que no 3T25.",
+   "Receita de colaborações caiu 48%."
+  ],
+  "atencao": [
+   "Decisão da FDA sobre o lonvo-z em março de 2027.",
+   "Andamento da fase 3 do nex-z."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526448673/ntla-ex99_1.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526448673/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Intellia: relações com investidores",
+   "url": "https://ir.intelliatx.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

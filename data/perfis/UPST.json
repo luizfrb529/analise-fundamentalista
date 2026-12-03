@@ -1,0 +1,109 @@
+{
+ "ticker": "UPST",
+ "ultimo_resultado": "3T26",
+ "resumo": "Plataforma americana de crédito que usa IA para aprovar empréstimos pessoais, de carro e com garantia de imóvel. Originou US$ 4,1 bi no 3T26 (+44%) e lucrou US$ 36,6 mi.",
+ "modelo": "A Upstart liga bancos e cooperativas de crédito a tomadores, usando modelos de IA para avaliar o risco. Ganha taxas por empréstimo originado e por serviço de cobrança, e também mantém parte dos empréstimos no próprio balanço, financiada com dívida.",
+ "segmentos": [
+  {
+   "nome": "Taxas de originação, serviço e juros",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 371 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Atua apenas nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Uso de IA em produtos e na operação de clientes."
+  },
+  {
+   "tema": "Crédito digital",
+   "relacao": "Concessão de crédito por plataformas on-line."
+  }
+ ],
+ "diferencial": {
+  "texto": "Os modelos da Upstart usam muitos dados e já avaliaram milhões de empréstimos, o que melhora a precisão. Mas o negócio depende de bancos e fundos dispostos a comprar os empréstimos, e isso oscila com juros e inadimplência.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Modelos de crédito com IA treinados em grande base, mas dependência de financiadores externos."
+  },
+  "concorrentes": [
+   "SoFi",
+   "LendingClub",
+   "Pagaya",
+   "Affirm"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa projeta receita de cerca de US$ 1,35 bi e Ebitda ajustado de cerca de US$ 260 mi em 2026. O crescimento vem dos empréstimos de carro e com garantia de imóvel.",
+  "metricas": [
+   {
+    "rotulo": "Originações no trimestre",
+    "valor": "US$ 4,1 bi (+44%)",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "cerca de US$ 1,35 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 36,6 mi no 3T26 e Ebitda ajustado de US$ 89,3 mi. Tem US$ 461,5 mi em caixa e cerca de US$ 2,0 bi em dívida, boa parte para financiar empréstimos no balanço.",
+  "caixa": "US$ 461,5 mi",
+  "queima_anual": "não se aplica",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Alta da inadimplência.",
+  "Falta de financiadores para os empréstimos.",
+  "Juros altos reduzindo a demanda.",
+  "Regulação de crédito e de uso de IA."
+ ],
+ "momento": "No 3T26, as originações cresceram 44%, para US$ 4,1 bi, e a receita subiu 34%, para US$ 371 mi. O lucro foi de US$ 36,6 mi, 15% maior, e o Ebitda ajustado de US$ 89,3 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Originações 44% maiores.",
+   "Receita 34% maior.",
+   "Lucro de US$ 36,6 mi."
+  ],
+  "negativos": [
+   "Dívida de cerca de US$ 2,0 bi para financiar empréstimos."
+  ],
+  "atencao": [
+   "Inadimplência dos empréstimos.",
+   "Disponibilidade de financiadores."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000083/upst991prq32026.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000083/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Upstart: relações com investidores",
+   "url": "https://ir.upstart.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

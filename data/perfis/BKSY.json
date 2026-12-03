@@ -1,0 +1,114 @@
+{
+ "ticker": "BKSY",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de satélites de observação da Terra que vende imagens e análises com IA a governos e forças armadas. Receita recorde de US$ 42,8 mi no 3T26 (+118%) e lucro de US$ 18,5 mi.",
+ "modelo": "A BlackSky opera uma constelação de satélites que fotografam a mesma região várias vezes ao dia e entrega imagens e análises com IA. Vende assinaturas de dados e serviços a governos, sobretudo de defesa, e também satélites e sistemas completos a países (soluções soberanas).",
+ "segmentos": [
+  {
+   "nome": "Inteligência espacial e serviços de IA",
+   "peso_receita": 0.77,
+   "periodo": "3T26",
+   "obs": "US$ 33 mi no 3T26."
+  },
+  {
+   "nome": "Soluções profissionais e soberanas",
+   "peso_receita": 0.23,
+   "periodo": "3T26",
+   "obs": "Restante da receita."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Clientes nos EUA e governos estrangeiros."
+ },
+ "temas": [
+  {
+   "tema": "Economia espacial",
+   "relacao": "Satélites, missões e serviços de dados a partir do espaço."
+  },
+  {
+   "tema": "Defesa",
+   "relacao": "Contratos com governos e forças armadas."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Análise automática de imagens de satélite."
+  }
+ ],
+ "diferencial": {
+  "texto": "Os satélites Gen-3 da BlackSky têm alta resolução e revisitas frequentes, com entrega rápida de imagens, algo valorizado em defesa. A concorrência inclui empresas maiores e o risco de cortes em orçamentos públicos.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Satélites Gen-3 com revisita frequente e clientes de defesa, frente a concorrentes maiores."
+  },
+  "concorrentes": [
+   "Planet Labs",
+   "Maxar Intelligence (Vantor)",
+   "Airbus Defence and Space",
+   "Satellogic"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou pela segunda vez a projeção de 2026: receita de US$ 140 a 150 mi e Ebitda ajustado de US$ 18 a 24 mi. Lançou o quinto satélite Gen-3, que gerou receita em menos de 24 horas.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "US$ 140 a 150 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucro recente",
+  "texto": "Lucro de US$ 18,5 mi no 3T26, ante prejuízo de US$ 15,3 mi, ajudado por ganhos contábeis com derivativos. O Ebitda ajustado foi recorde, de US$ 12,8 mi. Tem US$ 231 mi em caixa.",
+  "caixa": "US$ 231 mi",
+  "queima_anual": "não divulgada",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dependência de contratos de governo.",
+  "Cortes em orçamentos de defesa.",
+  "Falhas ou atrasos em lançamentos de satélites.",
+  "Lucro influenciado por ganhos contábeis."
+ ],
+ "momento": "No 3T26, a receita subiu 118%, para US$ 42,8 mi, e o lucro foi de US$ 18,5 mi, ante prejuízo de US$ 15,3 mi, com ajuda de ganhos com derivativos. O Ebitda ajustado foi de US$ 12,8 mi, com margem de 29,9%. A projeção do ano foi elevada.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Receita 118% maior.",
+   "Ebitda ajustado recorde de US$ 12,8 mi.",
+   "Projeção de 2026 elevada pela segunda vez."
+  ],
+  "negativos": [
+   "Parte do lucro veio de ganhos contábeis com derivativos."
+  ],
+  "atencao": [
+   "Novos contratos soberanos.",
+   "Lançamento de mais satélites Gen-3."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/exhibit991-blackskyq32026e.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000154/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "BlackSky: relações com investidores",
+   "url": "https://ir.blacksky.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

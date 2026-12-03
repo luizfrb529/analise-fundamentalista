@@ -1,0 +1,104 @@
+{
+ "ticker": "SYM",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de automação de centros de distribuição, com robôs e software de IA. Tem o Walmart como principal cliente. Em 2026 (ano fiscal até setembro) teve o primeiro lucro anual, com receita de US$ 2,8 bi.",
+ "modelo": "A Symbotic projeta, instala e mantém sistemas robóticos que armazenam e separam mercadorias em armazéns de varejistas e distribuidores. A receita vem sobretudo da instalação dos sistemas, reconhecida ao longo da obra, e cresce também com software e serviços recorrentes após a entrega.",
+ "segmentos": [
+  {
+   "nome": "Sistemas, software e serviços",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 778 mi no trimestre encerrado em 26/09/2026 (4º trimestre fiscal)."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Maior parte nos EUA e Canadá, com projetos iniciais no México e na Ásia."
+ },
+ "temas": [
+  {
+   "tema": "Robótica e automação",
+   "relacao": "Máquinas que fazem tarefas físicas antes feitas por pessoas."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Uso de IA em produtos e na operação de clientes."
+  }
+ ],
+ "diferencial": {
+  "texto": "O sistema da Symbotic combina robôs autônomos e software que organiza o estoque em alta densidade, algo difícil de copiar. A grande carteira de pedidos dá visibilidade, mas a concentração no Walmart é alta.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Tecnologia própria e grande carteira de pedidos, com forte dependência do Walmart."
+  },
+  "concorrentes": [
+   "Ocado",
+   "AutoStore",
+   "Dematic (KION)",
+   "Amazon Robotics"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o 1º trimestre fiscal de 2027 (até dezembro), a empresa projeta receita de US$ 805 a 825 mi e Ebitda ajustado de US$ 110 a 120 mi. O acordo com o Walmart foi ampliado, e a expansão para novos clientes é a principal alavanca.",
+  "metricas": [
+   {
+    "rotulo": "Receita do ano fiscal de 2026",
+    "valor": "US$ 2,8 bi (+25%)",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Primeiro ano fiscal com lucro contábil: US$ 133 mi em 2026. No último trimestre, lucrou US$ 55 mi, ante prejuízo de US$ 9 mi um ano antes. Tem cerca de US$ 2,0 bi em caixa.",
+  "caixa": "US$ 2,0 bi",
+  "queima_anual": "não se aplica",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dependência do Walmart como cliente.",
+  "Atrasos na instalação de sistemas.",
+  "Concorrência de outras empresas de automação.",
+  "Margens apertadas em projetos novos."
+ ],
+ "momento": "No 4º trimestre fiscal (até 26/09/2026), a receita subiu 26%, para US$ 778 mi, e o lucro líquido foi de US$ 55 mi, ante prejuízo de US$ 9 mi. O Ebitda ajustado foi de US$ 114 mi. No ano fiscal, a receita subiu 25%, para US$ 2,8 bi, com lucro de US$ 133 mi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-23",
+  "positivos": [
+   "Receita 26% maior no trimestre.",
+   "Lucro de US$ 55 mi, ante prejuízo um ano antes.",
+   "Primeiro ano fiscal com lucro."
+  ],
+  "negativos": [
+   "Concentração da receita no Walmart."
+  ],
+  "atencao": [
+   "Projeção de US$ 805 a 825 mi de receita no próximo trimestre.",
+   "Novos clientes fora do Walmart."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000047/q4268-k_ex991.htm",
+   "data": "2026-11-23"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000047/",
+   "data": "2026-11-23"
+  },
+  {
+   "titulo": "Symbotic: relações com investidores",
+   "url": "https://ir.symbotic.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

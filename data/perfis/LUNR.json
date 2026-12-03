@@ -1,0 +1,115 @@
+{
+ "ticker": "LUNR",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de exploração espacial, conhecida pelos módulos lunares, que virou fabricante de satélites e serviços de dados. Receita recorde de US$ 269 mi no 3T26, caixa livre positivo e carteira de US$ 1,9 bi.",
+ "modelo": "A Intuitive Machines fabrica satélites e módulos de pouso lunar, presta serviços de comunicação e dados do espaço e opera estações em terra. Os principais clientes são a NASA, o setor de defesa americano e empresas de satélites. Cresceu com a compra da Lanteris, fabricante de satélites, e da Goonhilly, de estações terrestres.",
+ "segmentos": [
+  {
+   "nome": "Satélites, missões lunares, dados e comunicação",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 269 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Clientes principalmente nos EUA; estação de Goonhilly no Reino Unido."
+ },
+ "temas": [
+  {
+   "tema": "Economia espacial",
+   "relacao": "Satélites, missões e serviços de dados a partir do espaço."
+  },
+  {
+   "tema": "Defesa",
+   "relacao": "Contratos com governos e forças armadas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A empresa tem experiência em pouso lunar e, com a Lanteris, ganhou escala na produção de satélites. A carteira contratada de US$ 1,9 bi dá visibilidade. Por outro lado, depende de contratos com governo e de missões de alto risco.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Carteira de US$ 1,9 bi e escala em satélites após aquisições, com dependência de contratos públicos."
+  },
+  "concorrentes": [
+   "Firefly Aerospace",
+   "Rocket Lab",
+   "Maxar",
+   "Lockheed Martin"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa projeta receita de US$ 920 a 950 mi em 2026 e Ebitda ajustado positivo no ano. A carteira cresceu US$ 1,65 bi desde o fim de 2025, com contratos de satélites comerciais e de defesa antimísseis.",
+  "metricas": [
+   {
+    "rotulo": "Carteira contratada",
+    "valor": "US$ 1,9 bi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "US$ 920 a 950 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo atribuível de US$ 4,0 mi no 3T26, ante US$ 6,8 mi um ano antes. Gerou US$ 66 mi de caixa operacional e US$ 33 mi de caixa livre no trimestre. Tem US$ 463,8 mi em caixa.",
+  "caixa": "US$ 463,8 mi",
+  "queima_anual": "não se aplica (caixa livre positivo no 3T26)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Falhas em missões lunares.",
+  "Dependência de contratos da NASA e de defesa.",
+  "Integração das aquisições.",
+  "Margens apertadas em contratos de preço fixo."
+ ],
+ "momento": "No 3T26, a receita recorde foi de US$ 269 mi, com lucro bruto de US$ 69 mi (margem de 26%). O prejuízo atribuível caiu para US$ 4,0 mi. O caixa livre foi positivo em US$ 33 mi e a carteira chegou a US$ 1,9 bi, após US$ 450 mi em novos contratos.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita recorde de US$ 269 mi.",
+   "Caixa livre positivo de US$ 33 mi.",
+   "Carteira recorde de US$ 1,9 bi."
+  ],
+  "negativos": [
+   "Ainda com prejuízo contábil.",
+   "Parte da margem veio de ajustes pontuais em contratos."
+  ],
+  "atencao": [
+   "Entrega da projeção de receita de 2026.",
+   "Próximas missões lunares."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/lunr-20260930xexx991.htm",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073106/",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Intuitive Machines: relações com investidores",
+   "url": "https://investors.intuitivemachines.com/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "SEC: dados XBRL de lucro líquido (formulário 10-Q)",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001844452/us-gaap/NetIncomeLoss.json",
+   "data": "2026-11-12"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

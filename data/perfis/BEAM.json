@@ -1,0 +1,100 @@
+{
+ "ticker": "BEAM",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de edição de bases, técnica que troca uma letra do DNA sem cortá-lo. Pode pedir à FDA, já no fim de 2026, a aprovação do risto-cel para anemia falciforme.",
+ "modelo": "A Beam desenvolve terapias de edição de bases para doenças genéticas. O risto-cel, para anemia falciforme, é editado fora do corpo; o BEAM-302, para deficiência de alfa-1 antitripsina, e outros candidatos são aplicados dentro do corpo. A receita atual é de licenças e colaborações e oscila muito.",
+ "segmentos": [
+  {
+   "nome": "Licenças e colaborações",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "US$ 0,3 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Sede em Cambridge, Massachusetts."
+ },
+ "temas": [
+  {
+   "tema": "Edição genética",
+   "relacao": "Terapias que corrigem ou desligam genes com uma única aplicação."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Beam é referência em edição de bases, técnica mais precisa que o corte do DNA, com patentes próprias. O risto-cel concorre com o Casgevy, já aprovado. O BEAM-302 enfrenta tratamentos de reposição já existentes.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Tecnologia própria de edição de bases e caixa para financiar o portfólio até meados de 2029."
+  },
+  "concorrentes": [
+   "CRISPR Therapeutics e Vertex",
+   "Intellia",
+   "Prime Medicine",
+   "Verve (Eli Lilly)"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa espera pedir aprovação do risto-cel já no fim de 2026, terminar a dosagem da fase decisiva do BEAM-302 no 1S27 e iniciar estudos do BEAM-304 para fenilcetonúria no início de 2027.",
+  "metricas": [
+   {
+    "rotulo": "Caixa suficiente até",
+    "valor": "meados de 2029",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 134,4 mi no 3T26. Tinha US$ 1,04 bi em caixa e aplicações, suficiente até meados de 2029, segundo a empresa.",
+  "caixa": "US$ 1,04 bi",
+  "queima_anual": "cerca de US$ 398 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Atraso ou rejeição dos pedidos à FDA.",
+  "Concorrência do Casgevy.",
+  "Resultados clínicos abaixo do esperado."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 0,3 mi, ante US$ 9,7 mi, e o prejuízo subiu para US$ 134,4 mi, ante US$ 112,6 mi. O caixa e aplicações caíram para US$ 1,04 bi, ante US$ 1,25 bi no fim de 2025. Dados do BEAM-302 e do BEAM-301 mostraram efeito em pacientes.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Dados do BEAM-302 com aumento duradouro da proteína funcional.",
+   "Primeiros dados do BEAM-301 com prova de conceito.",
+   "Caixa de US$ 1,04 bi, suficiente até meados de 2029."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 134,4 mi, maior que no 3T25.",
+   "Receita quase zerada no trimestre."
+  ],
+  "atencao": [
+   "Pedido de aprovação do risto-cel.",
+   "Conclusão da fase decisiva do BEAM-302 em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1745999/000119312526444454/beam-ex99_1.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1745999/000119312526444454/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Beam Therapeutics: relações com investidores",
+   "url": "https://investors.beamtx.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

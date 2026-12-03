@@ -1,0 +1,111 @@
+{
+ "ticker": "EH",
+ "ultimo_resultado": "2T26",
+ "resumo": "Empresa chinesa de aeronaves elétricas autônomas de decolagem vertical, com o EH216-S certificado e operado sob as primeiras licenças de voo com passageiros da China. Receita de RMB 77,9 mi no 2T26, com prejuízo.",
+ "modelo": "A EHang fabrica e vende aeronaves autônomas, sem piloto a bordo, para turismo aéreo, transporte, combate a incêndios e entregas. Vende as aeronaves a operadores e governos locais na China e busca expandir para outros países. Também tem receita com drones de formação para espetáculos.",
+ "segmentos": [
+  {
+   "nome": "Aeronaves, drones e serviços",
+   "peso_receita": 1.0,
+   "periodo": "2T26",
+   "obs": "Receita de RMB 77,9 mi (US$ 11,5 mi) no 2T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2T26",
+  "texto": "Vendas concentradas na China, com programas em Tailândia e Hong Kong."
+ },
+ "temas": [
+  {
+   "tema": "Táxis aéreos elétricos (eVTOL)",
+   "relacao": "Aeronaves elétricas de decolagem vertical para transporte urbano."
+  },
+  {
+   "tema": "Voo autônomo",
+   "relacao": "Aeronaves sem piloto a bordo."
+  }
+ ],
+ "diferencial": {
+  "texto": "A EHang foi a primeira a obter na China a certificação completa de uma aeronave autônoma de passageiros, e suas operadoras têm as primeiras licenças de operação do país. A vantagem depende das regras chinesas, que ficaram mais cautelosas em 2026.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Primeira certificação completa de eVTOL autônomo na China, dependente do ritmo regulatório."
+  },
+  "concorrentes": [
+   "Joby Aviation",
+   "Archer Aviation",
+   "AutoFlight",
+   "TCab Tech"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa retirou a projeção de receita de 2026 diante de um ambiente regulatório mais cauteloso na China. O potencial depende da liberação de voos comerciais com passageiros e da expansão para outros países, com programas em Tailândia e Hong Kong.",
+  "metricas": [
+   {
+    "rotulo": "Aeronaves eVTOL entregues",
+    "valor": "36 unidades",
+    "periodo": "2T26"
+   },
+   {
+    "rotulo": "Margem bruta",
+    "valor": "61,2%",
+    "periodo": "2T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de RMB 128,3 mi (US$ 18,9 mi) no 2T26. Tinha RMB 929,4 mi (US$ 137 mi) em caixa e aplicações em 30/06/2026.",
+  "caixa": "RMB 929,4 mi",
+  "queima_anual": "não divulgada",
+  "periodo": "2T26"
+ },
+ "riscos": [
+  "Atraso na liberação de voos comerciais com passageiros na China.",
+  "Projeção de receita retirada.",
+  "Riscos de empresas chinesas listadas nos EUA.",
+  "Concorrência de outros fabricantes chineses."
+ ],
+ "momento": "No 2T26, a receita foi de RMB 77,9 mi, 203,5% maior que no 1T26, mas 31,3% menor que no 2T25. A margem bruta foi de 61,2% e o prejuízo de RMB 128,3 mi, ante RMB 103,0 mi no 2T25. A empresa retirou a projeção de receita de 2026.",
+ "destaques_resultado": {
+  "trimestre": "2T26",
+  "divulgado_em": "2026-08-25",
+  "positivos": [
+   "Receita 203,5% maior que no 1T26.",
+   "Margem bruta de 61,2%.",
+   "Novas fontes de receita em incêndios, logística e espetáculos."
+  ],
+  "negativos": [
+   "Receita 31,3% menor que no 2T25.",
+   "Projeção de receita de 2026 retirada.",
+   "Prejuízo maior que um ano antes."
+  ],
+  "atencao": [
+   "Regras chinesas para voos comerciais.",
+   "Resultado do 3T26."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-08-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1759783/000119312526364154/d415442dex991.htm",
+   "data": "2026-08-25"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1759783/000119312526364154/",
+   "data": "2026-08-25"
+  },
+  {
+   "titulo": "EHang: relações com investidores",
+   "url": "https://ir.ehang.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

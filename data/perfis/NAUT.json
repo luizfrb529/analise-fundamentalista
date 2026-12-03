@@ -1,0 +1,99 @@
+{
+ "ticker": "NAUT",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de ciências da vida em fase de desenvolvimento que cria uma plataforma (Voyager) para medir proteínas uma a uma. Ainda quase sem receita; prevê disponibilizar o instrumento em meados de 2027.",
+ "modelo": "A Nautilus desenvolve um instrumento e reagentes para análise do proteoma (o conjunto de proteínas de uma célula), com leitura de moléculas individuais. O plano é vender o equipamento e os consumíveis a laboratórios de pesquisa e farmacêuticas. Hoje a receita vem só de subvenções e de um programa de acesso antecipado.",
+ "segmentos": [
+  {
+   "nome": "Subvenções e serviços de acesso antecipado",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "US$ 0,2 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Sede em Seattle e pesquisa em San Carlos, na Califórnia."
+ },
+ "temas": [
+  {
+   "tema": "Proteômica",
+   "relacao": "Medir proteínas pode revelar novos alvos de medicamentos e biomarcadores de doenças."
+  }
+ ],
+ "diferencial": {
+  "texto": "A tecnologia de mapeamento iterativo da Nautilus foi publicada na Nature Methods e mede formas específicas de proteínas (proteoformas), algo que métodos atuais fazem com dificuldade. Ainda não há produto à venda, e o mercado de proteômica tem concorrentes grandes e já estabelecidos.",
+  "vantagem": {
+   "nivel": "nenhuma clara",
+   "resumo": "Tecnologia promissora, mas ainda sem produto comercial nem receita relevante."
+  },
+  "concorrentes": [
+   "Thermo Fisher",
+   "Olink (Thermo Fisher)",
+   "Quantum-Si",
+   "SomaLogic (Standard BioTools)"
+  ]
+ },
+ "potencial": {
+  "texto": "O potencial depende de lançar o instrumento em meados de 2027 e de ampliar o portfólio para vinte testes de proteoformas até meados de 2028, segundo a empresa. Participa de um consórcio financiado pela ARPA-H, com até US$ 6 mi para a Nautilus.",
+  "metricas": [
+   {
+    "rotulo": "Testes de proteoformas planejados",
+    "valor": "20 até meados de 2028",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Sem receita relevante e com prejuízo de US$ 15,6 mi no 3T26. Tinha US$ 114,3 mi em caixa e aplicações, sem dívida.",
+  "caixa": "US$ 114,3 mi",
+  "queima_anual": "cerca de US$ 55 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Atraso no lançamento do instrumento.",
+  "Baixa adoção pelos laboratórios.",
+  "Necessidade de captar dinheiro, diluindo os acionistas."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 0,2 mi, de subvenções e serviços. As despesas operacionais subiram 10%, para US$ 16,9 mi, e o prejuízo foi de US$ 15,6 mi, ante US$ 13,6 mi no 3T25. A empresa publicou estudo na Nature Methods e mantém o plano de lançar o instrumento em meados de 2027.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Estudo publicado na Nature Methods sobre a tecnologia.",
+   "Entrada em consórcio da ARPA-H, com até US$ 6 mi para a empresa."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 15,6 mi, maior que os US$ 13,6 mi do 3T25.",
+   "Despesas operacionais 10% maiores."
+  ],
+  "atencao": [
+   "Cronograma do lançamento do instrumento em 2027.",
+   "Ritmo de consumo de caixa."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808805/000180880526000049/exhibit991-q3268xkearnings.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1808805/000180880526000049/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "Nautilus: relações com investidores",
+   "url": "https://investors.nautilus.bio/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,109 @@
+{
+ "ticker": "SERV",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de robôs autônomos para entregas em calçadas, nascida na Uber. A receita ainda é pequena (US$ 2,8 mi no 3T26), mas cresce rápido; o prejuízo é alto e a empresa vive do caixa captado.",
+ "modelo": "A Serve Robotics opera robôs que fazem entregas de comida e pequenos pedidos em calçadas, em parceria com aplicativos como Uber Eats. Ganha por entrega e por receitas recorrentes de software e serviços, que já são 69% do total. Também passou a oferecer sua tecnologia a terceiros.",
+ "segmentos": [
+  {
+   "nome": "Entregas, software e serviços",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 2,8 mi no 3T26; 69% recorrente."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Operação em cidades dos EUA e primeira cidade na Austrália."
+ },
+ "temas": [
+  {
+   "tema": "Robótica e automação",
+   "relacao": "Máquinas que fazem tarefas físicas antes feitas por pessoas."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Uso de IA em produtos e na operação de clientes."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Serve tem uma das maiores frotas de robôs de calçada em operação e parceria com a Uber, o que dá volume de entregas. O negócio ainda não provou que é lucrativo, e há concorrentes com mais caixa.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Frota grande e parceria com a Uber, mas modelo ainda sem lucro."
+  },
+  "concorrentes": [
+   "Starship Technologies",
+   "Coco Robotics",
+   "Kiwibot",
+   "Nuro"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a projeção de receita de 2026 para US$ 12 mi, lançou o serviço Serve Physical AI Services, que vende sua tecnologia a outras empresas, e começou a operar na Austrália.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "US$ 12 mi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Receita recorrente",
+    "valor": "69% do total",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Prejuízo de US$ 59,2 mi no 3T26, ante US$ 33,0 mi um ano antes, muito acima da receita. Tinha US$ 198 mi em caixa e aplicações.",
+  "caixa": "US$ 198 mi",
+  "queima_anual": "cerca de US$ 200 mi (prejuízo anualizado)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Consumo de caixa elevado.",
+  "Necessidade de novas captações, diluindo os acionistas.",
+  "Regras municipais para robôs em calçadas.",
+  "Dependência da parceria com a Uber."
+ ],
+ "momento": "No 3T26, a receita cresceu 313%, para US$ 2,8 mi, com 69% vindo de receitas recorrentes. O prejuízo aumentou para US$ 59,2 mi, ante US$ 33,0 mi. A empresa elevou a projeção de receita de 2026 para US$ 12 mi e estreou na Austrália.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Receita 313% maior.",
+   "Projeção de receita de 2026 elevada para US$ 12 mi.",
+   "Lançamento de serviço de tecnologia para terceiros."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 59,2 mi, quase o dobro de um ano antes."
+  ],
+  "atencao": [
+   "Ritmo de consumo de caixa.",
+   "Expansão para novas cidades."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000048/serv-20260930_ex991earning.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000048/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Serve Robotics: relações com investidores",
+   "url": "https://investors.serverobotics.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,100 @@
+{
+ "ticker": "ABCL",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa canadense de biotecnologia que descobre anticorpos e passou a desenvolver medicamentos próprios. Destaque: ABCL635, para ondas de calor da menopausa, com fase 2 positiva.",
+ "modelo": "A AbCellera usa uma plataforma de descoberta de anticorpos para encontrar candidatos a medicamentos, antes para parceiros (com pagamentos e royalties futuros) e agora para o próprio portfólio. O principal candidato é o ABCL635, contra sintomas vasomotores da menopausa. A receita atual vem de pesquisas para parceiros e é pequena perto das despesas.",
+ "segmentos": [
+  {
+   "nome": "Pesquisa e parcerias",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "US$ 10,6 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede em Vancouver, no Canadá; parceiros em vários países."
+ },
+ "temas": [
+  {
+   "tema": "Anticorpos e novos medicamentos",
+   "relacao": "Plataforma de descoberta aplicada a medicamentos próprios."
+  }
+ ],
+ "diferencial": {
+  "texto": "A plataforma da AbCellera já gerou anticorpos para parceiros e participação em dezenas de programas. O ABCL635 teve resultado positivo em fase 2, mas ainda precisa da fase final. Concorre com outras empresas de descoberta de anticorpos e com tratamentos já aprovados para menopausa.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Plataforma de descoberta de anticorpos com histórico e caixa elevado para financiar o portfólio."
+  },
+  "concorrentes": [
+   "Bayer (elinzanetant)",
+   "Astellas (fezolinetant)",
+   "Adimab",
+   "Twist Bioscience"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa prevê iniciar a fase final do ABCL635 para menopausa em 2027 e estudos em pacientes em tratamento de câncer de mama e próstata. Também tem novos programas em fase pré-clínica. Ao fim do 3T26, mantinha participação em 34 programas de parceiros.",
+  "metricas": [
+   {
+    "rotulo": "Programas de parceiros com participação",
+    "valor": "34",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 40,8 mi no 3T26, menor que um ano antes. Tem mais de US$ 790 mi em caixa e aplicações, após captar US$ 200 mi, e mais de US$ 100 mi em verbas do governo canadense, segundo a empresa.",
+  "caixa": "US$ 790 mi",
+  "queima_anual": "cerca de US$ 33 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Fracasso do ABCL635 na fase final.",
+  "Queda no número de programas de parceiros.",
+  "Diluição por novas captações."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 10,6 mi, ante US$ 9,0 mi, e o prejuízo caiu para US$ 40,8 mi, ante US$ 57,1 mi, com despesas menores. O ABCL635 teve resultados positivos de fase 2 e a empresa captou US$ 200 mi. O ABCL575 cumpriu os objetivos da fase 1, mas não será levado adiante.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Fase 2 positiva do ABCL635 para ondas de calor da menopausa.",
+   "Captação de US$ 200 mi; caixa e aplicações acima de US$ 790 mi.",
+   "Prejuízo menor, de US$ 40,8 mi."
+  ],
+  "negativos": [
+   "Programas de parceiros caíram de 44 para 34 desde dezembro de 2025.",
+   "ABCL575 não seguirá após a fase 1."
+  ],
+  "atencao": [
+   "Início da fase final do ABCL635 em 2027.",
+   "Novos candidatos entrando em estudos clínicos."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000058/q32026earningspressrelease.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000058/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "AbCellera: relações com investidores",
+   "url": "https://investors.abcellera.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

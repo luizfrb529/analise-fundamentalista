@@ -1,0 +1,104 @@
+{
+ "ticker": "MVST",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante de baterias para ônibus e veículos comerciais, com fábricas na China e nos EUA. A receita caiu 62,8% no 3T26 e a empresa alertou para dúvida substancial sobre sua continuidade.",
+ "modelo": "A Microvast desenvolve e fabrica células, módulos e sistemas de baterias para veículos comerciais, ônibus e armazenamento de energia. Vende sobretudo a montadoras de veículos pesados na Europa e na Ásia.",
+ "segmentos": [
+  {
+   "nome": "Baterias para veículos e armazenamento",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 45,8 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Vendas na Europa, Ásia e EUA; fábricas na China e nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Baterias de nova geração",
+   "relacao": "Células com mais energia por peso e recarga mais rápida."
+  },
+  {
+   "tema": "Veículos comerciais elétricos",
+   "relacao": "Ônibus e caminhões elétricos."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Microvast tem tecnologia de recarga rápida e longa vida útil para veículos pesados, mas enfrenta forte concorrência de fabricantes chineses maiores e queda da demanda.",
+  "vantagem": {
+   "nivel": "nenhuma clara",
+   "resumo": "Tecnologia para veículos pesados, mas sem escala diante de concorrentes chineses."
+  },
+  "concorrentes": [
+   "CATL",
+   "BYD",
+   "Gotion",
+   "Forsee Power"
+  ]
+ },
+ "potencial": {
+  "texto": "A recuperação depende de renegociar a dívida e da volta da demanda por veículos comerciais elétricos na Europa e na Ásia.",
+  "metricas": [
+   {
+    "rotulo": "Energia vendida",
+    "valor": "189,6 MWh",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Prejuízo de US$ 76,8 mi no 3T26, com US$ 35,7 mi de baixas contábeis. A empresa declarou dúvida substancial sobre sua continuidade e negocia com credores. Tinha US$ 84,8 mi em caixa (US$ 124,4 mi com o restrito) e cerca de US$ 210 mi em dívida.",
+  "caixa": "US$ 84,8 mi",
+  "queima_anual": "não divulgada",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dúvida substancial sobre a continuidade da empresa.",
+  "Renegociação de dívida com credores.",
+  "Queda forte da demanda.",
+  "Concorrência de fabricantes chineses."
+ ],
+ "momento": "No 3T26, a receita caiu 62,8%, para US$ 45,8 mi, com 189,6 MWh vendidos, ante 501,7 MWh. O prejuízo foi de US$ 76,8 mi, incluindo US$ 35,7 mi de baixas contábeis. A empresa alertou para dúvida substancial sobre sua continuidade.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Negociação em andamento com credores."
+  ],
+  "negativos": [
+   "Receita 62,8% menor.",
+   "Prejuízo de US$ 76,8 mi.",
+   "Alerta de dúvida sobre a continuidade."
+  ],
+  "atencao": [
+   "Resultado da negociação com credores.",
+   "Demanda na Europa e Ásia."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000162828026072310/mvst2026q3ex991earningspre.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1760689/000162828026072310/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Microvast: relações com investidores",
+   "url": "https://ir.microvast.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

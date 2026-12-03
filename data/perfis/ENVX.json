@@ -1,0 +1,105 @@
+{
+ "ticker": "ENVX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de baterias de lítio com ânodo 100% de silício, para celulares, óculos inteligentes e drones. Receita de US$ 11,0 mi no trimestre até 04/10/2026 e projeção de US$ 65 a 85 mi em 2027.",
+ "modelo": "A Enovix fabrica baterias com arquitetura 3D e ânodo de silício, que guardam mais energia no mesmo espaço. Vende células e contratos de desenvolvimento a fabricantes de eletrônicos e de drones, com produção na Malásia e na Coreia do Sul.",
+ "segmentos": [
+  {
+   "nome": "Baterias e serviços",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 11,0 mi no 3º trimestre fiscal, encerrado em 04/10/2026."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede na Califórnia; fábricas na Malásia e na Coreia do Sul."
+ },
+ "temas": [
+  {
+   "tema": "Baterias de nova geração",
+   "relacao": "Células com mais energia por peso e recarga mais rápida."
+  },
+  {
+   "tema": "Eletrônicos e drones",
+   "relacao": "Baterias menores e mais potentes para dispositivos."
+  }
+ ],
+ "diferencial": {
+  "texto": "A arquitetura da Enovix permite usar ânodo de silício puro, com mais densidade de energia que baterias comuns. O desafio é produzir com bom rendimento e conquistar grandes fabricantes de celulares.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Tecnologia de silício com alta densidade de energia, ainda em início de produção em escala."
+  },
+  "concorrentes": [
+   "Amprius",
+   "Sila Nanotechnologies",
+   "Group14",
+   "ATL (TDK)"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa projeta receita de US$ 9 a 10 mi no 4º trimestre e de US$ 65 a 85 mi em 2027, com vendas para drones e óculos inteligentes.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista em 2027",
+    "valor": "US$ 65 a 85 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo operacional de US$ 39,3 mi no trimestre. Tem US$ 512,2 mi em caixa, incluindo caixa restrito, e cerca de US$ 522 mi em dívida conversível, após recomprar US$ 128 mi das notas de 2030 com desconto de 36%.",
+  "caixa": "US$ 512,2 mi",
+  "queima_anual": "cerca de US$ 150 mi (prejuízo operacional anualizado)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dificuldade de produzir com bom rendimento.",
+  "Dependência de poucos clientes.",
+  "Dívida conversível relevante.",
+  "Concorrência de baterias de silício de outras empresas."
+ ],
+ "momento": "No 3º trimestre fiscal, encerrado em 04/10/2026, a receita subiu 38%, para US$ 11,0 mi, com margem bruta de 30,1%. O prejuízo operacional foi de US$ 39,3 mi. A empresa recomprou US$ 128 mi em notas conversíveis com desconto de 36%.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita 38% maior.",
+   "Margem bruta de 30,1%.",
+   "Recompra de dívida com desconto de 36%."
+  ],
+  "negativos": [
+   "Prejuízo operacional de US$ 39,3 mi.",
+   "Projeção de receita menor no 4º trimestre."
+  ],
+  "atencao": [
+   "Entrega da projeção de 2027.",
+   "Novos clientes em celulares."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1828318/000182831826000069/enovixq32026financialres.htm",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1828318/000182831826000069/",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Enovix: relações com investidores",
+   "url": "https://ir.enovix.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,104 @@
+{
+ "ticker": "SLDP",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana que desenvolve eletrólito de sulfeto para baterias de estado sólido, vendido a fabricantes como Samsung SDI e SK On. Receita pequena (US$ 1,2 mi no 3T26), sem dívida e com US$ 397,6 mi em liquidez.",
+ "modelo": "A Solid Power produz o eletrólito sólido de sulfeto, o material que substitui o líquido inflamável das baterias atuais, e licencia a tecnologia de células. Vende amostras e contratos de desenvolvimento a montadoras e fabricantes de baterias, com a meta de virar fornecedora do material em escala.",
+ "segmentos": [
+  {
+   "nome": "Eletrólito, contratos e subvenções",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita e subvenções de US$ 1,2 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede no Colorado; clientes nos EUA, Coreia do Sul e Alemanha."
+ },
+ "temas": [
+  {
+   "tema": "Baterias de nova geração",
+   "relacao": "Células com mais energia por peso e recarga mais rápida."
+  },
+  {
+   "tema": "Carros elétricos",
+   "relacao": "Material para baterias de estado sólido."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Solid Power aposta em vender o material, e não as células, o que exige menos capital. Tem contratos com grandes fabricantes, mas a receita ainda é pequena e o mercado de estado sólido não tem data certa para ganhar escala.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Material de estado sólido com clientes grandes, mas receita ainda pequena."
+  },
+  "concorrentes": [
+   "QuantumScape",
+   "Idemitsu Kosan",
+   "Posco JK Solid Solution",
+   "Ampcera"
+  ]
+ },
+ "potencial": {
+  "texto": "A nova linha contínua MOBIUS eleva a capacidade para 75 toneladas por ano, e a empresa estuda uma associação na Coreia do Sul. Também busca usos em drones, defesa e robótica.",
+  "metricas": [
+   {
+    "rotulo": "Capacidade de eletrólito",
+    "valor": "75 t/ano",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 24,4 mi no 3T26, ante US$ 25,9 mi um ano antes. Tem US$ 397,6 mi em liquidez e não tem dívida.",
+  "caixa": "US$ 397,6 mi",
+  "queima_anual": "cerca de US$ 100 mi (prejuízo anualizado)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Adoção lenta de baterias de estado sólido.",
+  "Dependência de poucos clientes.",
+  "Concorrência de grandes químicas asiáticas.",
+  "Receita ainda pequena."
+ ],
+ "momento": "No 3T26, a receita e as subvenções somaram US$ 1,2 mi, ante US$ 4,6 mi, e o prejuízo foi de US$ 24,4 mi, ante US$ 25,9 mi. A linha MOBIUS ampliou a capacidade de eletrólito para 75 toneladas por ano.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Prejuízo levemente menor.",
+   "Capacidade de eletrólito ampliada para 75 t/ano.",
+   "Liquidez de US$ 397,6 mi, sem dívida."
+  ],
+  "negativos": [
+   "Receita caiu de US$ 4,6 mi para US$ 1,2 mi."
+  ],
+  "atencao": [
+   "Possível associação na Coreia do Sul.",
+   "Contratos em drones, defesa e robótica."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926122107/tm2628929d2_ex99-1.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926122107/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Solid Power: relações com investidores",
+   "url": "https://ir.solidpowerbattery.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

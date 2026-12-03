@@ -1,0 +1,102 @@
+{
+ "ticker": "EDIT",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa pioneira em edição genética que agora concentra esforços no EDIT-401, terapia de dose única contra colesterol alto, com primeiros dados em pacientes esperados no 1T27.",
+ "modelo": "A Editas desenvolve terapias de edição genética aplicadas dentro do corpo. O principal candidato é o EDIT-401, para reduzir o colesterol LDL em pacientes com hipercolesterolemia familiar. Recebe pagamentos de parceiros, como a Bristol Myers Squibb, por marcos de desenvolvimento.",
+ "segmentos": [
+  {
+   "nome": "Colaborações e pesquisa",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "US$ 10,4 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede em Cambridge, Massachusetts; primeiro estudo do EDIT-401 na Austrália."
+ },
+ "temas": [
+  {
+   "tema": "Edição genética",
+   "relacao": "Terapias que corrigem ou desligam genes com uma única aplicação."
+  },
+  {
+   "tema": "Doenças cardiovasculares",
+   "relacao": "Tratamento de dose única para colesterol alto."
+  }
+ ],
+ "diferencial": {
+  "texto": "Em testes pré-clínicos, o EDIT-401 manteve redução de 90% ou mais do colesterol LDL por 10 meses, segundo a empresa. Ainda não foi testado em pacientes. Concorre com remédios crônicos de colesterol e com outras edições genéticas para o mesmo fim.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Patentes e experiência em edição genética, mas candidato principal ainda pré-clínico."
+  },
+  "concorrentes": [
+   "Verve (Eli Lilly)",
+   "CRISPR Therapeutics",
+   "Amgen",
+   "Novartis (Leqvio)"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa prevê dosar os primeiros pacientes do EDIT-401 ainda em 2026, com primeiros dados de segurança no 1T27.",
+  "metricas": [
+   {
+    "rotulo": "Caixa suficiente até",
+    "valor": "2S28",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 23,4 mi no 3T26. Tinha US$ 190 mi em caixa e aplicações, suficientes até o 2S28, segundo a empresa.",
+  "caixa": "US$ 190 mi",
+  "queima_anual": "cerca de US$ 110 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Resultados negativos do EDIT-401 em humanos.",
+  "Necessidade de captar recursos antes de 2028.",
+  "Concorrência de terapias mais avançadas."
+ ],
+ "momento": "No 3T26, a receita de colaborações subiu para US$ 10,4 mi, ante US$ 7,5 mi, com marcos de parceiros, e o prejuízo caiu para US$ 23,4 mi, ante US$ 25,1 mi. O estudo Strive, do EDIT-401, foi aprovado na Austrália.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Aprovação para iniciar o estudo do EDIT-401 na Austrália.",
+   "Receita de colaborações 37% maior.",
+   "Prejuízo menor, de US$ 23,4 mi."
+  ],
+  "negativos": [
+   "Candidato principal ainda sem dados em pacientes."
+  ],
+  "atencao": [
+   "Primeiros dados de segurança do EDIT-401 no 1T27."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1650664/000165066426000100/editasmedicinepressrelease.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1650664/000165066426000100/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Editas Medicine: relações com investidores",
+   "url": "https://ir.editasmedicine.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

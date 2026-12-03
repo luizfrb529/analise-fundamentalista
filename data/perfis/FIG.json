@@ -1,0 +1,109 @@
+{
+ "ticker": "FIG",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de software de design colaborativo, usado por equipes de produto para criar telas e protótipos. Receita de US$ 391,4 mi no 3T26 (+43%), com margem bruta de 80% e geração de caixa positiva.",
+ "modelo": "A Figma vende assinaturas do seu software de design, que funciona no navegador e permite que várias pessoas trabalhem no mesmo arquivo. Cobra por usuário e por plano, de equipes pequenas a grandes empresas, e amplia a receita com novos produtos e recursos de IA.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas de software",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 391,4 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede em San Francisco; clientes em todo o mundo."
+ },
+ "temas": [
+  {
+   "tema": "Software como serviço",
+   "relacao": "Receita recorrente por assinatura."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Uso de IA em produtos e na operação de clientes."
+  }
+ ],
+ "diferencial": {
+  "texto": "O Figma virou padrão entre designers de produto, e a colaboração em tempo real cria efeito de rede dentro das empresas. A retenção líquida de 131% mostra que os clientes gastam mais a cada ano. Ferramentas de IA que geram telas podem tanto ampliar quanto ameaçar o mercado.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Padrão de mercado em design de produto, com retenção líquida de 131% e margem bruta de 80%."
+  },
+  "concorrentes": [
+   "Adobe",
+   "Canva",
+   "Sketch",
+   "Framer"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a projeção para o ano. Tem 16.566 clientes com mais de US$ 10 mil de receita anual recorrente e 1.717 acima de US$ 100 mil, base para vender novos produtos.",
+  "metricas": [
+   {
+    "rotulo": "Retenção líquida de receita",
+    "valor": "131%",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Clientes acima de US$ 100 mil por ano",
+    "valor": "1.717",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo contábil de US$ 81,3 mi no 3T26, causado em boa parte por remuneração em ações; no critério ajustado, lucrou US$ 53,7 mi. Gerou US$ 41,5 mi de caixa livre e tem US$ 1,7 bi em caixa.",
+  "caixa": "US$ 1,7 bi",
+  "queima_anual": "não se aplica (caixa livre positivo)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "IA generativa reduzindo a necessidade de ferramentas de design.",
+  "Concorrência de Adobe e Canva.",
+  "Diluição por remuneração em ações.",
+  "Desaceleração do crescimento."
+ ],
+ "momento": "No 3T26, a receita cresceu 43%, para US$ 391,4 mi, com margem bruta de 80%. O prejuízo operacional contábil foi de US$ 119,2 mi e o prejuízo líquido de US$ 81,3 mi; no critério ajustado, lucro de US$ 53,7 mi. O caixa livre foi de US$ 41,5 mi e a projeção do ano foi elevada.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita 43% maior.",
+   "Retenção líquida de 131%.",
+   "Projeção do ano elevada."
+  ],
+  "negativos": [
+   "Prejuízo contábil de US$ 81,3 mi, puxado por remuneração em ações."
+  ],
+  "atencao": [
+   "Efeito da IA sobre a demanda por licenças.",
+   "Evolução da margem operacional."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026070133/q326pressrelease.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026070133/",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Figma: relações com investidores",
+   "url": "https://investor.figma.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

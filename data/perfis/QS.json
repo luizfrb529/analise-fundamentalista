@@ -1,0 +1,105 @@
+{
+ "ticker": "QS",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana que desenvolve baterias de estado sólido para carros elétricos, com Volkswagen (PowerCo) e Honda como parceiras. Ainda não tem receita de vendas e opera com prejuízo, financiada por US$ 819,8 mi em liquidez.",
+ "modelo": "A QuantumScape desenvolve uma bateria de lítio-metal com separador cerâmico sólido, que promete mais autonomia e recarga mais rápida. O modelo é licenciar a tecnologia a montadoras, que fabricam as células em escala e pagam royalties, em vez de a empresa produzir em massa sozinha.",
+ "segmentos": [
+  {
+   "nome": "Desenvolvimento e licenciamento",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Sem receita de vendas; primeiros faturamentos com a Honda."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede em San Jose, na Califórnia; parceiros na Alemanha e no Japão."
+ },
+ "temas": [
+  {
+   "tema": "Baterias de nova geração",
+   "relacao": "Células com mais energia por peso e recarga mais rápida."
+  },
+  {
+   "tema": "Carros elétricos",
+   "relacao": "Baterias para veículos com mais autonomia."
+  }
+ ],
+ "diferencial": {
+  "texto": "A tecnologia de estado sólido da QuantumScape é uma das mais avançadas e tem apoio de grandes montadoras. O desafio é produzir em escala com custo competitivo, e vários rivais perseguem a mesma meta.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Tecnologia de estado sólido avançada e licenciada a grandes montadoras, ainda sem produção em escala."
+  },
+  "concorrentes": [
+   "Solid Power",
+   "Toyota",
+   "Samsung SDI",
+   "Factorial Energy"
+  ]
+ },
+ "potencial": {
+  "texto": "A linha piloto Eagle está em operação e a parceria com a Muehlbauer prevê uma linha de 100 MWh para 2028. A empresa também lançou o QS PowerBlock, voltado a centros de dados de IA. Projeta Ebitda ajustado negativo de US$ 250 a 275 mi em 2026.",
+  "metricas": [
+   {
+    "rotulo": "Liquidez",
+    "valor": "US$ 819,8 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 84,5 mi no 3T26, menor que os US$ 105,8 mi de um ano antes. Ebitda ajustado negativo de US$ 60,7 mi. Tem US$ 819,8 mi em liquidez.",
+  "caixa": "US$ 819,8 mi",
+  "queima_anual": "cerca de US$ 250 a 275 mi (Ebitda ajustado negativo previsto em 2026)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dificuldade de produzir em escala com custo competitivo.",
+  "Atraso na adoção pelas montadoras.",
+  "Concorrência de outras tecnologias de bateria.",
+  "Diluição por novas captações."
+ ],
+ "momento": "No 3T26, sem receita de vendas, o prejuízo caiu para US$ 84,5 mi, ante US$ 105,8 mi, e o Ebitda ajustado ficou negativo em US$ 60,7 mi. A empresa avançou na linha piloto Eagle, fechou parceria com a Muehlbauer e lançou um produto para centros de dados.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-21",
+  "positivos": [
+   "Prejuízo menor que um ano antes.",
+   "Primeiros faturamentos com a Honda.",
+   "Parceria para linha de 100 MWh até 2028."
+  ],
+  "negativos": [
+   "Ainda sem receita de vendas.",
+   "Ebitda ajustado negativo de US$ 60,7 mi."
+  ],
+  "atencao": [
+   "Andamento da produção com a PowerCo.",
+   "Novos acordos de licença."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526427862/qs-ex99_1.htm",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526427862/",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "QuantumScape: relações com investidores",
+   "url": "https://ir.quantumscape.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

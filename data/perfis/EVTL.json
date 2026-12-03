@@ -1,0 +1,111 @@
+{
+ "ticker": "EVTL",
+ "ultimo_resultado": "1S26",
+ "resumo": "Empresa britânica que desenvolve a aeronave elétrica Valo, de decolagem vertical, ainda sem receita. Já fez voo de transição com piloto e busca certificação; depende de novas captações para seguir.",
+ "modelo": "A Vertical Aerospace projeta aeronaves elétricas e híbridas de decolagem vertical para transporte de passageiros, defesa e logística. O plano é vender aeronaves e baterias de reposição a companhias aéreas e operadores, a partir de uma plataforma única para versões elétrica, híbrida e autônoma.",
+ "segmentos": [
+  {
+   "nome": "Desenvolvimento, sem receita",
+   "peso_receita": null,
+   "periodo": "1S26",
+   "obs": "Ainda sem receita comercial."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "1S26",
+  "texto": "Sede em Bristol, no Reino Unido; parceiros na Europa e nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Táxis aéreos elétricos (eVTOL)",
+   "relacao": "Aeronaves elétricas de decolagem vertical para transporte urbano."
+  },
+  {
+   "tema": "Defesa",
+   "relacao": "Contratos com governos e forças armadas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Vertical é uma das poucas empresas a fazer voo de transição com piloto em aeronave de rotor basculante em tamanho real. Mas está atrás de rivais americanos na certificação e tem caixa menor.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Aeronave já voando em transição, mas caixa curto e certificação mais distante que a de rivais."
+  },
+  "concorrentes": [
+   "Joby Aviation",
+   "Archer Aviation",
+   "Eve (Embraer)",
+   "Beta Technologies"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa espera concluir a revisão crítica de projeto até o fim de 2026, abrir a fábrica inicial de aeronaves e iniciar testes híbridos no primeiro semestre de 2027. Negocia até £ 10 mi do governo britânico para fábricas.",
+  "metricas": [
+   {
+    "rotulo": "Consumo de caixa previsto em 12 meses",
+    "valor": "cerca de US$ 150 mi",
+    "periodo": "1S26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Sem receita e com prejuízo. Tinha cerca de US$ 134 mi (£ 99 mi) em caixa em 13/08/2026, após anunciar cerca de US$ 100 mi em compromissos de financiamento, e prevê consumir cerca de US$ 150 mi em 12 meses. Recebeu aviso da NYSE sobre os requisitos de listagem em outubro.",
+  "caixa": "US$ 134 mi",
+  "queima_anual": "cerca de US$ 150 mi",
+  "periodo": "1S26"
+ },
+ "riscos": [
+  "Falta de caixa e necessidade de novas captações.",
+  "Atraso na certificação.",
+  "Risco de perder os requisitos de listagem da NYSE.",
+  "Concorrência de rivais com mais caixa."
+ ],
+ "momento": "No primeiro semestre de 2026, a empresa fez voo de transição com piloto em duas aeronaves e voou cinco dias seguidos no Farnborough Airshow. Anunciou cerca de US$ 100 mi em compromissos de financiamento e informou caixa de cerca de US$ 134 mi em agosto.",
+ "destaques_resultado": {
+  "trimestre": "1S26",
+  "divulgado_em": "2026-08-13",
+  "positivos": [
+   "Voo de transição com piloto em duas aeronaves.",
+   "Compromissos de financiamento de cerca de US$ 100 mi.",
+   "Parceria com a Near Earth Autonomy para voo autônomo."
+  ],
+  "negativos": [
+   "Ainda sem receita.",
+   "Consumo previsto de cerca de US$ 150 mi em 12 meses.",
+   "Aviso da NYSE sobre requisitos de listagem."
+  ],
+  "atencao": [
+   "Revisão crítica de projeto até o fim de 2026.",
+   "Novas captações."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-08-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926095461/evtl-20260630xex99d1.htm",
+   "data": "2026-08-13"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926095461/",
+   "data": "2026-08-13"
+  },
+  {
+   "titulo": "Vertical Aerospace: relações com investidores",
+   "url": "https://investor.vertical-aerospace.com/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "SEC: aviso da NYSE sobre requisitos de listagem (6-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926113318/tm2625635d1_ex99-1.htm",
+   "data": "2026-10-02"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

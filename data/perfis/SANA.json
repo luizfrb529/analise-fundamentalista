@@ -1,0 +1,103 @@
+{
+ "ticker": "SANA",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de terapias celulares 'hipoimunes', que buscam escapar do sistema imune sem remédios imunossupressores. Foco no SC451, para diabetes tipo 1, e no SG293, para linfoma.",
+ "modelo": "A Sana desenvolve células modificadas para não serem rejeitadas pelo organismo. O SC451 é uma terapia de células de ilhotas do pâncreas para diabetes tipo 1, sem insulina nem imunossupressão, e o SG293 é uma terapia CAR T para linfoma. Não tem receita.",
+ "segmentos": [
+  {
+   "nome": "Sem receita",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Candidatos ainda pré-clínicos ou em início de estudos."
+  }
+ ],
+ "segmentos_base": "Sem receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Sede em Seattle."
+ },
+ "temas": [
+  {
+   "tema": "Terapia celular",
+   "relacao": "Células modificadas para tratar diabetes tipo 1 e câncer."
+  },
+  {
+   "tema": "Edição genética",
+   "relacao": "Terapias que corrigem ou desligam genes com uma única aplicação."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Sana publicou na New England Journal of Medicine dados de longo prazo de um transplante de ilhotas sem imunossupressão (UP421), um resultado inédito. Ainda não tem produto em estudo avançado e concorre com outras terapias celulares para diabetes, como as da Vertex.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Tecnologia hipoimune com prova de conceito publicada, mas sem candidato em fase avançada."
+  },
+  "concorrentes": [
+   "Vertex",
+   "CRISPR Therapeutics",
+   "Novo Nordisk",
+   "Century Therapeutics"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa prevê iniciar estudos do SC451 no fim de 2026 e do SG293 no 1T27, com dados de ambos em 2027.",
+  "metricas": [
+   {
+    "rotulo": "Caixa suficiente até",
+    "valor": "meados de 2027",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Lucro contábil de US$ 20,4 mi no 3T26, por ganhos sem efeito no caixa; o prejuízo ajustado foi de US$ 43 mi. Tinha US$ 121,7 mi em caixa e aplicações, suficientes até meados de 2027, segundo a empresa.",
+  "caixa": "US$ 121,7 mi",
+  "queima_anual": "cerca de US$ 145 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Caixa curto: precisa captar recursos em breve.",
+  "Fracasso dos primeiros estudos clínicos.",
+  "Diluição dos acionistas."
+ ],
+ "momento": "No 3T26, a Sana teve lucro contábil de US$ 20,4 mi, por reavaliação de obrigações contingentes, mas prejuízo ajustado de cerca de US$ 43 mi. O caixa e aplicações caíram para US$ 121,7 mi, ante US$ 138,4 mi no fim de 2025.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Nova publicação na NEJM com dados de longo prazo do UP421.",
+   "Parceria com a Mayo Clinic em diabetes tipo 1."
+  ],
+  "negativos": [
+   "Caixa suficiente só até meados de 2027.",
+   "Lucro do trimestre veio de ajuste contábil, não da operação."
+  ],
+  "atencao": [
+   "Início dos estudos do SC451 e do SG293.",
+   "Nova captação de recursos."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526449791/sana-ex99_1.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526449791/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Sana Biotechnology: relações com investidores",
+   "url": "https://ir.sana.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

@@ -1,0 +1,100 @@
+{
+ "ticker": "IBRX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa de imunoterapia contra câncer com produto aprovado: Anktiva, para câncer de bexiga. No 3T26, receita de produto 53% maior, mas prejuízo elevado e dívida alta.",
+ "modelo": "A ImmunityBio vende o Anktiva, imunoterapia usada com BCG no câncer de bexiga não músculo invasivo, para urologistas nos EUA, e começou vendas na Europa. Desenvolve o produto para outros tipos de câncer de bexiga, pulmão e sangue. A receita vem da venda do medicamento.",
+ "segmentos": [
+  {
+   "nome": "Anktiva (câncer de bexiga)",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "US$ 48,7 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita líquida de produtos",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Vendas concentradas nos EUA; aprovado ou autorizado em 35 países e com primeiras vendas na Europa."
+ },
+ "temas": [
+  {
+   "tema": "Imunoterapia contra câncer",
+   "relacao": "Estimula o sistema imune a combater tumores."
+  }
+ ],
+ "diferencial": {
+  "texto": "O Anktiva é aprovado pela FDA para câncer de bexiga resistente ao BCG e teve indicação ampliada em outubro de 2026. Um estudo em pacientes que ainda não usaram BCG atingiu o objetivo principal, o que pode ampliar o mercado. Concorre com outras terapias para bexiga de grandes farmacêuticas.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Produto aprovado e com indicação ampliada em câncer de bexiga."
+  },
+  "concorrentes": [
+   "Johnson & Johnson",
+   "Merck",
+   "CG Oncology",
+   "Ferring"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa prevê pedir à FDA, no 4T26, a aprovação do Anktiva para pacientes de bexiga que ainda não usaram BCG. A expansão internacional e outras indicações podem aumentar as vendas.",
+  "metricas": [
+   {
+    "rotulo": "Receita de produto nos 9M26",
+    "valor": "US$ 143,6 mi (+92%)",
+    "periodo": "9M26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Prejuízo de US$ 184,6 mi no 3T26, com efeitos contábeis, e prejuízo ajustado de US$ 97,9 mi, segundo a empresa. Tinha US$ 334,3 mi em caixa e aplicações, contra dívida bruta perto de US$ 835 mi, boa parte com partes relacionadas.",
+  "caixa": "US$ 334,3 mi",
+  "queima_anual": "cerca de US$ 297 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dívida elevada.",
+  "Dependência de um único produto.",
+  "Necessidade de novas captações."
+ ],
+ "momento": "No 3T26, a receita de produto foi de US$ 48,7 mi, alta de 53%, e somou US$ 143,6 mi nos 9M26 (+92%). O prejuízo atribuído aos acionistas subiu para US$ 184,6 mi, ante US$ 67,3 mi, e o prejuízo ajustado para US$ 97,9 mi. A FDA ampliou a indicação do Anktiva em outubro.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Receita de produto de US$ 48,7 mi, alta de 53%.",
+   "FDA ampliou a indicação do Anktiva em 14/10/2026.",
+   "Estudo em pacientes sem uso prévio de BCG atingiu o objetivo principal."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 184,6 mi, ante US$ 67,3 mi no 3T25.",
+   "Dívida bruta perto de US$ 835 mi."
+  ],
+  "atencao": [
+   "Pedido de nova indicação à FDA no 4T26.",
+   "Ritmo das vendas na Europa."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000097/ibrx-2026119x8kexhibit991.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000097/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "ImmunityBio: relações com investidores",
+   "url": "https://ir.immunitybio.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

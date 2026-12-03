@@ -1,0 +1,110 @@
+{
+ "ticker": "ARQQ",
+ "ultimo_resultado": "2S fiscal 26",
+ "resumo": "Empresa britânica de criptografia resistente a computadores quânticos, vendida a governos e empresas. Receita ainda muito pequena: cerca de US$ 1 mi no ano fiscal até setembro de 2026, com US$ 51 mi em caixa.",
+ "modelo": "A Arqit vende software e serviços de criptografia que protegem dados contra futuros ataques de computadores quânticos. Cobra por contratos e assinaturas de governos, empresas de defesa e telecomunicações. Lançou em 2026 o Encryption Intelligence, que mapeia a criptografia usada pelo cliente para planejar a migração.",
+ "segmentos": [
+  {
+   "nome": "Software e serviços de criptografia",
+   "peso_receita": 1.0,
+   "periodo": "2S fiscal 26",
+   "obs": "Receita preliminar de US$ 975 mil a US$ 1 mi no ano fiscal de 2026."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2S fiscal 26",
+  "texto": "Sede em Londres; clientes no Reino Unido, Europa, Oriente Médio e Ásia."
+ },
+ "temas": [
+  {
+   "tema": "Computação quântica",
+   "relacao": "Proteção contra a quebra de criptografia por computadores quânticos."
+  },
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Software de criptografia para governos e empresas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A migração para a criptografia pós-quântica é uma exigência crescente de governos, o que abre mercado. Mas a Arqit é pequena, com receita perto de US$ 1 mi, e concorre com grandes empresas de segurança e com padrões abertos.",
+  "vantagem": {
+   "nivel": "nenhuma clara",
+   "resumo": "Mercado em formação, mas receita muito pequena diante de concorrentes grandes."
+  },
+  "concorrentes": [
+   "IBM",
+   "Thales",
+   "PQShield",
+   "SandboxAQ"
+  ]
+ },
+ "potencial": {
+  "texto": "Logo após o fim do ano fiscal, a Arqit venceu, em consórcio, um contrato de rede segura para a OTAN, de um ano com duas renovações possíveis. Assinou três contratos do Encryption Intelligence, que devem gerar receita a partir do 1º trimestre fiscal de 2027.",
+  "metricas": [
+   {
+    "rotulo": "Receita do ano fiscal de 2026 (preliminar)",
+    "valor": "US$ 975 mil a US$ 1 mi",
+    "periodo": "2S fiscal 26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "O comunicado preliminar não traz o resultado líquido; com receita de cerca de US$ 1 mi, a empresa segue no prejuízo, como nos anos anteriores. Tinha cerca de US$ 51 mi em caixa em 30/09/2026. Em novembro, a SEC encerrou uma investigação sobre a empresa sem punição.",
+  "caixa": "US$ 51 mi",
+  "queima_anual": "não divulgada",
+  "periodo": "2S fiscal 26"
+ },
+ "riscos": [
+  "Receita muito pequena e irregular.",
+  "Perda de contrato relevante no Oriente Médio.",
+  "Necessidade de novas captações.",
+  "Concorrência de grandes empresas de segurança."
+ ],
+ "momento": "No segundo semestre fiscal (até 30/09/2026), a receita preliminar ficou entre US$ 355 mil e US$ 380 mil, abaixo dos US$ 463 mil de um ano antes, afetada pela suspensão de um contrato no Oriente Médio. No ano fiscal, a receita deve ficar entre US$ 975 mil e US$ 1 mi, ante US$ 530 mil.",
+ "destaques_resultado": {
+  "trimestre": "2S fiscal 26",
+  "divulgado_em": "2026-10-08",
+  "positivos": [
+   "Receita anual quase o dobro de 2025.",
+   "Contrato com a OTAN em consórcio.",
+   "Investigação da SEC encerrada sem punição."
+  ],
+  "negativos": [
+   "Receita do semestre menor que um ano antes.",
+   "Suspensão de contrato relevante no Oriente Médio."
+  ],
+  "atencao": [
+   "Resultado auditado do ano fiscal.",
+   "Receita do Encryption Intelligence."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1859690/000110465926114690/tm2627283d1_ex99-1.htm",
+   "data": "2026-10-08"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1859690/000110465926114690/",
+   "data": "2026-10-08"
+  },
+  {
+   "titulo": "Arqit: relações com investidores",
+   "url": "https://ir.arqit.uk/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "SEC: encerramento da investigação da SEC (6-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1859690/000110465926132053/tm2630661d1_ex99-1.htm",
+   "data": "2026-11-25"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

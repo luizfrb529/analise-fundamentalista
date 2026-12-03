@@ -1,0 +1,114 @@
+{
+ "ticker": "JOBY",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana que desenvolve táxis aéreos elétricos de decolagem vertical, na fase final de certificação na FAA. Já tem receita com a Blade, de voos de helicóptero, e US$ 2,2 bi em caixa.",
+ "modelo": "A Joby projeta e fabrica uma aeronave elétrica de seis rotores para levar quatro passageiros em trajetos urbanos. O plano é operar o próprio serviço de táxi aéreo e vender aeronaves e tecnologia. Hoje a receita vem principalmente da Blade, empresa de voos de helicóptero e avião comprada pela Joby, e de contratos de defesa.",
+ "segmentos": [
+  {
+   "nome": "Blade, defesa e serviços",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 55 mi no 3T26, principalmente da Blade."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Operação da Blade nos EUA e na Europa; planos de lançamento em Dubai e outras cidades."
+ },
+ "temas": [
+  {
+   "tema": "Táxis aéreos elétricos (eVTOL)",
+   "relacao": "Aeronaves elétricas de decolagem vertical para transporte urbano."
+  },
+  {
+   "tema": "Defesa",
+   "relacao": "Contratos com governos e forças armadas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Joby está entre as mais avançadas na certificação de táxis aéreos nos EUA e tem caixa elevado para chegar à operação comercial. A compra da Blade dá clientes e rotas prontas. O risco é a certificação atrasar ou a operação custar mais que o previsto.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Uma das mais avançadas na certificação da FAA, com caixa elevado e rotas da Blade."
+  },
+  "concorrentes": [
+   "Archer Aviation",
+   "EHang",
+   "Beta Technologies",
+   "Wisk (Boeing)"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou em 15% a projeção de receita de 2026, para US$ 135 a 140 mi. Tem 17 aeronaves em produção, avança na quinta e última etapa da certificação e planeja comprar a Resonant Sciences, empresa de tecnologia de defesa com mais de US$ 100 mi de receita em 12 meses.",
+  "metricas": [
+   {
+    "rotulo": "Receita prevista em 2026",
+    "valor": "US$ 135 a 140 mi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Aeronaves em produção",
+    "valor": "17",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 211,8 mi no 3T26, ante US$ 401,2 mi um ano antes, segundo o formulário 10-Q. Tem US$ 2,2 bi em caixa e aplicações e prevê consumir de US$ 385 a 415 mi no segundo semestre de 2026.",
+  "caixa": "US$ 2,2 bi",
+  "queima_anual": "cerca de US$ 800 mi (consumo previsto no 2º semestre anualizado)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Atraso na certificação da FAA.",
+  "Custo alto para começar a operação comercial.",
+  "Aceitação do público e de cidades.",
+  "Diluição por novas captações."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 55 mi, principalmente da Blade, que transportou mais de 44 mil passageiros, um recorde. O prejuízo caiu para US$ 211,8 mi, ante US$ 401,2 mi. A empresa elevou a projeção de receita do ano, ampliou contratos com a Força Aérea americana para cerca de US$ 37 mi e anunciou a compra da Resonant Sciences.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Projeção de receita de 2026 elevada em 15%.",
+   "Recorde de passageiros na Blade.",
+   "Primeiro voo totalmente autônomo atravessando os EUA com a aeronave J208."
+  ],
+  "negativos": [
+   "Prejuízo ainda elevado, de US$ 211,8 mi."
+  ],
+  "atencao": [
+   "Conclusão da certificação da FAA.",
+   "Integração da Resonant Sciences."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000531/joby-8kx20261104xexx99_1.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000531/",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Joby Aviation: relações com investidores",
+   "url": "https://ir.jobyaviation.com/",
+   "data": "2026-12-01"
+  },
+  {
+   "titulo": "SEC: dados XBRL de lucro líquido (formulário 10-Q)",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001819848/us-gaap/NetIncomeLoss.json",
+   "data": "2026-11-04"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

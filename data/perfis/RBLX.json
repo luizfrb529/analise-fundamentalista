@@ -1,0 +1,106 @@
+{
+ "ticker": "RBLX",
+ "ultimo_resultado": "3T26",
+ "resumo": "Plataforma americana de jogos on-line criados pelos próprios usuários, com 138 milhões de usuários ativos por dia. Ganha com a venda da moeda virtual Robux. Gera caixa, mas ainda tem prejuízo contábil.",
+ "modelo": "A Roblox oferece uma plataforma onde criadores desenvolvem jogos e experiências, e os usuários compram Robux para gastar dentro deles. A empresa fica com parte do valor e repassa outra aos criadores. Também ganha com publicidade. As vendas de Robux (bookings) são reconhecidas como receita ao longo do tempo.",
+ "segmentos": [
+  {
+   "nome": "Moeda virtual e publicidade",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 1,57 bi e bookings de US$ 1,7 bi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Usuários em todo o mundo, com receita concentrada nos EUA e Canadá."
+ },
+ "temas": [
+  {
+   "tema": "Jogos e entretenimento digital",
+   "relacao": "Plataforma social de jogos feita por criadores."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Uso de IA em produtos e na operação de clientes."
+  }
+ ],
+ "diferencial": {
+  "texto": "O efeito de rede é forte: mais usuários atraem mais criadores, que fazem mais jogos. A Roblox lidera entre o público jovem. Os riscos incluem regulação de proteção a crianças, que já afetou os bookings, e a dependência de poucos jogos de sucesso.",
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Efeito de rede entre usuários e criadores e liderança no público jovem."
+  },
+  "concorrentes": [
+   "Epic Games (Fortnite)",
+   "Minecraft (Microsoft)",
+   "Tencent",
+   "TikTok"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o 4T26, a empresa projeta receita entre 4% e 12% maior que um ano antes e bookings entre 10% e 15% menores. Ferramentas de criação com IA podem ampliar a oferta de jogos. Os usuários diários cresceram 12% sobre o trimestre anterior.",
+  "metricas": [
+   {
+    "rotulo": "Usuários ativos por dia",
+    "valor": "138 milhões",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 230 mi no 3T26, menor que os US$ 258 mi de um ano antes. Mesmo assim, gerou US$ 395 mi de caixa operacional e US$ 364 mi de caixa livre, com Ebitda ajustado de US$ 138 mi.",
+  "caixa": "não informado no comunicado",
+  "queima_anual": "não se aplica (caixa livre positivo)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Regulação de segurança infantil e verificação de idade.",
+  "Queda dos bookings.",
+  "Dependência de poucos jogos populares.",
+  "Diluição por remuneração em ações."
+ ],
+ "momento": "No 3T26, a receita cresceu 16%, para US$ 1,57 bi, mas os bookings caíram 12%, para US$ 1,7 bi. O prejuízo foi de US$ 230 mi, ante US$ 258 mi. O caixa livre foi de US$ 364 mi e os usuários diários chegaram a 138 milhões.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-29",
+  "positivos": [
+   "Receita 16% maior.",
+   "Caixa livre de US$ 364 mi.",
+   "Usuários diários 12% acima do 2T26."
+  ],
+  "negativos": [
+   "Bookings 12% menores.",
+   "Prejuízo de US$ 230 mi.",
+   "Projeção de bookings menores no 4T26."
+  ],
+  "atencao": [
+   "Efeito das regras de segurança infantil.",
+   "Retomada dos bookings."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/",
+   "data": "2026-10-29"
+  },
+  {
+   "titulo": "Roblox: relações com investidores",
+   "url": "https://ir.roblox.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

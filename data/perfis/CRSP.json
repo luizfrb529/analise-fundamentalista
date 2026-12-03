@@ -1,0 +1,115 @@
+{
+ "ticker": "CRSP",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa suíço-americana de edição genética com o primeiro tratamento com CRISPR aprovado: Casgevy, para anemia falciforme e talassemia, feito em parceria com a Vertex.",
+ "modelo": "A CRISPR Therapeutics desenvolve terapias que editam genes. O Casgevy é vendido pela Vertex, e a CRISPR divide custos e lucros do produto. Também desenvolve terapias aplicadas direto no fígado contra colesterol e triglicérides altos, além de terapias celulares contra câncer e doenças autoimunes.",
+ "segmentos": [
+  {
+   "nome": "Casgevy (parceria com a Vertex)",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita total do produto de US$ 99 mi no 3T26, registrada pela Vertex."
+  },
+  {
+   "nome": "Colaborações e subvenções",
+   "peso_receita": null,
+   "periodo": "3T26",
+   "obs": "Receita própria de US$ 12,7 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita (divisão não comparável)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Casgevy aprovado em 39 países da América do Norte, Europa e Oriente Médio."
+ },
+ "temas": [
+  {
+   "tema": "Edição genética",
+   "relacao": "Terapias que corrigem ou desligam genes com uma única aplicação."
+  },
+  {
+   "tema": "Doenças cardiovasculares",
+   "relacao": "Terapias de dose única contra colesterol e triglicérides altos."
+  }
+ ],
+ "diferencial": {
+  "texto": "A CRISPR detém tecnologia de edição genética pioneira e o primeiro produto aprovado com ela, em parceria com a Vertex. Tem caixa alto para financiar o portfólio. Concorre com outras empresas de edição genética e com tratamentos tradicionais.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Primeiro produto aprovado com CRISPR e caixa elevado."
+  },
+  "concorrentes": [
+   "Intellia",
+   "Beam Therapeutics",
+   "Verve (Eli Lilly)",
+   "bluebird bio"
+  ]
+ },
+ "potencial": {
+  "texto": "O Casgevy cresce com a aprovação para crianças e em novos países. O CTX310 recebeu designação RMAT da FDA para triglicérides e colesterol altos, e a empresa terminou o recrutamento de um estudo de fase 2 do CTX611.",
+  "metricas": [
+   {
+    "rotulo": "Receita do Casgevy",
+    "valor": "US$ 99 mi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Pacientes que iniciaram o tratamento",
+    "valor": "mais de 750",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 111,4 mi no 3T26. Tinha US$ 2,28 bi em caixa e aplicações, reforçados por US$ 585 mi em debêntures conversíveis.",
+  "caixa": "US$ 2,28 bi",
+  "queima_anual": "cerca de US$ 377 mi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Adoção lenta do Casgevy, tratamento complexo e caro.",
+  "Resultados clínicos negativos.",
+  "Dependência da Vertex na comercialização."
+ ],
+ "momento": "No 3T26, o Casgevy gerou US$ 99 mi de receita, alta de 30% sobre o 2T26 e quase seis vezes a do 3T25. O prejuízo da CRISPR foi de US$ 111,4 mi, ante US$ 106,4 mi. O caixa e aplicações subiram para US$ 2,28 bi com a emissão de conversíveis.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Receita do Casgevy de US$ 99 mi, quase seis vezes a do 3T25.",
+   "Aprovação do Casgevy para crianças nos EUA e em outros países.",
+   "Caixa e aplicações de US$ 2,28 bi."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 111,4 mi, ligeiramente maior.",
+   "Emissão de dívida conversível de cerca de US$ 585 mi."
+  ],
+  "atencao": [
+   "Dados do CTX310 e do zugo-cel.",
+   "Ritmo de pacientes tratados com Casgevy."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443644/crsp-ex99_1.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443644/",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "CRISPR Therapeutics: relações com investidores",
+   "url": "https://ir.crisprtx.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

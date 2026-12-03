@@ -1,0 +1,111 @@
+{
+ "ticker": "TE",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante americana de painéis solares (antiga FREYR Battery). Produz módulos em Dallas e constrói uma fábrica de células em Austin para ter cadeia 100% nos EUA. Ainda opera com prejuízo e dívida elevada.",
+ "modelo": "A T1 Energy monta módulos solares na fábrica G1_Dallas, no Texas, e vende a geradoras e desenvolvedores de usinas por contratos de vários anos. O plano é completar a cadeia com a fábrica de células G2_Austin, reduzindo a dependência de componentes importados e aproveitando os incentivos fiscais americanos à produção local.",
+ "segmentos": [
+  {
+   "nome": "Módulos solares",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Vendas líquidas de US$ 196,6 mi no 3T26."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Vendas concentradas no mercado americano."
+ },
+ "temas": [
+  {
+   "tema": "Energia solar",
+   "relacao": "Painéis para usinas de grande porte nos EUA."
+  },
+  {
+   "tema": "Produção local nos EUA",
+   "relacao": "Incentivos fiscais e tarifas favorecem fabricantes instalados no país."
+  }
+ ],
+ "diferencial": {
+  "texto": "A vantagem está em produzir nos EUA, o que dá acesso a créditos fiscais e protege contra tarifas sobre importados, como a medida da Seção 232 sobre polissilício. Por outro lado, a margem bruta ainda é baixa e a fábrica de células depende de financiamento em negociação.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Produção americana com acesso a incentivos, mas margem baixa e fábrica de células ainda sem financiamento fechado."
+  },
+  "concorrentes": [
+   "First Solar",
+   "Qcells (Hanwha)",
+   "Canadian Solar",
+   "Illuminate USA"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa prevê produzir de 4,0 a 4,2 GW em Dallas em 2026 e, de forma preliminar, 5,3 GW em 2027. Já tem mais de 3,5 GW da capacidade de 2027 sob contrato, após assinar cerca de 1,58 GW em novos contratos no trimestre.",
+  "metricas": [
+   {
+    "rotulo": "Capacidade de 2027 sob contrato",
+    "valor": "mais de 3,5 GW",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Produção prevista em 2026",
+    "valor": "4,0 a 4,2 GW",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 34,7 mi no 3T26 nas operações continuadas e Ebitda ajustado negativo de US$ 16,4 mi. Tinha US$ 59,5 mi em caixa, além de caixa restrito, e dívida bruta de cerca de US$ 703,5 mi.",
+  "caixa": "US$ 59,5 mi",
+  "queima_anual": "cerca de US$ 65 mi (Ebitda ajustado negativo anualizado)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Não conseguir financiar a fábrica de células em Austin.",
+  "Dívida elevada perto do caixa.",
+  "Mudanças nos incentivos fiscais americanos.",
+  "Queda de preços dos módulos."
+ ],
+ "momento": "No 3T26, as vendas líquidas foram de US$ 196,6 mi, ante US$ 210,5 mi no 2T26, com margem bruta de 8,5%. O Ebitda ajustado ficou negativo em US$ 16,4 mi e o prejuízo das operações continuadas foi de US$ 34,7 mi. A empresa assinou cerca de 1,58 GW em novos contratos e negocia o financiamento da fábrica de Austin.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Cerca de 1,58 GW em novos contratos de venda.",
+   "Mais de 3,5 GW da capacidade de 2027 já contratada.",
+   "Medida da Seção 232 sobre polissilício favorece produção local."
+  ],
+  "negativos": [
+   "Vendas menores que no 2T26.",
+   "Margem bruta de apenas 8,5%.",
+   "Prejuízo de US$ 34,7 mi."
+  ],
+  "atencao": [
+   "Fechamento do financiamento da G2_Austin.",
+   "Evolução da margem bruta."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026118327/ea031199401ex99-1.htm",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026118327/",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "T1 Energy: relações com investidores",
+   "url": "https://investors.t1energy.com/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}

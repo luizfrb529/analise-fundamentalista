@@ -1,0 +1,111 @@
+{
+ "ticker": "AI",
+ "ultimo_resultado": "2T fiscal 27",
+ "resumo": "Empresa americana de software de inteligência artificial para grandes empresas e governos. Concluiu uma reestruturação e passou a vender um produto único, o C3 Code. A receita caiu para US$ 53,2 mi no trimestre até 31/10/2026.",
+ "modelo": "A C3.ai vende assinaturas de software para criar e operar aplicações de IA em empresas e órgãos públicos. Com a reestruturação, concentrou a oferta no C3 Code, a partir de US$ 1.000 por mês, para ampliar a base de clientes além dos grandes contratos.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas",
+   "peso_receita": 0.95,
+   "periodo": "2T fiscal 27",
+   "obs": "US$ 50,7 mi no trimestre."
+  },
+  {
+   "nome": "Serviços profissionais",
+   "peso_receita": 0.05,
+   "periodo": "2T fiscal 27",
+   "obs": "Restante da receita."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "2T fiscal 27",
+  "texto": "Clientes nos EUA, com destaque para governo e defesa, e no exterior."
+ },
+ "temas": [
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Uso de IA em produtos e na operação de clientes."
+  },
+  {
+   "tema": "Software corporativo",
+   "relacao": "Aplicações de IA para grandes organizações."
+  }
+ ],
+ "diferencial": {
+  "texto": "A C3.ai tem histórico com clientes grandes, como o setor de defesa americano, mas enfrenta concorrência de empresas maiores de nuvem e de software de dados. A receita em queda mostra que a vantagem ainda não se converteu em crescimento.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Histórico em IA corporativa, mas receita em queda e concorrentes maiores."
+  },
+  "concorrentes": [
+   "Palantir",
+   "Microsoft",
+   "Snowflake",
+   "Databricks"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o 3º trimestre fiscal de 2027, a empresa projeta receita de US$ 47 a 57 mi e prejuízo operacional ajustado de US$ 32 a 42 mi. O potencial depende de o C3 Code atrair muitos clientes menores.",
+  "metricas": [
+   {
+    "rotulo": "Assinaturas na receita",
+    "valor": "95%",
+    "periodo": "2T fiscal 27"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 84,1 mi no trimestre e caixa livre negativo de US$ 24,0 mi. Tem US$ 636,9 mi em caixa e aplicações, sem dívida.",
+  "caixa": "US$ 636,9 mi",
+  "queima_anual": "cerca de US$ 100 mi (caixa livre negativo anualizado)",
+  "periodo": "2T fiscal 27"
+ },
+ "riscos": [
+  "Queda contínua da receita.",
+  "Concorrência de empresas maiores de nuvem e IA.",
+  "Execução da nova estratégia de produto único.",
+  "Dependência de contratos com governo."
+ ],
+ "momento": "No 2º trimestre fiscal de 2027 (até 31/10/2026), a receita foi de US$ 53,2 mi, ante US$ 70,3 mi um ano antes, com 95% em assinaturas e margem bruta de 27%. O prejuízo foi de US$ 84,1 mi, ante US$ 104,7 mi. O caixa livre ficou negativo em US$ 24,0 mi.",
+ "destaques_resultado": {
+  "trimestre": "2T fiscal 27",
+  "divulgado_em": "2026-12-02",
+  "positivos": [
+   "Prejuízo menor que um ano antes.",
+   "Receita dentro da projeção.",
+   "Reestruturação concluída."
+  ],
+  "negativos": [
+   "Receita 24% menor que um ano antes.",
+   "Margem bruta de apenas 27%."
+  ],
+  "atencao": [
+   "Adoção do C3 Code.",
+   "Projeção de US$ 47 a 57 mi no próximo trimestre."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados (Exhibit 99.1) de 2026-12-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/ex991-fy27xq2earnings.htm",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000186/",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "C3.ai: relações com investidores",
+   "url": "https://ir.c3.ai/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "",
+ "revisado_em": "2026-12-01",
+ "revisao": "manual"
+}
