@@ -508,6 +508,7 @@ async function render() {
     else if (r === "filtros") pgFiltros(app);
     else if (r === "estudar") pgEstudar(app);
     else if (r === "saudaveis") pgSaudaveis(app, q);
+    else if (r === "superciclo") pgSuperciclo(app);
     else if (r === "commodities") await pgCommodities(app);
     else if (r === "bitcoin") await pgBitcoin(app);
     else if (r === "gurus") await pgGurus(app);
@@ -2602,6 +2603,25 @@ function pgSaudaveis(app, q) {
     <p class="sub" style="margin-top:10px">Lista por critérios objetivos dos últimos balanços; não é recomendação de compra. Caixa líquido = caixa e aplicações menos dívida bruta. Ordem inicial pela nota de 0 a 10, que compara as empresas da lista em quatro indicadores: caixa líquido em relação ao valor de mercado, ROE e FCF yield (fluxo de caixa livre de 12 meses sobre o valor de mercado), em que maior é melhor, e P/L, em que menor é melhor. Prejuízo ou caixa livre negativo ficam com zero no item.</p></div>`;
   ligarLinhas(app);
   $$("[data-fs]").forEach((c) => c.onchange = () => { location.hash = url({ f: $$("[data-fs]").filter((x) => x.checked).map((x) => x.dataset.fs).join(",") }); });
+}
+/* ---------------- Próximo superciclo: temas de uma lista publicada por um investidor no X (dez/2026) */
+const SUPERCICLO = [
+  ["Onda 1", "Robôs humanoides", ["TSLA", "SYM", "SERV", "FIG", "RBLX"], ""],
+  ["Onda 2", "Baterias de estado sólido", ["QS", "SLDP", "ENVX", "MVST", "TE"], "A lista original cita FREY (FREYR Battery), que hoje se chama T1 Energy (TE)."],
+  ["Onda 3", "Renascimento nuclear", ["SMR", "OKLO", "CEG", "VST", "BWXT"], ""],
+  ["Onda 4", "Computação quântica na prática", ["IONQ", "RGTI", "QBTS", "QUBT", "ARQQ"], ""],
+  ["Onda 5", "eVTOL de baixa altitude", ["JOBY", "ACHR", "EH", "EVTL"], "A lista original cita também LILM (Lilium), que não consta mais no cadastro de empresas da SEC e por isso não está no site."],
+  ["Onda 6", "Internet espacial", ["ASTS", "RKLB", "LUNR", "PL", "BKSY"], ""],
+  ["Onda 7", "Edição genética", ["CRSP", "NTLA", "BEAM", "EDIT", "SANA"], ""],
+  ["Onda 8", "Estágio final da aplicação de IA", ["PLTR", "SOUN", "AI", "PATH", "UPST"], ""],
+];
+function pgSuperciclo(app) {
+  const cols = ["setor_micro", "valor_mercado_brl", "preco", "var_ano", "var_12m", "psr", "margem_bruta", "margem_liquida"];
+  app.innerHTML = `${trilha([["Próximo superciclo"]])}<div class="cab-pagina"><div><h1>Próximo superciclo</h1>
+    <p>Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com cinco empresas americanas em cada um. Aqui estão os números de cada empresa, para estudo.</p></div>${pilulasData()}</div>
+    ${SUPERCICLO.map(([o, tema, l, nota]) => { const ts = l.filter((t) => D.univMap[t]); return `<div class="cartao" style="margin-bottom:14px"><h2 class="titulo-barra">${o}: ${esc(tema)}</h2>${tabela(ts, cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>`; }).join("")}
+    <p class="sub">Lista de terceiros, reproduzida como tema de estudo. Não é recomendação de compra ou venda. Muitas dessas empresas ainda dão prejuízo e dependem de captar dinheiro; os preços costumam oscilar muito.</p>`;
+  ligarLinhas(app);
 }
 /* ---------------- Para estudar: lista pessoal de teses (ações, BDRs, FIIs e stocks), guardada no navegador */
 const estudarLer = () => lsGet("para_estudar", []);
