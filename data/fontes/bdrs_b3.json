@@ -1,41 +1,32 @@
 {
-"atualizado_em": "2026-12-02T22:12:41",
+"atualizado_em": "2026-12-03T14:01:34",
 "conferidos": [
 {
-"ext": "CRSP",
-"bdr": "C2RS34",
-"proporcao": 8,
-"calculada": 8.037,
-"pregoes": 1,
-"volume": 31.59,
-"ultimo": "2026-12-01"
-},
-{
-"ext": "QS",
-"bdr": "Q2SC34",
-"proporcao": 3,
-"calculada": 3.045,
-"pregoes": 5,
-"volume": 12628.42,
-"ultimo": "2026-12-01"
-},
-{
-"ext": "RBLX",
-"bdr": "R2BL34",
-"proporcao": 10,
-"calculada": 10.203,
-"pregoes": 5,
-"volume": 338167.06999999995,
-"ultimo": "2026-12-01"
-},
-{
-"ext": "UPST",
-"bdr": "U2PS34",
-"proporcao": 21,
-"calculada": 20.566,
+"ext": "HPE",
+"bdr": "H1PE34",
+"proporcao": 1,
+"calculada": 1.003,
 "pregoes": 4,
-"volume": 236377.94,
-"ultimo": "2026-12-01"
+"volume": 851686.86,
+"ultimo": "2026-12-02"
+},
+{
+"ext": "MCHP",
+"bdr": "M1CH34",
+"proporcao": 2,
+"calculada": 1.997,
+"pregoes": 5,
+"volume": 395258.83999999997,
+"ultimo": "2026-12-02"
+},
+{
+"ext": "WDAY",
+"bdr": "W1DA34",
+"proporcao": 16,
+"calculada": 15.917,
+"pregoes": 1,
+"volume": 27532.15,
+"ultimo": "2026-12-02"
 }
 ],
 "sem_bdr_liquido": [
@@ -98,7 +89,6 @@
 "GTLB",
 "GTX",
 "HOOD",
-"HPE",
 "HUT",
 "IBRX",
 "IFF",
@@ -118,7 +108,6 @@
 "LUNR",
 "LVWR",
 "MARA",
-"MCHP",
 "MCO",
 "MEDS",
 "MOH",
@@ -171,7 +160,6 @@
 "VJET",
 "VNOM",
 "VRSN",
-"WDAY",
 "WFC",
 "ZENA"
 ]

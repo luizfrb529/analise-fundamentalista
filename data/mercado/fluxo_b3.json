@@ -1,29 +1,25 @@
 {
- "atualizado_em": "2026-12-02T23:17:19",
- "pregao": "2026-11-30",
- "pregao_anterior": "2026-11-27",
+ "atualizado_em": "2026-12-03T15:08:19",
+ "pregao": "2026-12-01",
+ "pregao_anterior": "2026-11-30",
  "dia": {
-  "institucional": 751129000.0,
-  "instituicao_financeira": -416818000.0,
-  "estrangeiro": -431088000.0,
-  "pessoa_fisica": 30013000.0,
-  "outros": 66767000.0
+  "institucional": -602854000.0,
+  "instituicao_financeira": 496333000.0,
+  "estrangeiro": -708420000.0,
+  "pessoa_fisica": 664737000.0,
+  "outros": 150205000.0
  },
  "mes": {
-  "institucional": 1593565000.0,
-  "instituicao_financeira": 4256144000.0,
-  "estrangeiro": -8931136000.0,
-  "pessoa_fisica": 3376082000.0,
-  "outros": -294654000.0
+  "institucional": -602854000.0,
+  "instituicao_financeira": 496333000.0,
+  "estrangeiro": -708420000.0,
+  "pessoa_fisica": 664737000.0,
+  "outros": 150205000.0
  },
- "ano": {
-  "institucional": -47313714000.0,
-  "instituicao_financeira": 2697057000.0,
-  "estrangeiro": 26632254000.0,
-  "pessoa_fisica": 18565132000.0,
-  "outros": -580728000.0
- },
- "meses_faltando": [],
+ "ano": null,
+ "meses_faltando": [
+  "2026-11"
+ ],
  "por_mes": {
   "2026-01": {
    "institucional": -17538169000.0,
@@ -95,12 +91,12 @@
    "pessoa_fisica": 9432835000.0,
    "outros": -3126722000.0
   },
-  "2026-11": {
-   "institucional": 1593565000.0,
-   "instituicao_financeira": 4256144000.0,
-   "estrangeiro": -8931136000.0,
-   "pessoa_fisica": 3376082000.0,
-   "outros": -294654000.0
+  "2026-12": {
+   "institucional": -602854000.0,
+   "instituicao_financeira": 496333000.0,
+   "estrangeiro": -708420000.0,
+   "pessoa_fisica": 664737000.0,
+   "outros": 150205000.0
   }
  },
  "diario": [
@@ -239,6 +235,14 @@
    "estrangeiro": -431088000.0,
    "pessoa_fisica": 30013000.0,
    "outros": 66767000.0
+  },
+  {
+   "data": "2026-12-01",
+   "institucional": -602854000.0,
+   "instituicao_financeira": 496333000.0,
+   "estrangeiro": -708420000.0,
+   "pessoa_fisica": 664737000.0,
+   "outros": 150205000.0
   }
  ],
  "conferencia": {
