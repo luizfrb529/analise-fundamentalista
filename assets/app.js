@@ -23,7 +23,7 @@ const CENARIOS = {
   pib_acelerando: "PIB acelerando", inflacao_subindo: "Inflação subindo", risco_fiscal_subindo: "Risco fiscal subindo",
 };
 const TIPO_CURTO = { ACAO_BR: "Ação", BDR_EXPOSICAO_BR: "BDR (empresa brasileira)", BDR_EXTERIOR: "BDR", STOCK_US: "Stock (bolsa americana)" };
-const SIMBOLO_MOEDA = { USD: "US$", BRL: "R$", EUR: "€", TWD: "NT$", KRW: "₩", CAD: "C$", MXN: "MX$" };
+const SIMBOLO_MOEDA = { USD: "US$", BRL: "R$", EUR: "€", TWD: "NT$", KRW: "₩", CAD: "C$", MXN: "MX$", GBP: "£" };
 const SEGMENTO_B3 = { NM: "Novo Mercado", N1: "Nível 1", N2: "Nível 2", MA: "Bovespa Mais", M2: "Bovespa Mais Nível 2", BOLSA: "Tradicional", DR3: "BDR Nível III" };
 const NAO_FIN = new Set(["divida_bruta", "divida_liquida", "ev", "p_ebitda", "p_ebit", "psr", "p_capital_giro", "p_acl", "ev_ebitda", "ev_ebit",
   "ev_receita", "earnings_yield", "fcf_yield", "divliq_pl", "divliq_ebitda", "divliq_ebit", "liquidez_corrente", "liquidez_seca",

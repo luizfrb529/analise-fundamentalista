@@ -1,0 +1,109 @@
+{
+ "ticker": "LPSB3",
+ "resumo": "Maior rede de intermediação de imóveis novos do país (Lopes), sócia do Itaú na CrediPronto, que financia a compra de imóveis.",
+ "modelo": "A LPS Brasil, dona da marca Lopes, ganha comissão ao intermediar a venda de imóveis, principalmente lançamentos de incorporadoras, com corretores associados e franquias em São Paulo, Rio de Janeiro, Sul e Nordeste. A segunda fonte de receita é a CrediPronto, operação de crédito imobiliário em parceria com o Itaú, da qual a Lopes recebe parte do lucro (profit sharing). O negócio depende do volume de lançamentos e vendas de imóveis e do custo do crédito.",
+ "segmentos": [
+  {
+   "nome": "Rede Lopes (intermediação e franquias)",
+   "peso_receita": 0.5,
+   "periodo": "3T26",
+   "obs": "R$ 25,3 mi de receita líquida no 3T26."
+  },
+  {
+   "nome": "CrediPronto (crédito imobiliário com o Itaú)",
+   "peso_receita": 0.5,
+   "periodo": "3T26",
+   "obs": "R$ 25,5 mi no 3T26, com R$ 14,0 mi de profit sharing referente a três meses."
+  }
+ ],
+ "segmentos_base": "Receita operacional líquida por segmento, release do 3T26",
+ "geografia": {
+  "brasil_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "Opera só no Brasil. No 3T26, São Paulo e Rio de Janeiro somaram 69% do volume intermediado, o Sul 15% e o Nordeste 11%."
+ },
+ "moeda": {
+  "receita_em_dolar": "nenhuma",
+  "divida_em_dolar": "nenhuma",
+  "texto": "Receita em reais. O único endividamento, de R$ 15,3 mi, são opções de venda de sócios minoritários de empresas adquiridas."
+ },
+ "momento": "No 3T26, a receita líquida foi de R$ 50,8 mi, queda de 1% sobre o 3T25, e o volume intermediado caiu 34%, para R$ 2,3 bi, com crédito caro e compradores mais seletivos. O Ebitda caiu 53%, para R$ 10,8 mi, e o lucro dos controladores foi de R$ 6,6 mi, ante R$ 17,3 mi no 3T25. Em contrapartida, a CrediPronto financiou R$ 1,7 bi, alta de 70%, e a carteira chegou a R$ 21,1 bi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-11",
+  "positivos": [
+   "CrediPronto financiou R$ 1,7 bi no 3T26, alta de 70% sobre o 3T25, com carteira de R$ 21,1 bi (+18%).",
+   "Lançamentos com participação da Lopes somaram R$ 6,4 bi, alta de 4%.",
+   "Saldo de disponibilidades de R$ 35,1 mi no fim do trimestre, segundo a empresa, com geração operacional de R$ 7,9 mi."
+  ],
+  "negativos": [
+   "Volume intermediado de R$ 2,3 bi, queda de 34% sobre o 3T25.",
+   "Ebitda de R$ 10,8 mi, queda de 53%, com margem de 21,2% ante 44,4%.",
+   "Lucro dos controladores de R$ 6,6 mi, queda de 62%."
+  ],
+  "atencao": [
+   "Ritmo de vendas de imóveis de média e alta renda com juros altos.",
+   "Evolução do profit sharing da CrediPronto, reconhecido com defasagem de meses.",
+   "Número de corretores associados, que caiu 15% em um ano."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 2,
+   "porque": "Juro menor barateia o financiamento, aumenta as vendas de imóveis e o volume da CrediPronto."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Negócio todo em reais."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno e indireto."
+  },
+  "pib_acelerando": {
+   "nota": 2,
+   "porque": "Mais emprego e renda aumentam a compra de imóveis."
+  },
+  "inflacao_subindo": {
+   "nota": -1,
+   "porque": "Pressiona juros e o poder de compra das famílias."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Eleva os juros longos e o custo do crédito imobiliário."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "LPS Brasil: release de resultados do 3T26 (site de RI)",
+   "url": "https://filemanager-cdn.mziq.com/published/d9f40e0f-bb9b-4a75-bbe8-6f97b00b1983/ede62a6a-a74a-4a68-89a3-da1643a7f3a1",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "LPS Brasil: site de Relações com Investidores",
+   "url": "https://ri.lopes.com.br/",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "CVM: ITR do 3T26 da LPS Brasil",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162312",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "TradeMap: lucro da Lopes no 3T26",
+   "url": "https://trademap.com.br/noticias/news-8590996",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "TradeMap: receita e lucro da LPS Brasil no 3T26",
+   "url": "https://trademap.com.br/noticias/news-8590815",
+   "data": "2026-11-12"
+  }
+ ],
+ "pendencias": "Percentual da Lopes na CrediPronto não informado no release.",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-02",
+ "revisao": "manual"
+}
