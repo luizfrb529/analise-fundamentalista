@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 04/12/2026 08:32 | Preços de fechamento de 2026-12-03 | Balanços até 3T2026
+Gerado em 04/12/2026 17:02 | Preços de fechamento de 2026-12-03 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -240,7 +240,7 @@ Gerado em 04/12/2026 08:32 | Preços de fechamento de 2026-12-03 | Balanços at�
 | RYTT34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/101 | 14 |
 | S2EA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 65/101 | 36 |
 | SKHY34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 66/101 | 35 |
-| SK1D34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 67/101 | 34 |
+| SK1D34 | GERAL | None | None | 0/101 | 101 |
 | S2NW34 | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 69/101 | 32 |
 | S1NP34 | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 93/101 | 8 |
 | T1SO34 | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 73/101 | 28 |
@@ -484,7 +484,7 @@ Gerado em 04/12/2026 08:32 | Preços de fechamento de 2026-12-03 | Balanços at�
 | ON | GERAL | 2026-10-02 | SEC EDGAR (XBRL) | 88/96 | 8 |
 | MCHP | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 92/96 | 4 |
 | ALAB | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 56/96 | 40 |
-| POET | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 50/96 | 46 |
+| POET | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 49/96 | 47 |
 | LRCX | GERAL | 2026-09-27 | SEC EDGAR (XBRL) | 86/96 | 10 |
 | KLAC | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 91/96 | 5 |
 | TER | GERAL | 2026-09-27 | SEC EDGAR (XBRL) | 93/96 | 3 |
@@ -632,12 +632,10 @@ Gerado em 04/12/2026 08:32 | Preços de fechamento de 2026-12-03 | Balanços at�
 | CHKP | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 80/96 | 16 |
 | QLYS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 71/96 | 25 |
 | TENB | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 73/96 | 23 |
-| S | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 53/96 | 43 |
+| S | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 52/96 | 44 |
 
 ## B3SA3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22B3%22+OR+B3SA3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -647,8 +645,6 @@ Indicadores sem valor e motivo:
 
 ## BBAS3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Banco+do+Brasil%22+OR+BBAS3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -662,7 +658,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - sem preço da classe PN; usado preço do papel
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22BTG+Pactual%22+OR+BPAC11%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -680,7 +675,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (10,570,712,028) difere da B3 (11,196,864,781); usado CVM
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Bradesco+PN%22+OR+BBDC4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -692,8 +686,6 @@ Indicadores sem valor e motivo:
 
 ## ITUB4
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Ita%C3%BA+Unibanco+PN%22+OR+ITUB4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -705,8 +697,6 @@ Indicadores sem valor e motivo:
 
 ## BRSR6
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Banrisul%22+OR+BRSR6%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -725,7 +715,6 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - Desdobramento de 2021-12-02: Yahoo 2, B3 200; usado o da B3
 - Grupamento de 2021-12-02: Yahoo 200, B3 0.01; usado o da B3
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Banco+Mercantil+do+Brasil%22+OR+BMEB4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -743,8 +732,6 @@ Indicadores sem valor e motivo:
 
 ## SANB11
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Santander+Brasil%22+OR+SANB11%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -767,7 +754,6 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Nu+Holdings%22+OR+ROXO34%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -800,7 +786,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Inter%26Co%22+OR+INBR34%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -823,7 +808,6 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22XP+Inc%22+OR+XPBR31%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -845,8 +829,6 @@ Indicadores sem valor e motivo:
 
 ## BBSE3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22BB+Seguridade%22+OR+BBSE3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -857,8 +839,6 @@ Indicadores sem valor e motivo:
 
 ## CXSE3
 
-Avisos do pipeline:
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Caixa+Seguridade%22+OR+CXSE3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -877,8 +857,6 @@ Indicadores sem valor e motivo:
 
 ## PSSA3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Porto+Seguro%22+OR+PSSA3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -888,8 +866,6 @@ Indicadores sem valor e motivo:
 
 ## SAUD3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Bradsa%C3%BAde%22+OR+SAUD3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -899,8 +875,6 @@ Indicadores sem valor e motivo:
 
 ## WIZC3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Wiz+Co%22+OR+WIZC3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -912,7 +886,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (4,072,366,000) difere da B3 (4,439,159,764); usado CVM
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Vale%22+OR+VALE3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -926,8 +899,6 @@ Indicadores sem valor e motivo:
 
 ## GGBR4
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Gerdau%22+OR+GGBR4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -940,8 +911,6 @@ Indicadores sem valor e motivo:
 
 ## CSNA3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22CSN%22+OR+CSNA3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -968,8 +937,6 @@ Indicadores sem valor e motivo:
 
 ## USIM5
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Usiminas%22+OR+USIM5%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -991,8 +958,6 @@ Indicadores sem valor e motivo:
 
 ## FESA4
 
-Avisos do pipeline:
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Ferbasa%22+OR+FESA4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1004,7 +969,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Aura+Minerals%22+OR+AURA33%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1047,8 +1011,6 @@ Indicadores sem valor e motivo:
 
 ## PETR4
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Petrobras+PN%22+OR+PETR4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1062,7 +1024,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (792,111,206) difere da B3 (872,495,263); usado CVM
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22PRIO%22+OR+PRIO3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1075,8 +1036,6 @@ Indicadores sem valor e motivo:
 
 ## RECV3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22PetroRec%C3%B4ncavo%22+OR+RECV3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1090,8 +1049,6 @@ Indicadores sem valor e motivo:
 
 ## BRAV3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Brava+Energia%22+OR+BRAV3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1113,8 +1070,6 @@ Indicadores sem valor e motivo:
 
 ## OPCT3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22OceanPact%22+OR+OPCT3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1140,8 +1095,6 @@ Indicadores sem valor e motivo:
 
 ## UGPA3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Ultrapar%22+OR+UGPA3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1151,8 +1104,6 @@ Indicadores sem valor e motivo:
 
 ## PASS3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Compass%22+OR+PASS3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1173,7 +1124,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - participação em PASS3 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Cosan%22+OR+CSAN3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1200,7 +1150,6 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - sem preço da classe ON; usado preço do papel
 - sem preço da classe PN; usado preço do papel
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Ra%C3%ADzen%22+OR+RAIZ55%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1225,8 +1174,6 @@ Indicadores sem valor e motivo:
 
 ## BRKM5
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Braskem%22+OR+BRKM5%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1252,8 +1199,6 @@ Indicadores sem valor e motivo:
 
 ## UNIP6
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Unipar%22+OR+UNIP6%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1267,8 +1212,6 @@ Indicadores sem valor e motivo:
 
 ## DEXP3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Dexxos%22+OR+DEXP3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1280,8 +1223,6 @@ Indicadores sem valor e motivo:
 
 ## SUZB3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Suzano%22+OR+SUZB3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1296,8 +1237,6 @@ Indicadores sem valor e motivo:
 
 ## KLBN11
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Klabin%22+OR+KLBN11%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1312,8 +1251,6 @@ Indicadores sem valor e motivo:
 
 ## RANI3
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Irani%22+OR+RANI3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1324,7 +1261,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - Bonificacao de 2025-12-19 (fator 1.26284) só consta na B3; incluído no ajuste de preços, proventos e ações
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Axia+Energia%22+OR+AXIA3%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1341,8 +1277,6 @@ Indicadores sem valor e motivo:
 
 ## ALUP11
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Alupar%22+OR+ALUP11%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1352,8 +1286,6 @@ Indicadores sem valor e motivo:
 
 ## TAEE11
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22Taesa%22+OR+TAEE11%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -1363,8 +1295,6 @@ Indicadores sem valor e motivo:
 
 ## ISAE4
 
-Avisos do pipeline:
-- notícias: HTTP 503 em https://news.google.com/rss/search?q=%28%22ISA+Energia%22+OR+ISAE4%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -5692,43 +5622,112 @@ Indicadores sem valor e motivo:
 
 ## SK1D34
 
+Avisos do pipeline:
+- sem preço no yfinance
 
 Indicadores sem valor e motivo:
 
+- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 21 pregões (`liquidez_21`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 63 pregões (`liquidez_63`): conta não encontrada na fonte ou não aplicável ao modelo
 - Volatilidade anualizada (`volatilidade`): conta não encontrada na fonte ou não aplicável ao modelo
+- Beta (`beta`): histórico de preço curto
 - Maior queda em 5 anos (`drawdown_5a`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
 - TIR implícita por lucro (`tir_lucro`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita (principal) (`tir_implicita`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Taxa de desconto de referência (`taxa_referencia`): conta não encontrada na fonte ou não aplicável ao modelo
+- g (crescimento de longo prazo) (`g`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
+- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
+- Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
+- % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
-- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 0 exercícios ou extremos negativos
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
-- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 0 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
-- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 0 exercícios ou extremos negativos
 - CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
-- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 2 exercícios ou extremos negativos
+- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com lucro crescendo (`consist_lucro`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
 - Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
+- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
+- DY médio 5a (`dy_medio_5a`): sem proventos suficientes nos últimos 5 anos
 - Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos seguidos pagando (`anos_pagando`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com corte (`anos_corte`): sem proventos suficientes nos últimos 5 anos
+- % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
+- Número de ações (`acoes`): conta não encontrada na fonte ou não aplicável ao modelo
 - Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
 - Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
 - Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
+- Nota por critérios (`nota_criterios`): conta não encontrada na fonte ou não aplicável ao modelo
+- WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
+- Preço justo do BDR (`bdr_preco_justo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Ágio/deságio do BDR (`bdr_agio`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## S2NW34
 
@@ -8037,6 +8036,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
+- ações da SEC (243,003,364) incompatíveis com o valor de mercado do Yahoo; usadas 203,847,233 (fator 0.8389, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -8441,7 +8441,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - dívida da SEC (3.98 bi) bem abaixo da do Yahoo (8.65 bi) em 2026-09-30; usada a do Yahoo
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Super+Micro+Computer%22+OR+SMCI%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
 
 Indicadores sem valor e motivo:
 
@@ -8597,8 +8596,6 @@ Indicadores sem valor e motivo:
 
 ## IREN
 
-Avisos do pipeline:
-- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 424,357,368 (fator 1.187, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9009,7 +9006,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 201,026,409 (fator 4.186, classes ou ADR)
+- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 200,412,866 (fator 4.173, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9504,7 +9501,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 267,894,222 (fator 5.881, classes ou ADR)
+- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 256,181,304 (fator 5.623, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9942,7 +9939,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 400,728,003 (fator 1.287, classes ou ADR)
+- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 367,564,757 (fator 1.181, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10041,6 +10038,8 @@ Indicadores sem valor e motivo:
 
 ## UMAC
 
+Avisos do pipeline:
+- ações da SEC (51,911,702) incompatíveis com o valor de mercado do Yahoo; usadas 43,746,661 (fator 0.8427, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -11016,7 +11015,7 @@ Indicadores sem valor e motivo:
 ## USAR
 
 Avisos do pipeline:
-- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 375,319,936 (fator 2.83, classes ou ADR)
+- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 351,627,872 (fator 2.651, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12169,7 +12168,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2016-06-30); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 179,051,550 (fator 1.564, classes ou ADR)
+- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 177,758,802 (fator 1.553, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12371,7 +12370,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 174,215,936 (fator 1.317, classes ou ADR)
+- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 159,361,725 (fator 1.205, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12382,6 +12381,7 @@ Indicadores sem valor e motivo:
 - EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
@@ -13493,7 +13493,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,901,960,877 (fator 10.71, classes ou ADR)
+- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,359,137,153 (fator 10.42, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13821,7 +13821,7 @@ Indicadores sem valor e motivo:
 ## KMB
 
 Avisos do pipeline:
-- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 613,675,325 (fator 1.845, classes ou ADR)
+- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 615,467,718 (fator 1.85, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13868,7 +13868,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2024-04-23); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 457,703,643 (fator 1.314, classes ou ADR)
+- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 464,784,495 (fator 1.334, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13902,7 +13902,7 @@ Indicadores sem valor e motivo:
 ## SKYD
 
 Avisos do pipeline:
-- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,044,222,305 (fator 4.707, classes ou ADR)
+- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,036,553,219 (fator 4.7, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14621,7 +14621,7 @@ Indicadores sem valor e motivo:
 ## LOOP
 
 Avisos do pipeline:
-- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 87,551,690 (fator 1.794, classes ou ADR)
+- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 63,012,554 (fator 1.291, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14911,8 +14911,6 @@ Indicadores sem valor e motivo:
 
 ## ACHR
 
-Avisos do pipeline:
-- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 937,863,945 (fator 1.198, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15999,7 +15997,7 @@ Indicadores sem valor e motivo:
 ## SUPN
 
 Avisos do pipeline:
-- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 207,724,103 (fator 1.76, classes ou ADR)
+- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 213,639,656 (fator 1.81, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16121,7 +16119,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (191,949,230) incompatíveis com o valor de mercado do Yahoo; usadas 521,528,927 (fator 2.717, classes ou ADR)
+- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 525,476,933 (fator 2.712, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16230,7 +16228,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 606,282,521 (fator 4.636, classes ou ADR)
+- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 585,520,423 (fator 4.477, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16840,7 +16838,7 @@ Indicadores sem valor e motivo:
 ## EVTL
 
 Avisos do pipeline:
-- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 168,790,604 (fator 1.661, classes ou ADR)
+- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 160,832,556 (fator 1.583, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17573,6 +17571,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
+- ações da SEC (348,049,117) incompatíveis com o valor de mercado do Yahoo; usadas 418,955,308 (fator 1.204, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17580,6 +17579,7 @@ Indicadores sem valor e motivo:
 - P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
 - EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo

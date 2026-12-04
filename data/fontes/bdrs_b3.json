@@ -1,43 +1,6 @@
 {
-"atualizado_em": "2026-12-04T11:32:29",
-"conferidos": [
-{
-"ext": "AMCR",
-"bdr": "A1CR34",
-"proporcao": 1,
-"calculada": 0.99,
-"pregoes": 1,
-"volume": 252.37,
-"ultimo": "2026-12-03"
-},
-{
-"ext": "COF",
-"bdr": "CAON34",
-"proporcao": 16,
-"calculada": 15.947,
-"pregoes": 1,
-"volume": 64.08,
-"ultimo": "2026-11-30"
-},
-{
-"ext": "FTNT",
-"bdr": "F1TN34",
-"proporcao": 12,
-"calculada": 12.075,
-"pregoes": 5,
-"volume": 14869972.49,
-"ultimo": "2026-12-03"
-},
-{
-"ext": "SNAP",
-"bdr": "S2NA34",
-"proporcao": 6,
-"calculada": 6.13,
-"pregoes": 3,
-"volume": 14624.62,
-"ultimo": "2026-12-03"
-}
-],
+"atualizado_em": "2026-12-04T20:01:59",
+"conferidos": [],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
