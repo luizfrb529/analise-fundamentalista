@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 05/12/2026 05:31 | Preços de fechamento de 2026-12-03 | Balanços até 3T2026
+Gerado em 05/12/2026 16:44 | Preços de fechamento de 2026-12-04 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -2754,8 +2754,6 @@ Indicadores sem valor e motivo:
 
 ## RGTI34
 
-Avisos do pipeline:
-- proporção declarada 1 difere da implícita pelo preço 0.90
 
 Indicadores sem valor e motivo:
 
@@ -3636,7 +3634,6 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- proporção declarada 25 difere da implícita pelo preço 20.57
 
 Indicadores sem valor e motivo:
 
@@ -13314,7 +13311,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,901,960,532 (fator 10.71, classes ou ADR)
+- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,916,160,767 (fator 10.72, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
