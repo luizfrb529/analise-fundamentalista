@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 05/12/2026 16:44 | Preços de fechamento de 2026-12-04 | Balanços até 3T2026
+Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -3072,6 +3072,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
+- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Anthropic%22+OR+ANT%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
 
 Indicadores sem valor e motivo:
 
