@@ -400,6 +400,7 @@ async function jsonVivo(arquivo) {
 async function precosAoVivo() {
   const j = await jsonVivo("precos.json");
   if (!j) return;
+  D.vivoHora = j.atualizado_em;
   for (const [t, v] of Object.entries(j.precos || {})) {
     const p = D.prices[t];
     if (D.fiiMap && D.fiiMap[t] && ok(v.preco)) { D.vivoFii[t] = { ...v, ao_vivo: j.atualizado_em }; continue; }
@@ -628,6 +629,72 @@ async function mm200Home(tks, nomeSeg, link = (t) => `#/ativo/${t}`) {
   const bt = $("#mm200-todos"); if (bt) bt.onclick = () => { EST.mm200Todos = !todos; mm200Home(tks, nomeSeg, link); };
   $$("#mm200-box tr[data-ir]").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.hash = tr.dataset.ir; });
 }
+/* página inicial: mapa de altas e baixas do dia (treemap). Tamanho = volume médio diário negociado (21 pregões);
+   cor = variação do dia. Preço de tela do ramo "mercado" (atualizado a cada 5 minutos no pregão). */
+const ICONE_ATUALIZAR = '<svg class="ic-atualizar" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function squarify(itens, x, y, w, h) {
+  // itens: [{peso}], devolve [{...item, x, y, w, h}] (algoritmo "squarified" de Bruls, Huizing e van Wijk)
+  const out = [], tot = itens.reduce((a, i) => a + i.peso, 0);
+  if (!itens.length || tot <= 0) return out;
+  const esc_ = (w * h) / tot, fila = itens.map((i) => ({ ...i, area: i.peso * esc_ }));
+  let r = { x, y, w, h };
+  const pior = (lin, lado) => { const s = lin.reduce((a, i) => a + i.area, 0), mx = Math.max(...lin.map((i) => i.area)), mn = Math.min(...lin.map((i) => i.area)); return Math.max((lado * lado * mx) / (s * s), (s * s) / (lado * lado * mn)); };
+  const assenta = (lin) => {
+    const s = lin.reduce((a, i) => a + i.area, 0);
+    if (r.w >= r.h) { const lw = s / r.h; let yy = r.y; for (const i of lin) { const ih = i.area / lw; out.push({ ...i, x: r.x, y: yy, w: lw, h: ih }); yy += ih; } r = { x: r.x + lw, y: r.y, w: r.w - lw, h: r.h }; }
+    else { const lh = s / r.w; let xx = r.x; for (const i of lin) { const iw = i.area / lh; out.push({ ...i, x: xx, y: r.y, w: iw, h: lh }); xx += iw; } r = { x: r.x, y: r.y + lh, w: r.w, h: r.h - lh }; }
+  };
+  let lin = [];
+  for (const i of fila) {
+    const lado = Math.min(r.w, r.h);
+    if (!lin.length || pior([...lin, i], lado) <= pior(lin, lado)) lin.push(i);
+    else { assenta(lin); lin = [i]; }
+  }
+  if (lin.length) assenta(lin);
+  return out;
+}
+function mapaDia(tks, seg, nomeSeg) {
+  const box = $("#mapa-dia"); if (!box) return;
+  const fii = seg === "FII";
+  const dados = tks.map((t) => {
+    const p = fii ? D.vivoFii[t] : D.prices[t];
+    const liq = fii ? (D.fiiMap[t] || {}).liquidez_21 : p && p.liquidez_21;
+    if (!p || !ok(p.var_dia) || !ok(p.preco) || !(liq > 0)) return null;
+    return { t, v: p.var_dia, preco: p.preco, data: p.data, liq };
+  }).filter(Boolean);
+  // só quem negociou no último pregão do recorte (BDR sem negócio no dia carrega a variação de dias atrás)
+  const ref = dados.reduce((m, x) => (x.data > m ? x.data : m), "");
+  const hoje = dados.filter((x) => x.data === ref && x.v !== 0);
+  const hora = D.vivoHora ? new Date(D.vivoHora) : null;
+  $("#mapa-hora").textContent = ref ? `Pregão de ${dataBR(ref)}${hora ? ` · preços de ${hora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })} às ${hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""}` : "";
+  if (!hoje.length) { box.innerHTML = '<p class="vazio">Sem variações do dia para este recorte.</p>'; $("#mapa-nota").textContent = ""; return; }
+  const N = 40, altas = hoje.filter((x) => x.v > 0).sort((a, b) => b.liq - a.liq).slice(0, N), baixas = hoje.filter((x) => x.v < 0).sort((a, b) => b.liq - a.liq).slice(0, N);
+  const nAltas = hoje.filter((x) => x.v > 0).length, nBaixas = hoje.filter((x) => x.v < 0).length;
+  const W = box.clientWidth || 900, estreito = W < 700, H = estreito ? 300 : 440;
+  // raiz quadrada do volume: evita que dois ou três papéis gigantes ocupem o quadro inteiro
+  const peso = (x) => Math.sqrt(x.liq);
+  const sA = altas.reduce((a, x) => a + peso(x), 0), sB = baixas.reduce((a, x) => a + peso(x), 0);
+  let fA = sA + sB ? sA / (sA + sB) : 0.5;
+  if (altas.length && baixas.length) fA = Math.min(0.8, Math.max(0.2, fA)); else fA = altas.length ? 1 : 0;
+  const link = (t) => fii ? `#/fii/${t}` : `#/ativo/${t}`;
+  const corDe = (v) => { const k = Math.min(1, Math.abs(v) / 0.05); return v > 0 ? `hsl(146 ${48 + 14 * k}% ${30 - 13 * k}%)` : `hsl(358 ${55 + 15 * k}% ${40 - 14 * k}%)`; };
+  const painel = (lista, w, h, tit, cls) => {
+    if (!lista.length || w < 10) return "";
+    const ret = squarify(lista.map((x) => ({ ...x, peso: peso(x) })), 0, 22, w, h - 22);
+    return `<div class="mapa-painel ${cls}" style="width:${w}px;height:${h}px"><div class="mapa-tit">${tit}</div>${ret.map((r) => {
+      const m = Math.min(r.w, r.h), fs = Math.max(9, Math.min(22, m / 4.2)), grande = r.w > 70 && r.h > 56, mini = r.w < 38 || r.h < 26;
+      const pc = `${r.v > 0 ? "+" : "−"}${nf2.format(Math.abs(r.v) * 100)}%`;
+      return `<a class="mapa-q" href="${link(r.t)}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${corDe(r.v)}" title="${esc(`${r.t}: ${pc} · ${fii ? "R$" : moedaDe(r.t) === "USD" ? "US$" : "R$"} ${nf2.format(r.preco)} · volume médio de ${grande_(r.liq)} por dia`)}">
+        ${mini ? "" : `${grande && D.logos.has(r.t) ? `<img src="assets/logos/${r.t}.svg" alt="" loading="lazy">` : ""}<b style="font-size:${fs}px">${r.t}</b><span style="font-size:${Math.max(9, fs * 0.72)}px">${pc}</span>`}</a>`;
+    }).join("")}</div>`;
+  };
+  const grande_ = (v) => `${fii || seg !== "STOCK" ? "R$" : "US$"} ${grande(v)}`;
+  const tA = `Altas <span>${nAltas}</span>`, tB = `Baixas <span>${nBaixas}</span>`;
+  box.innerHTML = estreito
+    ? painel(altas, W, H, tA, "pos") + painel(baixas, W, H, tB, "neg")
+    : `<div class="mapa-lado">${painel(altas, Math.round(W * fA) - (fA < 1 && fA > 0 ? 3 : 0), H, tA, "pos")}${painel(baixas, Math.round(W * (1 - fA)) - (fA < 1 && fA > 0 ? 3 : 0), H, tB, "neg")}</div>`;
+  $("#mapa-nota").textContent = `${nAltas} ${nomeSeg} subiram e ${nBaixas} caíram no pregão${nAltas > N || nBaixas > N ? `; o mapa mostra os ${N} mais negociados de cada lado` : ""}. Tamanho de cada quadro pelo volume médio negociado por dia nos últimos 21 pregões; cor mais forte, variação maior. Preços do Yahoo Finance com atraso de até 15 minutos, buscados a cada 5 minutos durante o pregão. Conteúdo informativo, não é recomendação.`;
+}
 function pgHome(app) {
   const nome = () => EST.homeSeg === "BDR" ? "BDRs" : EST.homeSeg === "FII" ? "FIIs" : EST.homeSeg === "STOCK" ? "stocks" : "ações";
   EST.homeSetores = EST.homeSetores || [];
@@ -652,6 +719,12 @@ function pgHome(app) {
       <button class="btn peq" id="fs-perenes">Ver só os perenes</button>
     </div>
   </div>
+  <section class="secao" id="sec-mapa">
+    <div class="secao-cab"><h2 class="titulo-barra" id="tit-mapa">Altas e baixas do dia</h2>
+      <div class="linha"><span class="sub" id="mapa-hora"></span><button class="btn peq" id="mapa-atualizar" title="Buscar o último preço disponível">${ICONE_ATUALIZAR} Atualizar</button></div></div>
+    <div class="mapa-dia" id="mapa-dia"><div class="carregando"><span></span>Carregando</div></div>
+    <p class="sub" id="mapa-nota" style="margin-top:8px"></p>
+  </section>
   <section class="secao">
     <div class="secao-cab"><h2 class="titulo-barra" id="tit-listas"></h2></div>
     <div class="listas" id="listas"></div>
@@ -761,9 +834,19 @@ function pgHome(app) {
     }).join("");
     desenharFeedFii();
   };
+  const mapa = () => mapaDia(ehFii() ? baseFii().map((f) => f.ticker) : base(), ehFii() ? "FII" : EST.homeSeg, nome());
+  $("#mapa-atualizar").onclick = async () => {
+    const bt = $("#mapa-atualizar"); bt.disabled = true; bt.classList.add("girando");
+    await precosAoVivo();
+    bt.disabled = false; bt.classList.remove("girando");
+    if ($("#mapa-dia")) mapa();
+  };
+  let largMapa = 0;
+  window.addEventListener("resize", () => { const el = $("#mapa-dia"); if (el && Math.abs(el.clientWidth - largMapa) > 30) { largMapa = el.clientWidth; mapa(); } });
   const desenhar = () => {
     const seg = EST.homeSeg;
     EST.homeSetores = EST.homeSetores.filter((x) => setoresDoSeg().includes(x));
+    mapa();
     $("#perenes").hidden = ehFii();
     if (ehFii()) {
       const filtradoF = EST.homeSetores.length > 0;
@@ -1124,6 +1207,20 @@ function liqLinha(v, moeda = "R$") {
   const tip = `Média do volume financeiro negociado por dia nos últimos 21 pregões. Quanto maior, mais fácil comprar e vender sem mexer no preço. Referência usada aqui${moeda === "US$" ? " (em dólar)" : ""}: alta acima de ${moeda} ${grande(50e6 * k)} por dia; boa acima de ${moeda} ${grande(5e6 * k)}; moderada acima de ${moeda} ${grande(1e6 * k)}; abaixo disso, baixa (pode ser difícil sair de uma posição grande).`;
   return `<div class="sub liq-linha">Liquidez média diária: <b>${moeda} ${grande(v)}</b> <span class="liq-tag ${c}">${n}</span> <i class="info" data-tip="${esc(tip)}">?</i></div>`;
 }
+/* BDR e stock da mesma empresa: atalho de uma página para a outra (pareamento por ticker_exterior, pipeline/bdrs.py) */
+function parBdrStock(t) {
+  const a = A(t);
+  if (isStock(t)) return D.univ.filter((x) => String(x.tipo || "").startsWith("BDR") && x.ticker_exterior === (a.ticker_exterior || t) && D.fund[x.ticker]).map((x) => x.ticker);
+  if (isBDR(t) && a.ticker_exterior) return D.univ.filter((x) => x.tipo === "STOCK_US" && (x.ticker_exterior || x.ticker) === a.ticker_exterior && D.fund[x.ticker]).map((x) => x.ticker);
+  return [];
+}
+function atalhosPar(t) {
+  return parBdrStock(t).map((x) => {
+    const p = D.prices[x] || {}, st = isStock(x);
+    const tip = `${st ? "Ver a stock" : "Ver o BDR"} ${x}${st ? " na bolsa americana, em dólar" : " na B3, em reais"}${ok(p.preco) ? ` (${st ? "US$" : "R$"} ${nf2.format(p.preco)}${ok(p.var_dia) ? `, ${p.var_dia > 0 ? "+" : ""}${nf2.format(p.var_dia * 100)}% no dia` : ""})` : ""}`;
+    return `<a class="par-link" href="#/ativo/${x}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${logo(x, "mini")}<span>${x}</span><small>${st ? "stock" : "BDR"}</small></a>`;
+  }).join("");
+}
 async function pgAtivo(app, t) {
   if (!D.univMap[t] || !D.fund[t]) { app.innerHTML = `<div class="cartao"><h1>${esc(t)}</h1><p>Ativo não encontrado.</p><p><a class="lk" href="#/">Voltar ao início</a></p></div>`; return; }
   const a = A(t), f = D.fund[t], i = f.ind, p = D.prices[t] || {}, n = D.notes[t] || {}, mo = moedaDe(t), st = f.setor || {};
@@ -1141,7 +1238,7 @@ async function pgAtivo(app, t) {
 
   app.innerHTML = `${trilha([[stk ? "Stocks" : emAcoes(t) ? "Ações" : "BDRs", `#/ativos?seg=${segTab}`], [a.setor_macro, `#/ativos?seg=${segTab}&setor=${encodeURIComponent(a.setor_macro)}`], [t]])}
   <div class="ativo-topo">
-    <div class="ativo-id">${logo(t, "g")}<div><h1>${t}${classes.length ? classes.map((c) => `<span class="badge">${c}</span>`).join("") : ""}${isRec(t) ? `<span class="badge rec">${esc(recNome(t))}</span>` : ""}${estado(t) ? `<span class="badge estatal" data-tip="${esc(estado(t).resumo)}"><i class="q-estatal"></i>${rotEstado(t)}</span>` : ""}</h1><div class="nm">${esc(a.nome)}</div>${proxResultado(t)}<div style="margin-top:8px">${btnEstudar(t, "ativo")}</div></div></div>
+    <div class="ativo-id">${logo(t, "g")}<div><h1>${t}${classes.length ? classes.map((c) => `<span class="badge">${c}</span>`).join("") : ""}${isRec(t) ? `<span class="badge rec">${esc(recNome(t))}</span>` : ""}${estado(t) ? `<span class="badge estatal" data-tip="${esc(estado(t).resumo)}"><i class="q-estatal"></i>${rotEstado(t)}</span>` : ""}${atalhosPar(t)}</h1><div class="nm">${esc(a.nome)}</div>${proxResultado(t)}<div style="margin-top:8px">${btnEstudar(t, "ativo")}</div></div></div>
     <nav class="secoes-nav" id="secoes">${[["sobre", "Sobre a empresa"], ["indicadores", "Indicadores"], ["criterios", "Critérios"], ["resultados", "Resultados"], ["divida", "Dívida"], ["proventos", "Proventos"], ["governanca", "Governança"], ["acionistas", "Acionistas"], ["noticias", "Comunicados"]].filter(([id]) => !(stk && (id === "governanca" || id === "acionistas")) && !(id === "divida" && isFin(t))).map(([id, nm]) => `<a href="#" data-sec="${id}">${nm}</a>`).join("")}</nav>
   </div>
 
@@ -3365,9 +3462,9 @@ async function pgCommodities(app) {
       <div class="cm-pils">${pil("1 mês", x.var_mes)}${ok(x.var_12m) ? pil("12 meses", x.var_12m) : `<span class="cm-pil muted">12 meses: sem dado</span>`}${ok(x.var_ano) ? pil("No ano", x.var_ano) : `<span class="cm-pil muted">No ano: sem dado</span>`}</div>
     </div>`;
     app.innerHTML = `${trilha([["Commodities"]])}<div class="cab-pagina"><div><h1>Commodities</h1>
-      <p>Petróleo, metais e agro: cotação, variação e gráfico de 12 meses. Petróleo e metais em dólar; agro em reais. Passe o mouse no <i class="info">?</i> para saber o que é cada uma e de onde vem o preço.</p></div></div>
+      <p>Petróleo, metais, celulose e agro: cotação, variação e gráfico de 12 meses. Petróleo, metais e celulose em dólar; agro em reais. Passe o mouse no <i class="info">?</i> para saber o que é cada uma e de onde vem o preço.</p></div></div>
       ${grupos.map((g) => `<h2 class="cm-grupo">${esc(g)}</h2><div class="cm-grade">${itens.filter((x) => x.grupo === g).map(card).join("")}</div>`).join("")}
-      <p class="sub" style="margin-top:14px">Fontes: Yahoo Finance (contratos futuros mais próximos, com atraso de até 15 minutos), LME pelo preço oficial à vista publicado pela Westmetall (alumínio, níquel e zinco) e indicadores CEPEA/Esalq publicados diariamente pelo Notícias Agrícolas (boi gordo, milho e soja, em reais), conferidos com o Boletim Diário da B3. Gráficos com fechamentos diários de 1 ano. Conteúdo informativo, não é recomendação.</p>`;
+      <p class="sub" style="margin-top:14px">Fontes: Yahoo Finance (contratos futuros mais próximos, com atraso de até 15 minutos), LME pelo preço oficial à vista publicado pela Westmetall (alumínio, níquel e zinco), SHFE, a bolsa de futuros de Xangai (celulose, em yuan convertido para dólar) e indicadores CEPEA/Esalq publicados diariamente pelo Notícias Agrícolas (boi gordo, milho e soja, em reais), conferidos com o Boletim Diário da B3. Gráficos com fechamentos diários de 1 ano. Conteúdo informativo, não é recomendação.</p>`;
   };
   desenhar();
   PAGINA_VIVA.fn = () => { if (rota().r === "commodities") desenhar(); };

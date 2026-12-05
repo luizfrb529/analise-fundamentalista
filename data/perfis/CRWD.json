@@ -1,20 +1,20 @@
 {
  "ticker": "CRWD",
- "revisado_em": "2026-11-22",
- "resumo": "Líder americana em cibersegurança na nuvem, com a plataforma Falcon que protege computadores, servidores, nuvem e identidades. Receita recorrente de US$ 5,8 bi por ano, crescendo 25%, com forte geração de caixa e lucro contábil perto de zero.",
+ "revisado_em": "2026-12-05",
+ "resumo": "Líder americana em cibersegurança na nuvem, com a plataforma Falcon. Receita recorrente de US$ 6,26 bi por ano (+27%), caixa livre recorde e acordo para comprar a Zscaler por cerca de US$ 43,9 bi em ações.",
  "modelo": "A CrowdStrike vende assinaturas da plataforma Falcon, que usa um único agente instalado nos dispositivos e inteligência artificial na nuvem para detectar e bloquear ataques. O cliente começa com proteção de computadores e vai somando módulos (nuvem, identidade, SIEM, dados), pagos por assinatura; o modelo Falcon Flex permite trocar e acrescentar módulos com um contrato flexível. Também presta serviços de resposta a incidentes.",
  "segmentos": [
   {
    "nome": "Assinaturas",
    "peso_receita": 0.95,
-   "periodo": "3T26",
-   "obs": "US$ 1,40 bi, alta de 27%."
+   "periodo": "4T26",
+   "obs": "US$ 1,50 bi no trimestre até 31/10/2026, alta de 29%."
   },
   {
    "nome": "Serviços profissionais",
    "peso_receita": 0.05,
-   "periodo": "3T26",
-   "obs": "US$ 70,6 mi."
+   "periodo": "4T26",
+   "obs": "Restante da receita de US$ 1,58 bi."
   }
  ],
  "segmentos_base": "Receita",
@@ -36,6 +36,10 @@
   {
    "tema": "Consolidação de fornecedores",
    "relacao": "Empresas preferem menos fornecedores de segurança; 51% dos clientes já usam seis ou mais módulos."
+  },
+  {
+   "tema": "Segurança de rede",
+   "relacao": "A compra da Zscaler leva a empresa à segurança de acesso e de rede na nuvem, o maior mercado do setor."
   }
  ],
  "diferencial": {
@@ -44,7 +48,6 @@
    "Microsoft",
    "Palo Alto Networks",
    "SentinelOne",
-   "Zscaler",
    "Fortinet",
    "Google (Mandiant e Wiz)"
   ],
@@ -54,76 +57,74 @@
   }
  },
  "potencial": {
-  "texto": "Segundo a empresa, a receita do ano fiscal 2027 (fevereiro de 2026 a janeiro de 2027) deve ficar entre US$ 5,99 bi e US$ 6,01 bi, e a receita recorrente anual (ARR) deve terminar entre US$ 6,60 bi e US$ 6,61 bi, com nova ARR crescendo cerca de 34%, projeção elevada. Contas que usam o Falcon Flex já somam US$ 2,29 bi em ARR, o dobro de um ano antes.",
+  "texto": "Pelo acordo anunciado em 23/11/2026, a CrowdStrike vai comprar a Zscaler dando 1,135 ação sua por ação da Zscaler, negócio de cerca de US$ 43,9 bi. A conclusão é esperada no segundo semestre do ano fiscal de 2028 e depende de aprovações. Para o ano fiscal de 2027 (até janeiro), a empresa elevou a projeção: receita de US$ 6,078 a 6,084 bi e ARR de US$ 6,71 bi.",
   "metricas": [
    {
     "rotulo": "Receita recorrente anual (ARR)",
-    "valor": "US$ 5,84 bi",
-    "periodo": "jul/2026"
+    "valor": "US$ 6,26 bi (+27%)",
+    "periodo": "out/2026"
    },
    {
-    "rotulo": "Receita projetada",
-    "valor": "US$ 5,99 bi a US$ 6,01 bi",
+    "rotulo": "Receita projetada no ano fiscal de 2027",
+    "valor": "US$ 6,078 a 6,084 bi",
     "periodo": "ano fiscal 2027"
    },
    {
-    "rotulo": "ARR de contas Falcon Flex",
-    "valor": "US$ 2,29 bi",
-    "periodo": "jul/2026"
+    "rotulo": "Troca prevista na compra da Zscaler",
+    "valor": "1,135 ação CRWD por ação ZS",
+    "periodo": "nov/2026"
    }
   ]
  },
  "saude": {
   "situacao": "lucro recente",
-  "texto": "Lucro líquido de apenas US$ 5,3 mi no trimestre, por causa da remuneração em ações, mas o lucro operacional ajustado foi de US$ 371,6 mi (margem de 25%) e o fluxo de caixa livre de US$ 377,4 mi. A empresa tinha US$ 5,0 bi em caixa e US$ 746 mi em dívida. Gastou US$ 881 mi em aquisições no semestre e fez desdobramento de 4 para 1 das ações em julho de 2026.",
-  "caixa": "US$ 5,0 bi",
+  "texto": "Lucro líquido de US$ 24,9 mi no trimestre, ante prejuízo de US$ 26,8 mi um ano antes. O caixa operacional foi recorde, de US$ 665,2 mi, e o caixa livre de US$ 474,4 mi. A empresa tinha US$ 5,37 bi em caixa. A compra da Zscaler será paga em ações, o que dilui os acionistas atuais.",
+  "caixa": "US$ 5,37 bi",
   "queima_anual": null,
-  "periodo": "jul/2026"
+  "periodo": "out/2026"
  },
  "riscos": [
+  "Integração da Zscaler, a maior compra da história do setor.",
+  "Diluição dos acionistas pela emissão de ações na compra.",
   "Concorrência da Microsoft e de plataformas rivais.",
   "Risco reputacional de falhas como a pane de 2024.",
-  "Lucro contábil baixo por remuneração em ações.",
   "Avaliação de mercado exigente, que depende de crescimento contínuo."
  ],
- "momento": "No trimestre encerrado em julho (3T26 no calendário, 2T27 fiscal da empresa, divulgado em 26/08/2026), a receita subiu 26%, para US$ 1,47 bi, a nova ARR foi recorde e a empresa elevou as projeções, o que fez as ações subirem forte, segundo a imprensa. O trimestre encerrado em outubro deve ser divulgado no início de dezembro.",
+ "momento": "No 3º trimestre fiscal de 2027 (até 31/10/2026, divulgado em 23/11/2026), a receita subiu 28%, para US$ 1,58 bi, e a nova ARR foi recorde, de US$ 419 mi, alta de 58%. O lucro foi de US$ 24,9 mi e o caixa livre, recorde. No mesmo dia, a empresa anunciou a compra da Zscaler em ações.",
  "destaques_resultado": {
-  "trimestre": "3T26",
-  "divulgado_em": "2026-08-26",
+  "trimestre": "4T26",
+  "divulgado_em": "2026-11-23",
   "positivos": [
-   "Nova ARR recorde de US$ 332,8 mi.",
-   "Receita de US$ 1,47 bi, alta de 26%.",
-   "Fluxo de caixa livre de US$ 377,4 mi."
+   "Nova ARR recorde de US$ 419 mi, alta de 58%.",
+   "Receita de US$ 1,58 bi, alta de 28%.",
+   "Caixa livre recorde de US$ 474,4 mi.",
+   "Projeção do ano elevada."
   ],
   "negativos": [
-   "Prejuízo operacional contábil de US$ 33,2 mi."
+   "Prejuízo operacional contábil de US$ 0,8 mi, ainda perto de zero."
   ],
   "atencao": [
-   "Resultado do trimestre encerrado em outubro, em dezembro.",
-   "Integração das aquisições do ano."
+   "Aprovações da compra da Zscaler.",
+   "Diluição com a emissão de ações."
   ]
  },
  "fontes": [
   {
-   "titulo": "CrowdStrike: resultados do 2T27 fiscal (8-K, Exhibit 99.1, SEC)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/crwd-20260826xex991.htm",
-   "data": "2026-08-26"
+   "titulo": "SEC: comunicado de resultados do 3T27 fiscal (8-K, Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm",
+   "data": "2026-11-23"
   },
   {
-   "titulo": "CrowdStrike: comunicado de resultados do 2T27 fiscal",
-   "url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-second-quarter-fiscal-year-2027-financial",
-   "data": "2026-08-26"
+   "titulo": "SEC: anúncio da compra da Zscaler (8-K da Zscaler, Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000119312526471211/d115803dex991.htm",
+   "data": "2026-11-23"
   },
   {
-   "titulo": "Motley Fool: Why CrowdStrike stock skyrocketed today",
-   "url": "https://www.fool.com/investing/2026/08/27/why-crowdstrike-stock-skyrocketed-today/",
-   "data": "2026-08-27"
-  },
-  {
-   "titulo": "IT Brief: CrowdStrike lifts outlook after record ARR quarter",
-   "url": "https://itbrief.com.au/story/crowdstrike-lifts-outlook-after-record-arr-quarter",
-   "data": "2026-08"
+   "titulo": "CrowdStrike: relações com investidores",
+   "url": "https://ir.crowdstrike.com/",
+   "data": "2026-12-05"
   }
  ],
- "ultimo_resultado": "3T26"
+ "ultimo_resultado": "4T26",
+ "revisao": "manual"
 }

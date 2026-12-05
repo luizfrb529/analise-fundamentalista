@@ -1034,3 +1034,28 @@ tr.sel td { background: var(--acento-fundo); }
 .fx-princ td:first-child { font-weight: 600; }
 .fx-tab td .pos, .fx-tab td .neg { font-weight: 600; }
 .fx-ponto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+
+/* mapa de altas e baixas do dia (página inicial) */
+.mapa-dia { width: 100%; }
+.mapa-lado { display: flex; gap: 6px; }
+.mapa-painel { position: relative; border-radius: 10px; overflow: hidden; background: var(--sup); }
+.mapa-dia > .mapa-painel + .mapa-painel { margin-top: 8px; }
+.mapa-tit { position: absolute; left: 0; right: 0; top: 0; height: 22px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.mapa-painel.pos .mapa-tit { background: hsl(146 45% 22%); }
+.mapa-painel.neg .mapa-tit { background: hsl(358 50% 30%); }
+.mapa-tit span { font-weight: 500; opacity: .8; }
+.mapa-q { position: absolute; box-sizing: border-box; border: 1px solid rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; text-decoration: none; overflow: hidden; text-align: center; line-height: 1.1; transition: filter .15s; }
+.mapa-q:hover { filter: brightness(1.18); z-index: 2; }
+.mapa-q img { width: 22px; height: 22px; border-radius: 50%; background: #fff; object-fit: contain; margin-bottom: 2px; }
+.mapa-q b { font-weight: 800; letter-spacing: .01em; }
+.mapa-q span { opacity: .92; font-variant-numeric: tabular-nums; }
+#mapa-atualizar { display: inline-flex; align-items: center; gap: 6px; }
+#mapa-atualizar.girando .ic-atualizar { animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+#mapa-hora { margin-right: 4px; }
+
+/* atalho BDR <-> stock no título do ativo */
+.par-link { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; padding: 3px 9px 3px 4px; border: 1px solid var(--borda); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--txt); text-decoration: none; vertical-align: middle; background: var(--sup); transition: border-color .15s, background .15s; }
+.par-link:hover { border-color: var(--acento); background: var(--acento-fundo); }
+.par-link .logo.mini { width: 18px; height: 18px; font-size: 7px; }
+.par-link small { font-weight: 500; color: var(--sub, inherit); opacity: .7; text-transform: none; }

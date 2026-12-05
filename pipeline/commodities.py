@@ -25,6 +25,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "data" / "mercado" / "commodities.json"
 ACUM_B3 = RAIZ / "data" / "mercado" / "commodities_b3.json"
 ACUM_AGRO = RAIZ / "data" / "mercado" / "commodities_agro.json"
+ACUM_SHFE = RAIZ / "data" / "mercado" / "commodities_shfe.json"
 NA = "https://www.noticiasagricolas.com.br/cotacoes/"
 HOJE = dt.date.today()
 
@@ -41,6 +42,7 @@ ITENS = [
     ("zinco", "Zinco", "Metais industriais", "lme", "LME_Zn_cash", "US$ por tonelada", "Londres (LME)", "Usado para galvanizar aço."),
     ("aco", "Aço (EUA)", "Metais industriais", "yahoo", "HRC=F", "US$ por tonelada curta", "Nova York (Comex)", "Bobina laminada a quente no mercado americano."),
     ("minerio", "Minério de ferro", "Metais industriais", "yahoo", "TIO=F", "US$ por tonelada", "Singapura (via Comex)", "Matéria-prima do aço; base do resultado da Vale."),
+    ("celulose", "Celulose", "Florestal", "shfe", "sp", "US$ por tonelada", "Xangai (SHFE), convertida do yuan", "Celulose de fibra longa branqueada negociada na bolsa de Xangai; a China é o maior comprador e o preço é referência para Suzano e Klabin, que vendem sobretudo fibra curta (eucalipto)."),
     ("boi", "Boi gordo", "Agro", "cepea", "boi-gordo/boi-gordo-indicador-esalq-bmf|RTBGI", "R$ por arroba", "São Paulo (indicador CEPEA/B3)", "Preço da arroba do boi pronto para abate em São Paulo."),
     ("milho", "Milho", "Agro", "cepea", "milho/indicador-cepea-esalq-milho|RTCNI", "R$ por saca de 60 kg", "Campinas, SP (indicador CEPEA/B3)", "Preço do milho em Campinas (SP)."),
     ("soja", "Soja", "Agro", "cepea", "soja/soja-indicador-cepea-esalq-porto-paranagua|", "R$ por saca de 60 kg", "Porto de Paranaguá, PR (indicador CEPEA)", "Preço da soja para exportação no porto de Paranaguá; referência do agro brasileiro."),
@@ -64,6 +66,59 @@ def lme(campo: str) -> pd.Series:
                 continue
             pontos[pd.Timestamp(d)] = v
     return pd.Series(pontos, dtype=float).sort_index()
+
+
+def shfe(produto: str) -> pd.Series:
+    """Fechamento diário (yuan/t) do vencimento com mais contratos em aberto na SHFE. Cache em data/mercado/commodities_shfe.json;
+    na primeira vez busca dia útil a dia útil desde pouco mais de 1 ano atrás. Dias sem pregão ficam anotados."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    acum = json.loads(ACUM_SHFE.read_text(encoding="utf-8")) if ACUM_SHFE.exists() else {}
+    serie = acum.setdefault(produto, {})
+    sem = set(acum.setdefault("_sem_pregao", []))
+    alvo = dt.date(HOJE.year - 1, HOJE.month, 1) - dt.timedelta(days=40)
+    faltam, d = [], alvo
+    while d <= HOJE:
+        if d.weekday() < 5 and d.isoformat() not in serie and (d.isoformat() not in sem or (HOJE - d).days < 4):
+            faltam.append(d)
+        d += dt.timedelta(days=1)
+
+    def busca(dia):
+        url = f"https://www.shfe.com.cn/data/tradedata/future/dailydata/kx{dia:%Y%m%d}.dat"
+        for _ in range(3):
+            try:
+                time.sleep(0.2)
+                return dia, S.get(url, tentativas=1, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).json()
+            except Exception as e:
+                if "HTTP 404" in str(e):
+                    return dia, {}
+                time.sleep(2)
+        return dia, None
+    with ThreadPoolExecutor(4) as ex:
+        for dia, j in ex.map(busca, faltam):
+            if j is None:
+                continue
+            cs = [x for x in j.get("o_curinstrument", []) if x.get("PRODUCTID") == produto + "_f"
+                  and str(x.get("DELIVERYMONTH", "")).isdigit() and (x.get("CLOSEPRICE") or x.get("SETTLEMENTPRICE"))]
+            if not cs:
+                sem.add(dia.isoformat())
+                continue
+            x = max(cs, key=lambda c: c.get("OPENINTEREST") or 0)
+            serie[dia.isoformat()] = {"v": float(x.get("CLOSEPRICE") or x.get("SETTLEMENTPRICE")), "c": x["DELIVERYMONTH"]}
+            sem.discard(dia.isoformat())
+    acum[produto] = dict(sorted(serie.items()))
+    acum["_sem_pregao"] = sorted(sem)
+    ACUM_SHFE.parent.mkdir(parents=True, exist_ok=True)
+    ACUM_SHFE.write_text(json.dumps(acum), encoding="utf-8")
+    print(f"SHFE {produto}: {len(faltam)} datas buscadas, série com {len(serie)} dias")
+    return pd.Series({pd.Timestamp(k): v["v"] for k, v in acum[produto].items()}, dtype=float).sort_index()
+
+
+def sina_ultimo(simbolo: str):
+    """Último preço do contrato contínuo na Sina Finance (para conferência)."""
+    r = S.get(f"https://hq.sinajs.cn/list=nf_{simbolo}", headers={"Referer": "https://finance.sina.com.cn", "User-Agent": "Mozilla/5.0"})
+    campos = r.text.split('"')[1].split(",")
+    return float(campos[8]) if len(campos) > 8 and campos[8] else None
 
 
 def b3_indicadores(dias: int = 21) -> dict:
@@ -179,6 +234,24 @@ def main():
                 s = df["Close"].dropna() if df is not None else pd.Series(dtype=float)
                 s.index = pd.to_datetime(s.index).tz_localize(None) if getattr(s.index, "tz", None) else pd.to_datetime(s.index)
                 nome_fonte = "Yahoo Finance (contrato futuro mais próximo)"
+            elif fonte == "shfe":
+                cny = shfe(cod)
+                fx = S.precos_yf(["CNY=X"], anos=2).get("CNY=X")
+                fxs = fx["Close"].dropna()
+                fxs.index = pd.to_datetime(fxs.index).tz_localize(None) if getattr(fxs.index, "tz", None) else pd.to_datetime(fxs.index)
+                fxs.index = fxs.index.normalize()
+                s = (cny / fxs.reindex(cny.index, method="ffill")).dropna()
+                nome_fonte = "SHFE (Bolsa de Futuros de Xangai), vencimento mais negociado, convertido pelo câmbio do yuan (Yahoo)"
+                try:
+                    sv = sina_ultimo(cod.upper() + "0")
+                    if sv:
+                        dif = float(cny.iloc[-1]) / sv - 1
+                        mil = lambda v: f"{v:,.0f}".replace(",", ".")
+                        conf = f"último fechamento da SHFE de {mil(cny.iloc[-1])} yuan/t; Sina Finance mostra {mil(sv)} (" + f"{dif:+.1%}".replace(".", ",") + ")"
+                        if abs(dif) > 0.03:
+                            print(f"ATENÇÃO {nome}: SHFE e Sina diferem {dif:+.1%}")
+                except Exception as e:
+                    print(f"conferência {nome}: {e}")
             elif fonte == "lme":
                 s = lme(cod)
                 nome_fonte = "LME, preço oficial à vista (Westmetall)"
@@ -202,7 +275,7 @@ def main():
             print(f"{nome}: sem dados")
             continue
         um_ano = s[s.index >= s.index[-1] - pd.Timedelta(days=366)]
-        extra = {"conferencia": conf} if fonte == "cepea" and conf else {}
+        extra = {"conferencia": conf} if fonte in ("cepea", "shfe") and conf else {}
         out.append({**extra, "id": id_, "nome": nome, "grupo": grupo, "unidade": unidade, "praca": praca, "explicacao": expl,
                     "fonte": nome_fonte, "codigo": cod, "ao_vivo": id_ if fonte == "yahoo" else None,
                     "historico_desde": s.index[0].strftime("%Y-%m-%d"),
