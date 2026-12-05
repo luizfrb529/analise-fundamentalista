@@ -1,0 +1,659 @@
+{
+ "_comentario": "Cadastro dos ETFs do site. A taxa aqui é a de referência, conferida em duas fontes; o pipeline (pipeline/etfs.py) substitui pelo valor publicado pela gestora quando consegue ler a página ou a API oficial. grupo: rf_br, acoes_br, acoes_ext, rf_ext, alternativos.",
+ "etfs": [
+  {
+   "ticker": "GPOS11",
+   "yahoo": "GPOS11.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "rf_br",
+   "classe": "renda_fixa",
+   "nome": "Grão Teva ITBR Selic Inteligente",
+   "gestora": "Grão Gestão de Recursos",
+   "indice": "Teva ITBR Selic Inteligente",
+   "descricao": "Carteira de títulos públicos que acompanha a Selic: a maior parte em Tesouro Selic (LFT) e uma parcela menor em Tesouro IPCA+ (NTN-B), montada para render perto do CDI. O prazo médio da carteira existe para que o ganho pague a alíquota de 15% de imposto de renda dos ETFs de renda fixa de prazo mais longo.",
+   "distribui": false,
+   "taxa": 0.001,
+   "taxa_fontes": [
+    "Grão (página do ETF)",
+    "B3"
+   ],
+   "cnpj": "68262977000110",
+   "fonte_rf": "grao",
+   "pagina": "https://www.grao.com.br/etf/gpos11",
+   "indexador": "Selic"
+  },
+  {
+   "ticker": "GPCA11",
+   "yahoo": "GPCA11.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "rf_br",
+   "classe": "renda_fixa",
+   "nome": "Grão Teva ITBR Tesouro IPCA 2 Anos",
+   "gestora": "Grão Gestão de Recursos",
+   "indice": "Teva ITBR Tesouro IPCA 2 Anos",
+   "descricao": "Carteira de Tesouro IPCA+ (NTN-B) com prazo médio mantido perto de 2 anos. Rende a inflação mais uma taxa fixa, e o prazo curto faz a cota oscilar pouco quando os juros mudam.",
+   "distribui": false,
+   "taxa": null,
+   "taxa_fontes": [
+    "Grão (página do ETF)",
+    "B3"
+   ],
+   "cnpj": "65819277000196",
+   "fonte_rf": "grao",
+   "pagina": "https://www.grao.com.br/etf/gpca11"
+  },
+  {
+   "ticker": "GPRE11",
+   "yahoo": "GPRE11.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "rf_br",
+   "classe": "renda_fixa",
+   "nome": "Grão Teva ITBR Tesouro Pré 2 Anos",
+   "gestora": "Grão Gestão de Recursos",
+   "indice": "Teva ITBR Tesouro Prefixado 2 Anos",
+   "descricao": "Carteira de títulos prefixados do Tesouro (LTN e NTN-F) em pesos iguais, com duration buscada de 2,1 anos a cada rebalanceamento mensal. Trava uma taxa prefixada de curto prazo.",
+   "distribui": false,
+   "taxa": 0.001,
+   "taxa_fontes": [
+    "Grão (página do ETF)",
+    "B3"
+   ],
+   "cnpj": null,
+   "fonte_rf": "grao",
+   "pagina": "https://www.grao.com.br/etf/gpre11"
+  },
+  {
+   "ticker": "DEBB11",
+   "yahoo": "DEBB11.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "rf_br",
+   "classe": "renda_fixa",
+   "nome": "BTG Pactual Teva Debêntures DI",
+   "gestora": "BTG Pactual Asset Management",
+   "indice": "Teva Debêntures DI (ITDB DI)",
+   "descricao": "Primeiro ETF de crédito privado do Brasil. Carteira de debêntures que pagam o CDI mais um spread, com uma parte em Tesouro Selic (LFT) para dar liquidez. Rende acima do CDI quando os spreads de crédito ficam estáveis ou caem, e pode perder do CDI quando sobem.",
+   "distribui": false,
+   "taxa": 0.006,
+   "taxa_fontes": [
+    "BTG Pactual, página oficial",
+    "ETFs Brasil"
+   ],
+   "cnpj": "45064129000100",
+   "fonte_rf": "cda",
+   "pagina": "https://www.btgpactual.com/asset-management/etf-debentures",
+   "indexador": "CDI",
+   "duration_texto": "a gestora não divulga a duration; os títulos pagam CDI mais um spread"
+  },
+  {
+   "ticker": "DIVO11",
+   "yahoo": "DIVO11.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "acoes_br",
+   "classe": "acoes",
+   "nome": "It Now IDIV",
+   "gestora": "Itaú Asset Management",
+   "indice": "Índice Dividendos B3 (IDIV)",
+   "descricao": "Carteira das ações da B3 que mais pagaram dividendos e juros sobre capital próprio nos últimos anos, pelo índice IDIV. Concentra bancos, energia elétrica, petróleo e outras empresas maduras.",
+   "distribui": false,
+   "taxa": 0.005,
+   "taxa_fontes": [
+    "It Now (Itaú), página oficial",
+    "ETFs Brasil"
+   ],
+   "cnpj": "13416245000146",
+   "pagina": "https://www.itnow.com.br/divo11/"
+  },
+  {
+   "ticker": "QLBR11",
+   "yahoo": "QLBR11.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "acoes_br",
+   "classe": "acoes",
+   "nome": "Rio Bravo Investo MarketVector Brazil Multifactor Quality",
+   "gestora": "Rio Bravo Investimentos e Investo",
+   "indice": "MarketVector Brazil Multifactor Quality",
+   "descricao": "Carteira de ações brasileiras escolhidas por qualidade: rentabilidade alta, dívida baixa e lucros estáveis, combinadas com outros fatores como valor e momento.",
+   "distribui": false,
+   "taxa": 0.005,
+   "taxa_fontes": [
+    "Investo, página oficial",
+    "ETFs Brasil"
+   ],
+   "cnpj": "63063704000123",
+   "pagina": "https://investo.com.br/etfs/qlbr11"
+  },
+  {
+   "ticker": "IVV",
+   "yahoo": "IVV",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "iShares Core S&P 500",
+   "gestora": "BlackRock (iShares)",
+   "indice": "S&P 500",
+   "descricao": "As 500 maiores empresas listadas nos Estados Unidos, ponderadas pelo valor de mercado. É a forma mais direta de investir na bolsa americana como um todo.",
+   "distribui": true,
+   "taxa": 0.0003,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000004310",
+   "fonte_rf": null,
+   "ishares_us": "IVV"
+  },
+  {
+   "ticker": "VOO",
+   "yahoo": "VOO",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Vanguard S&P 500",
+   "gestora": "Vanguard",
+   "indice": "S&P 500",
+   "descricao": "As 500 maiores empresas listadas nos Estados Unidos, ponderadas pelo valor de mercado. Mesmo índice do IVV, com gestão da Vanguard.",
+   "distribui": true,
+   "taxa": 0.0003,
+   "taxa_fontes": [
+    "Vanguard",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000002839",
+   "vanguard": "VOO"
+  },
+  {
+   "ticker": "VT",
+   "yahoo": "VT",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Vanguard Total World Stock",
+   "gestora": "Vanguard",
+   "indice": "FTSE Global All Cap",
+   "descricao": "Praticamente a bolsa mundial inteira em um só ETF: cerca de 10 mil ações de países desenvolvidos e emergentes, ponderadas pelo valor de mercado. Os Estados Unidos ficam com perto de 60%.",
+   "distribui": true,
+   "taxa": 0.0006,
+   "taxa_fontes": [
+    "Vanguard",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000022482",
+   "vanguard": "VT"
+  },
+  {
+   "ticker": "QQQ",
+   "yahoo": "QQQ",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Invesco QQQ",
+   "gestora": "Invesco",
+   "indice": "Nasdaq-100",
+   "descricao": "As 100 maiores empresas não financeiras listadas na Nasdaq, com peso grande de tecnologia: Apple, Microsoft, Nvidia, Amazon, Alphabet e Meta.",
+   "distribui": true,
+   "taxa": 0.0018,
+   "taxa_fontes": [
+    "Invesco",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000101292"
+  },
+  {
+   "ticker": "XLF",
+   "yahoo": "XLF",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Financial Select Sector SPDR",
+   "gestora": "State Street (SPDR)",
+   "indice": "Financial Select Sector Index",
+   "descricao": "As empresas do setor financeiro dentro do S&P 500: bancos, seguradoras, empresas de cartão, corretoras e gestoras.",
+   "distribui": true,
+   "taxa": 0.0008,
+   "taxa_fontes": [
+    "State Street",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000006411",
+   "ssga": "xlf"
+  },
+  {
+   "ticker": "SOXX",
+   "yahoo": "SOXX",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "iShares Semiconductor",
+   "gestora": "BlackRock (iShares)",
+   "indice": "NYSE Semiconductor Index",
+   "descricao": "As 30 maiores empresas americanas de semicondutores: quem projeta, fabrica e fornece equipamentos para chips.",
+   "distribui": true,
+   "taxa": 0.0033,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000004354",
+   "ishares_us": "SOXX"
+  },
+  {
+   "ticker": "INDA",
+   "yahoo": "INDA",
+   "bolsa": "Cboe BZX",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "iShares MSCI India",
+   "gestora": "BlackRock (iShares)",
+   "indice": "MSCI India",
+   "descricao": "As grandes e médias empresas da Índia, em dólar: bancos, tecnologia da informação, energia e consumo.",
+   "distribui": true,
+   "taxa": 0.0061,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000034702",
+   "ishares_us": "INDA"
+  },
+  {
+   "ticker": "AVGE",
+   "yahoo": "AVGE",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Avantis All Equity Markets",
+   "gestora": "Avantis Investors (American Century)",
+   "indice": "Gestão ativa (sem índice)",
+   "descricao": "Carteira global de ações montada com outros ETFs da Avantis, com peso maior em empresas pequenas e baratas (fatores valor e rentabilidade). Cobre Estados Unidos, outros países desenvolvidos e emergentes.",
+   "distribui": true,
+   "taxa": 0.0023,
+   "taxa_fontes": [
+    "Avantis",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000077486",
+   "avantis": "avantis-all-equity-markets-etf"
+  },
+  {
+   "ticker": "AVLV",
+   "yahoo": "AVLV",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Avantis U.S. Large Cap Value",
+   "gestora": "Avantis Investors (American Century)",
+   "indice": "Gestão ativa (sem índice)",
+   "descricao": "Grandes empresas americanas negociadas a preços baixos em relação ao patrimônio e com boa rentabilidade, o chamado fator valor.",
+   "distribui": true,
+   "taxa": 0.0015,
+   "taxa_fontes": [
+    "Avantis",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000072998",
+   "avantis": "avantis-us-large-cap-value-etf"
+  },
+  {
+   "ticker": "AVUV",
+   "yahoo": "AVUV",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Avantis U.S. Small Cap Value",
+   "gestora": "Avantis Investors (American Century)",
+   "indice": "Gestão ativa (sem índice)",
+   "descricao": "Pequenas empresas americanas baratas e rentáveis. Oscila mais que o S&P 500 e tem histórico de prêmio em prazos longos, com períodos ruins também longos.",
+   "distribui": true,
+   "taxa": 0.0025,
+   "taxa_fontes": [
+    "Avantis",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000066459",
+   "avantis": "avantis-us-small-cap-value-etf"
+  },
+  {
+   "ticker": "VWRA",
+   "yahoo": "VWRA.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Vanguard FTSE All-World UCITS (Acc)",
+   "gestora": "Vanguard",
+   "indice": "FTSE All-World",
+   "descricao": "Cerca de 4 mil ações de grandes e médias empresas de países desenvolvidos e emergentes, em um ETF irlandês listado em Londres. Reinveste os dividendos (acumulação), o que costuma ser mais eficiente para quem mora no Brasil.",
+   "distribui": false,
+   "taxa": 0.0019,
+   "taxa_fontes": [
+    "Vanguard",
+    "justETF"
+   ],
+   "ucits": true
+  },
+  {
+   "ticker": "AVGC",
+   "yahoo": "AVGC.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Avantis Global Equity UCITS (Acc)",
+   "gestora": "Avantis Investors (American Century)",
+   "indice": "Gestão ativa (sem índice)",
+   "descricao": "Ações globais de países desenvolvidos com inclinação para empresas baratas e rentáveis, na versão irlandesa listada em Londres, com reinvestimento dos dividendos.",
+   "distribui": false,
+   "taxa": 0.0022,
+   "taxa_fontes": [
+    "Avantis",
+    "justETF"
+   ],
+   "ucits": true
+  },
+  {
+   "ticker": "AVGS",
+   "yahoo": "AVGS.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "nome": "Avantis Global Small Cap Value UCITS (Acc)",
+   "gestora": "Avantis Investors (American Century)",
+   "indice": "Gestão ativa (sem índice)",
+   "descricao": "Pequenas empresas baratas e rentáveis de países desenvolvidos, na versão irlandesa listada em Londres, com reinvestimento dos dividendos.",
+   "distribui": false,
+   "taxa": 0.0039,
+   "taxa_fontes": [
+    "justETF",
+    "AJ Bell"
+   ],
+   "ucits": true
+  },
+  {
+   "ticker": "BND",
+   "yahoo": "BND",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "Vanguard Total Bond Market",
+   "gestora": "Vanguard",
+   "indice": "Bloomberg US Aggregate Float Adjusted",
+   "descricao": "Toda a renda fixa americana de grau de investimento em um ETF: títulos do Tesouro, hipotecas com garantia de agências e debêntures de empresas, com prazo médio intermediário.",
+   "distribui": true,
+   "taxa": 0.0003,
+   "taxa_fontes": [
+    "Vanguard",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000002564",
+   "fonte_rf": "vanguard",
+   "vanguard": "BND"
+  },
+  {
+   "ticker": "BNDX",
+   "yahoo": "BNDX",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "Vanguard Total International Bond",
+   "gestora": "Vanguard",
+   "indice": "Bloomberg Global Aggregate ex-USD Float Adjusted (hedge em dólar)",
+   "descricao": "Títulos de governos e empresas de grau de investimento fora dos Estados Unidos, com proteção cambial para o dólar. O retorno não depende do euro ou do iene contra o dólar.",
+   "distribui": true,
+   "taxa": 0.0007,
+   "taxa_fontes": [
+    "Vanguard",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000035729",
+   "fonte_rf": "vanguard",
+   "vanguard": "BNDX"
+  },
+  {
+   "ticker": "VCLT",
+   "yahoo": "VCLT",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "Vanguard Long-Term Corporate Bond",
+   "gestora": "Vanguard",
+   "indice": "Bloomberg US 10+ Year Corporate",
+   "descricao": "Debêntures de empresas americanas de grau de investimento com vencimento acima de 10 anos. Paga mais que o Tesouro, mas a duration longa faz a cota oscilar bastante quando os juros mudam.",
+   "distribui": true,
+   "taxa": 0.0003,
+   "taxa_fontes": [
+    "Vanguard",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000026864",
+   "fonte_rf": "vanguard",
+   "vanguard": "VCLT"
+  },
+  {
+   "ticker": "SHV",
+   "yahoo": "SHV",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "iShares 0-1 Year Treasury Bond",
+   "gestora": "BlackRock (iShares)",
+   "indice": "ICE 0-1 Year US Treasury Securities",
+   "descricao": "Títulos do Tesouro americano com vencimento em até 1 ano. Funciona como um caixa em dólar: rende perto da taxa de juros de curto prazo dos Estados Unidos e quase não oscila.",
+   "distribui": true,
+   "taxa": 0.0015,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000013694",
+   "fonte_rf": "ishares_us",
+   "ishares_us": "SHV"
+  },
+  {
+   "ticker": "SHYG",
+   "yahoo": "SHYG",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "iShares 0-5 Year High Yield Corporate Bond",
+   "gestora": "BlackRock (iShares)",
+   "indice": "ICE 0-5 Year US High Yield Constrained",
+   "descricao": "Títulos de empresas americanas abaixo do grau de investimento (high yield) com vencimento em até 5 anos. Paga juros altos em troca de mais risco de crédito; o prazo curto reduz a oscilação por juros.",
+   "distribui": true,
+   "taxa": 0.003,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "sec_series": "S000042353",
+   "fonte_rf": "ishares_us",
+   "ishares_us": "SHYG"
+  },
+  {
+   "ticker": "IB01",
+   "yahoo": "IB01.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "iShares $ Treasury Bond 0-1yr UCITS (Acc)",
+   "gestora": "BlackRock (iShares)",
+   "indice": "ICE US Treasury Short Bond",
+   "descricao": "Títulos do Tesouro americano com vencimento em até 1 ano, na versão irlandesa listada em Londres, que reinveste os juros. É o caixa em dólar para quem investe por fundos UCITS.",
+   "distribui": false,
+   "taxa": 0.0007,
+   "taxa_fontes": [
+    "iShares",
+    "justETF"
+   ],
+   "ucits": true,
+   "fonte_rf": "ishares_uk",
+   "ishares_uk": "/uk/individual/en/products/307243/ishares-treasury-bond-0-1yr-ucits-etf",
+   "composicao_fixa": [
+    [
+     "Títulos do Tesouro americano com vencimento de até 1 ano",
+     1.0
+    ]
+   ],
+   "composicao_rotulo": "Regra do índice ICE US Treasury Short Bond"
+  },
+  {
+   "ticker": "AGGU",
+   "yahoo": "AGGU.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "iShares Core Global Aggregate Bond UCITS USD Hedged (Acc)",
+   "gestora": "BlackRock (iShares)",
+   "indice": "Bloomberg Global Aggregate (hedge em dólar)",
+   "descricao": "Renda fixa global de grau de investimento (governos e empresas de vários países) com proteção cambial para o dólar, na versão irlandesa listada em Londres, que reinveste os juros.",
+   "distribui": false,
+   "taxa": 0.001,
+   "taxa_fontes": [
+    "iShares",
+    "justETF"
+   ],
+   "ucits": true,
+   "fonte_rf": "ishares_uk",
+   "ishares_uk": "/uk/individual/en/products/291772/ishares-core-global-aggregate-bond-ucits-etf"
+  },
+  {
+   "ticker": "JPSA",
+   "yahoo": "JPSA.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "JPMorgan USD Ultra-Short Income UCITS (Acc)",
+   "gestora": "J.P. Morgan Asset Management",
+   "indice": "Gestão ativa (sem índice)",
+   "descricao": "Títulos de curtíssimo prazo em dólar, de governo e de empresas de grau de investimento, com duration mantida em até 1 ano. Busca render um pouco acima do caixa em dólar, com reinvestimento dos juros.",
+   "distribui": false,
+   "taxa": 0.0018,
+   "taxa_fontes": [
+    "J.P. Morgan",
+    "justETF"
+   ],
+   "ucits": true,
+   "fonte_rf": "jpm",
+   "isin": "IE00BG8BCY43"
+  },
+  {
+   "ticker": "IAU",
+   "yahoo": "IAU",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "alternativos",
+   "classe": "ouro",
+   "nome": "iShares Gold Trust",
+   "gestora": "BlackRock (iShares)",
+   "indice": "Preço do ouro (LBMA)",
+   "descricao": "Ouro físico guardado em cofres em nome do fundo. A cota acompanha o preço do ouro em dólar, sem pagar rendimentos.",
+   "distribui": false,
+   "taxa": 0.0025,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "ishares_us": "IAU",
+   "composicao_fixa": [
+    [
+     "Ouro físico",
+     1.0
+    ]
+   ]
+  },
+  {
+   "ticker": "IBIT",
+   "yahoo": "IBIT",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "alternativos",
+   "classe": "cripto",
+   "nome": "iShares Bitcoin Trust",
+   "gestora": "BlackRock (iShares)",
+   "indice": "Preço do bitcoin (CF Benchmarks)",
+   "descricao": "Bitcoin guardado por um custodiante em nome do fundo. A cota acompanha o preço do bitcoin em dólar, sem pagar rendimentos.",
+   "distribui": false,
+   "taxa": 0.0025,
+   "taxa_fontes": [
+    "iShares",
+    "SEC (prospecto)"
+   ],
+   "ishares_us": "IBIT",
+   "composicao_fixa": [
+    [
+     "Bitcoin",
+     1.0
+    ]
+   ]
+  },
+  {
+   "ticker": "UUP",
+   "yahoo": "UUP",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "alternativos",
+   "classe": "moeda",
+   "nome": "Invesco DB US Dollar Index Bullish",
+   "gestora": "Invesco",
+   "indice": "Deutsche Bank Long USD Currency Portfolio",
+   "descricao": "Aposta na alta do dólar contra uma cesta de seis moedas de países ricos (euro, iene, libra, dólar canadense, coroa sueca e franco suíço), por contratos futuros. O caixa da garantia fica em títulos do Tesouro americano.",
+   "distribui": true,
+   "taxa": 0.0077,
+   "taxa_fontes": [
+    "Invesco",
+    "SEC (prospecto)"
+   ],
+   "composicao_fixa": [
+    [
+     "Euro",
+     0.576
+    ],
+    [
+     "Iene japonês",
+     0.136
+    ],
+    [
+     "Libra esterlina",
+     0.119
+    ],
+    [
+     "Dólar canadense",
+     0.091
+    ],
+    [
+     "Coroa sueca",
+     0.042
+    ],
+    [
+     "Franco suíço",
+     0.036
+    ]
+   ],
+   "composicao_rotulo": "Moedas contra as quais o ETF compra dólar (pesos do índice do dólar)"
+  }
+ ]
+}

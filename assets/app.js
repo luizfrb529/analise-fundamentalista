@@ -346,6 +346,10 @@ async function carregar() {
   const [meta_, macro, prices, fund, univ, imeta, notes, config, logos, fiisIdx, mercados] = await Promise.all([
     j("data/meta.json"), j("data/macro.json", {}), j("data/prices.json"), j("data/fundamentals.json"), j("data/universe.json"),
     j("data/indicators_meta.json"), j("data/notes.json", {}), j("data/config.json", {}), j("assets/logos/_index.json", []), j("data/fiis/_index.json", { fiis: [] }), j("data/mercados.json", null)]);
+  const etfsIdx = await j("data/etfs/_index.json", { etfs: [] });
+  D.etfs = (etfsIdx && etfsIdx.etfs) || [];
+  D.etfMap = Object.fromEntries(D.etfs.map((e) => [e.ticker, e]));
+  D.vivoEtf = {};
   Object.assign(D, { meta: meta_, macro, prices, fund, imeta, notes, config, cache: {}, logos: new Set(logos) });
   D.univ = univ.filter((a) => fund[a.ticker]);
   D.univMap = Object.fromEntries(univ.map((a) => [a.ticker, a]));
@@ -405,6 +409,7 @@ async function precosAoVivo() {
   for (const [t, v] of Object.entries(j.precos || {})) {
     const p = D.prices[t];
     if (D.fiiMap && D.fiiMap[t] && ok(v.preco)) { D.vivoFii[t] = { ...v, ao_vivo: j.atualizado_em }; continue; }
+    if (D.etfMap && D.etfMap[t] && ok(v.preco)) { D.vivoEtf[t] = { ...v, ao_vivo: j.atualizado_em }; continue; }
     if (!p || !ok(v.preco) || (p.data && v.data < p.data)) continue;
     D.prices[t] = { ...p, preco: v.preco, var_dia: v.var_dia, data: v.data, ao_vivo: j.atualizado_em };
   }
@@ -488,6 +493,7 @@ async function render() {
   const { r, p, q } = rota();
   let ativoMenu = r;
   if (r === "ativos" || r === "filtros") ativoMenu = q.get("seg") === "BDR" ? "bdrs" : q.get("seg") === "STOCK" ? "stocks" : "acoes";
+  if (r === "etf") ativoMenu = "etfs";
   if (r === "ativo" && D.univMap[p.toUpperCase()]) ativoMenu = isStock(p.toUpperCase()) ? "stocks" : emAcoes(p.toUpperCase()) ? "acoes" : "bdrs";
   PAGINA_VIVA.fn = null;
   $$(".menu-item > a, .gaveta > a").forEach((a) => a.classList.toggle("ativo", a.dataset.rota === ativoMenu));
@@ -507,6 +513,8 @@ async function render() {
     else if (r === "simulador") await pgSimulador(app, q);
     else if (r === "fiis") pgFiis(app, q);
     else if (r === "fii") await pgFii(app, p.toUpperCase());
+    else if (r === "etfs") pgEtfs(app, q);
+    else if (r === "etf") await pgEtf(app, p.toUpperCase());
     else if (r === "filtros") pgFiltros(app);
     else if (r === "estudar") pgEstudar(app);
     else if (r === "saudaveis") pgSaudaveis(app, q);
@@ -2784,6 +2792,124 @@ function pgFiis(app, q) {
   $$("[data-classe]").forEach((c) => c.onchange = () => { location.hash = url({ classe: $$("[data-classe]").filter((x) => x.checked).map((x) => x.dataset.classe).join(",") }); });
   $("#fii-ordem").onchange = (e) => { location.hash = url({ ordem: e.target.value }); };
 }
+/* ---------------- ETFs: o que é, taxa total, proventos, volatilidade, yield e duration (renda fixa) e maiores posições */
+const GRUPO_ETF = { rf_br: "Renda fixa Brasil", acoes_br: "Ações Brasil", acoes_ext: "Ações exterior", rf_ext: "Renda fixa exterior", alternativos: "Alternativos" };
+const moedaEtf = (e) => (e && e.moeda === "BRL" ? "R$" : e && e.moeda === "GBP" ? "£" : e && e.moeda === "EUR" ? "€" : "US$");
+function etfPreco(e) { const v = D.vivoEtf && D.vivoEtf[e.ticker]; return v && ok(v.preco) ? { preco: v.preco, var_dia: v.var_dia, vivo: v } : { preco: e.preco, var_dia: e.var_dia, vivo: null }; }
+function etfVol(v) {
+  if (!ok(v)) return { n: "n/d", c: "" };
+  return v < 0.08 ? { n: "Baixa", c: "pos" } : v < 0.18 ? { n: "Média", c: "aten" } : { n: "Alta", c: "neg" };
+}
+const TIP_VOL = "Volatilidade: desvio padrão dos retornos diários dos últimos 12 meses, anualizado. Referência usada aqui: baixa abaixo de 8% ao ano (renda fixa curta e títulos públicos), média até 18% (bolsa ampla e diversificada), alta acima disso (setores, países emergentes, small caps, bitcoin).";
+function etfYield(e) { return e.classe === "renda_fixa" ? e.yield : e.dy_12m; }
+function pgEtfs(app, q) {
+  const g = (q && q.get && q.get("g")) || "todos";
+  const todos = D.etfs || [];
+  const ordemG = Object.keys(GRUPO_ETF);
+  const l = todos.filter((e) => g === "todos" || e.grupo === g).sort((a, b) => ordemG.indexOf(a.grupo) - ordemG.indexOf(b.grupo) || a.ticker.localeCompare(b.ticker));
+  const linha = (e) => {
+    const m = moedaEtf(e), px = etfPreco(e), vol = etfVol(e.volatilidade), rf = e.classe === "renda_fixa";
+    return `<tr><td data-label="ETF" class="cel-empresa"><a class="empresa" href="#/etf/${e.ticker}">${logo(e.ticker)}<span class="nomes"><span class="tk">${e.ticker}</span><span class="nm">${esc(e.nome)}</span></span></a></td>
+      <td data-label="Tipo">${esc(GRUPO_ETF[e.grupo] || "")}</td><td data-label="Gestora">${esc(e.gestora || "")}</td>
+      <td class="n" data-label="Preço">${ok(px.preco) ? m + " " + nf2.format(px.preco) : ND}</td><td class="n" data-label="Dia">${varHtml(px.var_dia)}</td>
+      <td class="n" data-label="Taxa total">${fmtU(e.taxa, "pct")}</td>
+      <td class="n" data-label="${rf ? "Yield" : "Dividendos 12m"}" title="${rf ? "Renda fixa: taxa da carteira (yield até o vencimento ou yield equivalente no preço de tela)" : "Proventos pagos em 12 meses sobre o preço"}">${rf ? fmtU(e.yield, "pct") : e.distribui === false ? '<span class="muted">não distribui</span>' : fmtU(e.dy_12m, "pct")}</td>
+      <td class="n" data-label="Duration">${ok(e.duration) ? nf2.format(e.duration) + " anos" : rf ? ND : '<span class="muted">não se aplica</span>'}</td>
+      <td class="n" data-label="Volatilidade">${ok(e.volatilidade) ? `${nf2.format(e.volatilidade * 100)}% <span class="liq-tag ${vol.c}">${vol.n}</span>` : ND}</td>
+      <td class="n" data-label="12 meses">${varHtml(e.var_12m)}</td></tr>`;
+  };
+  app.innerHTML = `${trilha([["ETFs"]])}<div class="cab-pagina"><div><h1>ETFs</h1>
+    <p>Fundos de índice da B3 e do exterior: o que cada um faz, quanto cobra, se distribui proventos, quanto oscila e, na renda fixa, o yield e a duration. Nas carteiras de ações, as 10 maiores posições.</p></div></div>
+  <div class="chips" style="margin-bottom:14px">${[["todos", "Todos", todos.length], ...ordemG.map((k) => [k, GRUPO_ETF[k], todos.filter((e) => e.grupo === k).length])].filter(([, , n]) => n).map(([k, n, c]) => `<a class="chip${g === k ? " ativo" : ""}" href="#/etfs${k === "todos" ? "" : "?g=" + k}">${n} <span class="muted">${c}</span></a>`).join("")}</div>
+  <div class="cartao"><div class="tabela-wrap"><table class="resp"><thead><tr><th>ETF</th><th>Tipo</th><th>Gestora</th><th class="n">Preço</th><th class="n">Dia</th><th class="n" title="Taxa total ao ano (taxa global ou expense ratio), já com administração, gestão e custódia">Taxa total</th><th class="n">Yield / dividendos</th><th class="n">Duration</th><th class="n">Volatilidade <i class="info" data-tip="${esc(TIP_VOL)}">?</i></th><th class="n">12 meses</th></tr></thead><tbody>
+  ${l.map(linha).join("") || '<tr><td colspan="10" class="vazio">Nenhum ETF neste recorte.</td></tr>'}</tbody></table></div>
+  <p class="sub" style="margin-top:10px">Preço: Yahoo Finance, com atraso de até 15 minutos (ETFs americanos em dólar; os de Londres na moeda da cota). Taxa total: site oficial de cada gestora, conferida com uma segunda fonte. Yield e duration: dados oficiais das gestoras (na Grão, o yield equivalente é recalculado no preço de tela). Dividendos 12m: proventos pagos nos últimos 12 meses sobre o preço atual; "não distribui" quando o ETF reinveste os rendimentos na cota ou não tem rendimentos (ouro, bitcoin). 12 meses: variação do preço, sem somar os proventos.</p></div>`;
+}
+async function pgEtf(app, t) {
+  const d = D.cache["etf" + t] || (D.cache["etf" + t] = await j(`data/etfs/${t}.json`, null));
+  if (!d) { app.innerHTML = `<div class="cartao"><h1>${esc(t)}</h1><p>ETF não encontrado.</p><p><a class="lk" href="#/etfs">Ver ETFs</a></p></div>`; return; }
+  await precosAoVivo();
+  const m = moedaEtf(d), px = etfPreco(d), preco = px.preco, rf = d.renda_fixa || {}, ehRf = d.classe === "renda_fixa";
+  const din = (v, dec = 2) => ok(v) ? m + " " + new Intl.NumberFormat("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v) : ND;
+  const vol = etfVol(d.volatilidade);
+  const fonte = (f, link) => f ? (link ? `<a class="lk" href="${esc(link)}" target="_blank" rel="noopener">${esc(f)} ↗</a>` : esc(f)) : "";
+  const ind = (rot, val, det = "", dest = false) => `<div class="ind${dest ? " principal" : ""}"><div class="rot">${rot}</div><div class="val">${val}</div><div class="det">${det || "&nbsp;"}</div></div>`;
+  const prov = (d.proventos || []).slice().reverse();
+  const dy = ok(d.rend_12m) && ok(preco) && preco > 0 ? d.rend_12m / preco : d.dy_12m;
+  const tc = d.taxa_conferencia;
+  // yield principal da renda fixa
+  let yRot = "", yVal = null, yDet = "";
+  if (ehRf) {
+    if (ok(rf.yield_tela)) { yRot = `Yield no preço de tela${rf.indexador === "IPCA+" ? " (IPCA+)" : ""}`; yVal = rf.yield_tela; yDet = `${rf.indexador === "IPCA+" ? "IPCA mais " : "taxa prefixada de "}${nf2.format(rf.yield_tela * 100)}% ao ano comprando a ${din(preco)}; na cota de ${din(rf.cota_ref)} era ${fmtU(rf.yield_cota, "pct")}`; }
+    else if (ok(rf.ytm)) { yRot = "Yield até o vencimento"; yVal = rf.ytm; yDet = "taxa média da carteira, antes da taxa do ETF"; }
+    else if (ok(rf.yield_sec)) { yRot = "Yield SEC 30 dias"; yVal = rf.yield_sec; yDet = "padrão da SEC, já descontada a taxa"; }
+  }
+  const cart = d.carteira;
+  app.innerHTML = `${trilha([["ETFs", "#/etfs"], [t]])}
+  <div class="ativo-cab"><div class="ativo-id">${logo(t, "g")}<div><h1>${t} <span class="badge">ETF</span></h1><div class="nm">${esc(d.nome || "")}</div>
+    <div class="badges"><span class="badge">${esc(GRUPO_ETF[d.grupo] || "")}</span><span class="badge">${esc(d.gestora || "")}</span>${d.bolsa ? `<span class="badge">${esc(d.bolsa)}</span>` : ""}<span class="badge ${d.distribui === false ? "" : "pos"}">${d.distribui === false ? "Não distribui proventos" : "Distribui proventos"}</span>${d.ucits ? '<span class="badge">UCITS (Irlanda)</span>' : ""}</div></div></div></div>
+
+  <div class="cartao" style="margin-top:18px"><div class="cotacao-cab"><div title="Cotação com atraso de até 15 minutos."><div class="sub">Cotação</div>
+    <div class="preco-grande">${din(preco)}${ok(px.var_dia) ? ` <span class="preco-var">(${varHtml(px.var_dia)})</span>` : ""}</div>
+    <div class="sub" style="margin-top:6px">${px.vivo ? `Atualizada às ${new Date(px.vivo.ao_vivo).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : `Fechamento de ${dataBR(d.data_preco)}`}</div>
+    ${liqLinha(d.liquidez_21, m === "R$" ? "R$" : "US$")}
+    <div class="sub">No ano ${varHtml(d.var_ano)} · 12 meses ${varHtml(d.var_12m)}</div>
+    ${ok(d.min_52s) && ok(d.max_52s) && d.max_52s > d.min_52s ? `<div class="faixa52"><div class="trilho"><span class="marc" style="left:${Math.max(0, Math.min(100, (preco - d.min_52s) / (d.max_52s - d.min_52s) * 100))}%"></span></div><div class="ext"><span>Mín. 52 semanas ${din(d.min_52s)}</span><span>Máx. ${din(d.max_52s)}</span></div></div>` : ""}</div>
+    <div class="chips" id="etf-per"><button class="chip ativo" data-p="1">1A</button><button class="chip" data-p="3">3A</button><button class="chip" data-p="5">5A</button></div></div>
+    <div class="grafico" style="margin-top:12px"><canvas id="g-etf-preco"></canvas></div></div>
+
+  <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">O que é</h2></div>
+    <div class="grade g2" style="align-items:start">
+      <div class="cartao"><h3>O que o ETF faz</h3><p style="color:var(--txt-2);line-height:1.6">${esc(d.descricao || "")}</p>${d.pagina ? `<a class="btn peq" href="${esc(d.pagina)}" target="_blank" rel="noopener">Página da gestora ↗</a>` : ""}</div>
+      <div class="cartao"><h3>Ficha</h3><div class="ficha">
+        ${[["Índice de referência", d.indice], ["Gestora", d.gestora], ["Bolsa", d.bolsa], ["Moeda da cota", { BRL: "Real", USD: "Dólar americano", GBP: "Libra esterlina", EUR: "Euro" }[d.moeda] || d.moeda], ["Taxa total ao ano", ok(d.taxa) ? nf2.format(d.taxa * 100) + "%" : null], ["Proventos", d.distribui === false ? (d.grupo === "alternativos" ? "Não distribui" : "Não distribui, reinveste na cota") : d.frequencia ? "Distribui (" + esc(String(d.frequencia).toLowerCase()) + ")" : "Distribui"]].filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
+      </div></div>
+    </div></section>
+
+  <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Indicadores</h2></div><div class="ind-grade">
+    ${ind("Taxa total", fmtU(d.taxa, "pct"), "ao ano, com administração, gestão e custódia", true)}
+    ${ehRf && yRot ? ind(yRot, fmtU(yVal, "pct"), yDet, true) : ""}
+    ${ehRf ? ind("Duration", ok(rf.duration) ? nf2.format(rf.duration) + " anos" : ND, rf.pmc_dias ? `prazo médio de ${nf0.format(rf.pmc_dias)} dias corridos` : rf.duration_texto ? esc(rf.duration_texto) : "sensibilidade do preço a mudanças de juros", true) : ""}
+    ${ehRf && rf.indexador ? ind("Indexador", esc(rf.indexador), rf.indexador === "Selic" ? "títulos pós-fixados, rendem perto da Selic" : rf.indexador === "CDI" ? "debêntures que pagam CDI mais um spread" : "") : ""}
+    ${ehRf && ok(rf.yield_sec) && yRot !== "Yield SEC 30 dias" ? ind("Yield SEC 30 dias", fmtU(rf.yield_sec, "pct"), "padrão da SEC, já descontada a taxa") : ""}
+    ${ind(d.distribui === false ? "Proventos" : "Dividendos 12 meses", d.distribui === false ? "Não distribui" : fmtU(dy, "pct"), d.distribui === false ? (d.grupo === "alternativos" ? "o ativo não paga rendimentos" : "rendimentos reinvestidos na própria cota") : ok(d.rend_12m) ? `${din(d.rend_12m, 4)} por cota em 12 meses` : "sem pagamentos em 12 meses", !ehRf)}
+    ${ind("Volatilidade 12 meses", ok(d.volatilidade) ? `${nf2.format(d.volatilidade * 100)}% <span class="liq-tag ${vol.c}">${vol.n}</span>` : ND, d.vol_desde_lancamento ? "desde o lançamento, menos de um ano de pregões" : "desvio padrão anualizado dos retornos diários", !ehRf)}
+    ${ind("Liquidez média diária", ok(d.liquidez_21) ? (m === "R$" ? "R$ " : "US$ ") + grande(d.liquidez_21) : ND, "21 pregões")}
+  </div>
+  <p class="sub" style="margin-top:10px">Taxa: ${fonte(d.taxa_fonte)}${tc ? `; Yahoo Finance mostra ${nf2.format(tc.yahoo * 100)}%${tc.bate ? ", igual" : ", diferente da gestora (vale a da gestora)"}` : ""}${d.gestora_dados && d.gestora_dados.taxa_partes ? ` (${esc(d.gestora_dados.taxa_partes)})` : ""}.
+    ${ehRf && rf.fonte ? ` Yield e duration: ${fonte(rf.fonte, rf.link)}${rf.data ? `, posição de ${dataBR(rf.data)}` : ""}${rf.metodo ? "; " + esc(rf.metodo) : ""}.` : ""} Volatilidade e proventos: Yahoo Finance. <i class="info" data-tip="${esc(TIP_VOL)}">?</i></p></section>
+
+  ${d.distribui !== false ? `<section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Proventos</h2><p class="sub" style="margin:0">${d.proventos_conferencia ? `Conferidos com a ${esc(d.proventos_conferencia.fonte)}: ${d.proventos_conferencia.divergentes.length ? "diferença em " + d.proventos_conferencia.divergentes.map(dataBR).join(", ") : `os ${d.proventos_conferencia.comparados} últimos batem`}.` : "Fonte: Yahoo Finance (data com e valor por cota)."}</p></div>
+    <div class="cartao">${prov.length ? `<div class="tabela-wrap"><table class="resp"><thead><tr><th>Data com</th><th class="n">Valor por cota</th><th class="n">Sobre o preço de hoje</th></tr></thead><tbody>
+      ${prov.slice(0, 12).map((x) => `<tr><td data-label="Data com">${dataBR(x.data_com)}</td><td class="n" data-label="Valor">${din(x.valor, 4)}</td><td class="n" data-label="Sobre o preço">${ok(preco) && preco > 0 ? fmtU(x.valor / preco, "pct") : ND}</td></tr>`).join("")}</tbody></table></div>` : '<p class="vazio">Nenhum provento pago ainda.</p>'}</div></section>` : ""}
+
+  ${cart && (cart.top || []).length ? `<section class="secao"><div class="secao-cab"><h2 class="titulo-barra">${cart.tipo === "setor" ? "Composição por setor" : cart.top.length >= 10 ? "10 maiores posições" : "Composição"}</h2><p class="sub" style="margin:0">${fonte(cart.fonte, cart.link)}${cart.ref ? `, posição de ${/^\d{4}-\d{2}$/.test(cart.ref) ? esc(fMes(cart.ref)) : dataBR(String(cart.ref).slice(0, 10))}` : ""}${cart.n_posicoes ? ` · ${nf0.format(cart.n_posicoes)} posições no total` : ""}.</p></div>
+    <div class="grade g2" style="align-items:start">
+      <div class="cartao"><div class="tabela-wrap"><table class="resp"><thead><tr><th>#</th><th>Posição</th><th class="n">% da carteira</th></tr></thead><tbody>
+        ${cart.top.map((x, i) => `<tr><td data-label="#">${i + 1}</td><td data-label="Posição">${esc(x.nome)}</td><td class="n" data-label="%">${fmtU(x.peso, "pct")}</td></tr>`).join("")}
+        ${cart.outros > 0.0005 ? `<tr><td></td><td data-label="Posição" class="muted">Outros</td><td class="n" data-label="%">${fmtU(cart.outros, "pct")}</td></tr>` : ""}</tbody></table></div></div>
+      <div class="cartao"><div class="grafico rosca"><canvas id="g-etf-cart"></canvas></div></div>
+    </div></section>` : ""}`;
+
+  const graf = (anos) => {
+    const el = $("#g-etf-preco"); if (!el || !(d.semanal || []).length) return;
+    const corte = new Date(); corte.setFullYear(corte.getFullYear() - anos);
+    const serie = d.semanal.filter(([dd]) => new Date(dd) >= corte);
+    charts = charts.filter((ch) => { if (ch.canvas === el) { ch.destroy(); return false; } return true; });
+    const subiu = serie.length > 1 && serie[serie.length - 1][1] >= serie[0][1], linha = subiu ? cor("--pos") : cor("--neg");
+    const g = el.getContext("2d").createLinearGradient(0, 0, 0, 300); g.addColorStop(0, linha + "40"); g.addColorStop(1, linha + "00");
+    const ch = new Chart(el, { type: "line", data: { labels: serie.map(([dd]) => dataBR(dd)), datasets: [{ label: t, data: serie.map((x) => x[1]), borderColor: linha, backgroundColor: g, borderWidth: 1.6, pointRadius: 0, fill: true, tension: 0.1 }] }, options: optGraf({ moeda: m + " ", legenda: false }), plugins: [PLUGIN_MEDIR] });
+    charts.push(ch); ativarMedicao(ch, el, m);
+  };
+  graf(1);
+  $$("#etf-per button").forEach((b) => b.onclick = () => { $$("#etf-per button").forEach((x) => x.classList.toggle("ativo", x === b)); graf(+b.dataset.p); });
+  if (cart && (cart.top || []).length) {
+    const rot = cart.top.map((x) => x.nome), val = cart.top.map((x) => x.peso * 100);
+    if (cart.outros > 0.0005) { rot.push("Outros"); val.push(cart.outros * 100); }
+    rosca($("#g-etf-cart"), rot, val);
+  }
+  PAGINA_VIVA.fn = null;
+}
 function fiiPreco(t, padrao) { const v = D.vivoFii && D.vivoFii[t]; return v && ok(v.preco) ? v.preco : padrao; }
 const CORES_FII = ["#33c47a", "#5b8def", "#e8a33d", "#c678dd", "#e06c75", "#56b6c2", "#d19a66", "#98c379", "#be5046", "#7f8c99", "#b8bb26", "#ff79c6"];
 function rosca(el, rotulos, valores, sufixo = "%") {
@@ -3262,11 +3388,12 @@ function ligarBusca(inp, lista, botao) {
     const q = inp.value.trim().toLowerCase();
     if (!q || !D.univ) return [];
     const fiis = (D.fiis || []).map((f) => ({ ticker: f.ticker, nome: f.nome, setor_macro: "Fundo imobiliário", setor_micro: "FII " + (f.segmento || ""), fii: true }));
-    return [...D.univ, ...fiis].filter((a) => a.ticker.toLowerCase().includes(q) || a.nome.toLowerCase().includes(q) || a.setor_macro.toLowerCase().includes(q) || a.setor_micro.toLowerCase().includes(q))
+    const etfs = (D.etfs || []).map((e) => ({ ticker: e.ticker, nome: e.nome, setor_macro: "ETF", setor_micro: "ETF " + (GRUPO_ETF[e.grupo] || ""), rota: "etf" }));
+    return [...D.univ, ...fiis, ...etfs].filter((a) => a.ticker.toLowerCase().includes(q) || a.nome.toLowerCase().includes(q) || a.setor_macro.toLowerCase().includes(q) || a.setor_micro.toLowerCase().includes(q))
       .sort((a, b) => (b.ticker.toLowerCase().startsWith(q) - a.ticker.toLowerCase().startsWith(q))).slice(0, 8);
   };
-  const desenhar = () => { const r = achar(); lista.hidden = !r.length; lista.innerHTML = r.map((a, i) => `<a href="#/${a.fii ? "fii" : "ativo"}/${a.ticker}" class="${i === sel ? "sel" : ""}">${logo(a.ticker)}<span><b>${a.ticker}</b><span class="sub">${esc(a.nome)} · ${esc(a.setor_micro)}</span></span></a>`).join(""); };
-  const ir = () => { const r = achar(); if (r[sel]) location.hash = `#/${r[sel].fii ? "fii" : "ativo"}/${r[sel].ticker}`; else if (inp.value.trim()) { EST.tab.busca = inp.value.trim(); location.hash = "#/ativos?seg=TODOS"; } inp.value = ""; lista.hidden = true; inp.blur(); };
+  const desenhar = () => { const r = achar(); lista.hidden = !r.length; lista.innerHTML = r.map((a, i) => `<a href="#/${a.rota || (a.fii ? "fii" : "ativo")}/${a.ticker}" class="${i === sel ? "sel" : ""}">${logo(a.ticker)}<span><b>${a.ticker}</b><span class="sub">${esc(a.nome)} · ${esc(a.setor_micro)}</span></span></a>`).join(""); };
+  const ir = () => { const r = achar(); if (r[sel]) location.hash = `#/${r[sel].rota || (r[sel].fii ? "fii" : "ativo")}/${r[sel].ticker}`; else if (inp.value.trim()) { EST.tab.busca = inp.value.trim(); location.hash = "#/ativos?seg=TODOS"; } inp.value = ""; lista.hidden = true; inp.blur(); };
   inp.oninput = () => { sel = 0; desenhar(); };
   inp.onkeydown = (e) => {
     const r = achar();

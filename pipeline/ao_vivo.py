@@ -32,6 +32,12 @@ def precos() -> dict:
     stocks = {a["ticker"] for a in univ if a.get("tipo") == "STOCK_US"}
     tickers = [a["ticker"] for a in univ] + ([f["ticker"] for f in json.loads(fiis.read_text(encoding="utf-8"))] if fiis.exists() else [])
     sim = {t: (t if t in stocks else t + ".SA") for t in tickers}   # stocks americanas não levam .SA
+    etfs = RAIZ / "data" / "etfs.json"
+    if etfs.exists():   # ETFs: o cadastro já traz o símbolo do Yahoo (.SA na B3, .L em Londres, sem sufixo nos EUA)
+        for e in json.loads(etfs.read_text(encoding="utf-8"))["etfs"]:
+            if e["ticker"] not in sim:
+                tickers.append(e["ticker"])
+                sim[e["ticker"]] = e["yahoo"]
     df = yf.download(list(sim.values()), period="7d", interval="1d", group_by="ticker", progress=False, auto_adjust=False, threads=True)
     out, fatores = {}, S.fatores_cotacao()
     for t in tickers:

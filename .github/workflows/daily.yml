@@ -72,6 +72,10 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/fiis.py || echo "FIIs falharam; mantém os dados anteriores"
 
+      - name: ETFs (gestoras, SEC N-PORT, CVM e Yahoo)
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/etfs.py || echo "ETFs falharam; mantém os dados anteriores"
+
       - name: Retorno total (preço ajustado, proventos, CDI e IPCA)
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/retorno.py || echo "retorno total falhou; mantém os dados anteriores"
