@@ -1083,3 +1083,14 @@ tr.sel td { background: var(--acento-fundo); }
 .faixa-status.girando { opacity: .75; }
 .faixa-status.girando .ponto-vivo { animation: pulso-vivo .7s ease-in-out infinite alternate; }
 @keyframes pulso-vivo { from { transform: scale(1); } to { transform: scale(1.8); } }
+
+/* ETFs: domicílio (Brasil, EUA ou UCITS) */
+.tag-dom { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .03em; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--borda-forte); color: var(--txt-2); vertical-align: middle; cursor: help; white-space: nowrap; }
+.tag-dom.dom-eua { color: #5b8def; border-color: rgba(91, 141, 239, .45); background: rgba(91, 141, 239, .10); }
+.tag-dom.dom-ucits { color: #c678dd; border-color: rgba(198, 120, 221, .45); background: rgba(198, 120, 221, .10); }
+h1 .tag-dom { font-size: .8rem; }
+.dom-legenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-bottom: 14px; font-size: .8rem; color: var(--txt-2); line-height: 1.5; }
+.dom-legenda .tag-dom { margin-right: 6px; }
+.dom-nota { margin-top: 14px; line-height: 1.55; }
+.dom-nota .tag-dom { margin-right: 6px; }
+@media (max-width: 720px) { .dom-legenda { grid-template-columns: minmax(0, 1fr); } }

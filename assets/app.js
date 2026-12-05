@@ -2801,16 +2801,25 @@ function etfVol(v) {
   return v < 0.08 ? { n: "Baixa", c: "pos" } : v < 0.18 ? { n: "Média", c: "aten" } : { n: "Alta", c: "neg" };
 }
 const TIP_VOL = "Volatilidade: desvio padrão dos retornos diários dos últimos 12 meses, anualizado. Referência usada aqui: baixa abaixo de 8% ao ano (renda fixa curta e títulos públicos), média até 18% (bolsa ampla e diversificada), alta acima disso (setores, países emergentes, small caps, bitcoin).";
+/* domicílio: onde o fundo é constituído e qual regra vale para ele */
+const DOM_ETF = {
+  br: { n: "Brasil", c: "", tip: "ETF brasileiro: fundo de índice constituído no Brasil, regulado pela CVM e negociado na B3, em reais." },
+  eua: { n: "EUA", c: "dom-eua", tip: "ETF americano: fundo constituído nos Estados Unidos, regulado pela SEC e negociado em bolsa americana, em dólar. Para investidor que não mora nos EUA, os dividendos sofrem retenção de 30% de imposto na fonte, e ativos americanos entram na regra do imposto sobre herança dos EUA (estate tax) acima de US$ 60 mil." },
+  ucits: { n: "UCITS", c: "dom-ucits", tip: "ETF UCITS: fundo no padrão regulatório europeu UCITS, constituído na Irlanda e negociado na Bolsa de Londres. Pelo tratado entre Irlanda e EUA, os dividendos de ações americanas pagam 15% de imposto dentro do fundo (e não 30%), e o fundo não é ativo americano para fins do imposto sobre herança dos EUA. Muitos são de acumulação: reinvestem os proventos em vez de distribuir." },
+};
+function domEtf(e) { return e.bolsa === "B3" ? "br" : e.ucits ? "ucits" : "eua"; }
+function tagDom(e) { const k = domEtf(e), x = DOM_ETF[k]; return `<span class="tag-dom ${x.c}" data-tip="${esc(x.tip)}">${x.n}</span>`; }
 function etfYield(e) { return e.classe === "renda_fixa" ? e.yield : e.dy_12m; }
 function pgEtfs(app, q) {
-  const g = (q && q.get && q.get("g")) || "todos";
+  const g = (q && q.get && q.get("g")) || "todos", dm = (q && q.get && q.get("d")) || "";
   const todos = D.etfs || [];
   const ordemG = Object.keys(GRUPO_ETF);
-  const l = todos.filter((e) => g === "todos" || e.grupo === g).sort((a, b) => ordemG.indexOf(a.grupo) - ordemG.indexOf(b.grupo) || a.ticker.localeCompare(b.ticker));
+  const url = (o) => { const p = new URLSearchParams(); const x = { g, d: dm, ...o }; if (x.g && x.g !== "todos") p.set("g", x.g); if (x.d) p.set("d", x.d); const s0 = p.toString(); return "#/etfs" + (s0 ? "?" + s0 : ""); };
+  const l = todos.filter((e) => (g === "todos" || e.grupo === g) && (!dm || domEtf(e) === dm)).sort((a, b) => ordemG.indexOf(a.grupo) - ordemG.indexOf(b.grupo) || a.ticker.localeCompare(b.ticker));
   const linha = (e) => {
     const m = moedaEtf(e), px = etfPreco(e), vol = etfVol(e.volatilidade), rf = e.classe === "renda_fixa";
     return `<tr><td data-label="ETF" class="cel-empresa"><a class="empresa" href="#/etf/${e.ticker}">${logo(e.ticker)}<span class="nomes"><span class="tk">${e.ticker}</span><span class="nm">${esc(e.nome)}</span></span></a></td>
-      <td data-label="Tipo">${esc(GRUPO_ETF[e.grupo] || "")}</td><td data-label="Gestora">${esc(e.gestora || "")}</td>
+      <td data-label="Domicílio">${tagDom(e)}</td><td data-label="Tipo">${esc(GRUPO_ETF[e.grupo] || "")}</td><td data-label="Gestora">${esc(e.gestora || "")}</td>
       <td class="n" data-label="Preço">${ok(px.preco) ? m + " " + nf2.format(px.preco) : ND}</td><td class="n" data-label="Dia">${varHtml(px.var_dia)}</td>
       <td class="n" data-label="Taxa total">${fmtU(e.taxa, "pct")}</td>
       <td class="n" data-label="${rf ? "Yield" : "Dividendos 12m"}" title="${rf ? "Renda fixa: taxa da carteira (yield até o vencimento ou yield equivalente no preço de tela)" : "Proventos pagos em 12 meses sobre o preço"}">${rf ? fmtU(e.yield, "pct") : e.distribui === false ? '<span class="muted">não distribui</span>' : fmtU(e.dy_12m, "pct")}</td>
@@ -2820,9 +2829,12 @@ function pgEtfs(app, q) {
   };
   app.innerHTML = `${trilha([["ETFs"]])}<div class="cab-pagina"><div><h1>ETFs</h1>
     <p>Fundos de índice da B3 e do exterior: o que cada um faz, quanto cobra, se distribui proventos, quanto oscila e, na renda fixa, o yield e a duration. Nas carteiras de ações, as 10 maiores posições.</p></div></div>
-  <div class="chips" style="margin-bottom:14px">${[["todos", "Todos", todos.length], ...ordemG.map((k) => [k, GRUPO_ETF[k], todos.filter((e) => e.grupo === k).length])].filter(([, , n]) => n).map(([k, n, c]) => `<a class="chip${g === k ? " ativo" : ""}" href="#/etfs${k === "todos" ? "" : "?g=" + k}">${n} <span class="muted">${c}</span></a>`).join("")}</div>
-  <div class="cartao"><div class="tabela-wrap"><table class="resp"><thead><tr><th>ETF</th><th>Tipo</th><th>Gestora</th><th class="n">Preço</th><th class="n">Dia</th><th class="n" title="Taxa total ao ano (taxa global ou expense ratio), já com administração, gestão e custódia">Taxa total</th><th class="n">Yield / dividendos</th><th class="n">Duration</th><th class="n">Volatilidade <i class="info" data-tip="${esc(TIP_VOL)}">?</i></th><th class="n">12 meses</th></tr></thead><tbody>
-  ${l.map(linha).join("") || '<tr><td colspan="10" class="vazio">Nenhum ETF neste recorte.</td></tr>'}</tbody></table></div>
+  <div class="chips" style="margin-bottom:14px">${[["todos", "Todos", todos.length], ...ordemG.map((k) => [k, GRUPO_ETF[k], todos.filter((e) => e.grupo === k).length])].filter(([, , n]) => n).map(([k, n, c]) => `<a class="chip${g === k ? " ativo" : ""}" href="${url({ g: k })}">${n} <span class="muted">${c}</span></a>`).join("")}</div>
+  <div class="chips" style="margin-bottom:10px"><span class="sub" style="align-self:center;margin-right:4px">Domicílio</span>${[["", "Todos"], ["br", "Brasil"], ["eua", "EUA"], ["ucits", "UCITS (Irlanda)"]].map(([k, n]) => `<a class="chip${dm === k ? " ativo" : ""}" href="${url({ d: k })}">${n} <span class="muted">${todos.filter((e) => !k || domEtf(e) === k).length}</span></a>`).join("")}</div>
+  <div class="dom-legenda"><div><b class="tag-dom dom-eua">EUA</b> Fundo constituído nos Estados Unidos, regulado pela SEC, negociado em bolsa americana em dólar. Dividendos com retenção de 30% na fonte para quem não mora nos EUA; entra na regra do imposto sobre herança americano (estate tax) acima de US$ 60 mil.</div>
+    <div><b class="tag-dom dom-ucits">UCITS</b> Fundo no padrão europeu UCITS, constituído na Irlanda e negociado em Londres. Dividendos de ações americanas pagam 15% dentro do fundo pelo tratado Irlanda e EUA; não é ativo americano para o estate tax. Muitos acumulam (reinvestem os proventos).</div></div>
+  <div class="cartao"><div class="tabela-wrap"><table class="resp"><thead><tr><th>ETF</th><th>Domicílio</th><th>Tipo</th><th>Gestora</th><th class="n">Preço</th><th class="n">Dia</th><th class="n" title="Taxa total ao ano (taxa global ou expense ratio), já com administração, gestão e custódia">Taxa total</th><th class="n">Yield / dividendos</th><th class="n">Duration</th><th class="n">Volatilidade <i class="info" data-tip="${esc(TIP_VOL)}">?</i></th><th class="n">12 meses</th></tr></thead><tbody>
+  ${l.map(linha).join("") || '<tr><td colspan="11" class="vazio">Nenhum ETF neste recorte.</td></tr>'}</tbody></table></div>
   <p class="sub" style="margin-top:10px">Preço: Yahoo Finance, com atraso de até 15 minutos (ETFs americanos em dólar; os de Londres na moeda da cota). Taxa total: site oficial de cada gestora, conferida com uma segunda fonte. Yield e duration: dados oficiais das gestoras (na Grão, o yield equivalente é recalculado no preço de tela). Dividendos 12m: proventos pagos nos últimos 12 meses sobre o preço atual; "não distribui" quando o ETF reinveste os rendimentos na cota ou não tem rendimentos (ouro, bitcoin). 12 meses: variação do preço, sem somar os proventos.</p></div>`;
 }
 async function pgEtf(app, t) {
@@ -2846,8 +2858,8 @@ async function pgEtf(app, t) {
   }
   const cart = d.carteira;
   app.innerHTML = `${trilha([["ETFs", "#/etfs"], [t]])}
-  <div class="ativo-cab"><div class="ativo-id">${logo(t, "g")}<div><h1>${t} <span class="badge">ETF</span></h1><div class="nm">${esc(d.nome || "")}</div>
-    <div class="badges"><span class="badge">${esc(GRUPO_ETF[d.grupo] || "")}</span><span class="badge">${esc(d.gestora || "")}</span>${d.bolsa ? `<span class="badge">${esc(d.bolsa)}</span>` : ""}<span class="badge ${d.distribui === false ? "" : "pos"}">${d.distribui === false ? "Não distribui proventos" : "Distribui proventos"}</span>${d.ucits ? '<span class="badge">UCITS (Irlanda)</span>' : ""}</div></div></div></div>
+  <div class="ativo-cab"><div class="ativo-id">${logo(t, "g")}<div><h1>${t} <span class="badge">ETF</span> ${tagDom(d)}</h1><div class="nm">${esc(d.nome || "")}</div>
+    <div class="badges"><span class="badge">${esc(GRUPO_ETF[d.grupo] || "")}</span><span class="badge">${esc(d.gestora || "")}</span>${d.bolsa ? `<span class="badge">${esc(d.bolsa)}</span>` : ""}<span class="badge ${d.distribui === false ? "" : "pos"}">${d.distribui === false ? "Não distribui proventos" : "Distribui proventos"}</span></div></div></div></div>
 
   <div class="cartao" style="margin-top:18px"><div class="cotacao-cab"><div title="Cotação com atraso de até 15 minutos."><div class="sub">Cotação</div>
     <div class="preco-grande">${din(preco)}${ok(px.var_dia) ? ` <span class="preco-var">(${varHtml(px.var_dia)})</span>` : ""}</div>
@@ -2862,8 +2874,8 @@ async function pgEtf(app, t) {
     <div class="grade g2" style="align-items:start">
       <div class="cartao"><h3>O que o ETF faz</h3><p style="color:var(--txt-2);line-height:1.6">${esc(d.descricao || "")}</p>${d.pagina ? `<a class="btn peq" href="${esc(d.pagina)}" target="_blank" rel="noopener">Página da gestora ↗</a>` : ""}</div>
       <div class="cartao"><h3>Ficha</h3><div class="ficha">
-        ${[["Índice de referência", d.indice], ["Gestora", d.gestora], ["Bolsa", d.bolsa], ["Moeda da cota", { BRL: "Real", USD: "Dólar americano", GBP: "Libra esterlina", EUR: "Euro" }[d.moeda] || d.moeda], ["Taxa total ao ano", ok(d.taxa) ? nf2.format(d.taxa * 100) + "%" : null], ["Proventos", d.distribui === false ? (d.grupo === "alternativos" ? "Não distribui" : "Não distribui, reinveste na cota") : d.frequencia ? "Distribui (" + esc(String(d.frequencia).toLowerCase()) + ")" : "Distribui"]].filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
-      </div></div>
+        ${[["Domicílio", { br: "Brasil (CVM)", eua: "Estados Unidos (SEC)", ucits: "Irlanda, padrão europeu UCITS" }[domEtf(d)]], ["Índice de referência", d.indice], ["Gestora", d.gestora], ["Bolsa", d.bolsa], ["Moeda da cota", { BRL: "Real", USD: "Dólar americano", GBP: "Libra esterlina", EUR: "Euro" }[d.moeda] || d.moeda], ["Taxa total ao ano", ok(d.taxa) ? nf2.format(d.taxa * 100) + "%" : null], ["Proventos", d.distribui === false ? (d.grupo === "alternativos" ? "Não distribui" : "Não distribui, reinveste na cota") : d.frequencia ? "Distribui (" + esc(String(d.frequencia).toLowerCase()) + ")" : "Distribui"]].filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
+      </div>${domEtf(d) !== "br" ? `<p class="sub dom-nota"><b class="tag-dom ${DOM_ETF[domEtf(d)].c}">${DOM_ETF[domEtf(d)].n}</b> ${esc(DOM_ETF[domEtf(d)].tip)}</p>` : ""}</div>
     </div></section>
 
   <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Indicadores</h2></div><div class="ind-grade">

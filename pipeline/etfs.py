@@ -566,7 +566,7 @@ def main():
         idx.append(d)
         time.sleep(0.3)
     resumo = [{k: d.get(k) for k in ("ticker", "nome", "gestora", "indice", "bolsa", "moeda", "grupo", "classe", "taxa", "preco", "var_dia", "data_preco",
-                                       "var_12m", "dy_12m", "volatilidade", "liquidez_21", "distribui")} |
+                                       "var_12m", "dy_12m", "volatilidade", "liquidez_21", "distribui", "ucits")} |
               {"yield": ((d.get("renda_fixa") or {}).get("yield_tela") or (d.get("renda_fixa") or {}).get("ytm") or (d.get("renda_fixa") or {}).get("yield_sec")),
                "duration": (d.get("renda_fixa") or {}).get("duration"), "yahoo": next((e["yahoo"] for e in cad if e["ticker"] == d["ticker"]), None)} for d in idx]
     (SAIDA / "_index.json").write_text(json.dumps({"atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "etfs": resumo},
