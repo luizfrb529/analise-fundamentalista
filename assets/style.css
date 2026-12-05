@@ -1069,3 +1069,10 @@ tr.sel td { background: var(--acento-fundo); }
 .par-link:hover { border-color: var(--acento); background: var(--acento-fundo); }
 .par-link .logo.mini { width: 18px; height: 18px; font-size: 7px; }
 .par-link small { font-weight: 500; color: var(--sub, inherit); opacity: .7; text-transform: none; }
+
+/* expandir e ocultar altas e baixas */
+.mapa-dobra { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.mapa-dobra svg { color: var(--txt-3); transition: transform .2s, color .15s; }
+.mapa-dobra:hover svg { color: var(--txt); }
+#sec-mapa.fechado .mapa-dobra svg { transform: rotate(-90deg); }
+#sec-mapa.fechado #mapa-dia, #sec-mapa.fechado #mapa-nota { display: none; }

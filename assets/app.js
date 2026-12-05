@@ -684,8 +684,8 @@ function pgHome(app) {
       <button class="btn peq" id="fs-perenes">Ver só os perenes</button>
     </div>
   </div>
-  <section class="secao" id="sec-mapa">
-    <div class="secao-cab"><h2 class="titulo-barra" id="tit-mapa">Altas e baixas do dia</h2>
+  <section class="secao${lsGet("mapaFechado", false) ? " fechado" : ""}" id="sec-mapa">
+    <div class="secao-cab"><h2 class="titulo-barra" id="tit-mapa"><button class="mapa-dobra" id="mapa-dobra" aria-expanded="${!lsGet("mapaFechado", false)}" title="Expandir ou ocultar">Altas e baixas do dia<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
       <div class="linha"><span class="sub" id="mapa-hora"></span><button class="btn peq" id="mapa-atualizar" title="Buscar o último preço disponível">${ICONE_ATUALIZAR} Atualizar</button></div></div>
     <div class="mapa-dia" id="mapa-dia"><div class="carregando"><span></span>Carregando</div></div>
     <p class="sub" id="mapa-nota" style="margin-top:8px"></p>
@@ -800,6 +800,10 @@ function pgHome(app) {
     desenharFeedFii();
   };
   const mapa = () => mapaDia(ehFii() ? baseFii().map((f) => f.ticker) : base(), ehFii() ? "FII" : EST.homeSeg, nome());
+  $("#mapa-dobra").onclick = () => {
+    const sec = $("#sec-mapa"), fechado = !sec.classList.contains("fechado");
+    sec.classList.toggle("fechado", fechado); $("#mapa-dobra").setAttribute("aria-expanded", String(!fechado)); lsSet("mapaFechado", fechado);
+  };
   $("#mapa-atualizar").onclick = async () => {
     const bt = $("#mapa-atualizar"); bt.disabled = true; bt.classList.add("girando");
     await precosAoVivo();
