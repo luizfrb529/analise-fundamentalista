@@ -1094,3 +1094,5 @@ h1 .tag-dom { font-size: .8rem; }
 .dom-nota { margin-top: 14px; line-height: 1.55; }
 .dom-nota .tag-dom { margin-right: 6px; }
 @media (max-width: 720px) { .dom-legenda { grid-template-columns: minmax(0, 1fr); } }
+.etf-completa { max-height: 560px; overflow-y: auto; margin-top: 10px; }
+.etf-completa thead th { position: sticky; top: 0; background: var(--sup); z-index: 1; }

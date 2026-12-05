@@ -307,7 +307,7 @@ def nport(serie: str) -> dict:
     h = hs[0]
     adsh, doc = h["_id"].split(":")
     cik = int(h["_source"]["ciks"][0])
-    arq = CACHE / f"nport_{serie}_{adsh}.json"
+    arq = CACHE / f"nport2_{serie}_{adsh}.json"
     if arq.exists():
         return json.loads(arq.read_text(encoding="utf-8"))
     url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/{doc}"
@@ -318,8 +318,10 @@ def nport(serie: str) -> dict:
     pos = []
     for s in raiz.iter(("{%s}invstOrSec" % ns["n"]) if ns else "invstOrSec"):
         f = lambda k: (s.find(q(k), ns).text if s.find(q(k), ns) is not None else None)  # noqa: E731
+        tk = s.find(q("identifiers/ticker"), ns)
         pos.append({"nome": (f("name") or "").strip(), "titulo": (f("title") or "").strip(), "pct": num(f("pctVal")) or 0,
-                    "valor": num(f("valUSD")) or 0, "tipo": f("assetCat"), "emissor": f("issuerCat"), "pais": f("invCountry")})
+                    "valor": num(f("valUSD")) or 0, "tipo": f("assetCat"), "emissor": f("issuerCat"), "pais": f("invCountry"),
+                    "ticker": tk.get("value") if tk is not None else None, "venc": f("debtSec/maturityDt"), "cupom": num(f("debtSec/couponRt"))})
     out = {"posicoes": pos, "periodo": h["_source"].get("period_ending"), "entregue": h["_source"].get("file_date"),
            "link": f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/"}
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -342,6 +344,29 @@ def limpa_nome(nome: str) -> str:
     if len(nome.split()) > 1 and sum(1 for w in nome.split() if w.isupper() and len(w) > 2) >= len(nome.split()) // 2:
         nome = " ".join(w if (len(w) <= 5 and w.isupper() and w not in COMUNS) else w.capitalize() for w in nome.split())
     return nome
+
+
+def completa_nport(n: dict, rf: bool) -> list[dict]:
+    """Carteira completa: em ações, uma linha por empresa (com o código); em renda fixa, um título por linha."""
+    if not rf:
+        tks = {}
+        for p in n.get("posicoes", []):
+            if p.get("ticker") and p["pct"] > 0:
+                nm = limpa_nome(re.sub(r",?\s+(class [a-z]|cl [a-z]|inc\.?|incorporated|corp\.?|corporation|co\.?|company|ltd\.?|limited|plc|n\.v\.|s\.a\.|ag|se)$", "", p["nome"] or p["titulo"], flags=re.I).strip(" ,"))
+                tks.setdefault(nm, re.sub(r"[^A-Z0-9.]", "", p["ticker"].upper())[:12])
+        return [{**x, **({"tk": tks[x["nome"]]} if tks.get(x["nome"]) else {})} for x in agrupa_nport(n, False)]
+    out = []
+    for p in sorted(n.get("posicoes", []), key=lambda x: -x["pct"]):
+        if p["pct"] <= 0:
+            continue
+        nome = "Tesouro americano" if TESOURO.search(p["nome"] or "") else limpa_nome(p["nome"] or p["titulo"])
+        det = []
+        if p.get("cupom") is not None:
+            det.append(f"cupom {str(round(p['cupom'], 3)).replace('.', ',')}%")
+        if p.get("venc"):
+            det.append(f"vence {p['venc'][5:7]}/{p['venc'][:4]}")
+        out.append({"nome": nome, "peso": p["pct"] / 100, **({"det": " · ".join(det)} if det else {})})
+    return out
 
 
 def agrupa_nport(n: dict, por_emissor: bool) -> list[dict]:
@@ -401,6 +426,53 @@ def cda_etfs(cnpjs: list[str]) -> dict:
     return {c: {"ref": v["ref"], "linhas": pd.concat(v["linhas"])} for c, v in out.items()}
 
 
+_SND = {}
+
+
+def nome_empresa(n: str) -> str:
+    n = re.sub(r"\s+(S/A|S\.A\.?|SA|LTDA\.?|S\.A\. - EM RECUPERAÇÃO JUDICIAL)$", "", n.strip(), flags=re.I)
+    sig = {"BTG", "CPFL", "CEMIG", "COPEL", "EDP", "CCR", "MRV", "BRK", "TIM", "RD", "JBS", "BRF", "XP", "B3", "SPE", "CTEEP", "ISA", "CSN", "SABESP", "TAG"}
+    lig = {"E", "DE", "DO", "DA", "DOS", "DAS", "EM"}
+    out = []
+    for i, w in enumerate(n.split()):
+        out.append(w if w in sig or (len(w) == 2 and w.isalpha() and w not in lig) else w.lower() if i and w in lig else w.capitalize())
+    return " ".join(out)
+
+
+def snd() -> dict:
+    """Cadastro de debêntures do SND (ANBIMA): código, empresa, indexador, taxa e vencimento."""
+    if _SND:
+        return _SND
+    arq = CACHE / "snd_caracteristicas.tsv"
+    if not arq.exists() or time.time() - arq.stat().st_mtime > 24 * 3600:
+        r = requests.get("https://www.debentures.com.br/exploreosnd/consultaadados/emissoesdedebentures/caracteristicas_e.asp?Ativo=", headers=NAV, timeout=240)
+        r.raise_for_status()
+        CACHE.mkdir(parents=True, exist_ok=True)
+        arq.write_bytes(r.content)
+    linhas = arq.read_bytes().decode("latin1").splitlines()
+    i = next(k for k, l in enumerate(linhas) if l.startswith("Codigo do Ativo"))
+    h = [x.strip() for x in linhas[i].split("\t")]
+    ix = {k: h.index(k) for k in ("Codigo do Ativo", "Empresa", "Data de Vencimento", "indice", "Percentual Multiplicador/Rentabilidade", "Juros Criterio Novo - Taxa")}
+    for l in linhas[i + 1:]:
+        c = l.split("\t")
+        if len(c) < len(h) - 5:
+            continue
+        g = lambda k: c[ix[k]].strip()  # noqa: E731
+        idx, pct, tx = g("indice").upper(), num(g("Percentual Multiplicador/Rentabilidade").replace(",", ".")), num(g("Juros Criterio Novo - Taxa").replace(",", "."))
+        fmt = lambda v: str(round(v, 2)).replace(".", ",")  # noqa: E731
+        if idx in ("DI", "CDI"):
+            rent = f"{fmt(pct)}% do CDI" if pct and pct > 100 and not tx else f"CDI + {fmt(tx)}%" if tx else "CDI"
+        elif "IPCA" in idx:
+            rent = f"IPCA + {fmt(tx)}%" if tx else "IPCA"
+        elif idx in ("PRE", "PRÉ", "") and tx:
+            rent = f"prefixada {fmt(tx)}%"
+        else:
+            rent = idx.title() if idx else ""
+        v = g("Data de Vencimento")
+        _SND[g("Codigo do Ativo")] = {"empresa": nome_empresa(g("Empresa")), "rent": rent, "venc": f"{v[3:5]}/{v[6:]}" if len(v) == 10 else ""}
+    return _SND
+
+
 def cda_br(cda: dict, cnpj: str) -> tuple[list[dict], str | None]:
     reg = cda.get(fmt_cnpj(cnpj))
     if not reg:
@@ -412,32 +484,83 @@ def cda_br(cda: dict, cnpj: str) -> tuple[list[dict], str | None]:
         v = num(g("VL_MERC_POS_FINAL"))
         if not v or v <= 0 or any(w in ap for w in ("valores a pagar", "valores a receber", "obrigações", "passivas", "futuro", "swap", "opções", "termo")):
             continue
+        tk, det = None, None
         if ap.startswith("ações"):
             nome = g("CD_ATIVO") or g("DS_ATIVO") or "Ação"
+            tk = g("CD_ATIVO") or None
         elif "títulos públicos" in ap:
             tp, venc = SELIC.get(g("CD_SELIC"), "Título público"), g("DT_VENC")[:10]
             nome = f"{tp} {venc[5:7]}/{venc[:4]}" if len(venc) == 10 else tp
         elif "compromissadas" in ap or "disponibilidades" in ap:
             nome = "Caixa e compromissadas"
         elif "debêntures" in ap:
-            em = g("EMISSOR").title()
-            nome = f"{g('CD_ATIVO')} ({em})" if g("CD_ATIVO") and em else (g("CD_ATIVO") or em or "Debênture")
+            cod = g("CD_ATIVO")
+            try:
+                inf = snd().get(cod) or {}
+            except Exception as ex:
+                print(f"SND: {ex}")
+                inf = {}
+            nome = f"{inf['empresa']} ({cod})" if inf.get("empresa") else (cod or g("EMISSOR").title() or "Debênture")
+            det = " · ".join(x for x in (inf.get("rent"), f"vence {inf['venc']}" if inf.get("venc") else "") if x) or None
         elif "cotas de fundos" in ap:
             nome = "Cotas de fundos"
         else:
             nome = g("CD_ATIVO") or g("DS_ATIVO") or g("EMISSOR") or g("TP_APLIC")
-        linhas[nome] = linhas.get(nome, 0) + v
+        if nome not in linhas:
+            linhas[nome] = {"v": 0.0, **({"tk": tk} if tk else {}), **({"det": det} if det else {})}
+        linhas[nome]["v"] += v
         tot += v
-    lst = [{"nome": k, "peso": v / tot} for k, v in sorted(linhas.items(), key=lambda x: -x[1])] if tot else []
+    lst = [{"nome": k, "peso": x["v"] / tot, **{c: x[c] for c in ("tk", "det") if c in x}} for k, x in sorted(linhas.items(), key=lambda y: -y[1]["v"])] if tot else []
     return lst, reg["ref"]
 
 
 def top10(lista: list[dict]) -> dict:
     lista = [x for x in lista if x.get("peso")]
     tot = sum(x["peso"] for x in lista) or 1
-    t = [{"nome": x["nome"], "peso": x["peso"] / tot if tot > 1.0 else x["peso"]} for x in lista[:10]]
+    t = [{**x, "peso": x["peso"] / tot if tot > 1.0 else x["peso"]} for x in lista[:10]]
     resto = max(0.0, 1 - sum(x["peso"] for x in t))
     return {"top": t, "outros": resto if resto > 0.0005 else 0.0, "n_posicoes": len(lista)}
+
+
+# ---------------------------------------------------------------- documentos oficiais (CVM e SEC)
+FORMS_SEC = {"N-CSR": "Relatório anual aos cotistas (N-CSR)", "N-CSRS": "Relatório semestral aos cotistas (N-CSRS)", "497K": "Resumo do prospecto (497K)",
+             "10-K": "Relatório anual (10-K)", "10-Q": "Relatório trimestral (10-Q)", "NPORT-P": "Carteira trimestral (N-PORT)"}
+
+
+def docs_sec(chave: str, tipos: list[str]) -> list[dict]:
+    out = []
+    for tp in tipos:
+        u = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={chave}&type={tp}&dateb=&owner=include&count=10&output=atom"
+        try:
+            s = S.get(u, tentativas=2).text
+        except Exception as ex:
+            print(f"SEC {chave} {tp}: {ex}")
+            continue
+        for e in re.findall(r"<entry>(.*?)</entry>", s, re.S):
+            f = re.search(r"<filing-type>(.*?)<", e)
+            d = re.search(r"<filing-date>(.*?)<", e)
+            l = re.search(r"<filing-href>(.*?)<", e)
+            if f and d and l and f.group(1) in FORMS_SEC:
+                out.append({"tipo": FORMS_SEC[f.group(1)], "entrega": d.group(1), "link": H.unescape(l.group(1)), "fonte": "SEC"})
+        time.sleep(0.25)
+    vistos, uniq = set(), []
+    for x in sorted(out, key=lambda x: x["entrega"], reverse=True):
+        if (x["tipo"], x["entrega"]) not in vistos:
+            vistos.add((x["tipo"], x["entrega"]))
+            uniq.append(x)
+    return uniq[:10]
+
+
+def documentos(e: dict) -> list[dict]:
+    if e.get("cnpj"):
+        import fi_infra
+        return [{"tipo": x["tipo"], "entrega": (x.get("entrega") or "")[:10], "referencia": x.get("referencia"), "link": x["link"], "fonte": "CVM"}
+                for x in fi_infra.documentos_cvm(fmt_cnpj(e["cnpj"]))[:20]]
+    if e.get("sec_series"):
+        return docs_sec(e["sec_series"], ["N-CSR", "497K"])
+    if e.get("bolsa") != "Londres" and e.get("bolsa") != "B3":
+        return docs_sec(e["ticker"], ["10-K", "10-Q"])
+    return []
 
 
 # ---------------------------------------------------------------- montagem
@@ -501,23 +624,26 @@ def montar(e: dict, anterior: dict | None, blocos_cda: dict) -> dict:
         d["proventos_conferencia"] = {"fonte": "Vanguard", "comparados": len(comp), "divergentes": [c[0] for c in dif]}
         d["frequencia"] = gest.get("frequencia")
     # carteira
-    cart, ref, fonte_cart, link_cart = [], None, None, None
+    cart, ref, fonte_cart, link_cart, completa = [], None, None, None, None
     if e.get("composicao_fixa"):
         cart = [{"nome": n, "peso": p} for n, p in e["composicao_fixa"]]
         fonte_cart = e.get("composicao_rotulo") or "Composição do fundo"
     elif gest.get("carteira"):
         cart, ref, link_cart = gest["carteira"], gest.get("data_carteira"), gest.get("link")
         fonte_cart = gest.get("fonte_carteira") or gest["fonte"] + ", carteira diária"
+        completa = cart if not gest.get("tipo_carteira") else None
     elif e.get("sec_series"):
         try:
             n = nport(e["sec_series"])
             cart = agrupa_nport(n, e.get("classe") == "renda_fixa")
+            completa = completa_nport(n, e.get("classe") == "renda_fixa")
             ref, fonte_cart, link_cart = n.get("periodo"), "SEC, formulário N-PORT (entregue em " + "/".join(reversed(str(n.get("entregue") or "")[:10].split("-"))) + ")", n.get("link")
         except Exception as ex:
             print(f"{t}: N-PORT: {ex}")
     elif e.get("cnpj"):
         cart, ref = cda_br(blocos_cda, e["cnpj"])
         fonte_cart = "CVM, carteira mensal do fundo (CDA)"
+        completa = cart
     if not cart and e.get("ucits"):
         try:
             th = yf.Ticker(e["yahoo"]).funds_data.top_holdings
@@ -532,8 +658,17 @@ def montar(e: dict, anterior: dict | None, blocos_cda: dict) -> dict:
             tp["outros"] = max(0.0, 1 - sum(x["peso"] for x in tp["top"]))
             tp["n_posicoes"] = None
         d["carteira"] = {**tp, "ref": ref, "fonte": fonte_cart, "link": link_cart, "tipo": gest.get("tipo_carteira") if gest.get("carteira") else None}
+        if completa and len(completa) > len(tp["top"]):
+            tot = sum(x["peso"] for x in completa) or 1
+            d["carteira"]["completa"] = [{**x, "peso": round(x["peso"] / tot if tot > 1.0 else x["peso"], 6)} for x in completa[:2000]]
+            d["carteira"]["n_posicoes"] = len(completa)
     elif anterior and anterior.get("carteira"):
         d["carteira"] = anterior["carteira"]
+    try:
+        d["documentos"] = documentos(e)
+    except Exception as ex:
+        print(f"{t}: documentos: {ex}")
+        d["documentos"] = (anterior or {}).get("documentos") or []
     d["atualizado_em"] = dt.datetime.now().isoformat(timespec="seconds")
     return d
 

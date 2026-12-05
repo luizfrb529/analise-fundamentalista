@@ -2809,6 +2809,11 @@ const DOM_ETF = {
 };
 function domEtf(e) { return e.bolsa === "B3" ? "br" : e.ucits ? "ucits" : "eua"; }
 function tagDom(e) { const k = domEtf(e), x = DOM_ETF[k]; return `<span class="tag-dom ${x.c}" data-tip="${esc(x.tip)}">${x.n}</span>`; }
+function posEtf(x) {
+  const lk = x.tk && (D.univMap[x.tk] ? `#/ativo/${x.tk}` : D.fiiMap[x.tk] ? `#/fii/${x.tk}` : null);
+  const nome = lk && x.nome === x.tk ? `<a class="lk" href="${lk}">${esc(x.nome)}</a> <span class="muted">${esc((D.univMap[x.tk] || D.fiiMap[x.tk] || {}).nome || "")}</span>` : esc(x.nome);
+  return `${nome}${x.det ? `<div class="sub">${esc(x.det)}</div>` : ""}`;
+}
 function etfYield(e) { return e.classe === "renda_fixa" ? e.yield : e.dy_12m; }
 function pgEtfs(app, q) {
   const g = (q && q.get && q.get("g")) || "todos", dm = (q && q.get && q.get("d")) || "";
@@ -2895,14 +2900,35 @@ async function pgEtf(app, t) {
     <div class="cartao">${prov.length ? `<div class="tabela-wrap"><table class="resp"><thead><tr><th>Data com</th><th class="n">Valor por cota</th><th class="n">Sobre o preço de hoje</th></tr></thead><tbody>
       ${prov.slice(0, 12).map((x) => `<tr><td data-label="Data com">${dataBR(x.data_com)}</td><td class="n" data-label="Valor">${din(x.valor, 4)}</td><td class="n" data-label="Sobre o preço">${ok(preco) && preco > 0 ? fmtU(x.valor / preco, "pct") : ND}</td></tr>`).join("")}</tbody></table></div>` : '<p class="vazio">Nenhum provento pago ainda.</p>'}</div></section>` : ""}
 
-  ${cart && (cart.top || []).length ? `<section class="secao"><div class="secao-cab"><h2 class="titulo-barra">${cart.tipo === "setor" ? "Composição por setor" : cart.top.length >= 10 ? "10 maiores posições" : "Composição"}</h2><p class="sub" style="margin:0">${fonte(cart.fonte, cart.link)}${cart.ref ? `, posição de ${/^\d{4}-\d{2}$/.test(cart.ref) ? esc(fMes(cart.ref)) : dataBR(String(cart.ref).slice(0, 10))}` : ""}${cart.n_posicoes ? ` · ${nf0.format(cart.n_posicoes)} posições no total` : ""}.</p></div>
+  ${cart && (cart.top || []).length ? `<section class="secao"><div class="secao-cab"><h2 class="titulo-barra">${cart.tipo === "setor" ? "Composição por setor" : cart.top.length >= 10 ? "Carteira" : "Composição"}</h2><p class="sub" style="margin:0">${fonte(cart.fonte, cart.link)}${cart.ref ? `, posição de ${/^\d{4}-\d{2}$/.test(cart.ref) ? esc(fMes(cart.ref)) : dataBR(String(cart.ref).slice(0, 10))}` : ""}${cart.n_posicoes ? ` · ${nf0.format(cart.n_posicoes)} posições no total` : ""}.</p></div>
     <div class="grade g2" style="align-items:start">
-      <div class="cartao"><div class="tabela-wrap"><table class="resp"><thead><tr><th>#</th><th>Posição</th><th class="n">% da carteira</th></tr></thead><tbody>
-        ${cart.top.map((x, i) => `<tr><td data-label="#">${i + 1}</td><td data-label="Posição">${esc(x.nome)}</td><td class="n" data-label="%">${fmtU(x.peso, "pct")}</td></tr>`).join("")}
+      <div class="cartao"><h3>${cart.top.length >= 10 && cart.tipo !== "setor" ? "10 maiores posições" : "Posições"}</h3><div class="tabela-wrap"><table class="resp"><thead><tr><th>#</th><th>Posição</th><th class="n">% da carteira</th></tr></thead><tbody>
+        ${cart.top.map((x, i) => `<tr><td data-label="#">${i + 1}</td><td data-label="Posição">${posEtf(x)}</td><td class="n" data-label="%">${fmtU(x.peso, "pct")}</td></tr>`).join("")}
         ${cart.outros > 0.0005 ? `<tr><td></td><td data-label="Posição" class="muted">Outros</td><td class="n" data-label="%">${fmtU(cart.outros, "pct")}</td></tr>` : ""}</tbody></table></div></div>
       <div class="cartao"><div class="grafico rosca"><canvas id="g-etf-cart"></canvas></div></div>
-    </div></section>` : ""}`;
+    </div>
+    ${(cart.completa || []).length ? `<div class="cartao" style="margin-top:16px"><div class="cartao-cab"><div><h3>Carteira completa <span class="muted">${nf0.format(cart.n_posicoes || cart.completa.length)}</span></h3>
+      <p class="sub">Última posição pública entregue ${/CVM/.test(cart.fonte || "") ? "à CVM" : /SEC/.test(cart.fonte || "") ? "à SEC" : "pela gestora"}${cart.completa.length < (cart.n_posicoes || 0) ? `; mostrando as ${nf0.format(cart.completa.length)} maiores` : ""}.${cart.completa.some((x) => x.tk && (D.univMap[x.tk] || D.fiiMap[x.tk])) ? " Clique no código para abrir a página do ativo." : ""}</p></div>
+      <input type="search" id="etf-cart-busca" class="campo" placeholder="Buscar na carteira" style="max-width:240px"></div>
+      <div class="tabela-wrap etf-completa"><table class="resp"><thead><tr><th>#</th><th>Posição</th><th class="n">% da carteira</th></tr></thead><tbody id="etf-cart-linhas"></tbody></table></div></div>`
+    : cart.tipo === "setor" || /Yahoo/.test(cart.fonte || "") ? `<p class="sub" style="margin-top:10px">A gestora não publica a carteira completa deste ETF em formato aberto (só no site, com JavaScript, ou no relatório em PDF). ${d.pagina ? `<a class="lk" href="${esc(d.pagina)}" target="_blank" rel="noopener">Ver a carteira no site da gestora ↗</a>` : ""}</p>` : ""}
+  </section>` : ""}
 
+  <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Documentos e relatórios</h2><p class="sub" style="margin:0">${domEtf(d) === "br" ? "Documentos oficiais enviados à CVM. A lâmina e o relatório mensal ficam no site da gestora." : domEtf(d) === "eua" ? "Relatórios oficiais entregues à SEC: anual e semestral aos cotistas (com a carteira completa e as demonstrações), resumo do prospecto e carteira trimestral." : "ETF europeu: os relatórios (fact sheet, relatório anual e semestral, prospecto e KID) ficam no site da gestora."}</p></div>
+    <div class="cartao">${(d.documentos || []).map((x) => `<div class="noticia"><div class="doc-data">Entregue em ${dataBR(x.entrega)}</div><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.tipo)} ↗</a><div class="meta">${esc(x.fonte)}${x.referencia ? ` · referente a ${esc(x.referencia)}` : ""}</div></div>`).join("")}
+      ${cart && cart.link && /SEC/.test(cart.fonte || "") ? `<div class="noticia"><div class="doc-data">Entregue em ${esc((cart.fonte.match(/\d{2}\/\d{2}\/\d{4}/) || [""])[0])}</div><a href="${esc(cart.link)}" target="_blank" rel="noopener">Carteira trimestral completa (N-PORT) ↗</a><div class="meta">SEC · posição de ${dataBR(String(cart.ref || "").slice(0, 10))}</div></div>` : ""}
+      ${d.pagina ? `<div class="noticia"><a href="${esc(d.pagina)}" target="_blank" rel="noopener">Página oficial do ETF na ${esc(d.gestora)} ↗</a><div class="meta">Lâmina ou fact sheet, relatório da gestora e regulamento ou prospecto</div></div>` : ""}
+      ${!(d.documentos || []).length && !d.pagina ? '<p class="vazio">Nenhum documento encontrado.</p>' : ""}</div></section>`;
+
+  if (cart && (cart.completa || []).length) {
+    const desenharCart = () => {
+      const q = ($("#etf-cart-busca").value || "").trim().toLowerCase();
+      const l = cart.completa.map((x, i) => [x, i]).filter(([x]) => !q || `${x.nome} ${x.tk || ""} ${x.det || ""}`.toLowerCase().includes(q));
+      $("#etf-cart-linhas").innerHTML = l.slice(0, 2000).map(([x, i]) => `<tr><td data-label="#">${i + 1}</td><td data-label="Posição">${posEtf(x)}</td><td class="n" data-label="%">${x.peso >= 0.0001 ? fmtU(x.peso, "pct") : "&lt; 0,01%"}</td></tr>`).join("") || '<tr><td colspan="3" class="vazio">Nada encontrado.</td></tr>';
+    };
+    desenharCart();
+    $("#etf-cart-busca").oninput = desenharCart;
+  }
   const graf = (anos) => {
     const el = $("#g-etf-preco"); if (!el || !(d.semanal || []).length) return;
     const corte = new Date(); corte.setFullYear(corte.getFullYear() - anos);
