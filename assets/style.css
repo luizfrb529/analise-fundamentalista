@@ -1076,3 +1076,10 @@ tr.sel td { background: var(--acento-fundo); }
 .mapa-dobra:hover svg { color: var(--txt); }
 #sec-mapa.fechado .mapa-dobra svg { transform: rotate(-90deg); }
 #sec-mapa.fechado #mapa-dia, #sec-mapa.fechado #mapa-nota { display: none; }
+
+/* selo Tempo real clicável: atualiza todos os preços da página */
+.faixa-status { cursor: pointer; transition: border-color .15s; }
+.faixa-status:hover { border-color: var(--borda-forte); }
+.faixa-status.girando { opacity: .75; }
+.faixa-status.girando .ponto-vivo { animation: pulso-vivo .7s ease-in-out infinite alternate; }
+@keyframes pulso-vivo { from { transform: scale(1); } to { transform: scale(1.8); } }

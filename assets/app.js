@@ -58,7 +58,8 @@ const ICONE_LUPA = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><pat
    ESTADO E UTILITÁRIOS
    ===================================================================== */
 const D = {};
-const PAGINA_VIVA = { fn: null };   // página com preço de tela que se redesenha a cada cotação ao vivo
+const PAGINA_VIVA = { fn: null };
+const HOME_REDESENHAR = { fn: null };   // redesenho da página inicial, usado só no clique em Atualizar   // página com preço de tela que se redesenha a cada cotação ao vivo
 let charts = [];
 const EST = { homeSeg: "ACAO_BR", tab: { seg: "TODOS", setor: "", porte: "", busca: "", preset: "padrao", sort: { k: "valor_mercado_brl", d: -1 }, colunas: null },
   rkSeg: "TODOS", rkSetor: "", rkAbertos: {}, rkListas: {}, scrFiltros: [],
@@ -804,13 +805,9 @@ function pgHome(app) {
     const sec = $("#sec-mapa"), fechado = !sec.classList.contains("fechado");
     sec.classList.toggle("fechado", fechado); $("#mapa-dobra").setAttribute("aria-expanded", String(!fechado)); lsSet("mapaFechado", fechado);
   };
-  $("#mapa-atualizar").onclick = async () => {
-    const bt = $("#mapa-atualizar"); bt.disabled = true; bt.classList.add("girando");
-    await precosAoVivo();
-    bt.disabled = false; bt.classList.remove("girando");
-    if ($("#mapa-dia")) mapa();
-  };
+  $("#mapa-atualizar").onclick = () => atualizarTudo();
   const desenhar = () => {
+    HOME_REDESENHAR.fn = () => { if (rota().r === "") desenhar(); };
     const seg = EST.homeSeg;
     EST.homeSetores = EST.homeSetores.filter((x) => setoresDoSeg().includes(x));
     mapa();
@@ -3182,6 +3179,25 @@ async function cotacoesAoVivo() {
   faixaMercado();
   if (PAGINA_VIVA.fn) PAGINA_VIVA.fn();      // páginas com preço de tela (commodities, bitcoin) se redesenham
 }
+/* Atualizar: um clique (no selo Tempo real ou no botão da página inicial) busca de novo as cotações da faixa
+   e os preços de todos os ativos, e redesenha a página aberta mantendo a posição de rolagem */
+let ATUALIZANDO = null;
+function atualizarTudo() {
+  if (ATUALIZANDO) return ATUALIZANDO;
+  const marca = (on) => { $$("#faixa-status, #mapa-atualizar").forEach((el) => { el.classList.toggle("girando", on); if (el.tagName === "BUTTON") el.disabled = on; }); };
+  marca(true);
+  ATUALIZANDO = (async () => {
+    const vivaAntes = PAGINA_VIVA.fn;
+    await Promise.all([precosAoVivo(), cotacoesAoVivo()]);   // cotacoesAoVivo já redesenha a faixa e as páginas de preço de tela
+    if (!vivaAntes) {
+      const y = window.scrollY;
+      if (rota().r === "" && HOME_REDESENHAR.fn) HOME_REDESENHAR.fn();
+      else { await render(); }
+      window.scrollTo(0, y);
+    }
+  })().catch(() => {}).finally(() => { ATUALIZANDO = null; marca(false); });
+  return ATUALIZANDO;
+}
 function faixaMercado() {
   const m = D.macro || {};
   const pts = (x, pre = "") => x && ok(x.valor) ? { v: pre + nf2.format(x.valor), d: x.var_dia } : null;
@@ -3199,7 +3215,7 @@ function faixaMercado() {
     ? `<i class="ponto-vivo"></i><span class="tempo-real">Tempo real</span><span class="v">${FAIXA.hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</span>`
     : `<span>Fechamento</span><span class="v">${dataBR(D.meta.data_fechamento)}</span>`;
   $("#faixa-status").innerHTML = hora;
-  $("#faixa-status").title = FAIXA.hora ? `Última atualização das cotações às ${FAIXA.hora.toLocaleTimeString("pt-BR")}` : "Dados de fechamento";
+  $("#faixa-status").title = `${FAIXA.hora ? `Última atualização das cotações às ${FAIXA.hora.toLocaleTimeString("pt-BR")}` : "Dados de fechamento"}. Clique para atualizar todos os preços da página.`;
   const html = itens.map(([r, x, u, k]) => `<span class="fx clicavel" data-k="${k}" title="Clique para ver o histórico"><span class="r">${esc(r)}</span><span class="v">${x.v}</span>${u ? `<span class="u">${u}</span>` : ""}${ok(x.d) ? `<span class="d ${sinal(x.d)}">${x.d > 0 ? "▲" : x.d < 0 ? "▼" : ""} ${nf2.format(Math.abs(x.d) * 100)}%</span>` : ""}</span>`).join("");
   $("#faixa-trilho").innerHTML = html + html;
   $("#faixa").title = FAIXA.hora
@@ -3340,6 +3356,7 @@ function pedirSenha() {
     return;
   }
   ligarBusca($("#busca"), $("#busca-lista"));
+  { const st = $("#faixa-status"); st.setAttribute("role", "button"); st.tabIndex = 0; st.onclick = () => atualizarTudo(); st.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); atualizarTudo(); } }; }
   montarMenus();
   contarEstudar();
   await Promise.race([precosAoVivo(), new Promise((r) => setTimeout(r, 3000))]);
