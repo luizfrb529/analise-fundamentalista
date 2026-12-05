@@ -632,34 +632,13 @@ async function mm200Home(tks, nomeSeg, link = (t) => `#/ativo/${t}`) {
 /* página inicial: mapa de altas e baixas do dia (treemap). Tamanho = volume médio diário negociado (21 pregões);
    cor = variação do dia. Preço de tela do ramo "mercado" (atualizado a cada 5 minutos no pregão). */
 const ICONE_ATUALIZAR = '<svg class="ic-atualizar" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function squarify(itens, x, y, w, h) {
-  // itens: [{peso}], devolve [{...item, x, y, w, h}] (algoritmo "squarified" de Bruls, Huizing e van Wijk)
-  const out = [], tot = itens.reduce((a, i) => a + i.peso, 0);
-  if (!itens.length || tot <= 0) return out;
-  const esc_ = (w * h) / tot, fila = itens.map((i) => ({ ...i, area: i.peso * esc_ }));
-  let r = { x, y, w, h };
-  const pior = (lin, lado) => { const s = lin.reduce((a, i) => a + i.area, 0), mx = Math.max(...lin.map((i) => i.area)), mn = Math.min(...lin.map((i) => i.area)); return Math.max((lado * lado * mx) / (s * s), (s * s) / (lado * lado * mn)); };
-  const assenta = (lin) => {
-    const s = lin.reduce((a, i) => a + i.area, 0);
-    if (r.w >= r.h) { const lw = s / r.h; let yy = r.y; for (const i of lin) { const ih = i.area / lw; out.push({ ...i, x: r.x, y: yy, w: lw, h: ih }); yy += ih; } r = { x: r.x + lw, y: r.y, w: r.w - lw, h: r.h }; }
-    else { const lh = s / r.w; let xx = r.x; for (const i of lin) { const iw = i.area / lh; out.push({ ...i, x: xx, y: r.y, w: iw, h: lh }); xx += iw; } r = { x: r.x, y: r.y + lh, w: r.w, h: r.h - lh }; }
-  };
-  let lin = [];
-  for (const i of fila) {
-    const lado = Math.min(r.w, r.h);
-    if (!lin.length || pior([...lin, i], lado) <= pior(lin, lado)) lin.push(i);
-    else { assenta(lin); lin = [i]; }
-  }
-  if (lin.length) assenta(lin);
-  return out;
-}
 function mapaDia(tks, seg, nomeSeg) {
   const box = $("#mapa-dia"); if (!box) return;
   const fii = seg === "FII";
   const dados = tks.map((t) => {
     const p = fii ? D.vivoFii[t] : D.prices[t];
     const liq = fii ? (D.fiiMap[t] || {}).liquidez_21 : p && p.liquidez_21;
-    if (!p || !ok(p.var_dia) || !ok(p.preco) || !(liq > 0)) return null;
+    if (!p || !ok(p.var_dia) || !ok(p.preco)) return null;
     return { t, v: p.var_dia, preco: p.preco, data: p.data, liq };
   }).filter(Boolean);
   // só quem negociou no último pregão do recorte (BDR sem negócio no dia carrega a variação de dias atrás)
@@ -668,32 +647,18 @@ function mapaDia(tks, seg, nomeSeg) {
   const hora = D.vivoHora ? new Date(D.vivoHora) : null;
   $("#mapa-hora").textContent = ref ? `Pregão de ${dataBR(ref)}${hora ? ` · preços de ${hora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })} às ${hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""}` : "";
   if (!hoje.length) { box.innerHTML = '<p class="vazio">Sem variações do dia para este recorte.</p>'; $("#mapa-nota").textContent = ""; return; }
-  const N = 40, altas = hoje.filter((x) => x.v > 0).sort((a, b) => b.liq - a.liq).slice(0, N), baixas = hoje.filter((x) => x.v < 0).sort((a, b) => b.liq - a.liq).slice(0, N);
-  const nAltas = hoje.filter((x) => x.v > 0).length, nBaixas = hoje.filter((x) => x.v < 0).length;
-  const W = box.clientWidth || 900, estreito = W < 700, H = estreito ? 300 : 440;
-  // raiz quadrada do volume: evita que dois ou três papéis gigantes ocupem o quadro inteiro
-  const peso = (x) => Math.sqrt(x.liq);
-  const sA = altas.reduce((a, x) => a + peso(x), 0), sB = baixas.reduce((a, x) => a + peso(x), 0);
-  let fA = sA + sB ? sA / (sA + sB) : 0.5;
-  if (altas.length && baixas.length) fA = Math.min(0.8, Math.max(0.2, fA)); else fA = altas.length ? 1 : 0;
+  const altas = hoje.filter((x) => x.v > 0).sort((a, b) => b.v - a.v), baixas = hoje.filter((x) => x.v < 0).sort((a, b) => a.v - b.v);
   const link = (t) => fii ? `#/fii/${t}` : `#/ativo/${t}`;
-  const corDe = (v) => { const k = Math.min(1, Math.abs(v) / 0.05); return v > 0 ? `hsl(146 ${48 + 14 * k}% ${30 - 13 * k}%)` : `hsl(358 ${55 + 15 * k}% ${40 - 14 * k}%)`; };
-  const painel = (lista, w, h, tit, cls) => {
-    if (!lista.length || w < 10) return "";
-    const ret = squarify(lista.map((x) => ({ ...x, peso: peso(x) })), 0, 22, w, h - 22);
-    return `<div class="mapa-painel ${cls}" style="width:${w}px;height:${h}px"><div class="mapa-tit">${tit}</div>${ret.map((r) => {
-      const m = Math.min(r.w, r.h), fs = Math.max(9, Math.min(22, m / 4.2)), grande = r.w > 70 && r.h > 56, mini = r.w < 38 || r.h < 26;
-      const pc = `${r.v > 0 ? "+" : "−"}${nf2.format(Math.abs(r.v) * 100)}%`;
-      return `<a class="mapa-q" href="${link(r.t)}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${corDe(r.v)}" title="${esc(`${r.t}: ${pc} · ${fii ? "R$" : moedaDe(r.t) === "USD" ? "US$" : "R$"} ${nf2.format(r.preco)} · volume médio de ${grande_(r.liq)} por dia`)}">
-        ${mini ? "" : `${grande && D.logos.has(r.t) ? `<img src="assets/logos/${r.t}.svg" alt="" loading="lazy">` : ""}<b style="font-size:${fs}px">${r.t}</b><span style="font-size:${Math.max(9, fs * 0.72)}px">${pc}</span>`}</a>`;
-    }).join("")}</div>`;
-  };
-  const grande_ = (v) => `${fii || seg !== "STOCK" ? "R$" : "US$"} ${grande(v)}`;
-  const tA = `Altas <span>${nAltas}</span>`, tB = `Baixas <span>${nBaixas}</span>`;
-  box.innerHTML = estreito
-    ? painel(altas, W, H, tA, "pos") + painel(baixas, W, H, tB, "neg")
-    : `<div class="mapa-lado">${painel(altas, Math.round(W * fA) - (fA < 1 && fA > 0 ? 3 : 0), H, tA, "pos")}${painel(baixas, Math.round(W * (1 - fA)) - (fA < 1 && fA > 0 ? 3 : 0), H, tB, "neg")}</div>`;
-  $("#mapa-nota").textContent = `${nAltas} ${nomeSeg} subiram e ${nBaixas} caíram no pregão${nAltas > N || nBaixas > N ? `; o mapa mostra os ${N} mais negociados de cada lado` : ""}. Tamanho de cada quadro pelo volume médio negociado por dia nos últimos 21 pregões; cor mais forte, variação maior. Preços do Yahoo Finance com atraso de até 15 minutos, buscados a cada 5 minutos durante o pregão. Conteúdo informativo, não é recomendação.`;
+  const nomeDe = (t) => (fii ? (D.fiiMap[t] || {}).nome : (A(t) || {}).nome) || "";
+  const moeda = (t) => !fii && isStock(t) ? "US$" : "R$";
+  const maxA = Math.max(...altas.map((x) => x.v), 0.0001), maxB = Math.max(...baixas.map((x) => -x.v), 0.0001);
+  const lista = (itens, tit, cls, mx) => `<div class="hb-lista ${cls}"><div class="hb-cab"><span>${tit}</span><b>${itens.length}</b></div>
+    <div class="hb-rol">${itens.length ? itens.map((x) => {
+      const pc = `${x.v > 0 ? "+" : "−"}${nf2.format(Math.abs(x.v) * 100)}%`;
+      return `<a class="hb-linha" href="${link(x.t)}" style="--b:${(Math.abs(x.v) / mx * 100).toFixed(1)}%">${logo(x.t, "mini")}<span class="hb-id"><b>${x.t}</b><small>${esc(nomeDe(x.t))}</small></span><span class="hb-preco">${moeda(x.t)} ${nf2.format(x.preco)}</span><span class="hb-var">${pc}</span></a>`;
+    }).join("") : '<p class="vazio">Nenhum ativo neste lado.</p>'}</div></div>`;
+  box.innerHTML = `<div class="hb">${lista(altas, "Altas", "pos", maxA)}${lista(baixas, "Baixas", "neg", maxB)}</div>`;
+  $("#mapa-nota").textContent = `${altas.length} ${nomeSeg} subiram e ${baixas.length} caíram no pregão, ordenados da maior para a menor variação. Preços do Yahoo Finance com atraso de até 15 minutos, buscados a cada 5 minutos durante o pregão. Conteúdo informativo, não é recomendação.`;
 }
 function pgHome(app) {
   const nome = () => EST.homeSeg === "BDR" ? "BDRs" : EST.homeSeg === "FII" ? "FIIs" : EST.homeSeg === "STOCK" ? "stocks" : "ações";
@@ -841,8 +806,6 @@ function pgHome(app) {
     bt.disabled = false; bt.classList.remove("girando");
     if ($("#mapa-dia")) mapa();
   };
-  let largMapa = 0;
-  window.addEventListener("resize", () => { const el = $("#mapa-dia"); if (el && Math.abs(el.clientWidth - largMapa) > 30) { largMapa = el.clientWidth; mapa(); } });
   const desenhar = () => {
     const seg = EST.homeSeg;
     EST.homeSetores = EST.homeSetores.filter((x) => setoresDoSeg().includes(x));
