@@ -1254,6 +1254,7 @@ async function pgAtivo(app, t) {
       <div class="cartao"><h3>Balanço patrimonial</h3><div class="espaco" style="height:8px"></div>${kv("Patrimônio líquido", din(L.pl))}${isFin(t) ? "" : kv("Dívida bruta", din(i.divida_bruta))}${isFin(t) ? "" : kv("Caixa", din(i.caixa))}${isFin(t) ? "" : kv("Dívida líquida", din(i.divida_liquida))}${isFin(t) ? kv("ROE", fmt(t, "roe")) : kv("Liquidez corrente", fmt(t, "liquidez_corrente"))}</div>
     </div>
     <div class="cartao" style="margin-top:16px" id="tri"></div>
+    <div class="cartao" style="margin-top:16px" id="rec-pl"></div>
     <div class="cartao" style="margin-top:16px"><div class="cartao-cab"><h3>Histórico anual</h3><div class="abas" id="hist-anos" style="margin:0"><button data-n="5" class="ativo">5A</button><button data-n="10">10A</button></div></div><div id="hist-tabela"></div></div>
     <div class="cartao" style="margin-top:16px"><div class="cartao-cab"><div><h3>Preço sobre lucro (P/L) ano a ano</h3>
       <p class="sub">Quantas vezes o preço da ação equivalia ao lucro por ação de cada ano. P/L 10 = o preço pagava 10 anos daquele lucro. Quanto menor, mais barato em relação ao lucro. A barra "Hoje" usa o preço atual e o lucro dos últimos 12 meses; a linha tracejada é a média de 5 anos. Anos com prejuízo aparecem em vermelho, sem P/L; passe o mouse para ver o valor.</p></div></div>
@@ -1287,6 +1288,7 @@ async function pgAtivo(app, t) {
   graficoLucro(t, h);
   $("#tri").innerHTML = blocoTrimestral(t, h);
   graficoTrimestral(t, h);
+  blocoReceitaPL(t);
   const histTab = (nAnos) => { $("#hist-tabela").innerHTML = tabelaHistorica(t, h, nAnos); };
   histTab(5);
   $$("#hist-anos button").forEach((b) => b.onclick = () => { $$("#hist-anos button").forEach((x) => x.classList.toggle("ativo", x === b)); histTab(+b.dataset.n); });
@@ -1692,6 +1694,84 @@ function graficoLucro(t, h) {
     { type: "bar", label: "Prejuízo", prejuizo: true, data: [...prej.map((a) => a ? altura : null), hojePrej ? altura : null], backgroundColor: cor("--neg"), borderRadius: 4, stack: "a" }];
   if (ok(media)) ds.push({ type: "line", label: "Média 5 anos", data: rotulos.map(() => media), borderColor: cor("--txt-3"), borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0 });
   charts.push(new Chart(el, { data: { labels: rotulos, datasets: ds }, options: o }));
+}
+/* Receita trimestral (barras) e P/L semanal (linha), com o P/L projetado pelo consenso de analistas quando duas fontes concordam.
+   O BDR usa os dados da stock pareada (mesma empresa, números em dólar). */
+const SIMB_REC = { BRL: "R$", USD: "US$" };
+async function blocoReceitaPL(t) {
+  const box = $("#rec-pl");
+  if (!box) return;
+  const base = isBDR(t) ? (parBdrStock(t).find((x) => isStock(x)) || null) : t;
+  const d = base ? await j(`data/receita/${base}.json`, null) : null;
+  if (!d || !(d.trimestres || []).length) { box.remove(); return; }
+  const mo = SIMB_REC[d.moeda] || d.moeda, br = !isStock(base);
+  const pj = (d.projecao && d.projecao.anos) || [];
+  const recNome = d.banco ? "Receita de intermediação" : "Receita líquida";
+  const temRec = d.trimestres.some((x) => ok(x.receita));
+  box.innerHTML = `<div class="cartao-cab"><div><h3>Receita e P/L ao longo do tempo</h3>
+    <p class="sub">Barras: ${d.banco ? "receita de intermediação financeira" : "receita líquida"} de cada trimestre (${esc(d.fonte)}). Linha: P/L de cada semana, com o preço daquela semana e o lucro dos últimos 4 trimestres já divulgados na data. Trechos sem linha são períodos com prejuízo em 12 meses.${d.banco ? " Anos em que a receita de intermediação informada à fonte oficial não fecha entre os trimestres (mudança de leiaute) ficam sem barra." : ""}${!temRec ? " A fonte oficial não traz a receita desta empresa; as barras mostram o lucro líquido." : ""}${base !== t ? ` Dados da empresa em ${esc(mo)}, pela stock ${esc(base)}.` : ""}</p></div>
+    <div class="abas" id="rpl-per" style="margin:0"><button data-n="5">5A</button><button data-n="10" class="ativo">10A</button></div></div>
+    <div class="abas" id="rpl-met" style="margin:0 0 8px">${temRec ? `<button data-k="receita" class="ativo">${recNome}</button>` : ""}<button data-k="lucro_liq"${temRec ? "" : ' class="ativo"'}>Lucro líquido</button></div>
+    <div class="grafico"><canvas id="g-rpl"></canvas></div>
+    ${pj.length ? `<h4>P/L projetado pelo consenso de analistas</h4>
+    <p class="sub">Preço de hoje (${esc(mo)} ${nf2.format(d.projecao.preco)}, em ${dataBR(d.projecao.data)}) dividido pelo lucro por ação que os analistas esperam para o exercício. Só aparece quando o consenso do Yahoo Finance e o da Nasdaq (Zacks) diferem no máximo 10%; o valor usado é a média dos dois. É estimativa de mercado, não é guidance da empresa nem recomendação. A projeção de receita não é mostrada porque só há uma fonte aberta para ela.</p>
+    <div class="tabela-wrap"><table><thead><tr><th>Exercício encerrado em</th><th class="n">LPA esperado (Yahoo)</th><th class="n">LPA esperado (Nasdaq)</th><th class="n">Analistas</th><th class="n">P/L projetado</th></tr></thead><tbody>
+    ${pj.map((x) => `<tr><td>${esc(fMesAno(x.fim_exercicio))}</td><td class="n">${mo} ${nf2.format(x.lpa_yahoo)}</td><td class="n">${mo} ${nf2.format(x.lpa_nasdaq)}</td><td class="n">${x.analistas ?? "n/d"}</td><td class="n"><b>${nf2.format(x.pl)}</b></td></tr>`).join("")}
+    </tbody></table></div>` : `<p class="sub" style="margin-top:10px">${br ? "Projeção: para ações da B3 não há duas fontes abertas de consenso de analistas que permitam conferir a estimativa, por isso o gráfico mostra só o que já aconteceu." : "Projeção: o consenso de analistas do Yahoo Finance e o da Nasdaq (Zacks) não estão disponíveis ou não concordam para esta empresa, por isso o gráfico mostra só o que já aconteceu."}</p>`}`;
+  let anos = 10, k = temRec ? "receita" : "lucro_liq";
+  const desenhar = () => graficoReceitaPL(d, anos, k, mo, recNome);
+  desenhar();
+  $$("#rpl-per button").forEach((b) => b.onclick = () => { $$("#rpl-per button").forEach((x) => x.classList.toggle("ativo", x === b)); anos = +b.dataset.n; desenhar(); });
+  $$("#rpl-met button").forEach((b) => b.onclick = () => { $$("#rpl-met button").forEach((x) => x.classList.toggle("ativo", x === b)); k = b.dataset.k; desenhar(); });
+}
+function fMesAno(s) {
+  const m = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  return `${m[+String(s).slice(5, 7) - 1]}/${String(s).slice(0, 4)}`;
+}
+function graficoReceitaPL(d, anos, k, mo, recNome) {
+  const el = $("#g-rpl");
+  if (!el || !window.Chart) return;
+  charts = charts.filter((c) => { if (c.canvas === el) { c.destroy(); return false; } return true; });
+  const ts = (s) => Date.parse(String(s).slice(0, 10) + "T12:00:00Z");
+  const ini = Date.now() - anos * 365.25 * 864e5;
+  const tri = d.trimestres.filter((x) => ts(x.fim) >= ini && ok(x[k]));
+  const pl = (d.pl || []).filter(([dd]) => ts(dd) >= ini);
+  const pj = ((d.projecao && d.projecao.anos) || []).map((x) => ({ x: ts(x.fim_exercicio + "-28"), y: x.pl, info: x }));
+  const ultPL = [...pl].reverse().find(([, v]) => ok(v));
+  const fwd = pj.length && ultPL ? [{ x: ts(d.projecao.data), y: ultPL[1], hoje: true }, ...pj] : pj;
+  const meio = (f) => ts(f) - 45 * 864e5;   // barra centrada no meio do trimestre
+  const ds = [
+    { type: "bar", label: k === "receita" ? recNome : "Lucro líquido", data: tri.map((x) => ({ x: meio(x.fim), y: x[k] / 1e9, q: x })), yAxisID: "y",
+      backgroundColor: tri.map((x) => x[k] >= 0 ? cor("--serie-2") + "b3" : cor("--neg")), borderRadius: 2, barPercentage: 0.85, categoryPercentage: 1, order: 2 },
+  ];
+  if (pl.length) ds.push({ type: "line", label: "P/L", data: pl.map(([dd, v]) => ({ x: ts(dd), y: v })), yAxisID: "y2", borderColor: cor("--acento-forte"), backgroundColor: cor("--acento-forte"), borderWidth: 1.8, pointRadius: 0, tension: 0.15, spanGaps: false, order: 1 });
+  if (fwd.length) ds.push({ type: "line", label: "P/L projetado (consenso)", data: fwd, yAxisID: "y2", borderColor: cor("--acento-forte"), backgroundColor: cor("--sup"), borderDash: [6, 5], borderWidth: 1.8,
+    pointRadius: fwd.map((p) => p.hoje ? 0 : 4), pointBorderWidth: 2, pointBorderColor: cor("--acento-forte"), tension: 0, order: 0 });
+  const xs = [...tri.map((x) => meio(x.fim)), ...pl.map(([dd]) => ts(dd)), ...fwd.map((p) => p.x)];
+  const o = optGraf({ eixo2: !!(pl.length || fwd.length) });
+  const anoDe = (v) => new Date(v).getUTCFullYear();
+  o.scales.x = { type: "linear", min: Math.min(...xs) - 50 * 864e5, max: Math.max(...xs) + 50 * 864e5, offset: false,
+    ticks: { color: cor("--txt-3"), font: { family: "Inter" }, callback: (v) => anoDe(v) }, grid: { display: false }, border: { color: cor("--borda") },
+    afterBuildTicks: (ax) => { const a0 = anoDe(ax.min) + 1, a1 = anoDe(ax.max); const passo = a1 - a0 > 7 ? 2 : 1; ax.ticks = []; for (let a = a0; a <= a1; a += passo) ax.ticks.push({ value: Date.UTC(a, 0, 1) }); } };
+  o.scales.y.ticks.callback = (v) => nf0.format(v);
+  o.scales.y.title = { display: true, text: `${mo} bilhões`, color: cor("--txt-3"), font: { family: "Inter", size: 11 } };
+  if (o.scales.y2) { o.scales.y2.title = { display: true, text: "P/L", color: cor("--txt-3"), font: { family: "Inter", size: 11 } }; o.scales.y2.beginAtZero = true; o.scales.y2.ticks.callback = (v) => nf0.format(v); }
+  o.interaction = { mode: "nearest", axis: "x", intersect: false };
+  const plEm = (x) => { let m = null; for (const [dd, v] of pl) { if (ts(dd) <= x + 4 * 864e5) m = [dd, v]; else break; } return m; };
+  const triEm = (x) => tri.find((q) => x <= ts(q.fim) + 2 * 864e5 && x > ts(q.fim) - 93 * 864e5) || null;
+  o.plugins.tooltip.filter = (it, i) => i === 0;
+  o.plugins.tooltip.callbacks = {
+    title: (it) => { const r = it[0].raw; if (r.info) return `Exercício encerrado em ${fMesAno(r.info.fim_exercicio)}`; if (r.q) return `${r.q.rotulo} (trimestre encerrado em ${dataBR(r.q.fim)})`; return `Semana de ${dataBR(new Date(r.x).toISOString().slice(0, 10))}`; },
+    label: (it) => {
+      const r = it.raw, out = [];
+      if (r.info) return [`P/L projetado: ${nf2.format(r.info.pl)}`, `Lucro por ação esperado: ${mo} ${nf2.format((r.info.lpa_yahoo + r.info.lpa_nasdaq) / 2)}`, "Estimativa de analistas, não é guidance."];
+      const q = r.q || triEm(r.x), p = r.q ? null : plEm(r.x);
+      if (p) out.push(`P/L: ${ok(p[1]) ? nf2.format(p[1]) : "sem P/L (prejuízo em 12 meses)"}`);
+      if (q) out.push(`${k === "receita" ? recNome : "Lucro líquido"} ${q.rotulo}: ${mo} ${grande(q[k])}`);
+      return out;
+    },
+  };
+  charts.push(new Chart(el, { data: { datasets: ds }, options: o }));
 }
 function triAnterior(tri, x) {
   const alvo = `${+x.fim.slice(0, 4) - 1}${x.fim.slice(4, 7)}`;

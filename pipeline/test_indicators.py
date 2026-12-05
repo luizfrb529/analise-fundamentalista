@@ -314,3 +314,25 @@ def test_noticias_repetidas_mesmo_dia():
 
 def test_trimestres_diferentes_nao_repetem():
     assert not I.mesma_noticia("Brava Energia (BRAV3) | Resultado 2T26: Ecopetrol assume controle", "Brava Energia (BRAV3) | Resultado 3T26: Ecopetrol assume controle", ["Brava"], True)
+
+
+# ------------------------------------------------------------------ receita e P/L semanal
+def test_pl_semanal_usa_lucro_ja_divulgado():
+    import receita_pl as R
+    tri = [{"fim": f, "lucro_liq": 10.0} for f in ("2024-03-31", "2024-06-30", "2024-09-30", "2024-12-31", "2025-03-31")]
+    hist = {"anual": {"2024": {"fim": "2024-12-31", "valor_mercado": 1000.0, "preco_fim": 10.0}},
+            "precos": {"semanal": [["2025-02-14", 10.0], ["2025-04-04", 10.0], ["2025-05-16", 12.0]]}}
+    pl = R.pl_semanal(hist, tri)
+    # 2025-02-14: o 4T24 (fim do exercício) só conta 90 dias depois; faltam 4 trimestres, sem P/L
+    # 2025-04-04: 1T24 a 4T24 = 40; P/L = 10 x 100 ações / 40
+    assert pl[0] == ["2025-04-04", 25.0]
+    # 2025-05-16: o 1T25 já saiu (45 dias); 4 trimestres = 40; preço 12
+    assert pl[1] == ["2025-05-16", 30.0]
+
+
+def test_pl_semanal_prejuizo_sem_pl():
+    import receita_pl as R
+    tri = [{"fim": f, "lucro_liq": -5.0} for f in ("2024-03-31", "2024-06-30", "2024-09-30", "2024-12-31")]
+    hist = {"anual": {"2024": {"fim": "2024-12-31", "valor_mercado": 100.0, "preco_fim": 1.0}},
+            "precos": {"semanal": [["2025-04-04", 1.0]]}}
+    assert R.pl_semanal(hist, tri) == []
