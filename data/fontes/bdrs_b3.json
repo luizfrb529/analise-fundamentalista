@@ -1,6 +1,16 @@
 {
-"atualizado_em": "2026-12-06T14:27:02",
-"conferidos": [],
+"atualizado_em": "2026-12-06T11:42:41",
+"conferidos": [
+{
+"ext": "MMM",
+"bdr": "MMMC34",
+"proporcao": 4,
+"calculada": 3.961,
+"pregoes": 5,
+"volume": 269707.62,
+"ultimo": "2026-12-04"
+}
+],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",

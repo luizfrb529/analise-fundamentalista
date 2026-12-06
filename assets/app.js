@@ -1425,7 +1425,7 @@ async function blocoSobre(t) {
     const rotVant = { "forte": "Vantagem competitiva forte", "moderada": "Vantagem competitiva moderada", "fraca": "Vantagem competitiva fraca", "nenhuma clara": "Sem vantagem competitiva clara" }[vant.nivel] || "";
     $("#sobre").innerHTML = `<div class="grade g2 sobre-stock">
       <div class="cartao"><h3>O negócio</h3>${avisoRev}<p style="color:var(--txt-2)">${esc(pf.resumo || "")}</p>
-        <div class="sobre-destaques"><div><span>Segmento</span><b>${esc(a.setor_micro)}</b></div><div><span>Sede</span><b>${esc(a.pais || "n/d")}</b></div>
+        <div class="sobre-destaques"><div><span>Segmento</span><b>${esc(a.setor_micro)}</b></div><div><span>Sede</span><b>${esc(a.pais || (a.ticker_exterior && (A(a.ticker_exterior) || {}).pais) || "n/d")}</b></div>
           <div><span>Receita fora dos EUA</span>${ok(geo.exterior_pct) ? `<b>${pct(geo.exterior_pct)}</b><small>${esc(geo.periodo || "")}</small>` : '<b class="nd-txt">Não divulgada</b>'}</div></div>
         ${detalhe}</div>
       <div class="cartao"><h3>Saúde financeira</h3>${sd.situacao ? `<span class="badge saude ${corSaude}">${esc(sd.situacao[0].toUpperCase() + sd.situacao.slice(1))}</span>` : ""}

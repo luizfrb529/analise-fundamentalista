@@ -1,0 +1,73 @@
+{
+ "ticker": "MMM",
+ "revisado_em": "2026-12-06",
+ "resumo": "Conglomerado americano de ciência de materiais (fitas, adesivos, abrasivos, filmes, equipamentos de segurança e marcas como Post-it e Scotch). Lucrativo; o ponto que mais pesa é o passivo de processos ligados ao PFAS.",
+ "modelo": "A 3M desenvolve e fabrica materiais e produtos a partir de plataformas tecnológicas próprias (adesivos, filmes ópticos, abrasivos, fibras e cerâmicas) e vende para indústrias, montadoras, fabricantes de eletrônicos, construção civil, governos e consumidores. A receita vem da venda recorrente de produtos de consumo contínuo, com marcas como Post-it, Scotch, Scotch-Brite, Command, Filtrete, Nexcare e PELTOR. A área de saúde foi separada em abril de 2024, com a criação da Solventum, da qual a 3M ainda detém participação.",
+ "segmentos": [
+  {"nome": "Segurança e indústria", "peso_receita": 0.49, "periodo": "3T26", "obs": "Vendas de US$ 3,18 bi (+9,1%; orgânico +7,0%): EPIs, adesivos e fitas industriais, abrasivos, mercados elétricos e combate a incêndio."},
+  {"nome": "Transportes e eletrônicos", "peso_receita": 0.31, "periodo": "3T26", "obs": "Vendas de US$ 2,00 bi (+0,4%): materiais para veículos e aviões, sinalização, filmes e materiais para eletrônicos."},
+  {"nome": "Consumo", "peso_receita": 0.20, "periodo": "3T26", "obs": "Vendas de US$ 1,31 bi (-0,4%): casa, automóvel, papelaria e embalagens."}
+ ],
+ "segmentos_base": "Receita dos segmentos (sem a área corporativa)",
+ "geografia": {"eua_pct": null, "exterior_pct": null, "periodo": null, "texto": "Sede em St. Paul, Minnesota (EUA), com fábricas e vendas em dezenas de países."},
+ "temas": [
+  {"tema": "Data centers e inteligência artificial", "relacao": "Em outubro de 2026 ampliou a parceria com a Amazon para conectividade óptica em data centers: a Amazon recebeu direito a até 3,2 milhões de ações da 3M, liberado conforme as compras desses produtos somem US$ 6 bi em sete anos."},
+  {"tema": "Defesa e governo", "relacao": "Vende proteção auditiva e de comunicação PELTOR para as Forças Armadas dos EUA e equipamentos de respiração Scott para a Marinha americana, segundo a empresa."},
+  {"tema": "PFAS (químicos persistentes)", "relacao": "Encerrou a fabricação de PFAS no fim de 2025 e, em 03/11/2026, fechou acordo de US$ 7,35 bi nominais em nove anos (valor presente de US$ 5,8 bi) para encerrar ações por danos pessoais."}
+ ],
+ "diferencial": {
+  "texto": "A 3M combina dezenas de plataformas de ciência de materiais com escala global de fabricação e marcas conhecidas, o que lhe permite levar a mesma tecnologia a mercados diferentes (de fitas industriais a filmes para telas e conectores ópticos). Clientes industriais costumam especificar seus materiais nos próprios produtos, o que cria custo de troca. Os pontos fracos são o crescimento orgânico baixo nos últimos anos, a concorrência de especialistas em cada nicho e o peso dos processos ambientais herdados.",
+  "vantagem": {"nivel": "moderada", "resumo": "Tecnologia própria de materiais, marcas fortes e materiais especificados nos produtos dos clientes; o crescimento baixo e os passivos de PFAS limitam essa vantagem."},
+  "concorrentes": ["Honeywell", "DuPont", "Avery Dennison", "Illinois Tool Works", "Saint-Gobain", "MSA Safety"]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, as vendas ajustadas de 2026 devem crescer mais de 4,5% (mais de 3,5% orgânicas), com lucro ajustado de US$ 9,10 a US$ 9,15 por ação, projeção elevada em outubro, e fluxo de caixa livre ajustado de cerca de US$ 4,8 bi. A empresa aposta em produtos para data centers (conectividade óptica, com o acordo com a Amazon), em eletrônicos e em ganhos de produtividade com a reestruturação. O acordo com a Amazon é um limite para liberar as ações, não um compromisso de compra.",
+  "metricas": [
+   {"rotulo": "Lucro ajustado projetado", "valor": "US$ 9,10 a US$ 9,15 por ação", "periodo": "2026"},
+   {"rotulo": "Crescimento orgânico ajustado projetado", "valor": "mais de 3,5%", "periodo": "2026"},
+   {"rotulo": "Fluxo de caixa livre ajustado projetado", "valor": "cerca de US$ 4,8 bi", "periodo": "2026"}
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 2,96 bi nos nove meses até setembro de 2026 (US$ 1,37 bi no 3T26) e fluxo de caixa livre ajustado de US$ 1,2 bi no trimestre. Em 30/09/2026 tinha US$ 4,8 bi em caixa e US$ 15,0 bi em dívida, e o patrimônio líquido é baixo (US$ 4,2 bi) por causa das provisões de processos e da recompra de ações. O acordo de PFAS de novembro gera despesa de US$ 5,8 bi no 4T26, com pagamentos concentrados a partir de 2028.",
+  "caixa": "US$ 4,8 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Processos ligados ao PFAS: o acordo de novembro de 2026 cobre cerca de 99% das ações por danos pessoais, mas depende da adesão dos autores, e restam ações ambientais e de governos.",
+  "Ciclo industrial e de eletrônicos, que pesa sobre as vendas de materiais.",
+  "Execução da reestruturação, com custos de transformação de US$ 224 mi nos nove meses de 2026.",
+  "Dívida de US$ 15,0 bi e pagamentos do acordo de PFAS até 2034."
+ ],
+ "momento": "No 3T26 (divulgado em 20/10/2026), as vendas foram de US$ 6,58 bi (+1,0%; orgânico ajustado +3,3%), a margem operacional ajustada subiu 1,1 ponto, para 26,2%, e o lucro ajustado por ação subiu 12%, para US$ 2,50; a empresa elevou a projeção de 2026. Em outubro ampliou o acordo com a Amazon em data centers e, em 03/11/2026, fechou o acordo de PFAS por danos pessoais. O CEO é William Brown.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-20",
+  "positivos": [
+   "Lucro ajustado por ação de US$ 2,50, alta de 12% sobre o 3T25.",
+   "Margem operacional ajustada de 26,2%, alta de 1,1 ponto.",
+   "Segurança e indústria vendeu US$ 3,18 bi, alta de 9,1% (orgânico +7,0%).",
+   "Projeção de lucro ajustado de 2026 elevada para US$ 9,10 a US$ 9,15 por ação."
+  ],
+  "negativos": [
+   "Vendas totais subiram só 1,0%, com crescimento orgânico de 0,2% sem ajustes.",
+   "Consumo vendeu US$ 1,31 bi, queda de 0,4%; eletrônicos caiu de US$ 668 mi para US$ 616 mi.",
+   "Caixa das operações de US$ 0,5 bi no trimestre."
+  ],
+  "atencao": [
+   "Despesa de US$ 5,8 bi do acordo de PFAS no 4T26.",
+   "Ritmo das vendas de conectividade óptica para data centers."
+  ]
+ },
+ "fontes": [
+  {"titulo": "3M: resultados do 3T26 (8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000308/q32026-8kerexx991.htm", "data": "2026-10-20"},
+  {"titulo": "3M: acordo amplo nas ações de AFFF por danos pessoais (8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000318/pressrelease-xnov2026xv2.htm", "data": "2026-11-03"},
+  {"titulo": "Proactive Investors: 3M raises 2026 earnings guidance after quarterly profit growth", "url": "https://www.proactiveinvestors.com/companies/news/1100408/3m-raises-2026-earnings-guidance-after-quarterly-profit-growth-1100408.html", "data": "2026-10-20"},
+  {"titulo": "Manufacturing Dive: 3M settles PFAS personal injury claims", "url": "https://www.manufacturingdive.com/news/3m-pfas-afff-mdl-injury-claims-settlement-aqueous-film-forming-foam/873690/", "data": "2026-11-03"},
+  {"titulo": "Motley Fool: Why 3M stock jumped today (acordo com a Amazon)", "url": "https://www.fool.com/investing/2026/10/20/why-3m-stock-jumped-today/", "data": "2026-10-20"}
+ ],
+ "pendencias": ["Divisão da receita entre EUA e exterior não conferida em 2 fontes; ficou em branco."],
+ "ultimo_resultado": "3T26"
+}
