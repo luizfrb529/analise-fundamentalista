@@ -683,7 +683,7 @@ def montar(e: dict, anterior: dict | None, blocos_cda: dict) -> dict:
         cart, ref, link_cart = gest["carteira"], gest.get("data_carteira"), gest.get("link")
         fonte_cart = gest.get("fonte_carteira") or gest["fonte"] + ", carteira diária"
         completa = cart if not gest.get("tipo_carteira") else None
-    elif e.get("sec_series"):
+    elif e.get("sec_series") and not e.get("sem_carteira"):   # alavancado com derivativos: o N-PORT não diz nada útil
         try:
             n = nport(e["sec_series"])
             cart = agrupa_nport(n, e.get("classe") == "renda_fixa")
@@ -753,7 +753,7 @@ def main():
         time.sleep(0.3)
     resumo = [{k: d.get(k) for k in ("ticker", "nome", "gestora", "indice", "bolsa", "moeda", "grupo", "classe", "taxa", "preco", "var_dia", "data_preco",
                                        "var_ano", "var_12m", "dy_12m", "volatilidade", "liquidez_21", "distribui", "ucits",
-                                       "etp", "alavancagem", "subjacente")} |
+                                       "etp", "alavancagem", "subjacente", "subjacente_nome")} |
               {"yield": ((d.get("renda_fixa") or {}).get("yield_tela") or (d.get("renda_fixa") or {}).get("ytm") or (d.get("renda_fixa") or {}).get("yield_sec")),
                "duration": (d.get("renda_fixa") or {}).get("duration"), "yahoo": next((e["yahoo"] for e in cad if e["ticker"] == d["ticker"]), None)} for d in idx]
     (SAIDA / "_index.json").write_text(json.dumps({"atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "etfs": resumo},

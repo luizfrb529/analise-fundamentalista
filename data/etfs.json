@@ -734,6 +734,57 @@
     "cambio": "GBPUSD=X",
     "obs": "linha em libras do mesmo ETP (ISIN XS3299462070), convertida para dólar pelo câmbio do dia, até a linha em dólar ter histórico no Yahoo"
    }
+  },
+  {
+   "ticker": "BITU",
+   "yahoo": "BITU",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "alavancados",
+   "classe": "acoes",
+   "nome": "ProShares Ultra Bitcoin ETF",
+   "gestora": "ProShares",
+   "indice": "Bloomberg Bitcoin Index",
+   "descricao": "Busca entregar 2 vezes a variação de um dia do bitcoin em dólar, medida pelo Bloomberg Bitcoin Index, antes da taxa. Não compra bitcoin: usa contratos futuros e swaps. A exposição é refeita todo dia, então, por mais de um dia, o resultado se afasta de 2 vezes a variação do bitcoin no período. Distribui proventos em alguns meses, que vêm dos ganhos com os derivativos e com o caixa. Em dezembro de 2025 distribuiu US$ 5,73 por cota (US$ 5,27 de ganho de capital de curto prazo), o que infla o dividendo dos últimos 12 meses sobre o preço de hoje.",
+   "distribui": true,
+   "taxa": 0.0095,
+   "taxa_fontes": [
+    "ProShares (página do ETF)",
+    "Yahoo Finance"
+   ],
+   "sec_series": "S000084466",
+   "alavancagem": 2,
+   "subjacente": "BTC",
+   "subjacente_nome": "bitcoin",
+   "listagem": "2024-04-02",
+   "pagina": "https://www.proshares.com/our-etfs/leveraged-and-inverse/bitu",
+   "sem_carteira": true
+  },
+  {
+   "ticker": "MST3",
+   "yahoo": "MST3.L",
+   "bolsa": "Londres",
+   "moeda": "USD",
+   "grupo": "alavancados",
+   "classe": "acoes",
+   "nome": "Leverage Shares 3x Long MicroStrategy ETP",
+   "gestora": "Leverage Shares",
+   "emissor": "Leverage Shares plc (Irlanda)",
+   "indice": "Euronext 3x Long MicroStrategy",
+   "distribui": false,
+   "taxa": 0.0075,
+   "taxa_fontes": [
+    "Leverage Shares (página do ETP)",
+    "justETF"
+   ],
+   "etp": true,
+   "alavancagem": 3,
+   "subjacente": "MSTR",
+   "subjacente_nome": "Strategy",
+   "isin": "XS3304269429",
+   "listagem": "2024-09-25",
+   "descricao": "Busca entregar 3 vezes a variação de um dia da ação da Strategy (antiga MicroStrategy), a empresa que mais tem bitcoin em caixa, antes da taxa. A posição em ações é rebalanceada todo dia para voltar a 3 vezes, então, por mais de um dia, o resultado se afasta de 3 vezes a variação da ação no período: perde com o sobe e desce e ganha em tendências firmes. Esta linha é negociada em dólar; o mesmo ETP tem linha em libras (3MST). O Yahoo não ajustou o grupamento de cotas de abril de 2026, então o gráfico e a volatilidade começam depois dele.",
+   "pagina": "https://leverageshares.com/en/etps/leverage-shares-3x-long-microstrategy-etp/"
   }
  ]
 }
