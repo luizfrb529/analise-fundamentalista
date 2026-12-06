@@ -1069,6 +1069,8 @@ tr.sel td { background: var(--acento-fundo); }
 .par-link:hover { border-color: var(--acento); background: var(--acento-fundo); }
 .par-link .logo.mini { width: 18px; height: 18px; font-size: 7px; }
 .par-link small { font-weight: 500; color: var(--sub, inherit); opacity: .7; text-transform: none; }
+.par-link .par-inv { margin-left: 2px; padding-left: 6px; box-sizing: content-box; border-left: 1px solid var(--borda); color: var(--acento-forte, var(--acento)); flex: none; }
+.par-link:hover .par-inv { color: var(--acento); }
 
 /* expandir e ocultar altas e baixas */
 .mapa-dobra { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }

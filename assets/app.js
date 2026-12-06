@@ -1190,7 +1190,7 @@ function atalhosPar(t) {
   return parBdrStock(t).map((x) => {
     const p = D.prices[x] || {}, st = isStock(x);
     const tip = `${st ? "Ver a stock" : "Ver o BDR"} ${x}${st ? " na bolsa americana, em dólar" : " na B3, em reais"}${ok(p.preco) ? ` (${st ? "US$" : "R$"} ${nf2.format(p.preco)}${ok(p.var_dia) ? `, ${p.var_dia > 0 ? "+" : ""}${nf2.format(p.var_dia * 100)}% no dia` : ""})` : ""}`;
-    return `<a class="par-link" href="#/ativo/${x}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${logo(x, "mini")}<span>${x}</span><small>${st ? "stock" : "BDR"}</small></a>`;
+    return `<a class="par-link" href="#/ativo/${x}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${logo(x, "mini")}<span>${x}</span><small>${st ? "stock" : "BDR"}</small><svg class="par-inv" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg></a>`;
   }).join("");
 }
 async function pgAtivo(app, t) {
