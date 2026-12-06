@@ -336,3 +336,19 @@ def test_pl_semanal_prejuizo_sem_pl():
     hist = {"anual": {"2024": {"fim": "2024-12-31", "valor_mercado": 100.0, "preco_fim": 1.0}},
             "precos": {"semanal": [["2025-04-04", 1.0]]}}
     assert R.pl_semanal(hist, tri) == []
+
+
+def test_receita_projetada_divide_o_que_falta_do_ano():
+    import receita_pl as R
+    tri = [{"fim": "2026-03-31", "receita": 100.0}, {"fim": "2026-06-30", "receita": 100.0}, {"fim": "2026-09-30", "receita": 100.0}]
+    est = {"linhas": {"0q": {"media": 110.0}, "+1q": {"media": 105.0}, "0y": {"media": 410.0}, "+1y": {"media": 465.0}}}
+    p = {x["fim"]: (x["receita"], x["tipo"]) for x in R.receita_projetada(tri, est, 12)}
+    assert p["2026-12-31"] == (110.0, "trimestre")
+    assert p["2027-03-31"] == (105.0, "trimestre")
+    assert p["2027-06-30"] == (120.0, "anual") and p["2027-12-31"] == (120.0, "anual")   # (465 - 105) / 3
+
+
+def test_receita_projetada_descarta_estimativa_fora_de_escala():
+    import receita_pl as R
+    tri = [{"fim": "2026-09-30", "receita": 100.0}]
+    assert R.receita_projetada(tri, {"linhas": {"0q": {"media": 900.0}}}, 12) == []

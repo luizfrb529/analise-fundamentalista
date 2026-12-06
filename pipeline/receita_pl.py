@@ -13,6 +13,11 @@ Fontes
   P/L projetado: só stocks dos EUA, só quando o LPA de consenso do Yahoo Finance e o da Nasdaq (Zacks) concordam
   (diferença de até 10%). É estimativa de analistas, não é guidance da empresa. Para a B3 não há duas fontes
   abertas e confiáveis de consenso, então não há projeção.
+  Receita projetada: estimativa média dos analistas no Yahoo Finance (trimestre atual, próximo trimestre, exercício
+  atual e próximo). Fonte única: não há segunda fonte aberta e independente; o site mostra o aviso. Os trimestres sem
+  estimativa própria recebem a parte que falta da estimativa anual, dividida igualmente. Bancos e seguradoras ficam
+  de fora (o conceito de receita do Yahoo não é a receita de intermediação da CVM).
+  Dívida líquida: fim de cada exercício (histórico do site) e o último balanço divulgado.
 """
 from __future__ import annotations
 
@@ -231,6 +236,86 @@ def projecao(t: str, preco: float, moeda_ok: bool) -> dict | None:
     return {"data": HOJE.isoformat(), "preco": round(preco, 2), "anos": anos}
 
 
+# ------------------------------------------------------------------ receita projetada (Yahoo, fonte única)
+def _yahoo_receita(sim: str) -> dict:
+    import yfinance as yf
+    e = yf.Ticker(sim).revenue_estimate
+    if e is None or e.empty:
+        return {}
+    out = {}
+    for p in ("0q", "+1q", "0y", "+1y"):
+        if p in e.index:
+            r = e.loc[p]
+            v = r.get("avg")
+            if v is None or v != v or v <= 0:
+                continue
+            n = r.get("numberOfAnalysts")
+            out[p] = {"media": float(v), "analistas": int(n) if n == n and n is not None else None}
+    moeda = str(e["currency"].dropna().iloc[0]) if "currency" in e.columns and e["currency"].notna().any() else None
+    return {"linhas": out, "moeda": moeda}
+
+
+def _fim_mes(a: int, m: int) -> dt.date:
+    return (dt.date(a + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
+
+
+def _prox_tri(d: dt.date) -> dt.date:
+    m = d.month + 3
+    return _fim_mes(d.year + (m > 12), (m - 1) % 12 + 1)
+
+
+def receita_projetada(tri: list, est: dict, mes_fy: int) -> list:
+    """Trimestres futuros até o fim do próximo exercício: [{fim, receita, tipo}] com tipo 'trimestre' (estimativa
+    trimestral do Yahoo) ou 'anual' (parte que falta da estimativa do exercício, dividida igualmente)."""
+    L = (est or {}).get("linhas") or {}
+    rec = [x for x in tri if x.get("receita")]
+    if not rec or not L:
+        return []
+    ult = _d(rec[-1]["fim"])
+    fy = lambda d: d.year if d.month <= mes_fy else d.year + 1   # exercício nomeado pelo ano em que termina
+    q0 = _prox_tri(ult)
+    q1 = _prox_tri(q0)
+    fy0 = fy(q0)
+    fut, d = [], q0
+    while fy(d) <= fy0 + 1:
+        fut.append(d)
+        d = _prox_tri(d)
+    v = {}
+    if "0q" in L:
+        v[q0] = (L["0q"]["media"], "trimestre")
+    if "+1q" in L:
+        v[q1] = (L["+1q"]["media"], "trimestre")
+    # conferência: a estimativa do trimestre atual tem de ser da mesma ordem do último trimestre divulgado
+    base = rec[-1]["receita"]
+    if q0 in v and not 0.5 <= v[q0][0] / base <= 2:
+        return []
+    for k, ano in (("0y", fy0), ("+1y", fy0 + 1)):
+        if k not in L:
+            continue
+        qs = [q for q in fut if fy(q) == ano]
+        feito = sum(x["receita"] for x in rec if fy(_d(x["fim"])) == ano)
+        feito += sum(v[q][0] for q in qs if q in v)
+        falta = [q for q in qs if q not in v]
+        if not falta:
+            continue
+        cada = (L[k]["media"] - feito) / len(falta)
+        if cada <= 0 or not 0.33 <= cada / base <= 3:
+            continue
+        for q in falta:
+            v[q] = (cada, "anual")
+    return [{"fim": q.isoformat(), "rotulo": I.rotulo_trimestre(q.isoformat()), "receita": round(val, 2), "tipo": tp}
+            for q, (val, tp) in sorted(v.items())]
+
+
+def divida_liquida(hist: dict, fund_t: dict) -> list:
+    pts = {v["fim"]: v["divida_liquida"] for v in (hist.get("anual") or {}).values()
+           if v.get("fim") and v.get("divida_liquida") is not None}
+    db, dl = (fund_t or {}).get("data_balanco"), ((fund_t or {}).get("ind") or {}).get("divida_liquida")
+    if db and dl is not None:
+        pts[str(db)[:10]] = dl
+    return [[f, round(float(x), 2)] for f, x in sorted(pts.items())]
+
+
 # ------------------------------------------------------------------ principal
 def main():
     args = sys.argv[1:]
@@ -245,6 +330,7 @@ def main():
     desde = f"{HOJE.year - 11}-01-01"
     fund = _ler(DATA / "fundamentals.json", {})
     pend = []
+    pend_rec = []
     feitos = 0
     for a in ativos:
         t = a["ticker"]
@@ -267,7 +353,18 @@ def main():
         obj = {"ticker": t, "moeda": rep, "fonte": "CVM (DFP/ITR)" if a["tipo"] == "ACAO_BR" else "SEC EDGAR (XBRL)",
                "banco": a.get("modelo_analise") in ("BANCO", "SEGURADORA"),
                "trimestres": tri, "pl": pl_semanal(hist, tri, k_atual) if pl_ok else [],
-               "projecao": velho.get("projecao")}
+               "projecao": velho.get("projecao"), "receita_yahoo": velho.get("receita_yahoo"),
+               "divida": divida_liquida(hist, fund.get(t))}
+        sem_rec = obj["banco"]
+        anual = hist.get("anual") or {}
+        meses = [int(v["fim"][5:7]) for v in anual.values() if v.get("fim")]
+        mes_fy = max(set(meses), key=meses.count) if meses else 12
+        ry = obj["receita_yahoo"] or {}
+        ry_ok = ry.get("moeda") == rep and not sem_rec
+        obj["receita_proj"] = receita_projetada(tri, ry, mes_fy) if ry_ok else []
+        if not sem_rec and (not ry.get("data") or (HOJE - _d(ry["data"])).days >= 3 or ry.get("erro") or "--projecao" in args):
+            sim = t + ".SA" if a["tipo"] == "ACAO_BR" else (a.get("ticker_exterior") or t).replace(".", "-")
+            pend_rec.append((t, sim, mes_fy, rep))
         sem = (hist.get("precos") or {}).get("semanal") or []
         if a["tipo"] == "STOCK_US" and sem:
             pj = obj["projecao"] or {}
@@ -289,6 +386,26 @@ def main():
             _grava(p, obj)
     ok = sum(1 for t, *_ in pend if ((_ler(SAIDA / f"{t}.json") or {}).get("projecao") or {}).get("anos"))
     print(f"projeções: {len(pend)} consultadas, {ok} com consenso conferido")
+
+    def um_rec(x):
+        t, sim, mes_fy, rep = x
+        time.sleep(0.2)
+        try:
+            r = _yahoo_receita(sim)
+        except Exception as e:
+            r = {"erro": str(e)[:120]}
+        r["data"] = HOJE.isoformat()
+        return x, r
+    n_rec = 0
+    with ThreadPoolExecutor(4) as ex:
+        for (t, sim, mes_fy, rep), r in ex.map(um_rec, pend_rec):
+            p = SAIDA / f"{t}.json"
+            obj = _ler(p)
+            obj["receita_yahoo"] = r
+            obj["receita_proj"] = receita_projetada(obj["trimestres"], r, mes_fy) if r.get("moeda") == rep else []
+            n_rec += bool(obj["receita_proj"])
+            _grava(p, obj)
+    print(f"receita projetada: {len(pend_rec)} consultadas, {n_rec} com estimativa")
 
 
 if __name__ == "__main__":
