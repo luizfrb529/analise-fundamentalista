@@ -73,16 +73,19 @@ def _entradas(facts: dict, conceito: str, unidade=None):
     return []
 
 
-def _serie(facts, nomes, saldo: bool):
-    """Escolhe o primeiro conceito com dado mais recente; devolve lista deduplicada."""
-    melhor, melhor_fim = None, None
+def _serie(facts, nomes, saldo: bool, maior: bool = False):
+    """Escolhe o primeiro conceito com dado mais recente; devolve lista deduplicada.
+    maior=True (receita): se dois conceitos chegam à mesma data, fica o de maior valor nela,
+    porque Revenues (total) inclui RevenueFromContractWithCustomer (só contratos com clientes)."""
+    melhor, melhor_fim, melhor_v = None, None, None
     for n in nomes:
         e = _entradas(facts, n)
         if not e:
             continue
         fim = max(x["end"] for x in e)
-        if melhor_fim is None or fim > melhor_fim:
-            melhor, melhor_fim = e, fim
+        v = max(x["val"] for x in e if x["end"] == fim)
+        if melhor_fim is None or fim > melhor_fim or (maior and fim == melhor_fim and v > melhor_v):
+            melhor, melhor_fim, melhor_v = e, fim, v
     if not melhor:
         return []
     por = {}
@@ -146,7 +149,7 @@ def btc_em_caixa(facts: dict):
 
 def fundamentos(facts: dict, unidade: str = "USD") -> dict:
     UNIDADE["v"] = unidade
-    series ={k: _serie(facts, v, k in SALDOS) for k, v in CONCEITOS.items()}
+    series ={k: _serie(facts, v, k in SALDOS, k == "receita") for k, v in CONCEITOS.items()}
     anuais: dict[str, dict] = defaultdict(dict)
     trimestrais: dict[str, dict] = {}
     for k, e in series.items():
@@ -158,6 +161,12 @@ def fundamentos(facts: dict, unidade: str = "USD") -> dict:
             for fim, v in _anuais_fluxo(e).items():
                 anuais[fim][k] = v
             trimestrais[k] = _trimestres(e)
+            if k == "receita":
+                # trimestres que a conta escolhida não traz (a empresa trocou de conta no meio): completa com as outras
+                for n in CONCEITOS[k]:
+                    for f, v in _trimestres(_serie(facts, [n], False)).items():
+                        trimestrais[k].setdefault(f, v)
+                trimestrais[k] = dict(sorted(trimestrais[k].items()))
     # D&A composto (depreciação + amortização de intangíveis) quando não há o conceito agregado
     if not trimestrais.get("da") and trimestrais.get("_depr"):
         dep, amo = trimestrais["_depr"], trimestrais.get("_amort", {})

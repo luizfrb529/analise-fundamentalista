@@ -1712,7 +1712,7 @@ async function blocoReceitaPL(t) {
   const temRec = d.trimestres.some((x) => ok(x.receita));
   const temDiv = (d.divida || []).length > 0;
   box.innerHTML = `<div class="cartao-cab"><div><h3>Receita, P/L e dívida ao longo do tempo</h3>
-    <p class="sub">Barras: ${d.banco ? "receita de intermediação financeira" : "receita líquida"} de cada trimestre (${esc(d.fonte)})${rp.length ? ", e em tom mais claro a receita que os analistas esperam para os próximos trimestres" : ""}. Linha verde: P/L de cada semana até hoje, com o preço daquela semana e o lucro dos últimos 4 trimestres já divulgados na data; trechos sem linha são períodos com prejuízo em 12 meses.${pj.length ? " Linha tracejada: P/L projetado, o preço de hoje dividido pelo lucro que os analistas esperam para os próximos exercícios. Se fica abaixo do P/L de hoje, o mercado espera lucro maior; se fica acima, lucro menor." : ""}${temDiv ? " Painel de baixo: dívida líquida no fim de cada exercício e no último balanço (abaixo de zero, a empresa tem mais caixa que dívida)." : ""}${d.banco ? " Anos em que a receita de intermediação informada à fonte oficial não fecha entre os trimestres (mudança de leiaute) ficam sem barra." : ""}${!temRec ? " A fonte oficial não traz a receita desta empresa; as barras mostram o lucro líquido." : ""}${base !== t ? ` Dados da empresa em ${esc(mo)}, pela stock ${esc(base)}.` : ""}</p></div>
+    <p class="sub">Barras: ${d.banco ? "receita de intermediação financeira" : "receita líquida"} de cada trimestre (${esc(d.fonte)})${rp.length ? ", e em tom mais claro a receita que os analistas esperam para os próximos trimestres" : ""}. Linha verde: P/L de cada semana até hoje, com o preço daquela semana e o lucro dos últimos 4 trimestres já divulgados na data; trechos sem linha são períodos com prejuízo em 12 meses, com lucro tão perto de zero que o P/L sai da escala ou com lucro por menos de 6 semanas seguidas (passe o mouse para ver o valor).${pj.length ? " Linha tracejada: P/L projetado, o preço de hoje dividido pelo lucro que os analistas esperam para os próximos exercícios. Se fica abaixo do P/L de hoje, o mercado espera lucro maior; se fica acima, lucro menor." : ""}${temDiv ? " Painel de baixo: dívida líquida no fim de cada exercício e no último balanço (abaixo de zero, a empresa tem mais caixa que dívida)." : ""}${d.banco ? " Anos em que a receita de intermediação informada à fonte oficial não fecha entre os trimestres (mudança de leiaute) ficam sem barra." : ""}${!temRec ? " A fonte oficial não traz a receita desta empresa; as barras mostram o lucro líquido." : ""}${base !== t ? ` Dados da empresa em ${esc(mo)}, pela stock ${esc(base)}.` : ""}</p></div>
     <div class="abas" id="rpl-per" style="margin:0"><button data-n="5">5A</button><button data-n="10" class="ativo">10A</button></div></div>
     <div class="abas" id="rpl-met" style="margin:0 0 8px">${temRec ? `<button data-k="receita" class="ativo">${recNome}</button>` : ""}<button data-k="lucro_liq"${temRec ? "" : ' class="ativo"'}>Lucro líquido</button></div>
     <div class="grafico"><canvas id="g-rpl"></canvas></div>
@@ -1742,37 +1742,66 @@ function graficoReceitaPL(d, anos, k, mo, recNome) {
   const ini = Date.now() - anos * 365.25 * 864e5;
   const tri = d.trimestres.filter((x) => ts(x.fim) >= ini && ok(x[k]));
   const pl = (d.pl || []).filter(([dd]) => ts(dd) >= ini);
+  // picos de P/L (lucro perto de zero) não podem achatar o resto da linha: acima do teto, o ponto sai da linha (o tooltip mostra o valor)
+  const vsPL = [...pl.map(([, v]) => v), ...((d.projecao && d.projecao.anos) || []).map((x) => x.pl)].filter(ok).sort((x, y) => x - y);
+  const p95 = vsPL.length ? vsPL[Math.floor(vsPL.length * 0.95)] : 0;
+  const tetoPL = vsPL.length && vsPL[vsPL.length - 1] > 2 * p95 ? Math.ceil(p95 * 1.5 / 5) * 5 : null;
+  // trechos de P/L com menos de 6 semanas seguidas (lucro em 12 meses só por pouco tempo) viram traços soltos: ficam fora da linha
+  const plLinha = pl.map(([dd, v]) => [dd, tetoPL && ok(v) && v > tetoPL ? null : v]);
+  for (let i = 0; i < plLinha.length;) {
+    if (!ok(plLinha[i][1])) { i++; continue; }
+    let j = i;
+    while (j + 1 < plLinha.length && ok(plLinha[j + 1][1])) j++;
+    if (plLinha.slice(i, j + 1).filter(([, v]) => ok(v)).length < 6) for (let m = i; m <= j; m++) plLinha[m][1] = null;
+    i = j + 1;
+  }
   const proj = k === "receita" ? (d.receita_proj || []) : [];
   const pjAnos = ((d.projecao && d.projecao.anos) || []).map((x) => ({ x: ts(x.fim_exercicio + "-28"), y: x.pl, info: x }));
   const ultPL = [...pl].reverse().find(([, v]) => ok(v));
   const fwd = pjAnos.length && ultPL ? [{ x: ts(ultPL[0]), y: ultPL[1], hoje: true }, ...pjAnos] : [];
   const meio = (f) => ts(f) - 45 * 864e5;   // barra centrada no meio do trimestre
-  const divAll = (d.divida || []).map(([f, v]) => ({ x: ts(f), y: v / 1e9, f }));
+
   const nomeBar = k === "receita" ? recNome : "Lucro líquido";
+  const maxBar = Math.max(0, ...tri.map((x) => Math.abs(x[k])), ...proj.map((x) => x.receita));
+  const [escR, escNome] = maxBar && maxBar < 1e9 ? [1e6, "milhões"] : [1e9, "bilhões"];
+  const maxDiv = Math.max(0, ...(d.divida || []).map(([, v]) => Math.abs(v)));
+  const [escD, escDNome] = maxDiv && maxDiv < 1e9 ? [1e6, "mi"] : [1e9, "bi"];
+  const nfEixo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
   const ds = [
-    { type: "bar", label: nomeBar, data: tri.map((x) => ({ x: meio(x.fim), y: x[k] / 1e9, q: x })), yAxisID: "y",
+    { type: "bar", label: nomeBar, data: tri.map((x) => ({ x: meio(x.fim), y: x[k] / escR, q: x })), yAxisID: "y",
       backgroundColor: tri.map((x) => x[k] >= 0 ? cor("--serie-2") + "b3" : cor("--neg")), borderRadius: 2, barPercentage: 0.85, categoryPercentage: 1, order: 3 },
   ];
-  if (proj.length) ds.push({ type: "bar", label: "Receita projetada (Yahoo)", data: proj.map((x) => ({ x: meio(x.fim), y: x.receita / 1e9, p: x })), yAxisID: "y",
+  if (proj.length) ds.push({ type: "bar", label: "Receita projetada (Yahoo)", data: proj.map((x) => ({ x: meio(x.fim), y: x.receita / escR, p: x })), yAxisID: "y",
     backgroundColor: cor("--serie-2") + "40", borderColor: cor("--serie-2"), borderWidth: 1, borderDash: [4, 3], borderRadius: 2, barPercentage: 0.85, categoryPercentage: 1, order: 3 });
-  if (pl.length) ds.push({ type: "line", label: "P/L", data: pl.map(([dd, v]) => ({ x: ts(dd), y: v })), yAxisID: "y2", borderColor: cor("--acento-forte"), backgroundColor: cor("--acento-forte"), borderWidth: 1.8, pointRadius: 0, tension: 0.15, spanGaps: false, order: 1 });
+  if (pl.length) ds.push({ type: "line", label: "P/L", data: plLinha.map(([dd, v]) => ({ x: ts(dd), y: v })), yAxisID: "y2", borderColor: cor("--acento-forte"), backgroundColor: cor("--acento-forte"), borderWidth: 1.8, pointRadius: 0, tension: 0.15, spanGaps: false, order: 1 });
   if (fwd.length) ds.push({ type: "line", label: "P/L projetado (consenso)", data: fwd, yAxisID: "y2", borderColor: cor("--acento-forte"), backgroundColor: cor("--sup"), borderDash: [6, 5], borderWidth: 1.8,
     pointRadius: fwd.map((q) => q.hoje ? 0 : 4), pointBorderWidth: 2, pointBorderColor: cor("--acento-forte"), tension: 0, order: 0 });
   const xs = [...tri.map((x) => meio(x.fim)), ...proj.map((x) => meio(x.fim)), ...pl.map(([dd]) => ts(dd)), ...fwd.map((q) => q.x)].filter((v) => v >= ini - 120 * 864e5);
   const o = optGraf({ eixo2: !!pl.length });
   const anoDe = (v) => new Date(v).getUTCFullYear();
+  const rotX = new Map();
+  for (const x of [...tri, ...proj]) rotX.set(meio(x.fim), x.rotulo);
+  const posX = [...rotX.keys()].sort((a, b) => a - b);
+  const largura = el.parentElement ? el.parentElement.clientWidth - 120 : 900;
+  const cabe = posX.length && largura / posX.length >= 27;   // sem espaço (10 anos): só o ano, no 1º trimestre
   o.scales.x = { type: "linear", min: Math.max(Math.min(...xs), ini) - 50 * 864e5, max: Math.max(...xs) + 50 * 864e5, offset: false,
-    ticks: { color: cor("--txt-3"), font: { family: "Inter" }, callback: (v) => anoDe(v) }, grid: { display: false }, border: { color: cor("--borda") },
-    afterBuildTicks: (ax) => { const a0 = anoDe(ax.min) + 1, a1 = anoDe(ax.max); const passo = a1 - a0 > 7 ? 2 : 1; ax.ticks = []; for (let a = a0; a <= a1; a += passo) ax.ticks.push({ value: Date.UTC(a, 0, 1) }); } };
-  o.scales.y.ticks.callback = (v) => nf0.format(v);
-  o.scales.y.title = { display: true, text: `${mo} bilhões`, color: cor("--txt-3"), font: { family: "Inter", size: 11 } };
+    ticks: { color: cor("--txt-3"), font: { family: "Inter", size: 10 }, autoSkip: false, maxRotation: 0, minRotation: 0,
+      callback: (v, i) => {
+        const r = rotX.get(v);
+        if (!r) return String(anoDe(v));
+        const ano = "20" + r.slice(2), primeiro = r[0] === "1" || (i === 0 && r[0] <= "2");
+        return cabe ? [r.slice(0, 2), primeiro ? ano : ""] : (r[0] === "1" ? ano : "");
+      } },
+    grid: { display: true, drawOnChartArea: false, drawTicks: true, tickLength: 4, color: cor("--borda") }, border: { color: cor("--borda") },
+    afterBuildTicks: (ax) => {
+      if (posX.length) { ax.ticks = posX.filter((v) => v >= ax.min && v <= ax.max).map((value) => ({ value })); return; }
+      const a0 = anoDe(ax.min) + 1, a1 = anoDe(ax.max); ax.ticks = []; for (let a = a0; a <= a1; a++) ax.ticks.push({ value: Date.UTC(a, 0, 1) });
+    } };
+  o.scales.y.ticks.callback = (v) => nfEixo.format(v);
+  o.scales.y.title = { display: true, text: `${mo} ${escNome}`, color: cor("--txt-3"), font: { family: "Inter", size: 11 } };
   o.scales.y.afterFit = (sc) => { sc.width = 62; };   // larguras fixas: o painel da dívida fica alinhado no tempo
   if (o.scales.y2) o.scales.y2.afterFit = (sc) => { sc.width = 46; };
-  if (o.scales.y2) {   // picos de P/L (lucro perto de zero) não podem achatar o resto da linha
-    const vs = [...pl.map(([, v]) => v), ...pjAnos.map((q) => q.y)].filter(ok).sort((x, y) => x - y);
-    const p95 = vs.length ? vs[Math.floor(vs.length * 0.95)] : 0;
-    if (vs.length && vs[vs.length - 1] > 2 * p95) o.scales.y2.max = Math.ceil(p95 * 1.5 / 5) * 5;
-  }
+  if (o.scales.y2 && tetoPL) o.scales.y2.max = tetoPL;
   if (o.scales.y2) { o.scales.y2.title = { display: true, text: "P/L", color: cor("--txt-3"), font: { family: "Inter", size: 11 } }; o.scales.y2.beginAtZero = true; o.scales.y2.ticks.callback = (v) => nf0.format(v); }
   // linha vertical em "hoje", separando o que já aconteceu do que é estimativa
   const hoje = Date.now();
@@ -1813,18 +1842,18 @@ function graficoReceitaPL(d, anos, k, mo, recNome) {
   const el2 = $("#g-rpl-div");
   if (!el2) return;
   charts = charts.filter((c) => { if (c.canvas === el2) { c.destroy(); return false; } return true; });
-  const dv = divAll.filter((p) => p.x >= o.scales.x.min && p.x <= o.scales.x.max);
+  const dv = (d.divida || []).map(([f, v]) => ({ x: ts(f), y: v / escD, f })).filter((p) => p.x >= o.scales.x.min && p.x <= o.scales.x.max);
   const o2 = optGraf({});
   o2.scales.x = { ...o.scales.x, ticks: { ...o.scales.x.ticks } };
-  o2.scales.y.ticks.callback = (v) => nf0.format(v);
+  o2.scales.y.ticks.callback = (v) => nfEixo.format(v);
   o2.scales.y.beginAtZero = true;
   o2.scales.y.afterFit = (sc) => { sc.width = 62; };
   o2.layout = { padding: { right: o.scales.y2 ? 46 : 0 } };
-  o2.scales.y.title = { display: true, text: "Dívida líq.", color: cor("--txt-3"), font: { family: "Inter", size: 11 } };
+  o2.scales.y.title = { display: true, text: `Dív. líq. (${escDNome})`, color: cor("--txt-3"), font: { family: "Inter", size: 11 } };
   o2.scales.y.grid = { color: (c) => c.tick && c.tick.value === 0 ? cor("--borda-forte") : cor("--borda") + "80" };
   o2.plugins.legend = { display: false };
   o2.interaction = { mode: "nearest", axis: "x", intersect: false };
-  o2.plugins.tooltip.callbacks = { title: (it) => `Balanço de ${dataBR(it[0].raw.f)}`, label: (it) => `Dívida líquida: ${mo} ${grande(it.raw.y * 1e9)}${it.raw.y < 0 ? " (caixa maior que a dívida)" : ""}` };
+  o2.plugins.tooltip.callbacks = { title: (it) => `Balanço de ${dataBR(it[0].raw.f)}`, label: (it) => `Dívida líquida: ${mo} ${grande(it.raw.y * escD)}${it.raw.y < 0 ? " (caixa maior que a dívida)" : ""}` };
   charts.push(new Chart(el2, { type: "line", data: { datasets: [{ label: "Dívida líquida", data: dv, borderColor: cor("--alerta"), backgroundColor: cor("--alerta") + "26", fill: "origin", borderWidth: 1.6, pointRadius: 3, pointHoverRadius: 5, tension: 0 }] }, options: o2 }));
 }
 function triAnterior(tri, x) {
