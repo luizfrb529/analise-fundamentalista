@@ -192,6 +192,12 @@ def fatores_cotacao() -> dict:
             out[a["ticker"] + ".SA"] = fc
             if fc.get("codigo_anterior"):
                 out[fc["codigo_anterior"] + ".SA"] = fc
+    try:   # ETFs de Londres cotados em pence (GBp): a série inteira vai para libras
+        for e in json.loads((Path(__file__).resolve().parents[1] / "data" / "etfs.json").read_text(encoding="utf-8"))["etfs"]:
+            if e.get("cotacao_em_pence"):
+                out[e["yahoo"]] = {"fator": 100, "desde": "1900-01-01", "so_preco": True}
+    except Exception:
+        pass
     return out
 
 
@@ -205,7 +211,7 @@ def normalizar_cotacao(df: pd.DataFrame, fc: dict) -> pd.DataFrame:
     for c in ("Open", "High", "Low", "Close", "Adj Close", "Dividends"):
         if c in d.columns:
             d.loc[novo, c] = d.loc[novo, c] / fc["fator"]
-    if "Volume" in d.columns:
+    if "Volume" in d.columns and not fc.get("so_preco"):
         d.loc[novo, "Volume"] = d.loc[novo, "Volume"] * fc["fator"]
     if fc.get("ignorar_de"):
         fora = (idx >= pd.Timestamp(fc["ignorar_de"])) & (idx <= pd.Timestamp(fc.get("ignorar_ate") or fc["ignorar_de"]))

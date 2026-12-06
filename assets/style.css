@@ -1089,6 +1089,10 @@ tr.sel td { background: var(--acento-fundo); }
 /* ETFs: domicílio (Brasil, EUA ou UCITS) */
 .tag-dom { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .03em; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--borda-forte); color: var(--txt-2); vertical-align: middle; cursor: help; white-space: nowrap; }
 .tag-dom.dom-eua { color: #5b8def; border-color: rgba(91, 141, 239, .45); background: rgba(91, 141, 239, .10); }
+.tag-dom.dom-etp { color: #d19a66; border-color: rgba(209, 154, 102, .45); background: rgba(209, 154, 102, .10); }
+.alerta-alav { margin-bottom: 14px; border-left: 3px solid var(--alerta); }
+.alerta-alav b { display: block; margin-bottom: 6px; }
+.alerta-alav p { margin: 0; color: var(--txt-2); line-height: 1.6; }
 .tag-dom.dom-ucits { color: #c678dd; border-color: rgba(198, 120, 221, .45); background: rgba(198, 120, 221, .10); }
 h1 .tag-dom { font-size: .8rem; }
 .dom-legenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-bottom: 14px; font-size: .8rem; color: var(--txt-2); line-height: 1.5; }

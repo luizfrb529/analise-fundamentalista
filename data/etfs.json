@@ -1,5 +1,5 @@
 {
- "_comentario": "Cadastro dos ETFs do site. A taxa aqui é a de referência, conferida em duas fontes; o pipeline (pipeline/etfs.py) substitui pelo valor publicado pela gestora quando consegue ler a página ou a API oficial. grupo: rf_br, acoes_br, acoes_ext, rf_ext, alternativos.",
+ "_comentario": "Cadastro dos ETFs do site. A taxa aqui é a de referência, conferida em duas fontes; o pipeline (pipeline/etfs.py) substitui pelo valor publicado pela gestora quando consegue ler a página ou a API oficial. grupo: rf_br, acoes_br, acoes_ext, rf_ext, alternativos, alavancados (ETPs com alavancagem diária; cotacao_em_pence quando o Yahoo manda a cota de Londres em GBp).",
  "etfs": [
   {
    "ticker": "GPOS11",
@@ -675,6 +675,65 @@
     ]
    ],
    "composicao_rotulo": "Moedas contra as quais o ETF compra dólar (pesos do índice do dólar)"
+  },
+  {
+   "ticker": "3NVD",
+   "yahoo": "3NVD.L",
+   "moeda": "GBP",
+   "cotacao_em_pence": true,
+   "bolsa": "Londres",
+   "grupo": "alavancados",
+   "classe": "acoes",
+   "gestora": "Leverage Shares",
+   "emissor": "Leverage Shares plc (Irlanda)",
+   "distribui": false,
+   "taxa": 0.0075,
+   "taxa_fontes": [
+    "Leverage Shares (página do ETP)",
+    "justETF"
+   ],
+   "etp": true,
+   "alavancagem": 3,
+   "nome": "Leverage Shares 3x Long NVIDIA ETP",
+   "indice": "iSTOXX Leveraged 3X NVDA",
+   "subjacente": "NVDA",
+   "subjacente_nome": "NVIDIA",
+   "isin": "XS2820604770",
+   "listagem": "2020-06-04",
+   "descricao": "Busca entregar 3 vezes a variação de um dia da ação da NVIDIA, antes da taxa. A posição em ações é rebalanceada todo dia para voltar a 3 vezes, então, por mais de um dia, o resultado se afasta de 3 vezes a variação da NVIDIA no período: perde com o sobe e desce e ganha em tendências firmes. Os dividendos da NVIDIA são reinvestidos. Esta linha é negociada em libras; o mesmo ETP tem linha em dólar (NVD3).",
+   "pagina": "https://leverageshares.com/en/etps/leverage-shares-3x-nvidia-etp/"
+  },
+  {
+   "ticker": "SND3",
+   "yahoo": "SND3.L",
+   "moeda": "USD",
+   "bolsa": "Londres",
+   "grupo": "alavancados",
+   "classe": "acoes",
+   "gestora": "Leverage Shares",
+   "emissor": "Leverage Shares plc (Irlanda)",
+   "distribui": false,
+   "taxa": 0.0075,
+   "taxa_fontes": [
+    "Leverage Shares (página do ETP)",
+    "justETF"
+   ],
+   "etp": true,
+   "alavancagem": 3,
+   "nome": "Leverage Shares 3x Long SanDisk ETP",
+   "indice": "Euronext 3x Long SanDisk",
+   "subjacente": "SNDK",
+   "subjacente_nome": "SanDisk",
+   "isin": "XS3299462070",
+   "listagem": "2026-03-23",
+   "descricao": "Busca entregar 3 vezes a variação de um dia da ação da SanDisk, antes da taxa. A posição em ações é rebalanceada todo dia para voltar a 3 vezes, então, por mais de um dia, o resultado se afasta de 3 vezes a variação da SanDisk no período: perde com o sobe e desce e ganha em tendências firmes. Esta linha é negociada em dólar; o mesmo ETP tem linha em libras (3SND). Como a linha em dólar só tem cotação no Yahoo desde 02/12/2026, o gráfico e a volatilidade usam antes disso a linha em libras convertida para dólar pelo câmbio do dia.",
+   "pagina": "https://leverageshares.com/en/etps/leverage-shares-3x-long-sandisk-etp/",
+   "yahoo_historico": {
+    "yahoo": "3SND.L",
+    "pence": true,
+    "cambio": "GBPUSD=X",
+    "obs": "linha em libras do mesmo ETP (ISIN XS3299462070), convertida para dólar pelo câmbio do dia, até a linha em dólar ter histórico no Yahoo"
+   }
   }
  ]
 }

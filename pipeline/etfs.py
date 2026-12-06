@@ -64,12 +64,62 @@ def texto(html_: str) -> str:
 
 
 # ---------------------------------------------------------------- Yahoo: preço, volatilidade, proventos
+PENCE = {"fator": 100, "desde": "1900-01-01", "so_preco": True}
+
+
+def _sem_fuso(h: pd.DataFrame) -> pd.DataFrame:
+    h = h.copy()
+    h.index = (h.index.tz_localize(None) if getattr(h.index, "tz", None) is not None else h.index).normalize()
+    return h
+
+
+def emendar_historico(h: pd.DataFrame, outra: dict) -> pd.DataFrame:
+    """Linha nova com pouco histórico no Yahoo: completa com outra linha do mesmo ETP (mesmo ISIN) em outra moeda,
+    convertida pelo câmbio do dia, só nos dias antes do primeiro pregão da linha principal."""
+    o = yf.Ticker(outra["yahoo"]).history(period="6y", interval="1d", auto_adjust=False, actions=True)
+    if o is None or o.empty:
+        return h
+    if outra.get("pence"):
+        o = S.normalizar_cotacao(o, PENCE)
+    fx = yf.Ticker(outra["cambio"]).history(period="6y", interval="1d")["Close"]
+    h, o, fx = _sem_fuso(h), _sem_fuso(o), _sem_fuso(fx.to_frame())["Close"]
+    o = o[o.index < h.index[0]]
+    f = fx.reindex(o.index, method="ffill")
+    for c in ("Open", "High", "Low", "Close", "Adj Close", "Dividends"):
+        if c in o.columns:
+            o[c] = o[c] * f
+    o = o[o["Close"].notna()]
+    return pd.concat([o, h]).sort_index()
+
+
+def limpar_alavancado(h: pd.DataFrame) -> pd.DataFrame:
+    """ETP alavancado: o Yahoo às vezes não ajusta o grupamento de cotas da emissora e tem pregões com preço errado.
+    Grupamento (cota multiplicada ou dividida por 3 ou mais num dia, sem volta no dia seguinte): o histórico começa depois dele.
+    Preço isolado (alta de mais de 30% desfeita em mais de 15% no dia seguinte): o pregão sai."""
+    c = h["Close"]
+    r = c / c.shift(1)
+    for i in range(len(r) - 1, 0, -1):
+        if r.iloc[i] >= 3 or r.iloc[i] <= 1 / 3:
+            h = h.iloc[i:]
+            break
+    c = h["Close"]
+    r = (c / c.shift(1)).to_numpy()
+    fora = [h.index[i] for i in range(1, len(h) - 1) if r[i] > 1.3 and r[i + 1] < 0.85 and abs(r[i] * r[i + 1] - 1) < 0.1]
+    return h.drop(fora)
+
+
 def mercado(e: dict) -> dict:
     tk = yf.Ticker(e["yahoo"])
     h = tk.history(period="6y", interval="1d", auto_adjust=False, actions=True)
+    if h is not None and not h.empty and e.get("cotacao_em_pence"):
+        h = S.normalizar_cotacao(h, PENCE)   # pence para libras
     if h is None or h.empty:
         raise RuntimeError("sem histórico no Yahoo")
     h = h[h["Close"].notna()]
+    if e.get("yahoo_historico"):
+        h = emendar_historico(h, e["yahoo_historico"])
+    if e.get("alavancagem"):
+        h = limpar_alavancado(h)
     c = h["Close"]
     ult = float(c.iloc[-1])
     out = {"preco": round(ult, 4), "data_preco": c.index[-1].strftime("%Y-%m-%d"),
@@ -566,7 +616,8 @@ def documentos(e: dict) -> list[dict]:
 # ---------------------------------------------------------------- montagem
 def montar(e: dict, anterior: dict | None, blocos_cda: dict) -> dict:
     t = e["ticker"]
-    d = {k: e.get(k) for k in ("ticker", "nome", "gestora", "indice", "descricao", "bolsa", "moeda", "grupo", "classe", "distribui", "pagina", "ucits")}
+    d = {k: e.get(k) for k in ("ticker", "nome", "gestora", "indice", "descricao", "bolsa", "moeda", "grupo", "classe", "distribui", "pagina", "ucits",
+                                "etp", "alavancagem", "subjacente", "subjacente_nome", "isin", "emissor", "listagem")}
     d["taxa"], d["taxa_fonte"] = e.get("taxa"), "cadastro conferido em duas fontes: " + " e ".join(e.get("taxa_fontes", []))
     try:
         d.update(mercado(e))
@@ -701,7 +752,8 @@ def main():
         idx.append(d)
         time.sleep(0.3)
     resumo = [{k: d.get(k) for k in ("ticker", "nome", "gestora", "indice", "bolsa", "moeda", "grupo", "classe", "taxa", "preco", "var_dia", "data_preco",
-                                       "var_ano", "var_12m", "dy_12m", "volatilidade", "liquidez_21", "distribui", "ucits")} |
+                                       "var_ano", "var_12m", "dy_12m", "volatilidade", "liquidez_21", "distribui", "ucits",
+                                       "etp", "alavancagem", "subjacente")} |
               {"yield": ((d.get("renda_fixa") or {}).get("yield_tela") or (d.get("renda_fixa") or {}).get("ytm") or (d.get("renda_fixa") or {}).get("yield_sec")),
                "duration": (d.get("renda_fixa") or {}).get("duration"), "yahoo": next((e["yahoo"] for e in cad if e["ticker"] == d["ticker"]), None)} for d in idx]
     (SAIDA / "_index.json").write_text(json.dumps({"atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "etfs": resumo},
