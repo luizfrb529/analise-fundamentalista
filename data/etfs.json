@@ -428,6 +428,27 @@
    "vanguard": "BNDX"
   },
   {
+   "ticker": "BNDW",
+   "yahoo": "BNDW",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "rf_ext",
+   "classe": "renda_fixa",
+   "nome": "Vanguard Total World Bond",
+   "gestora": "Vanguard",
+   "indice": "Bloomberg Global Aggregate Float Adjusted Composite (hedge em dólar)",
+   "descricao": "A renda fixa de grau de investimento do mundo todo em um ETF: reúne o BND (títulos americanos) e o BNDX (títulos fora dos Estados Unidos, com proteção cambial para o dólar), na proporção do índice global.",
+   "distribui": true,
+   "taxa": 0.0005,
+   "taxa_fontes": [
+    "Vanguard",
+    "Yahoo Finance"
+   ],
+   "sec_series": "S000062658",
+   "fonte_rf": "vanguard",
+   "vanguard": "BNDW"
+  },
+  {
    "ticker": "VCLT",
    "yahoo": "VCLT",
    "bolsa": "Nasdaq",
