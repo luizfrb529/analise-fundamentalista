@@ -24,6 +24,19 @@
   }
  },
  {
+  "ticker": "SNAG11",
+  "nome": "Suno Agro",
+  "cnpj": "28152777000190",
+  "tipo": "fiagro",
+  "setor": "Agro",
+  "objetivo": {
+   "texto": "Gerar renda mensal previsível e pouco volátil com investimentos diversificados em crédito do agronegócio (revendas de insumos, café, laticínios, sementes e imóveis rurais), principalmente por meio de CRA, imóveis rurais, cotas de Fiagro e FIDC.",
+   "fonte": "Relatório gerencial de outubro de 2026",
+   "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1392086&cvm=true",
+   "tipo": "objetivo"
+  }
+ },
+ {
   "ticker": "RZTR11",
   "nome": "Riza Terrax",
   "setor": "Agro",

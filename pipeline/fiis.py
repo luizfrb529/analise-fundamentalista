@@ -428,8 +428,14 @@ def montar(fii: dict, cvm: dict, geral_todos: pd.DataFrame, px: pd.DataFrame | N
                 rend += [x for x in rendimento_xml(d["id"]) if not x["codigo"] or x["codigo"].upper() == t]
             except Exception as e:
                 print(f"{t}: aviso {d.get('id')}: {e}")
+    # aviso reapresentado com outra data base (mesmo pagamento, mês de referência e valor): fica o documento mais novo
+    reap = {}
+    for x in rend:
+        k2 = (x.get("pagamento"), x.get("referencia"), x["tipo"], x["valor"]) if x.get("pagamento") else ("doc", x["doc"], x["data_base"])
+        if k2 not in reap or x["doc"] > reap[k2]["doc"]:
+            reap[k2] = x
     vistos, proventos = set(), []
-    for x in sorted(rend, key=lambda x: (x["data_base"] or "", x["doc"]), reverse=True):   # retificações: fica a mais nova
+    for x in sorted(reap.values(), key=lambda x: (x["data_base"] or "", x["doc"]), reverse=True):   # retificações: fica a mais nova
         k = (x["data_base"], x["tipo"])
         if k not in vistos:
             vistos.add(k)
