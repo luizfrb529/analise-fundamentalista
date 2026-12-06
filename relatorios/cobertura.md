@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços até 3T2026
+Gerado em 06/12/2026 11:27 | Preços de fechamento de 2026-12-04 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | VULC3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 98/102 | 4 |
 | SBFG3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 94/102 | 8 |
 | AMOB3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 77/102 | 25 |
-| MELI34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/101 | 12 |
+| MELI34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | MRVE3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 81/102 | 21 |
 | TEND3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 98/102 | 4 |
 | DIRR3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 100/102 | 2 |
@@ -155,7 +155,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | ANTH34 | GERAL | None | SEC EDGAR (XBRL) | 15/101 | 86 |
 | A1ON34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 91/101 | 10 |
 | A1PH34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 97/101 | 4 |
-| A1PL34 | GERAL | 2025-05-31 | SEC EDGAR (XBRL) | 57/101 | 44 |
+| A1PL34 | GERAL | 2025-05-31 | SEC EDGAR (XBRL) | 54/101 | 47 |
 | A1PP34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | ASML34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 88/101 | 13 |
 | AVGO34 | GERAL | 2026-08-02 | SEC EDGAR (XBRL) | 96/101 | 5 |
@@ -174,7 +174,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | C1BR34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | C1RB34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 52/101 | 49 |
 | C1CJ34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 79/101 | 22 |
-| CEGG34 | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 80/101 | 21 |
+| CEGG34 | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 82/101 | 19 |
 | CHCM34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | CMCS34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/101 | 12 |
 | C2OI34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 78/101 | 23 |
@@ -238,7 +238,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | Q1UA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 94/101 | 7 |
 | REGN34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/101 | 19 |
 | RYTT34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/101 | 14 |
-| S2EA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 65/101 | 36 |
+| S2EA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 62/101 | 39 |
 | SKHY34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 66/101 | 35 |
 | SK1D34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 69/101 | 32 |
 | S2NW34 | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 71/101 | 30 |
@@ -362,7 +362,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | NBIS | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 61/96 | 35 |
 | CRWV | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 58/96 | 38 |
 | IREN | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 57/96 | 39 |
-| APLD | GERAL | 2026-08-31 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 53/96 | 43 |
+| APLD | GERAL | 2026-08-31 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 50/96 | 46 |
 | AAPL | GERAL | 2026-09-26 | SEC EDGAR (XBRL) | 94/96 | 2 |
 | NOW | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 84/96 | 12 |
 | ORCL | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 88/96 | 8 |
@@ -387,7 +387,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | QUBT | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 52/96 | 44 |
 | QNT | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 48/96 | 48 |
 | VST | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 88/96 | 8 |
-| CEG | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 78/96 | 18 |
+| CEG | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 80/96 | 16 |
 | GEV | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 52/96 | 44 |
 | BE | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 74/96 | 22 |
 | FCEL | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 60/96 | 36 |
@@ -401,7 +401,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | SPCX | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 53/96 | 43 |
 | UMAC | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 42/96 | 54 |
 | AMZN | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 84/96 | 12 |
-| MELI | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 85/96 | 11 |
+| MELI | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/96 | 14 |
 | CPNG | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 67/96 | 29 |
 | LQDT | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 63/96 | 33 |
 | COST | GERAL | 2026-08-31 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 84/96 | 12 |
@@ -425,7 +425,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | BRK-B | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 60/96 | 36 |
 | MSTR | TESOURARIA_CRIPTO | 2026-09-30 | SEC EDGAR (XBRL) | 62/90 | 28 |
 | BMNR | TESOURARIA_CRIPTO | 2026-08-31 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 53/90 | 37 |
-| MARA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 62/96 | 34 |
+| MARA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 60/96 | 36 |
 | LLY | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 68/96 | 28 |
 | JNJ | GERAL | 2026-09-27 | SEC EDGAR (XBRL) | 84/96 | 12 |
 | ABBV | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/96 | 9 |
@@ -523,7 +523,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | CBRE | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 84/96 | 12 |
 | HHH | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 57/96 | 39 |
 | BABA | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 74/96 | 22 |
-| SE | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 61/96 | 35 |
+| SE | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 58/96 | 38 |
 | DASH | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 76/96 | 20 |
 | GRAB | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 68/96 | 28 |
 | CPRT | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 64/96 | 32 |
@@ -555,7 +555,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | UUUU | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 58/96 | 38 |
 | ADUR | GERAL | 2026-08-31 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 48/96 | 48 |
 | PCT | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 56/96 | 40 |
-| LOOP | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 43/96 | 53 |
+| LOOP | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 51/96 | 45 |
 | AQMS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 43/96 | 53 |
 | AXON | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 83/96 | 13 |
 | KTOS | GERAL | 2026-09-27 | SEC EDGAR (XBRL) | 63/96 | 33 |
@@ -588,7 +588,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | FDX | GERAL | 2026-05-31 | SEC EDGAR (XBRL) | 78/96 | 18 |
 | FERG | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 71/96 | 25 |
 | GTX | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 71/96 | 25 |
-| IFF | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 77/96 | 19 |
+| IFF | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 78/96 | 18 |
 | KMX | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 72/96 | 24 |
 | KOF | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 63/96 | 33 |
 | MOH | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 81/96 | 15 |
@@ -616,7 +616,7 @@ Gerado em 05/12/2026 19:34 | Preços de fechamento de 2026-12-04 | Balanços at�
 | JOBY | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 55/96 | 41 |
 | EH | GERAL | 2026-06-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 47/96 | 49 |
 | EVTL | GERAL | None | SEC EDGAR (XBRL) | 14/96 | 82 |
-| LUNR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 53/96 | 43 |
+| LUNR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 52/96 | 44 |
 | BKSY | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 58/96 | 38 |
 | CRSP | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 57/96 | 39 |
 | NTLA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 59/96 | 37 |
@@ -1637,9 +1637,12 @@ Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
 - CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
@@ -3072,7 +3075,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Anthropic%22+OR+ANT%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
 
 Indicadores sem valor e motivo:
 
@@ -3225,6 +3227,7 @@ Indicadores sem valor e motivo:
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
 - Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
 - FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -3235,6 +3238,8 @@ Indicadores sem valor e motivo:
 - % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
+- Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
+- Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -3727,13 +3732,11 @@ Indicadores sem valor e motivo:
 - TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
-- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 6 exercícios ou extremos negativos
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 6 exercícios ou extremos negativos
 - CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 6 exercícios ou extremos negativos
@@ -5497,6 +5500,8 @@ Indicadores sem valor e motivo:
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
@@ -5505,6 +5510,7 @@ Indicadores sem valor e motivo:
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 11 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
@@ -8560,6 +8566,7 @@ Indicadores sem valor e motivo:
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
 - Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
 - Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -8567,6 +8574,8 @@ Indicadores sem valor e motivo:
 - % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
+- Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
+- Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## AAPL
 
@@ -9453,13 +9462,11 @@ Indicadores sem valor e motivo:
 - TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
-- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 6 exercícios ou extremos negativos
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 6 exercícios ou extremos negativos
 - CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 6 exercícios ou extremos negativos
@@ -9950,9 +9957,12 @@ Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
 - CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
@@ -10621,12 +10631,14 @@ Indicadores sem valor e motivo:
 - TIR implícita (principal) (`tir_implicita`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
 - Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 13 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
@@ -13353,6 +13365,8 @@ Indicadores sem valor e motivo:
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
+- Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
@@ -13361,6 +13375,7 @@ Indicadores sem valor e motivo:
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 11 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
@@ -14446,10 +14461,8 @@ Indicadores sem valor e motivo:
 
 - P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
-- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
-- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
@@ -14464,11 +14477,6 @@ Indicadores sem valor e motivo:
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
-- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
-- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
-- Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
@@ -14485,7 +14493,6 @@ Indicadores sem valor e motivo:
 - CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 15 exercícios ou extremos negativos
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
-- Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
 - FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -15613,7 +15620,6 @@ Indicadores sem valor e motivo:
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
 - CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
 - CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 11 exercícios ou extremos negativos
-- Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
 - Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -16797,6 +16803,7 @@ Indicadores sem valor e motivo:
 - % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
 - Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
+- Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## BKSY
 
