@@ -76,10 +76,6 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/etfs.py || echo "ETFs falharam; mantém os dados anteriores"
 
-      - name: Receita trimestral, P/L semanal e P/L projetado (consenso Yahoo e Nasdaq)
-        if: steps.checar.outputs.pular != 'sim'
-        run: python pipeline/receita_pl.py || echo "receita e P/L falharam; mantém os dados anteriores"
-
       - name: Retorno total (preço ajustado, proventos, CDI e IPCA)
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/retorno.py || echo "retorno total falhou; mantém os dados anteriores"
