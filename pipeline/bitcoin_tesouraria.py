@@ -35,11 +35,16 @@ def strategy_8k() -> dict | None:
             txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", S.get(url, headers=UA).text.replace("&#160;", " ").replace("&nbsp;", " ")))
         except Exception:
             continue
-        m = re.search(r"As of (\w+ \d{1,2}, \d{4}).{0,400}?Aggregate BTC Holdings.{0,300}?\$ ?[\d.,]+ \$ ?[\d.,]+ ([\d,]{5,}) \$", txt)
+        m = re.search(r"As of (\w+ \d{1,2}, \d{4}).{0,400}?Aggregate BTC Holdings.{0,300}?\$ ?[\d.,]+ \$ ?[\d.,]+ ([\d,]{5,}) \$ ?([\d.,]+) \$ ?([\d,]+)", txt)
         if m:
             quando = dt.datetime.strptime(m.group(1), "%B %d, %Y").date().isoformat()
+            dia = dt.date.fromisoformat(data).strftime('%d/%m/%Y')
             return {"ticker": "MSTR", "btc": float(m.group(2).replace(",", "")), "data": quando,
-                    "fonte": f"Strategy, 8-K de {dt.date.fromisoformat(data).strftime('%d/%m/%Y')} (SEC), tabela BTC Update", "url": url}
+                    "fonte": f"Strategy, 8-K de {dia} (SEC), tabela BTC Update", "url": url,
+                    # preço médio de compra e custo total (em bilhões) da mesma tabela, com taxas e despesas
+                    "custo_medio": float(m.group(4).replace(",", "")), "custo_total": float(m.group(3).replace(",", "")) * 1e9,
+                    "custo_moeda": "USD", "custo_data": quando,
+                    "custo_fonte": f"Strategy, 8-K de {dia} (SEC): Average Purchase Price, com taxas e despesas", "custo_url": url}
     return None
 
 
@@ -69,7 +74,10 @@ def main():
                     "btc": e["btc"], "data_btc": e["data"], "fonte_btc": e["fonte"], "url_btc": e.get("url"),
                     "acoes": i.get("acoes"), "divida_bruta": i.get("divida_bruta"), "caixa": i.get("caixa"),
                     "balanco_ate": f.get("data_ref") or (f.get("periodo") or {}).get("fim") if isinstance(f.get("periodo"), dict) else f.get("data_ref"),
-                    "btc_balanco": cr.get("btc"), "data_btc_balanco": cr.get("data")})
+                    "btc_balanco": cr.get("btc"), "data_btc_balanco": cr.get("data"),
+                    # preço médio de compra divulgado pela empresa (documento oficial), na moeda em que ela divulga
+                    "custo_medio": e.get("custo_medio"), "custo_total": e.get("custo_total"), "custo_moeda": e.get("custo_moeda"),
+                    "custo_data": e.get("custo_data"), "custo_fonte": e.get("custo_fonte"), "custo_url": e.get("custo_url")})
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps({"atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "empresas": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     for x in out:

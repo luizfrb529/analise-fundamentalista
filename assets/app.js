@@ -3737,7 +3737,9 @@ async function pgBitcoin(app) {
       const ev = ok(vm) ? vm + dl : null;
       return { ...e, p, usd, mo, btcPx, vm, nav, dl, ev,
         mnav: ok(vm) && nav ? vm / nav : null, mnavEv: ok(ev) && nav ? ev / nav : null,
-        implicito: ok(vm) ? vm / e.btc : null, sats: ok(e.acoes) ? (e.btc / e.acoes) * 1e8 : null };
+        implicito: ok(vm) ? vm / e.btc : null, sats: ok(e.acoes) ? (e.btc / e.acoes) * 1e8 : null,
+        // preço médio de compra na moeda em que a empresa divulga; compara com o bitcoin de agora na mesma moeda
+        cMo: e.custo_moeda === "USD" ? "US$" : "R$", cPx: e.custo_moeda === "USD" ? btcUsd : btcBrl };
     });
     const leitura = (x) => {
       if (!ok(x.mnav)) return "";
@@ -3757,6 +3759,15 @@ async function pgBitcoin(app) {
       mnavEv: "mNAV ajustado = (valor de mercado + dívida − caixa em dinheiro) ÷ valor dos bitcoins. Considera que a dívida também precisa ser paga e o caixa em dinheiro também pertence ao acionista. Na Strategy, não inclui as ações preferenciais.",
       impl: "Quanto custa cada bitcoin comprado indiretamente pela ação: valor de mercado ÷ bitcoins da empresa.",
       sats: "Satoshis (1 bitcoin = 100 milhões de satoshis) por ação: a fatia de bitcoin que cada ação representa.",
+      custo: "Quanto a empresa pagou, em média, por cada bitcoin que tem, segundo o próprio documento oficial (na moeda em que ela divulga).",
+      vsCusto: "Diferença entre o preço do bitcoin agora e o preço médio de compra da empresa. O valor embaixo é o ganho ou a perda ainda não realizada sobre todos os bitcoins dela.",
+    };
+    const custoCel = (x) => {
+      if (!ok(x.custo_medio)) return "";
+      const dif = ok(x.cPx) ? x.cPx / x.custo_medio - 1 : null;
+      const res = ok(x.cPx) ? (x.cPx - x.custo_medio) * x.btc : null;
+      return `<div><span>Preço médio de compra <i class="info" data-tip="${esc(tip.custo)}">?</i></span><b>${x.cMo} ${nf2.format(x.custo_medio)}</b><small>em ${dataBR(x.custo_data)} <a class="info" href="${esc(x.custo_url || "")}" target="_blank" rel="noopener" data-tip="${esc("Fonte: " + x.custo_fonte)}">i</a></small></div>
+        <div><span>Bitcoin vs. preço médio <i class="info" data-tip="${esc(tip.vsCusto)}">?</i></span><b class="${ok(dif) ? (dif >= 0 ? "pos" : "neg") : ""}">${ok(dif) ? (dif > 0 ? "+" : "") + nf2.format(dif * 100) + "%" : "n/d"}</b><small>${ok(res) ? `${res >= 0 ? "ganho" : "perda"} não realizada ${x.cMo} ${grande(Math.abs(res))}` : ""}</small></div>`;
     };
     const cel = (x) => `<div class="cartao btc-card">
       <div class="btc-cab">${empresa(x.ticker)}</div>
@@ -3771,6 +3782,7 @@ async function pgBitcoin(app) {
         <div><span>Bitcoin pela ação <i class="info" data-tip="${esc(tip.impl)}">?</i></span><b>${ok(x.implicito) ? x.mo + " " + nf2.format(x.implicito) : "n/d"}</b><small>no mercado: ${ok(x.btcPx) ? x.mo + " " + nf2.format(x.btcPx) : "n/d"}</small></div>
         <div><span>Satoshis por ação <i class="info" data-tip="${esc(tip.sats)}">?</i></span><b>${ok(x.sats) ? new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(x.sats) : "n/d"}</b></div>
         <div><span>Ações consideradas</span><b>${ok(x.acoes) ? new Intl.NumberFormat("pt-BR").format(x.acoes) : "n/d"}</b></div>
+        ${custoCel(x)}
       </div>
     </div>`;
     const quando = FAIXA.hora ? `atualizado às ${FAIXA.hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : "fechamento";
@@ -3780,7 +3792,7 @@ async function pgBitcoin(app) {
       <div class="btc-cards">${linhas.map(cel).join("")}</div>
       <div class="cartao" style="margin-top:16px"><div class="cartao-cab"><h3>Notícias dessas empresas</h3></div>
         ${notic.map((x) => `<div class="noticia"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a><div class="meta"><a href="#/ativo/${x.t}"><b>${x.t}</b></a> · ${esc(x.veiculo || "")} · ${x.data ? new Date(x.data).toLocaleDateString("pt-BR") : "n/d"}</div></div>`).join("") || '<p class="vazio">Sem notícias recentes.</p>'}</div>
-      <p class="sub" style="margin-top:12px">Bitcoin ao vivo pela AwesomeAPI; cotação das ações pela faixa ao vivo (Yahoo, atraso de até 15 minutos no pregão). Posição em bitcoin: última divulgada por cada empresa (Strategy: 8-K semanal na SEC; OranjeBTC e Méliuz: resultados e fatos divulgados, conferidos com o balanço). Dívida e caixa do último balanço. Não considera impostos, custos da empresa nem outros ativos e passivos. Conteúdo informativo, não é recomendação.</p>`;
+      <p class="sub" style="margin-top:12px">Bitcoin ao vivo pela AwesomeAPI; cotação das ações pela faixa ao vivo (Yahoo, atraso de até 15 minutos no pregão). Posição em bitcoin: última divulgada por cada empresa (Strategy: 8-K semanal na SEC; OranjeBTC e Méliuz: resultados e fatos divulgados, conferidos com o balanço). Preço médio de compra: o divulgado por cada empresa em documento oficial (Strategy: 8-K na SEC; OranjeBTC: custo de aquisição na nota do ITR à CVM; Méliuz: release de resultados à CVM). Dívida e caixa do último balanço. Não considera impostos, custos da empresa nem outros ativos e passivos. Conteúdo informativo, não é recomendação.</p>`;
   };
   desenhar();
   PAGINA_VIVA.fn = () => { if (rota().r === "bitcoin") desenhar(); };

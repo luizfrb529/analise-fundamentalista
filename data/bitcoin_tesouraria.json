@@ -1,26 +1,44 @@
 {
- "_leia": "Posição em bitcoin divulgada pelas empresas da aba 'Empresas com bitcoin'. A Strategy (MSTR) é lida sozinha do 8-K semanal na SEC (pipeline/bitcoin_tesouraria.py); as demais, cadastradas aqui com data e fonte. O robô também compara com o balanço (CVM/SEC) e usa o dado mais recente.",
+ "_leia": "Posição em bitcoin divulgada pelas empresas da aba 'Empresas com bitcoin'. A Strategy (MSTR) é lida sozinha do 8-K semanal na SEC (pipeline/bitcoin_tesouraria.py); as demais, cadastradas aqui com data e fonte. O robô também compara com o balanço (CVM/SEC) e usa o dado mais recente. Preço médio de compra (custo_*): Strategy lido do mesmo 8-K; OranjeBTC pelo custo de aquisição da nota de intangível do ITR (CVM); Méliuz pelo 'Preço Médio de Compra Acumulado' do release de resultados entregue à CVM.",
  "empresas": [
   {
    "ticker": "MSTR",
    "btc": 852500.0,
    "data": "2026-11-29",
    "fonte": "Strategy, 8-K de 30/11/2026 (SEC), tabela BTC Update",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+   "custo_medio": 75424.0,
+   "custo_total": 64300000000.0,
+   "custo_moeda": "USD",
+   "custo_data": "2026-11-29",
+   "custo_fonte": "Strategy, 8-K de 30/11/2026 (SEC): Average Purchase Price, com taxas e despesas",
+   "custo_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
   },
   {
    "ticker": "OBTC3",
    "btc": 3950,
    "data": "2026-09-30",
    "fonte": "OranjeBTC, resultado do 3T26 (3.950 BTC em tesouraria), confirmado pelo saldo no balanço da CVM",
-   "url": "https://bitnoticias.com.br/noticias/brasileira-oranjebtc-registra-primeiro-lucro-de-sua-historia-e-amplia-reserva-para-3-950-bitcoins"
+   "url": "https://bitnoticias.com.br/noticias/brasileira-oranjebtc-registra-primeiro-lucro-de-sua-historia-e-amplia-reserva-para-3-950-bitcoins",
+   "custo_medio": 562238.52,
+   "custo_total": 2220852000.0,
+   "custo_moeda": "BRL",
+   "custo_data": "2026-09-30",
+   "custo_fonte": "OranjeBTC, ITR do 3T26 (CVM), nota 9: custo de aquisição de R$ 2.220.852 mil para 3.950,0175 BTC",
+   "custo_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162510"
   },
   {
    "ticker": "CASH3",
    "btc": 526.7,
    "data": "2026-11-11",
    "fonte": "Méliuz: venda de 78 BTC para a recompra de ações, estoque passou de 604,7 para 526,7 BTC (fato divulgado; confirmado por BTG e imprensa)",
-   "url": "https://moonbh.com.br/capital-m/2026/11/11/meliuz-vende-78-bitcoins-recompra-acoes-cash3/"
+   "url": "https://moonbh.com.br/capital-m/2026/11/11/meliuz-vende-78-bitcoins-recompra-acoes-cash3/",
+   "custo_medio": 103321.6,
+   "custo_total": null,
+   "custo_moeda": "USD",
+   "custo_data": "2026-09-30",
+   "custo_fonte": "Méliuz, release de resultados do 3T26 (CVM): Preço Médio de Compra Acumulado, 526,7 BTC",
+   "custo_url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584233&numSequencia=1108939&numVersao=1"
   }
  ]
 }

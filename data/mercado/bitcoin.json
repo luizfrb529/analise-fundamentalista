@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-06T15:30:35",
+ "atualizado_em": "2026-12-06T16:04:39",
  "empresas": [
   {
    "ticker": "MSTR",
@@ -14,7 +14,13 @@
    "caixa": 2501456000,
    "balanco_ate": null,
    "btc_balanco": 847666.0,
-   "data_btc_balanco": "2026-09-30"
+   "data_btc_balanco": "2026-09-30",
+   "custo_medio": 75424.0,
+   "custo_total": 64300000000.0,
+   "custo_moeda": "USD",
+   "custo_data": "2026-11-29",
+   "custo_fonte": "Strategy, 8-K de 30/11/2026 (SEC): Average Purchase Price, com taxas e despesas",
+   "custo_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
   },
   {
    "ticker": "OBTC3",
@@ -29,7 +35,13 @@
    "caixa": 161769000.0,
    "balanco_ate": null,
    "btc_balanco": 3950.006027565078,
-   "data_btc_balanco": "2026-09-30"
+   "data_btc_balanco": "2026-09-30",
+   "custo_medio": 562238.52,
+   "custo_total": 2220852000.0,
+   "custo_moeda": "BRL",
+   "custo_data": "2026-09-30",
+   "custo_fonte": "OranjeBTC, ITR do 3T26 (CVM), nota 9: custo de aquisição de R$ 2.220.852 mil para 3.950,0175 BTC",
+   "custo_url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162510"
   },
   {
    "ticker": "CASH3",
@@ -44,7 +56,13 @@
    "caixa": 106271000.0,
    "balanco_ate": null,
    "btc_balanco": null,
-   "data_btc_balanco": null
+   "data_btc_balanco": null,
+   "custo_medio": 103321.6,
+   "custo_total": null,
+   "custo_moeda": "USD",
+   "custo_data": "2026-09-30",
+   "custo_fonte": "Méliuz, release de resultados do 3T26 (CVM): Preço Médio de Compra Acumulado, 526,7 BTC",
+   "custo_url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1584233&numSequencia=1108939&numVersao=1"
   }
  ]
 }
