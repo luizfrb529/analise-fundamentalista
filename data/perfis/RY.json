@@ -1,0 +1,74 @@
+{
+ "ticker": "RY",
+ "revisado_em": "2026-12-07",
+ "resumo": "Maior banco do Canadá, com varejo, banco comercial, gestão de patrimônio, seguros e banco de investimento. Lucrativo: ganhou C$ 23,1 bi no ano fiscal encerrado em outubro de 2026.",
+ "modelo": "O Royal Bank of Canada (RBC) ganha com juros de empréstimos, financiamentos imobiliários e cartões, tarifas de conta, taxas de gestão e assessoria a clientes de alta renda, seguros e com o banco de investimento (emissões, fusões e negociação para clientes). A maior parte do resultado vem do Canadá; nos EUA tem o City National Bank e operações de gestão de patrimônio e mercados de capitais. Os números são reportados em dólar canadense (C$), e o ano fiscal termina em 31 de outubro.",
+ "segmentos": [
+  {"nome": "Banco pessoal (varejo)", "peso_receita": 0.34, "periodo": "4T26", "obs": "Lucro de C$ 1,97 bi no trimestre, alta de 4%."},
+  {"nome": "Mercados de capitais", "peso_receita": 0.24, "periodo": "4T26", "obs": "Lucro de C$ 1,40 bi, queda de 2%."},
+  {"nome": "Gestão de patrimônio", "peso_receita": 0.23, "periodo": "4T26", "obs": "Lucro de C$ 1,36 bi, alta de 6%."},
+  {"nome": "Banco comercial", "peso_receita": 0.15, "periodo": "4T26", "obs": "Lucro de C$ 902 mi, alta de 11%."},
+  {"nome": "Seguros", "peso_receita": 0.04, "periodo": "4T26", "obs": "Lucro de C$ 203 mi, ante C$ 98 mi um ano antes."}
+ ],
+ "segmentos_base": "Lucro líquido por segmento (sem a área corporativa)",
+ "geografia": {"eua_pct": null, "exterior_pct": null, "periodo": null, "texto": "Sede em Toronto e Montreal (Canadá), com a maior parte do negócio no Canadá e operações nos EUA e em outros países."},
+ "temas": [
+  {"tema": "Juros e crédito no Canadá", "relacao": "A receita de juros e as provisões para perdas dependem dos juros e da economia canadense; a provisão sobre empréstimos caiu para 0,33% da carteira no 4T26, ante 0,39% um ano antes."},
+  {"tema": "Aquisição do HSBC Canada", "relacao": "Comprou o HSBC Bank Canada em 2024; em 2026 o menor reconhecimento de ajustes de valor justo dessa compra reduziu a margem de juros dos bancos pessoal e comercial, segundo o banco."},
+  {"tema": "Gestão de patrimônio", "relacao": "O lucro da gestão de patrimônio subiu 23% no ano fiscal de 2026, para C$ 5,29 bi, com C$ 1,70 tri sob gestão em outubro de 2026."}
+ ],
+ "diferencial": {
+  "texto": "O RBC é o maior dos cinco grandes bancos que dominam o mercado canadense, setor muito regulado e concentrado, o que limita a entrada de novos concorrentes. Tem grande base de depósitos (C$ 1,68 tri em outubro de 2026), rede de 1.242 agências e escala em gestão de patrimônio e mercados de capitais. O ponto fraco é a dependência da economia e do mercado imobiliário do Canadá, e nos EUA é um banco de porte médio frente aos grandes bancos americanos.",
+  "vantagem": {"nivel": "forte", "resumo": "Escala e base de depósitos no mercado bancário canadense, concentrado e regulado, além de marca e liderança em gestão de patrimônio no país."},
+  "concorrentes": ["TD Bank", "Scotiabank", "BMO", "CIBC", "National Bank of Canada"]
+ },
+ "potencial": {
+  "texto": "Segundo o banco, o retorno sobre o patrimônio de 17,4% no ano fiscal de 2026 ficou acima do objetivo de médio prazo de 17% ou mais. Em 2026 devolveu C$ 16 bi aos acionistas com dividendos e recompra de ações e, em 03/12/2026, elevou o dividendo trimestral em 7%, para C$ 1,89 por ação. O crescimento depende do crédito no Canadá, da gestão de patrimônio e do resultado de mercados de capitais, que varia com o ciclo.",
+  "metricas": [
+   {"rotulo": "Retorno sobre o patrimônio", "valor": "17,4%", "periodo": "ano fiscal 2026"},
+   {"rotulo": "Índice de capital (CET1)", "valor": "13,3%", "periodo": "out/2026"},
+   {"rotulo": "Dividendo trimestral", "valor": "C$ 1,89 por ação", "periodo": "declarado em 03/12/2026"}
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de C$ 23,1 bi no ano fiscal encerrado em 31/10/2026, alta de 13%, com lucro por ação diluído de C$ 16,18 (alta de 15%). As provisões para perdas de crédito caíram para C$ 3,9 bi no ano (C$ 4,4 bi em 2025). O índice de capital CET1 era de 13,3% em outubro de 2026, ante 13,5% um ano antes, e os ativos totais somavam C$ 2,58 tri.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "out/2026"
+ },
+ "riscos": [
+  "Economia e mercado imobiliário do Canadá, que pesam sobre a inadimplência e as provisões para perdas.",
+  "Queda dos juros, que pode reduzir a margem de juros.",
+  "Resultado de mercados de capitais, que varia com o ciclo de emissões e a volatilidade.",
+  "Exigências de capital dos reguladores do Canadá e dos EUA."
+ ],
+ "momento": "No 4T26 (4T26 fiscal, encerrado em 31/10/2026 e divulgado em 03/12/2026), o lucro foi de C$ 5,79 bi, alta de 6%, com lucro por ação diluído de C$ 4,08 (alta de 9%) e receita de C$ 18,2 bi (alta de 6%). O retorno sobre o patrimônio foi de 16,9% no trimestre. O banco elevou o dividendo trimestral para C$ 1,89 por ação. O CEO é Dave McKay.",
+ "destaques_resultado": {
+  "trimestre": "4T26",
+  "divulgado_em": "2026-12-03",
+  "positivos": [
+   "Lucro de C$ 5,79 bi, alta de 6% sobre o 4T25; lucro por ação diluído de C$ 4,08, alta de 9%.",
+   "Provisões para perdas de crédito de C$ 913 mi, queda de 9%; 0,33% da carteira, ante 0,39%.",
+   "Banco comercial lucrou C$ 902 mi, alta de 11%; seguros, C$ 203 mi, ante C$ 98 mi.",
+   "Dividendo trimestral elevado em 7%, para C$ 1,89 por ação."
+  ],
+  "negativos": [
+   "Mercados de capitais lucrou C$ 1,40 bi, queda de 2% sobre o 4T25.",
+   "Despesas sem juros de C$ 9,99 bi, alta de 7%, acima da alta de 6% da receita.",
+   "Índice de capital CET1 de 13,3%, ante 13,5% um ano antes."
+  ],
+  "atencao": [
+   "Menor reconhecimento de ajustes de valor justo da compra do HSBC Canada, que reduz a margem de juros.",
+   "Ritmo da economia canadense e efeito sobre a inadimplência."
+  ]
+ },
+ "fontes": [
+  {"titulo": "RBC: resultados do 4T26 e do ano fiscal de 2026 (6-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001000275/000119312526485872/d103278dex991.htm", "data": "2026-12-03"},
+  {"titulo": "RBC: release de resultados do 4T26 (newswire.ca)", "url": "https://www.newswire.ca/news-releases/royal-bank-of-canada-reports-fourth-quarter-and-2026-results-864012592.html", "data": "2026-12-03"},
+  {"titulo": "BNN Bloomberg: RBC reports Q4 profit up from year ago, raises quarterly dividend", "url": "https://www.bnnbloomberg.ca/business/company-news/2026/12/03/rbc-reports-q4-profit-up-from-year-ago-raises-quarterly-dividend/", "data": "2026-12-03"},
+  {"titulo": "Advisor.ca: RBC reports Q4 profit up from year ago", "url": "https://advisor.ca/industry-news/industry/rbc-reports-q4-profit-up-from-year-ago/", "data": "2026-12-03"}
+ ],
+ "pendencias": ["Divisão da receita entre Canadá, EUA e outros países e número de clientes não conferidos em 2 fontes; ficaram fora."],
+ "ultimo_resultado": "4T26"
+}

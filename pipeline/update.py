@@ -361,6 +361,29 @@ def proventos_yf(serie) -> list[dict]:
     return sorted(out, key=lambda x: x["data_com"], reverse=True)
 
 
+def completar_proventos(lista: list[dict], local, fx) -> tuple[list[dict], int]:
+    """Completa os dividendos em US$ com os da linha da bolsa de origem (ex.: RY.TO, em moeda local), quando o Yahoo
+    deixa pagamentos de fora na linha americana. Só entra a data sem pagamento em US$ a menos de 10 dias; o valor é
+    convertido pelo câmbio (moeda local por US$) do dia. Devolve a lista e quantos pagamentos foram completados."""
+    if local is None or len(local) == 0 or fx is None or len(fx) == 0:
+        return lista, 0
+    fxc = fx["Close"].dropna()
+    fxc.index = pd.to_datetime(fxc.index).tz_localize(None) if getattr(fxc.index, "tz", None) else pd.to_datetime(fxc.index)
+    datas = [pd.Timestamp(x["data_com"]) for x in lista]
+    novos = 0
+    for d, v in local.items():
+        d = pd.Timestamp(d).tz_localize(None) if pd.Timestamp(d).tzinfo else pd.Timestamp(d)
+        d = d.normalize()
+        if not v or any(abs((d - x).days) < 10 for x in datas):
+            continue
+        taxa = fxc[fxc.index <= d]
+        if not len(taxa):
+            continue
+        lista.append({"data_com": d.strftime("%Y-%m-%d"), "pagamento": None, "valor": round(float(v) / float(taxa.iloc[-1]), 4), "tipo": "PROVENTO", "referente": None})
+        novos += 1
+    return sorted(lista, key=lambda x: x["data_com"], reverse=True), novos
+
+
 def dpa_por_ano(lista: list[dict]) -> dict[int, float]:
     out = {}
     for p in lista:
@@ -586,6 +609,14 @@ def agenda_yfinance(simbolo: str, trimestral: list) -> dict:
         m = f0.month + 3
         ano, mes = f0.year + (m - 1) // 12, (m - 1) % 12 + 1
         fim = (dt.date(ano + (mes == 12), mes % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
+    if datas and fim:
+        # o Yahoo pode já apontar a divulgação seguinte (trimestre saiu e ainda não chegou à série): avança o fim
+        # do trimestre até a data ficar a menos de 95 dias dele (prazo máximo usual de divulgação)
+        while (min(datas) - dt.date.fromisoformat(fim)).days > 95:
+            f0 = dt.date.fromisoformat(fim)
+            m = f0.month + 3
+            ano, mes = f0.year + (m - 1) // 12, (m - 1) % 12 + 1
+            fim = (dt.date(ano + (mes == 12), mes % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
     if datas:
         out["proxima"] = {"data": min(datas).isoformat(), "fim": fim, "rotulo": I.rotulo_trimestre(fim) if fim else None,
                           "criterio": "calendário informado ao Yahoo Finance", "passou": False}
@@ -985,9 +1016,14 @@ def processar(ativo: dict, ctx: dict) -> dict:
         vm_brl = vm_usd * ptax if vm_usd and ptax else None
         res["mercado_exterior"] = mercado_ext
         dpa_bruto = proventos_yf(S.acoes_de(precos.get(ext), "Dividends"))
+        completados = 0
+        if stock and ativo.get("proventos_linha_local") and fx_serie is not None:
+            dpa_bruto, completados = completar_proventos(dpa_bruto, S.acoes_de(precos.get(ativo["proventos_linha_local"]), "Dividends"), fx_serie)
         dpa_lista = [{**p_, "valor": p_["valor"] * conv / adr} for p_ in dpa_bruto]
         if stock:
             fonte_prov = "yfinance (dividendos em US$ por " + ("ADR" if adr != 1 else "ação") + ")"
+            if completados:
+                fonte_prov += f"; {completados} pagamento(s) que faltavam completados pela linha {ativo['proventos_linha_local']}, convertidos pelo câmbio do dia"
         else:
             fonte_prov = "yfinance (proventos do papel no exterior" + (", convertidos pela PTAX atual)" if conv != 1 else ", US$)")
         dpa_ano = dpa_por_ano(dpa_lista)
@@ -1368,6 +1404,8 @@ def main():
             tks.add(p + ".SA")
         if a.get("ticker_exterior"):
             tks.add(a["ticker_exterior"])
+        if a.get("proventos_linha_local"):
+            tks.add(a["proventos_linha_local"])
     tks |= {"^BVSP", "^GSPC", "BTC-USD"} | set(MERCADO_FAIXA)
     precos = S.precos_yf(sorted(tks))
     faltam = sorted(tks - set(precos))

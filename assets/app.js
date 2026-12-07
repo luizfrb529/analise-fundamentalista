@@ -1410,7 +1410,8 @@ async function blocoSobre(t) {
   const porques = Object.entries(sens).filter(([, v]) => v.porque);
   // resultado mais novo do que o texto: avisa; os números do trimestre já estão na seção Resultados, que se atualiza sozinha
   const ult = ((D.fund[t] || {}).agenda || {}).ultima || {};
-  const defasado = pf && ult.rotulo && ((pf.ultimo_resultado && pf.ultimo_resultado !== ult.rotulo) || (ult.entrega && pf.revisado_em && ult.entrega > pf.revisado_em));
+  const ordTri = (r) => { const m = /^([1-4])T(\d{2})$/.exec(r || ""); return m ? +m[2] * 10 + +m[1] : 0; };   // "3T26" -> 263
+  const defasado = pf && ult.rotulo && ((pf.ultimo_resultado && ordTri(ult.rotulo) > ordTri(pf.ultimo_resultado)) || (ult.entrega && pf.revisado_em && ult.entrega > pf.revisado_em));
   const avisoRev = defasado ? `<p class="aviso-rev">Saiu o resultado do <b>${esc(ult.rotulo)}</b>${ult.entrega ? ` em ${esc(dataBR(ult.entrega))}` : ""}. O texto abaixo é anterior a ele e está na fila de revisão automática; os números do trimestre já estão em <a href="#" data-sec-ir="resultados">Resultados</a>.</p>` : "";
   const dr = pf && pf.destaques_resultado;
   const lista = (itens, cls, titulo) => itens && itens.length ? `<div class="dr-col ${cls}"><h4>${titulo}</h4><ul>${itens.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
