@@ -55,6 +55,7 @@ class _CifrasAntigas(requests.adapters.HTTPAdapter):
 
 SES.mount("https://portalibre.fgv.br", _CifrasAntigas())
 CAL_BLS = RAIZ / "data" / "agenda" / "calendario_bls.json"
+CAL_SECEX = RAIZ / "data" / "agenda" / "calendario_secex.json"
 MESES_EN = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 MESES_PT = {m: i + 1 for i, m in enumerate(["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"])}
 MESES_PT_LONGO = {m: i + 1 for i, m in enumerate(["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
@@ -174,6 +175,59 @@ def var_pct(serie: list, passo: int = 1) -> list:
     return [[p, round((v / m[soma_meses(p, -passo)] - 1) * 100, 3)] for p, v in serie if soma_meses(p, -passo) in m]
 
 
+def tri_soma(per: str, n: int) -> str:
+    a, q = int(per[:4]), int(per[-1])
+    k = a * 4 + (q - 1) + n
+    return tri(k // 4, k % 4 + 1)
+
+
+def var_tri(serie: list, anualizar: bool = False) -> list:
+    """Variação % contra o trimestre anterior, a partir do nível (índice ou valor real); anualizada se pedido."""
+    m = dict((p, v) for p, v in serie)
+    out = []
+    for p, v in serie:
+        a = m.get(tri_soma(p, -1))
+        if a:
+            r = v / a
+            out.append([p, round(((r ** 4 if anualizar else r) - 1) * 100, 4)])
+    return out
+
+
+def razao(num: list, den: list, fator: float = 100) -> list:
+    d = dict(den)
+    return [[p, round(v / d[p] * fator, 4)] for p, v in num if d.get(p)]
+
+
+def igpm_indice() -> list:
+    """Número-índice do IGP-M (FGV, ago/1994 = 100), republicado pelo Ipeadata com três casas."""
+    v = get("http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='IGP12_IGPM12')", timeout=60).json()["value"]
+    return [[x["VALDATA"][:7], float(x["VALVALOR"])] for x in v if x.get("VALVALOR") is not None][-30:]
+
+
+def igpm(passo: int) -> list:
+    try:
+        return var_pct(igpm_indice(), passo)
+    except Exception as e:
+        AVISOS.append(f"IGP-M pelo índice do Ipeadata: {e}; usando a variação do SGS")
+        return por_mes(sgs(189, 16)) if passo == 1 else []
+
+
+def comexstat_saldo() -> list:
+    """Saldo da balança comercial (exportação menos importação, FOB, US$ milhões) pela API oficial do Comex Stat (MDIC)."""
+    hoje = AGORA.date()
+    ini = f"{hoje.year - 2}-01"
+    tot = {}
+    for fluxo, sinal in (("export", 1), ("import", -1)):
+        corpo = {"flow": fluxo, "monthDetail": True, "period": {"from": ini, "to": f"{hoje.year}-12"}, "filters": [], "details": [], "metrics": ["metricFOB"]}
+        r = SES.post("https://api-comexstat.mdic.gov.br/general", json=corpo, timeout=60)
+        r.raise_for_status()
+        for x in r.json()["data"]["list"]:
+            k = mes(int(x["year"]), int(x["monthNumber"]))
+            tot.setdefault(k, [0, 0])
+            tot[k][0 if sinal > 0 else 1] += float(x["metricFOB"])
+    return sorted([[k, round((e - i) / 1e6, 3)] for k, (e, i) in tot.items() if e and i])
+
+
 def por_mes(serie: list) -> list:
     return [[d[:7], v] for d, v in serie]
 
@@ -181,7 +235,7 @@ def por_mes(serie: list) -> list:
 _BLS: dict = {}
 
 
-BLS_TODAS = ["CUSR0000SA0", "CUUR0000SA0", "CUSR0000SA0L1E", "WPSFD4", "CES0000000001", "LNS14000000"]
+BLS_TODAS = ["CUSR0000SA0", "CUUR0000SA0", "CUSR0000SA0L1E", "WPSFD4", "CES0000000001", "LNS14000000", "LNS13000000", "LNS11000000"]
 
 
 def _num(v):
@@ -217,7 +271,7 @@ def bea(codigo: str, freq: str = "Q") -> list:
         d = {}
         for linha in t.splitlines():
             cod, _, resto = linha.partition(",")
-            if cod in ("A191RL", "DPCCRGM", "DPCCRG"):
+            if cod in ("A191RL", "A191RX", "DPCCRGM", "DPCCRG"):
                 per, _, v = resto.partition(",")
                 d.setdefault(cod, []).append([per, _num(v.strip('"').replace(",", ""))])
         _BEA[freq] = d
@@ -600,6 +654,7 @@ IND = [
     # ---------------- Brasil
     dict(id="br_ipca", pais="BR", nome="IPCA (inflação oficial)", orgao="IBGE", unidade="%", casas=2, freq="mensal", defasagem=1,
          link="https://www.ibge.gov.br/explica/inflacao.php", cal=("ibge", "indice-nacional-de-precos-ao-consumidor-amplo"),
+         # o número-índice do IPCA é encadeado a partir da variação com duas casas: não há terceira casa a extrair
          serie=lambda: sidra("t/1737/n1/all/v/63"), extra=("12 meses", lambda: sidra("t/1737/n1/all/v/2265")),
          o_que="Variação dos preços ao consumidor no mês, a medida oficial da inflação no Brasil e a referência da meta do Banco Central.",
          alta="Inflação mais alta que no mês anterior tende a manter os juros (Selic) altos por mais tempo, o que pesa sobre bolsa e títulos prefixados.",
@@ -611,62 +666,62 @@ IND = [
          o_que="Prévia do IPCA, com preços coletados do dia 15 do mês anterior ao dia 15 do mês de referência.",
          alta="Prévia mais alta que a anterior sinaliza inflação mais forte no mês, o que tende a adiar cortes da Selic.",
          baixa="Prévia mais baixa que a anterior sinaliza alívio na inflação, o que reforça a expectativa de queda da Selic."),
-    dict(id="br_igpm", pais="BR", nome="IGP-M", orgao="FGV IBRE", unidade="%", casas=2, freq="mensal", defasagem=0,
-         link="https://portalibre.fgv.br/igp", cal=("fgv", "IGP-M"), serie=lambda: por_mes(sgs(189, 16)),
+    dict(id="br_igpm", pais="BR", nome="IGP-M", orgao="FGV IBRE", unidade="%", casas=3, freq="mensal", defasagem=0,
+         link="https://portalibre.fgv.br/igp", cal=("fgv", "IGP-M"), serie=lambda: igpm(1), extra=("12 meses", lambda: igpm(12)),
          o_que="Índice geral de preços da FGV, com peso grande dos preços no atacado. Corrige a maioria dos contratos de aluguel.",
          alta="IGP-M mais alto indica pressão de custos no atacado (matérias-primas, câmbio) que pode chegar ao consumidor e encarece aluguéis.",
          baixa="IGP-M mais baixo indica alívio nos preços no atacado, o que reduz a pressão futura sobre a inflação ao consumidor."),
-    dict(id="br_pib", pais="BR", nome="PIB (trimestre contra o anterior)", orgao="IBGE", unidade="%", casas=1, freq="trimestral", defasagem=None,
+    dict(id="br_pib", pais="BR", nome="PIB (trimestre contra o anterior)", orgao="IBGE", unidade="%", casas=2, freq="trimestral", defasagem=None,
          link="https://www.ibge.gov.br/explica/pib.php", cal=("ibge", "contas-nacionais-trimestrais"),
-         serie=lambda: sidra_tri("t/5932/n1/all/v/6564/c11255/90707"),
+         serie=lambda: var_tri(sidra_tri("t/1621/n1/all/v/584/c11255/90707", 14)),
          o_que="Crescimento da economia no trimestre em relação ao trimestre anterior, com ajuste sazonal.",
          alta="Crescimento maior que no trimestre anterior indica economia mais aquecida: bom para lucros das empresas, mas pode pressionar a inflação.",
          baixa="Crescimento menor que no trimestre anterior indica economia desacelerando: pesa sobre lucros e aumenta a chance de corte de juros."),
-    dict(id="br_ibcbr", pais="BR", nome="IBC-Br (prévia do PIB)", orgao="Banco Central", unidade="%", casas=2, freq="mensal", defasagem=2,
+    dict(id="br_ibcbr", pais="BR", nome="IBC-Br (prévia do PIB)", orgao="Banco Central", unidade="%", casas=3, freq="mensal", defasagem=2,
          link="https://www.bcb.gov.br/estatisticas/indicadoresconsolidados", cal=("bcb", "Índice de atividade econômica (IBC-Br)"),
          serie=lambda: var_pct(por_mes(sgs(24364, 16))),
          o_que="Índice de atividade econômica do Banco Central, uma prévia mensal do PIB. Variação contra o mês anterior, com ajuste sazonal.",
          alta="Atividade mais forte que no mês anterior: sinal de economia aquecida, bom para lucros, mas pode adiar cortes de juros.",
          baixa="Atividade mais fraca que no mês anterior: sinal de desaceleração, o que reforça a chance de corte da Selic."),
-    dict(id="br_varejo", pais="BR", nome="Vendas no varejo (restrito)", orgao="IBGE", unidade="%", casas=1, freq="mensal", defasagem=2,
+    dict(id="br_varejo", pais="BR", nome="Vendas no varejo (restrito)", orgao="IBGE", unidade="%", casas=2, freq="mensal", defasagem=2,
          link="https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html", cal=("ibge", "pesquisa-mensal-de-comercio"),
-         serie=lambda: sidra("t/8880/n1/all/v/11708/c11046/56734"), extra=("contra 1 ano antes", lambda: sidra("t/8880/n1/all/v/11709/c11046/56734")),
+         serie=lambda: var_pct(sidra("t/8880/n1/all/v/7170/c11046/56734", 28)), extra=("contra 1 ano antes", lambda: var_pct(sidra("t/8880/n1/all/v/7169/c11046/56734", 28), 12)),
          o_que="Volume de vendas do comércio varejista contra o mês anterior, com ajuste sazonal. Não inclui veículos, material de construção e atacado de alimentos.",
          alta="Varejo mais forte indica consumo das famílias aquecido: bom para varejistas, mas pode pressionar a inflação.",
          baixa="Varejo mais fraco indica consumo perdendo força: pesa sobre varejistas e reforça a expectativa de queda da Selic."),
-    dict(id="br_varejo_amp", pais="BR", nome="Vendas no varejo (ampliado)", orgao="IBGE", unidade="%", casas=1, freq="mensal", defasagem=2,
+    dict(id="br_varejo_amp", pais="BR", nome="Vendas no varejo (ampliado)", orgao="IBGE", unidade="%", casas=2, freq="mensal", defasagem=2,
          link="https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html", cal=("ibge", "pesquisa-mensal-de-comercio"),
-         serie=lambda: sidra("t/8881/n1/all/v/11708/c11046/56736"), extra=("contra 1 ano antes", lambda: sidra("t/8881/n1/all/v/11709/c11046/56736")),
+         serie=lambda: var_pct(sidra("t/8881/n1/all/v/7170/c11046/56736", 28)), extra=("contra 1 ano antes", lambda: var_pct(sidra("t/8881/n1/all/v/7169/c11046/56736", 28), 12)),
          o_que="Varejo incluindo veículos, material de construção e atacado de alimentos, contra o mês anterior, com ajuste sazonal.",
          alta="Ampliado mais forte indica consumo de bens duráveis (carros, construção) aquecido, ligado a crédito e confiança.",
          baixa="Ampliado mais fraco indica consumo de bens duráveis perdendo força, em geral ligado a juros altos e crédito mais caro."),
-    dict(id="br_servicos", pais="BR", nome="Volume de serviços", orgao="IBGE", unidade="%", casas=1, freq="mensal", defasagem=2,
+    dict(id="br_servicos", pais="BR", nome="Volume de serviços", orgao="IBGE", unidade="%", casas=2, freq="mensal", defasagem=2,
          link="https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html", cal=("ibge", "pesquisa-mensal-de-servicos"),
-         serie=lambda: sidra("t/5906/n1/all/v/11623/c11046/56726"),
+         serie=lambda: var_pct(sidra("t/5906/n1/all/v/7168/c11046/56726", 16)),
          o_que="Volume do setor de serviços (cerca de 70% do PIB) contra o mês anterior, com ajuste sazonal.",
          alta="Serviços mais fortes indicam demanda aquecida; como é o setor mais ligado à inflação de serviços, pode adiar cortes de juros.",
          baixa="Serviços mais fracos indicam demanda perdendo força, o que ajuda a desacelerar a inflação de serviços."),
-    dict(id="br_industria", pais="BR", nome="Produção industrial", orgao="IBGE", unidade="%", casas=1, freq="mensal", defasagem=2,
+    dict(id="br_industria", pais="BR", nome="Produção industrial", orgao="IBGE", unidade="%", casas=2, freq="mensal", defasagem=2,
          link="https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html",
-         cal=("ibge", "pesquisa-industrial-mensal-producao-fisica-brasil"), serie=lambda: sidra("t/8888/n1/all/v/11601/c544/129314"),
+         cal=("ibge", "pesquisa-industrial-mensal-producao-fisica-brasil"), serie=lambda: var_pct(sidra("t/8888/n1/all/v/12607/c544/129314", 16)),
          o_que="Produção física da indústria contra o mês anterior, com ajuste sazonal.",
          alta="Indústria mais forte indica economia aquecida e é bom sinal para empresas industriais.",
          baixa="Indústria mais fraca indica desaceleração, em geral ligada a juros altos e demanda menor."),
-    dict(id="br_desemprego", pais="BR", nome="Taxa de desemprego (PNAD)", orgao="IBGE", unidade="%", casas=1, freq="mensal", defasagem=1,
+    dict(id="br_desemprego", pais="BR", nome="Taxa de desemprego (PNAD)", orgao="IBGE", unidade="%", casas=2, freq="mensal", defasagem=1,
          link="https://www.ibge.gov.br/explica/desemprego.php", cal=("ibge", "pesquisa-nacional-por-amostra-de-domicilios-continua-mensal"),
-         serie=lambda: sidra("t/6381/n1/all/v/4099"), periodo_movel=True,
+         serie=lambda: razao(sidra("t/6318/n1/all/v/1641/c629/32446"), sidra("t/6318/n1/all/v/1641/c629/32386")), periodo_movel=True,
          o_que="Desemprego no trimestre móvel encerrado no mês de referência (por exemplo, ago-set-out).",
          alta="Desemprego maior indica mercado de trabalho mais fraco: menos renda e consumo, mais chance de corte de juros.",
          baixa="Desemprego menor indica mercado de trabalho forte: mais renda e consumo, mas pode pressionar salários e inflação."),
-    dict(id="br_caged", pais="BR", nome="Emprego formal (Novo Caged)", orgao="Ministério do Trabalho", unidade="mil vagas", casas=1, freq="mensal", defasagem=1,
+    dict(id="br_caged", pais="BR", nome="Emprego formal (Novo Caged)", orgao="Ministério do Trabalho", unidade="mil vagas", casas=2, freq="mensal", defasagem=1,
          link="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged", cal=("estimada_caged",),
-         serie=lambda: [[p, round(v / 1000, 1)] for p, v in var_abs(por_mes(sgs(28763, 16)))],
+         serie=lambda: [[p, round(v / 1000, 3)] for p, v in var_abs(por_mes(sgs(28763, 16)))],
          o_que="Saldo de empregos com carteira assinada no mês (contratações menos demissões).",
          alta="Saldo maior que no mês anterior indica mercado de trabalho mais forte: mais renda e consumo, com possível pressão sobre salários.",
          baixa="Saldo menor que no mês anterior indica contratações desacelerando: menos pressão sobre salários e inflação."),
-    dict(id="br_balanca", pais="BR", nome="Balança comercial", orgao="MDIC (Secex)", unidade="US$ mi", casas=0, freq="mensal", defasagem=1,
-         link="https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas", cal=("estimada_balanca",),
-         serie=lambda: por_mes(sgs(22707, 16)),
+    dict(id="br_balanca", pais="BR", nome="Balança comercial", orgao="MDIC (Secex)", unidade="US$ mi", casas=1, freq="mensal", defasagem=1,
+         link="https://comexstat.mdic.gov.br/", cal=("secex",),
+         serie=comexstat_saldo,
          o_que="Exportações menos importações de bens no mês, em milhões de dólares.",
          alta="Saldo maior indica mais dólares entrando pelo comércio, o que tende a apoiar o real.",
          baixa="Saldo menor indica menos dólares entrando pelo comércio, o que tende a pesar sobre o real."),
@@ -676,18 +731,18 @@ IND = [
          alta="Alta da Selic encarece o crédito e aumenta o rendimento da renda fixa; costuma pesar sobre bolsa, imóveis e consumo.",
          baixa="Corte da Selic barateia o crédito e reduz o rendimento da renda fixa; costuma favorecer bolsa e empresas endividadas."),
     # ---------------- EUA
-    dict(id="us_cpi", pais="US", nome="CPI (inflação ao consumidor)", orgao="BLS", unidade="%", casas=1, freq="mensal",
+    dict(id="us_cpi", pais="US", nome="CPI (inflação ao consumidor)", orgao="BLS", unidade="%", casas=2, freq="mensal",
          link="https://www.bls.gov/cpi/", cal=("bls", "cpi"), serie=lambda: var_pct(bls_ou_fred("CUSR0000SA0", "CPIAUCSL"), 1),
          extra=("12 meses", lambda: var_pct(bls_ou_fred("CUUR0000SA0", "CPIAUCNS"), 12)),
          o_que="Variação dos preços ao consumidor nos EUA no mês, com ajuste sazonal.",
          alta="Inflação americana mais alta tende a manter os juros do Fed altos por mais tempo: dólar mais forte e pressão sobre bolsas, inclusive a brasileira.",
          baixa="Inflação americana mais baixa abre espaço para o Fed cortar juros: dólar mais fraco e alívio para bolsas e emergentes."),
-    dict(id="us_cpi_nucleo", pais="US", nome="CPI núcleo (sem alimentos e energia)", orgao="BLS", unidade="%", casas=1, freq="mensal",
+    dict(id="us_cpi_nucleo", pais="US", nome="CPI núcleo (sem alimentos e energia)", orgao="BLS", unidade="%", casas=2, freq="mensal",
          link="https://www.bls.gov/cpi/", cal=("bls", "cpi"), serie=lambda: var_pct(bls_ou_fred("CUSR0000SA0L1E", "CPILFESL"), 1),
          o_que="Inflação ao consumidor sem alimentos e energia, que oscilam muito. É a medida que o mercado mais olha para prever o Fed.",
          alta="Núcleo mais alto indica inflação persistente, o que tende a adiar cortes de juros do Fed.",
          baixa="Núcleo mais baixo indica inflação cedendo de forma mais ampla, o que aproxima cortes de juros do Fed."),
-    dict(id="us_ppi", pais="US", nome="PPI (inflação ao produtor)", orgao="BLS", unidade="%", casas=1, freq="mensal",
+    dict(id="us_ppi", pais="US", nome="PPI (inflação ao produtor)", orgao="BLS", unidade="%", casas=2, freq="mensal",
          link="https://www.bls.gov/ppi/", cal=("bls", "ppi"), serie=lambda: var_pct(bls_ou_fred("WPSFD4", "PPIFIS"), 1),
          o_que="Variação dos preços recebidos pelos produtores (demanda final), um sinal antecipado da inflação ao consumidor.",
          alta="Preços ao produtor mais altos podem ser repassados ao consumidor nos meses seguintes.",
@@ -697,31 +752,32 @@ IND = [
          o_que="Vagas de trabalho criadas fora do setor agrícola no mês, o principal dado de emprego dos EUA.",
          alta="Mais vagas que no mês anterior indicam economia americana forte, o que pode adiar cortes de juros do Fed.",
          baixa="Menos vagas que no mês anterior indicam desaceleração, o que aumenta a chance de cortes de juros do Fed."),
-    dict(id="us_desemprego", pais="US", nome="Taxa de desemprego", orgao="BLS", unidade="%", casas=1, freq="mensal",
-         link="https://www.bls.gov/cps/", cal=("bls", "empsit"), serie=lambda: bls_ou_fred("LNS14000000", "UNRATE"),
+    dict(id="us_desemprego", pais="US", nome="Taxa de desemprego", orgao="BLS", unidade="%", casas=2, freq="mensal",
+         link="https://www.bls.gov/cps/", cal=("bls", "empsit"),
+         serie=lambda: razao(bls_ou_fred("LNS13000000", "UNEMPLOY"), bls_ou_fred("LNS11000000", "CLF16OV")),
          o_que="Percentual da força de trabalho americana sem emprego.",
          alta="Desemprego maior indica mercado de trabalho enfraquecendo, o que aumenta a chance de cortes de juros do Fed.",
          baixa="Desemprego menor indica mercado de trabalho apertado, o que pode pressionar salários e adiar cortes de juros."),
-    dict(id="us_seguro", pais="US", nome="Pedidos de seguro-desemprego", orgao="Departamento do Trabalho", unidade="mil", casas=0, freq="semanal",
-         link="https://www.dol.gov/ui/data.pdf", cal=("semanal_claims",), serie=lambda: [[d, round(v / 1000)] for d, v in fred("ICSA", "2025-06-01")],
+    dict(id="us_seguro", pais="US", nome="Pedidos de seguro-desemprego", orgao="Departamento do Trabalho", unidade="mil", casas=1, freq="semanal",
+         link="https://www.dol.gov/ui/data.pdf", cal=("semanal_claims",), serie=lambda: [[d, round(v / 1000, 3)] for d, v in fred("ICSA", "2025-06-01")],
          o_que="Novos pedidos de seguro-desemprego na semana, um termômetro rápido do mercado de trabalho americano.",
          alta="Mais pedidos indicam demissões aumentando, sinal de desaceleração.",
          baixa="Menos pedidos indicam poucas demissões, sinal de mercado de trabalho firme."),
-    dict(id="us_varejo", pais="US", nome="Vendas no varejo", orgao="Census Bureau", unidade="%", casas=1, freq="mensal",
+    dict(id="us_varejo", pais="US", nome="Vendas no varejo", orgao="Census Bureau", unidade="%", casas=2, freq="mensal",
          link="https://www.census.gov/retail/", cal=("census", "Advance Monthly Sales for Retail and Food Services"),
          serie=lambda: var_pct(por_mes(fred("RSAFS"))),
          o_que="Vendas do varejo e de alimentação nos EUA contra o mês anterior, com ajuste sazonal.",
          alta="Varejo mais forte indica consumo americano aquecido, motor de cerca de dois terços da economia dos EUA.",
          baixa="Varejo mais fraco indica consumo americano perdendo força."),
-    dict(id="us_pib", pais="US", nome="PIB (anualizado)", orgao="BEA", unidade="%", casas=1, freq="trimestral",
+    dict(id="us_pib", pais="US", nome="PIB (anualizado)", orgao="BEA", unidade="%", casas=2, freq="trimestral",
          link="https://www.bea.gov/data/gdp/gross-domestic-product", cal=("bea", r"^GDP"),
-         serie=lambda: bea("A191RL", "Q")[-14:],
+         serie=lambda: var_tri(bea("A191RX", "Q")[-15:], anualizar=True),
          o_que="Crescimento da economia americana no trimestre, em taxa anualizada. O BEA publica três estimativas para cada trimestre.",
          alta="Crescimento maior indica economia americana aquecida: bom para lucros, mas pode manter juros altos.",
          baixa="Crescimento menor indica economia americana desacelerando, o que aumenta a chance de cortes de juros."),
-    dict(id="us_pce", pais="US", nome="PCE núcleo (inflação que o Fed acompanha)", orgao="BEA", unidade="%", casas=1, freq="mensal",
+    dict(id="us_pce", pais="US", nome="PCE núcleo (inflação que o Fed acompanha)", orgao="BEA", unidade="%", casas=2, freq="mensal",
          link="https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy", cal=("bea", r"Personal Income and Outlays"),
-         serie=lambda: bea("DPCCRGM", "M")[-14:], extra=("12 meses", lambda: var_pct(bea("DPCCRG", "M")[-30:], 12)),
+         serie=lambda: var_pct(bea("DPCCRG", "M")[-16:]), extra=("12 meses", lambda: var_pct(bea("DPCCRG", "M")[-30:], 12)),
          o_que="Inflação dos gastos de consumo sem alimentos e energia. É a medida oficial da meta de 2% do Fed.",
          alta="PCE núcleo mais alto afasta a inflação da meta do Fed e tende a adiar cortes de juros.",
          baixa="PCE núcleo mais baixo aproxima a inflação da meta do Fed e abre espaço para cortes de juros."),
@@ -909,13 +965,24 @@ def datas(ind: dict) -> list:
                 for d in regra_mensal(d20)]
     if tipo == "estimada_caged":   # Ministério do Trabalho divulga no fim do mês seguinte (data varia)
         return [(dt.datetime(d.year, d.month, d.day, 14, 30, tzinfo=BR), None, True) for d in regra_mensal(lambda a, m: ultimo_dia_semana(a, m, 3))]
-    if tipo == "estimada_balanca":   # Secex: primeiro dia útil do mês, 15h
-        def pdu(a, m):
-            d = dt.date(a, m, 1)
-            while d.weekday() >= 5:
-                d += dt.timedelta(days=1)
-            return d
-        return [(dt.datetime(d.year, d.month, d.day, 15, 0, tzinfo=BR), None, True) for d in regra_mensal(pdu)]
+    if tipo == "secex":   # cronograma oficial da Secex (arquivo); meses além dele: 4º dia útil, 15h (regra observada em 2026)
+        d = json.loads(CAL_SECEX.read_text(encoding="utf-8"))
+        out = [(dt.datetime.fromisoformat(x["data"]).replace(tzinfo=BR), x["periodo"], False) for x in d["mensal"]]
+        ult = max(x[1] for x in out)
+
+        def du4(a, m):
+            dd, n = dt.date(a, m, 1), 0
+            while True:
+                if dd.weekday() < 5:
+                    n += 1
+                    if n == 4:
+                        return dd
+                dd += dt.timedelta(days=1)
+        for dd in regra_mensal(du4):
+            per = soma_meses(mes(dd.year, dd.month), -1)
+            if per > ult:
+                out.append((dt.datetime(dd.year, dd.month, dd.day, 15, 0, tzinfo=BR), per, True))
+        return out
     return []
 
 
@@ -942,8 +1009,11 @@ def arred(serie: list, casas: int) -> list:
 def montar(ind: dict, velho: dict | None, buscar: bool) -> dict:
     out = {k: ind[k] for k in ("id", "pais", "nome", "orgao", "unidade", "casas", "freq", "link", "o_que", "alta", "baixa")}
     out["periodo_movel"] = bool(ind.get("periodo_movel"))
-    serie = (velho or {}).get("serie") or []
-    extra = (velho or {}).get("extra")
+    if velho and velho.get("casas") != ind["casas"]:
+        buscar = True   # precisão mudou: busca de novo já nesta rodada
+    mesma = (velho or {}).get("casas") == ind["casas"]   # mudou a precisão: descarta o guardado (só o dado novo, com as casas novas)
+    serie = ((velho or {}).get("serie") or []) if mesma else []
+    extra = (velho or {}).get("extra") if mesma else None
     faixa = (velho or {}).get("faixa")
     out["tentado_em"] = iso(AGORA) if buscar else (velho or {}).get("tentado_em")
     if buscar:
@@ -964,6 +1034,10 @@ def montar(ind: dict, velho: dict | None, buscar: bool) -> dict:
         except Exception as e:
             AVISOS.append(f"{ind['id']}: {e}")
             out["erro"] = str(e)[:200]
+            if not serie:   # fonte fora do ar: fica o dado guardado, mesmo com a precisão antiga
+                serie = (velho or {}).get("serie") or []
+                extra = extra or (velho or {}).get("extra")
+                out["casas"] = (velho or {}).get("casas", ind["casas"])
             out["buscado_em"] = (velho or {}).get("buscado_em")
     else:
         out["buscado_em"] = (velho or {}).get("buscado_em")

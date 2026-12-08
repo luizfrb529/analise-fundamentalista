@@ -1,0 +1,53 @@
+{
+ "_fonte": "Cronograma de Divulgações da Balança Comercial (Secex/MDIC), planilha https://balanca.mdic.gov.br/balanca/cronograma/arquivos/dados_cronograma.xlsx, atualizada em 09/06/2026. Coletiva mensal / dados consolidados às 15h de Brasília. Renovar quando sair o cronograma de 2027 (o site do MDIC tem certificado incompleto e o robô não lê a planilha).",
+ "mensal": [
+  {
+   "data": "2026-01-06T15:00:00",
+   "periodo": "2025-12"
+  },
+  {
+   "data": "2026-02-05T15:00:00",
+   "periodo": "2026-01"
+  },
+  {
+   "data": "2026-03-05T15:00:00",
+   "periodo": "2026-02"
+  },
+  {
+   "data": "2026-04-07T15:00:00",
+   "periodo": "2026-03"
+  },
+  {
+   "data": "2026-05-07T15:00:00",
+   "periodo": "2026-04"
+  },
+  {
+   "data": "2026-06-03T15:00:00",
+   "periodo": "2026-05"
+  },
+  {
+   "data": "2026-07-03T15:00:00",
+   "periodo": "2026-06"
+  },
+  {
+   "data": "2026-08-06T15:00:00",
+   "periodo": "2026-07"
+  },
+  {
+   "data": "2026-09-04T15:00:00",
+   "periodo": "2026-08"
+  },
+  {
+   "data": "2026-10-06T15:00:00",
+   "periodo": "2026-09"
+  },
+  {
+   "data": "2026-11-06T15:00:00",
+   "periodo": "2026-10"
+  },
+  {
+   "data": "2026-12-04T15:00:00",
+   "periodo": "2026-11"
+  }
+ ]
+}

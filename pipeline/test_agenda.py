@@ -31,3 +31,14 @@ def test_soma_meses_e_trimestre():
     assert A.soma_meses("2026-01", -1) == "2025-12"
     assert A.soma_meses("2026-11", 2) == "2027-01"
     assert A.tri(2026, 3) == "2026-T3"
+
+
+def test_var_tri_e_anualizada():
+    s = [["2025-T4", 100.0], ["2026-T1", 101.0], ["2026-T3", 103.0]]
+    assert A.var_tri(s) == [["2026-T1", 1.0]]   # 2026-T2 faltando: T3 fica de fora
+    assert abs(A.var_tri(s, anualizar=True)[0][1] - 4.0604) < 1e-9
+    assert A.tri_soma("2026-T1", -1) == "2025-T4"
+
+
+def test_razao_desemprego():
+    assert A.razao([["2026-10", 5.0], ["2026-11", 4.0]], [["2026-10", 100.0]]) == [["2026-10", 5.0]]
