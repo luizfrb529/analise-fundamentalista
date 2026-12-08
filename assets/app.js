@@ -525,6 +525,7 @@ async function render() {
     else if (r === "guru") await pgGuru(app, p, q);
     else if (r === "aluguel") await pgAluguel(app, q);
     else if (r === "fluxo") await pgFluxo(app);
+    else if (r === "agenda") await pgAgenda(app, q);
     else if (r === "tecnica") await pgTecnica(app, q);
     else app.innerHTML = '<div class="cartao"><h1>Página não encontrada</h1><p><a class="lk" href="#/">Voltar ao início</a></p></div>';
     preencherMM200();
@@ -3864,6 +3865,251 @@ async function pgFluxo(app) {
     ${tabMeses ? `<div class="cartao"><div class="cartao-cab"><h3>Mês a mês em ${f.pregao.slice(0, 4)}</h3></div>${tabMeses}</div>` : ""}
     ${tabDias ? `<div class="cartao"><div class="cartao-cab"><h3>Últimos pregões</h3></div>${tabDias}</div>` : ""}
     <p class="sub" style="margin-top:10px">Fonte: ${esc(f.fonte)} A B3 divulga esses números com cerca de dois pregões de atraso; o saldo do dia é a diferença entre os acumulados do mês de dois pregões seguidos. Atualizado diariamente.</p>`;
+}
+
+/* =====================================================================
+   AGENDA ECONÔMICA: calendário de divulgações do Brasil, EUA e China (robô: pipeline/agenda_economica.py)
+   Dados ao vivo no ramo "mercado" (agenda.json, expectativas.json); cópia diária em data/agenda/
+   ===================================================================== */
+const AG_PAIS = { BR: "Brasil", US: "EUA", CN: "China" };
+const AG_DIA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+const AG_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const AG_EST = "Data estimada pela regra usual do publicador (o órgão não divulga calendário oficial com antecedência). Confirme no site do órgão.";
+const AG = { dados: null, exp: null, lido: 0 };
+
+async function agCarregar(forcar = false) {
+  if (!forcar && AG.dados && Date.now() - AG.lido < 180e3) return AG.dados;
+  const vivo = await jsonVivo("agenda.json");
+  const base = vivo || (await j(`data/agenda/agenda.json?t=${Math.floor(Date.now() / 300e3)}`, null));
+  if (base) { AG.dados = base; AG.lido = Date.now(); }
+  return AG.dados;
+}
+async function agExpectativas() {
+  if (AG.exp) return AG.exp;
+  AG.exp = (await jsonVivo("expectativas.json")) || (await j("data/agenda/expectativas.json", null));
+  return AG.exp;
+}
+function agNum(v, casas) { return ok(v) ? new Intl.NumberFormat("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(v) : null; }
+function agFmt(ind, v) {
+  const n = agNum(v, ind.casas);
+  if (n === null) return null;
+  const u = ind.unidade;
+  if (u === "%" || u === "% ao ano") return `${n}%`;
+  if (u === "US$ mi") return `US$ ${n} mi`;
+  if (u === "mil vagas" || u === "mil") return `${n} mil`;
+  return n;
+}
+function agPeriodo(ind, per, dv) {
+  if (ind.freq === "reuniao") return "Reunião";
+  if (ind.freq === "semanal") return dv ? `Semana até ${dataBR(agMenosDias(dv.data.slice(0, 10), 5)).slice(0, 5)}` : "Semanal";
+  if (!per) return ND;
+  let m = /^(\d{4})-T(\d)$/.exec(per);
+  if (m) return `${m[2]}º tri/${m[1].slice(2)}`;
+  m = /^(\d{4})-(\d{2})$/.exec(per);
+  if (!m) return esc(per);
+  const r = `${AG_MES[+m[2] - 1]}/${m[1].slice(2)}`;
+  return ind.periodo_movel ? `tri. até ${r}` : r;
+}
+function agMenosDias(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); }
+// valores de uma divulgação: anterior (último conhecido antes do período) e atual (o do período, quando já saiu)
+function agValores(ind, dv) {
+  const s = ind.serie || [], agora = Date.now(), quando = Date.parse(dv.data), passou = quando <= agora;
+  const r = { passou, atual: null, anterior: null, faixaAt: null, faixaAnt: null, extra: null };
+  if (ind.freq === "reuniao") {
+    const dia = dv.data.slice(0, 10), ate = agMenosDias(dia, -1);
+    const antes = (lst) => [...(lst || [])].filter((x) => x[0] < dia).pop();
+    const depois = (lst) => [...(lst || [])].filter((x) => x[0] <= ate).pop();
+    r.anterior = antes(s)?.[1] ?? null; r.faixaAnt = antes(ind.faixa)?.[1] ?? null;
+    if (passou && (ind.buscado_em || "") > dv.data) { r.atual = depois(s)?.[1] ?? null; r.faixaAt = depois(ind.faixa)?.[1] ?? null; }
+    return r;
+  }
+  if (ind.freq === "semanal") {
+    const dia = dv.data.slice(0, 10), ini = agMenosDias(dia, 8);
+    const i = s.findIndex((x) => x[0] > ini && x[0] < dia);
+    if (i >= 0) { r.atual = s[i][1]; r.anterior = i > 0 ? s[i - 1][1] : null; }
+    else r.anterior = [...s].filter((x) => x[0] < dia).pop()?.[1] ?? null;
+    if (!passou) r.atual = null;
+    return r;
+  }
+  const per = dv.periodo, i = per ? s.findIndex((x) => x[0] === per) : -1;
+  if (i >= 0 && passou) {
+    r.atual = s[i][1]; r.anterior = i > 0 ? s[i - 1][1] : null;
+    const e = (ind.extra?.serie || []).find((x) => x[0] === per); if (e) r.extra = e[1];
+  } else r.anterior = [...s].filter((x) => !per || x[0] < per).pop()?.[1] ?? null;
+  return r;
+}
+function agValorHtml(ind, v, faixa) {
+  if (!ok(v)) return null;
+  if (ok(faixa)) return `${agNum(faixa, 2)}% a ${agNum(v, 2)}%`;
+  return agFmt(ind, v);
+}
+function agDica(ind, val) {
+  const partes = [ind.o_que];
+  if (ok(val.atual) && ok(val.anterior)) {
+    const dif = +(val.atual - val.anterior).toFixed(6);
+    if (dif > 0) partes.push(`Veio acima do anterior (${agValorHtml(ind, val.anterior, val.faixaAnt)}). ${ind.alta}`);
+    else if (dif < 0) partes.push(`Veio abaixo do anterior (${agValorHtml(ind, val.anterior, val.faixaAnt)}). ${ind.baixa}`);
+    else partes.push("Igual ao anterior: sem mudança de direção.");
+  } else partes.push(`Se vier acima do anterior: ${ind.alta} Se vier abaixo: ${ind.baixa}`);
+  return partes.join(" ");
+}
+function agSeta(val) {
+  if (!ok(val.atual) || !ok(val.anterior)) return "";
+  const d = +(val.atual - val.anterior).toFixed(6);
+  return d > 0 ? '<span class="ag-seta" aria-label="acima do anterior">▲</span>' : d < 0 ? '<span class="ag-seta" aria-label="abaixo do anterior">▼</span>' : '<span class="ag-seta" aria-label="igual ao anterior">=</span>';
+}
+function agHora(iso) { const d = new Date(iso); return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }); }
+function agDiaBR(iso) { return new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }); }   // AAAA-MM-DD em Brasília
+
+async function pgAgenda(app, q) {
+  app.innerHTML = '<div class="carregando"><span></span>Carregando a agenda econômica</div>';
+  const d = await agCarregar();
+  if (!d || !(d.indicadores || []).length) { app.innerHTML = '<div class="cartao"><p class="vazio">Agenda econômica indisponível no momento.</p></div>'; return; }
+  const vis = ["semana", "proxima", "30d", "passado"].includes(q.get("v")) ? q.get("v") : "semana";
+  const pais = ["BR", "US", "CN"].includes(q.get("p")) ? q.get("p") : "todos";
+  const ir = (o) => { const x = { v: vis, p: pais, ...o }; location.hash = `#/agenda?v=${x.v}&p=${x.p}`; };
+  const desenhar = () => {
+    const dd = AG.dados || d;
+    const hoje = agDiaBR(new Date().toISOString());
+    const h0 = new Date(hoje + "T12:00:00Z"), dow = (h0.getUTCDay() + 6) % 7;   // segunda = 0
+    const seg = agMenosDias(hoje, dow), dom = agMenosDias(seg, -6);
+    const faixa = { semana: [seg, dom], proxima: [agMenosDias(seg, -7), agMenosDias(seg, -13)], "30d": [hoje, agMenosDias(hoje, -30)], passado: [agMenosDias(hoje, 30), hoje] }[vis];
+    const linhas = [];
+    for (const ind of dd.indicadores) {
+      if (pais !== "todos" && ind.pais !== pais) continue;
+      for (const dv of ind.divulgacoes || []) {
+        const dia = agDiaBR(dv.data);
+        if (dia < faixa[0] || dia > faixa[1]) continue;
+        if (vis === "passado" && Date.parse(dv.data) > Date.now()) continue;
+        linhas.push({ ind, dv, dia, val: agValores(ind, dv) });
+      }
+    }
+    linhas.sort((a, b) => (vis === "passado" ? b.dv.data.localeCompare(a.dv.data) : a.dv.data.localeCompare(b.dv.data)) || a.ind.pais.localeCompare(b.ind.pais));
+    const focus = dd.focus_ipca_mensal || {};
+    let corpo = "", diaAtual = "";
+    for (const x of linhas) {
+      if (x.dia !== diaAtual) {
+        diaAtual = x.dia;
+        const dt = new Date(x.dia + "T12:00:00Z");
+        corpo += `<tr class="ag-dia${x.dia === hoje ? " hoje" : ""}"><td colspan="7">${AG_DIA[dt.getUTCDay()]}, ${dataBR(x.dia)}${x.dia === hoje ? ' <span class="badge">Hoje</span>' : ""}</td></tr>`;
+      }
+      const { ind, dv, val } = x;
+      const atual = agValorHtml(ind, val.atual, val.faixaAt);
+      const ant = agValorHtml(ind, val.anterior, val.faixaAnt);
+      const fc = ind.id === "br_ipca" && ok(focus.meses?.[dv.periodo]) ? `<small class="ag-sub">Focus esperava ${agNum(focus.meses[dv.periodo], 2)}% <i class="info" data-tip="Mediana das projeções do mercado para o IPCA deste mês no Boletim Focus do Banco Central (último boletim antes da divulgação).">i</i></small>` : "";
+      const ex = ok(val.extra) ? `<small class="ag-sub">${esc(ind.extra.nome)}: ${agFmt(ind, val.extra)}</small>` : "";
+      let celAtual;
+      if (atual) celAtual = `<b>${atual}</b> ${agSeta(val)}${ex}`;
+      else if (val.passou) celAtual = `<span class="muted">aguardando o dado</span>`;
+      else celAtual = `<span class="muted">a divulgar</span>${fc}`;
+      if (atual && fc) celAtual += fc;
+      corpo += `<tr><td class="ag-hora">${agHora(dv.data)}${dv.estimada ? ` <i class="info" data-tip="${esc(AG_EST)}">e</i>` : ""}</td>
+        <td><span class="ag-pais ag-${ind.pais.toLowerCase()}">${AG_PAIS[ind.pais]}</span></td>
+        <td><a class="lk" href="${esc(ind.link)}" target="_blank" rel="noopener">${esc(ind.nome)}</a><small class="ag-sub">${esc(ind.orgao)}</small></td>
+        <td>${agPeriodo(ind, dv.periodo, dv)}${dv.obs ? `<small class="ag-sub">${esc(dv.obs)}</small>` : ""}</td>
+        <td class="n">${ant || ND}</td>
+        <td class="n">${celAtual}</td>
+        <td class="ag-q"><i class="info porque" data-tip="${esc(agDica(ind, val))}">?</i></td></tr>`;
+    }
+    if (!linhas.length) corpo = `<tr><td colspan="7" class="vazio">Nenhuma divulgação neste período.</td></tr>`;
+    $("#ag-tab").innerHTML = corpo;
+    $("#ag-hora").textContent = `Atualizado: ${new Date(dd.atualizado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}`;
+    agResumo(dd);
+    AG.linhas = linhas;
+  };
+  const abaV = [["semana", "Esta semana"], ["proxima", "Próxima semana"], ["30d", "Próximos 30 dias"], ["passado", "Últimos 30 dias"]];
+  const abaP = [["todos", "Todos"], ["BR", "Brasil"], ["US", "EUA"], ["CN", "China"]];
+  app.innerHTML = `${trilha([["Agenda econômica"]])}<div class="cab-pagina"><div><h1>Agenda econômica</h1>
+      <p>Quando saem os principais dados da economia do Brasil, dos EUA e da China, com o resultado anterior e o atual. Horários de Brasília. Os números vêm dos órgãos oficiais de cada país e, nos índices privados (ISM, Michigan e Conference Board), do próprio publicador.</p></div>
+      <div class="datas"><span class="pilula"><i></i><span id="ag-hora"></span></span><span class="pilula">Fonte: órgãos oficiais</span></div></div>
+    <div class="cartao">
+      <div class="cartao-cab ag-cab"><h3>Calendário de divulgações</h3>
+        <div class="linha" style="gap:8px;flex-wrap:wrap">
+          <div class="abas" id="ag-v" style="margin:0">${abaV.map(([v, n]) => `<button data-v="${v}" class="${v === vis ? "ativo" : ""}">${n}</button>`).join("")}</div>
+          <div class="abas" id="ag-p" style="margin:0">${abaP.map(([v, n]) => `<button data-v="${v}" class="${v === pais ? "ativo" : ""}">${n}</button>`).join("")}</div>
+          <button class="btn peq" id="ag-xls">Baixar Excel</button>
+        </div></div>
+      <div class="tabela-wrap"><table class="resp ag-tabela"><thead><tr><th>Hora</th><th>País</th><th>Indicador</th><th>Período</th><th class="n">Anterior</th><th class="n">Atual</th><th></th></tr></thead><tbody id="ag-tab"></tbody></table></div>
+      <p class="sub" style="margin-top:10px">"?" explica o que o indicador mede e o efeito típico de um resultado acima ou abaixo do anterior. "e": data estimada pela regra usual do publicador. Variações mensais com ajuste sazonal quando o órgão publica assim. O site confere as fontes logo após o horário de cada divulgação; o dado aparece em cerca de 5 a 15 minutos. Conteúdo informativo, não é recomendação.</p>
+    </div>
+    <div class="cartao" style="margin-top:16px"><div class="cartao-cab"><h3>Último dado de cada indicador</h3></div><div id="ag-resumo"></div></div>
+    <div class="cartao" style="margin-top:16px" id="ag-exp-cartao">
+      <div class="cartao-cab ag-cab"><h3>Expectativas do mercado (Boletim Focus)</h3><div class="abas" id="ag-exp-abas" style="margin:0"></div></div>
+      <div class="grafico alto"><canvas id="g-ag-exp"></canvas></div>
+      <div id="ag-exp-tab"></div>
+      <p class="sub" id="ag-exp-nota" style="margin-top:6px"></p>
+    </div>`;
+  $$("#ag-v button").forEach((b) => b.onclick = () => ir({ v: b.dataset.v }));
+  $$("#ag-p button").forEach((b) => b.onclick = () => ir({ p: b.dataset.v }));
+  $("#ag-xls").onclick = () => baixarExcel(`agenda_economica_${vis}`, [{ nome: "Agenda", cab: ["Data", "Hora (Brasília)", "Data estimada", "País", "Indicador", "Órgão", "Período", "Unidade", "Anterior", "Atual"],
+    linhas: (AG.linhas || []).map(({ ind, dv, val }) => [dataBR(agDiaBR(dv.data)), agHora(dv.data), dv.estimada ? "sim" : "não", AG_PAIS[ind.pais], ind.nome, ind.orgao, agPeriodo(ind, dv.periodo, dv).replace(/<[^>]+>/g, ""), ind.unidade, val.anterior, val.atual]) }]);
+  desenhar();
+  agFocus(q);
+  PAGINA_VIVA.fn = async () => {
+    if (rota().r !== "agenda") return;
+    const antes = AG.dados && AG.dados.atualizado_em;
+    await agCarregar();
+    if (AG.dados && AG.dados.atualizado_em !== antes) desenhar();
+  };
+}
+
+function agResumo(dd) {
+  const el = $("#ag-resumo");
+  if (!el) return;
+  const agora = Date.now();
+  el.innerHTML = ["BR", "US", "CN"].map((p) => {
+    const inds = dd.indicadores.filter((i) => i.pais === p);
+    return `<h4 class="ag-h4">${AG_PAIS[p]}</h4><div class="tabela-rolagem"><table class="resp ag-tabela"><thead><tr><th>Indicador</th><th>Período</th><th class="n">Último</th><th class="n">Anterior</th><th>Próxima divulgação</th><th></th></tr></thead><tbody>
+    ${inds.map((ind) => {
+      const s = ind.serie || [], u = s[s.length - 1], a = s[s.length - 2];
+      const prox = (ind.divulgacoes || []).find((x) => Date.parse(x.data) > agora);
+      const fx = (ind.faixa || []), fu = fx[fx.length - 1], fa = fx[fx.length - 2];
+      const val = { atual: u?.[1], anterior: a?.[1], faixaAt: fu?.[1], faixaAnt: fa?.[1] };
+      const e = u && (ind.extra?.serie || []).find((x) => x[0] === u[0]);
+      const per = !u ? ND : ind.freq === "reuniao" ? `Desde ${dataBR(u[0])}` : ind.freq === "semanal" ? `Semana até ${dataBR(u[0]).slice(0, 5)}` : agPeriodo(ind, u[0]);
+      return `<tr><td><a class="lk" href="${esc(ind.link)}" target="_blank" rel="noopener">${esc(ind.nome)}</a><small class="ag-sub">${esc(ind.orgao)}</small></td><td>${per}</td>
+        <td class="n">${u ? `<b>${agValorHtml(ind, u[1], fu?.[1])}</b> ${agSeta(val)}${e ? `<small class="ag-sub">${esc(ind.extra.nome)}: ${agFmt(ind, e[1])}</small>` : ""}` : ND}</td>
+        <td class="n">${a ? agValorHtml(ind, a[1], fa?.[1]) : ND}</td>
+        <td>${prox ? `${dataBR(agDiaBR(prox.data))} ${agHora(prox.data)}${prox.estimada ? ` <i class="info" data-tip="${esc(AG_EST)}">e</i>` : ""}` : ND}</td>
+        <td class="ag-q"><i class="info porque" data-tip="${esc(agDica(ind, val))}">?</i></td></tr>`;
+    }).join("")}</tbody></table></div>`;
+  }).join("");
+}
+
+const AG_FOCUS = { IPCA: ["IPCA", "%", 2], Selic: ["Selic (fim do ano)", "% ao ano", 2], PIB: ["PIB", "%", 2], "Câmbio": ["Câmbio (fim do ano)", "R$ por US$", 2] };
+async function agFocus(q) {
+  const e = await agExpectativas();
+  const cartao = $("#ag-exp-cartao");
+  if (!cartao) return;
+  if (!e || !Object.keys(e.indicadores || {}).length) { cartao.innerHTML = '<p class="vazio">Expectativas do Focus indisponíveis no momento.</p>'; return; }
+  const ks = Object.keys(AG_FOCUS).filter((k) => e.indicadores[k]);
+  let k = ks.includes(q.get("f")) ? q.get("f") : ks[0];
+  const desenhar = () => {
+    $("#ag-exp-abas").innerHTML = ks.map((x) => `<button data-v="${x}" class="${x === k ? "ativo" : ""}">${AG_FOCUS[x][0].replace(/ \(.*/, "")}</button>`).join("");
+    $$("#ag-exp-abas button").forEach((b) => b.onclick = () => { k = b.dataset.v; desenhar(); });
+    const [nome, unid, casas] = AG_FOCUS[k];
+    const series = e.indicadores[k];
+    const anos = Object.keys(series).sort();
+    const datas = [...new Set(anos.flatMap((a) => series[a].map((x) => x[0])))].sort();
+    const cores = [cor("--serie") || cor("--acento"), cor("--serie-2"), cor("--alerta") || cor("--txt-2")];
+    charts.forEach((c) => { if (c.canvas && c.canvas.id === "g-ag-exp") c.destroy(); });
+    charts = charts.filter((c) => c.canvas && c.canvas.id !== "g-ag-exp");
+    const o = optGraf({ legenda: true });
+    o.plugins.title = { display: true, text: `${nome}: mediana das projeções (${unid})`, color: cor("--txt"), font: { family: "Inter", size: 14, weight: "600" } };
+    o.plugins.tooltip.callbacks.label = (ctx) => `${ctx.dataset.label}: ${agNum(ctx.parsed.y, casas)}${unid.startsWith("%") ? "%" : ""}`;
+    o.scales.y.ticks.callback = (v) => agNum(v, unid.startsWith("R$") ? 2 : 1);
+    charts.push(new Chart($("#g-ag-exp"), { type: "line", data: { labels: datas.map(dataBR), datasets: anos.map((a, i) => {
+      const m = new Map(series[a]);
+      return { label: a, data: datas.map((dd) => m.get(dd) ?? null), borderColor: cores[i % 3], backgroundColor: cores[i % 3], borderWidth: 2, pointRadius: 0, tension: 0.1, spanGaps: true };
+    }) }, options: o }));
+    const ult = (a) => series[a][series[a].length - 1];
+    const ha = (a, dias) => { const lim = agMenosDias(ult(a)[0], dias); return [...series[a]].filter((x) => x[0] <= lim).pop(); };
+    const f = (v) => (ok(v) ? `${agNum(v, casas)}${unid.startsWith("%") ? "%" : ""}` : ND);
+    $("#ag-exp-tab").innerHTML = `<div class="tabela-rolagem"><table class="resp ag-tabela"><thead><tr><th>Ano</th><th class="n">Hoje</th><th class="n">4 semanas antes</th><th class="n">12 meses antes</th></tr></thead><tbody>
+      ${anos.map((a) => `<tr><td><b>${a}</b></td><td class="n"><b>${f(ult(a)[1])}</b></td><td class="n">${f(ha(a, 28)?.[1])}</td><td class="n">${f(ha(a, 365)?.[1])}</td></tr>`).join("")}</tbody></table></div>`;
+    $("#ag-exp-nota").textContent = `Fonte: ${e.fonte}. Último boletim: ${dataBR(ult(anos[0])[0])}. ${k === "Selic" || k === "Câmbio" ? "Valor esperado para o fim de cada ano." : "Variação esperada para cada ano."} O Focus resume o que o mercado projeta; não é previsão do site.`;
+  };
+  desenhar();
 }
 
 async function pgAluguel(app, q) {

@@ -116,6 +116,12 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/mercados.py || echo "calendário das bolsas falhou; mantém o anterior"
 
+      - name: Agenda econômica (cópia diária; o ao vivo fica no ramo mercado)
+        if: steps.checar.outputs.pular != 'sim'
+        run: |
+          timeout 600 python pipeline/agenda_economica.py data/agenda/agenda.json --tudo || echo "agenda falhou; mantém a anterior"
+          timeout 600 python pipeline/agenda_economica.py data/agenda/expectativas.json --expectativas || echo "expectativas falharam; mantém as anteriores"
+
       - name: Logos de ativos novos
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/logos.py

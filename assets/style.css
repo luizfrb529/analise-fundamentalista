@@ -1102,3 +1102,16 @@ h1 .tag-dom { font-size: .8rem; }
 @media (max-width: 720px) { .dom-legenda { grid-template-columns: minmax(0, 1fr); } }
 .etf-completa { max-height: 560px; overflow-y: auto; margin-top: 10px; }
 .etf-completa thead th { position: sticky; top: 0; background: var(--sup); z-index: 1; }
+
+/* Agenda econômica */
+.ag-cab { flex-wrap: wrap; gap: 10px; }
+.ag-tabela td { vertical-align: top; }
+.ag-tabela .ag-sub { display: block; color: var(--txt-3); font-size: .74rem; font-weight: 400; margin-top: 2px; }
+.ag-tabela tr.ag-dia td { background: var(--sup-2); font-weight: 700; font-size: .8rem; color: var(--txt-2); border-top: 1px solid var(--borda); }
+.ag-tabela tr.ag-dia.hoje td { color: var(--acento); }
+.ag-hora { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--txt-2); }
+.ag-pais { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--borda); font-size: .72rem; font-weight: 600; color: var(--txt-2); white-space: nowrap; }
+.ag-seta { font-size: .68rem; color: var(--txt-3); margin-left: 2px; }
+.ag-q { width: 24px; text-align: center; }
+.ag-h4 { margin: 14px 0 8px; font-size: .9rem; color: var(--txt-2); }
+.ag-h4:first-child { margin-top: 0; }

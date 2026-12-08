@@ -61,6 +61,9 @@ jobs:
           mkdir -p saida
           curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/mercado/noticias.json" -o saida/noticias.json || true
           curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/mercado/precos.json" -o saida/precos.json || rm -f saida/precos.json
+          curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/mercado/agenda.json" -o saida/agenda.json || true
+          curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/mercado/expectativas.json" -o saida/expectativas.json || true
+          ultima_exp=0
           while [ "$(date +%s)" -lt "$limite" ]; do
             agora=$(date +%s); rodada=$((rodada + 1))
             python pipeline/mercado.py saida/mercado.json || echo "falha nas cotações da faixa"
@@ -70,6 +73,11 @@ jobs:
             if [ $(( agora - ultima_noticia )) -ge 3300 ]; then
               python pipeline/ao_vivo.py noticias saida/noticias.json.novo && mv saida/noticias.json.novo saida/noticias.json || echo "falha nas notícias"
               ultima_noticia=$agora
+            fi
+            # agenda econômica: a cada rodada só as fontes com divulgação pendente; busca completa a cada 6 horas (regra do robô)
+            timeout 280 python pipeline/agenda_economica.py saida/agenda.json || echo "falha na agenda econômica"
+            if [ $(( agora - ultima_exp )) -ge 10800 ]; then
+              timeout 280 python pipeline/agenda_economica.py saida/expectativas.json --expectativas && ultima_exp=$agora || echo "falha nas expectativas do Focus"
             fi
             publicar || echo "falha ao publicar"
             echo "rodada $rodada publicada às $(date +%H:%M)"
