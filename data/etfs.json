@@ -736,6 +736,31 @@
    }
   },
   {
+   "ticker": "SNDC",
+   "yahoo": "SNDC",
+   "bolsa": "Cboe BZX",
+   "moeda": "USD",
+   "grupo": "alavancados",
+   "classe": "acoes",
+   "nome": "Corgi SNDK 2x Daily ETF",
+   "gestora": "Corgi",
+   "indice": "Ação da SanDisk (SNDK)",
+   "descricao": "Busca entregar 2 vezes a variação de um dia da ação da SanDisk, antes da taxa. Não compra a ação: usa swaps de retorno total. A exposição é refeita todo dia, então, por mais de um dia, o resultado se afasta de 2 vezes a variação da SanDisk no período: perde com o sobe e desce e ganha em tendências firmes. Entre os ETFs americanos de 2 vezes SanDisk é o de menor taxa (0,45% ao ano; SNDG 0,75%, SDK 1,50% e SNXX 1,49%), mas é o menor deles em patrimônio, perto de US$ 3 milhões em dezembro de 2026.",
+   "distribui": false,
+   "taxa": 0.0045,
+   "taxa_fontes": [
+    "Corgi (página do ETF)",
+    "Yahoo Finance"
+   ],
+   "sec_series": "S000104851",
+   "alavancagem": 2,
+   "subjacente": "SNDK",
+   "subjacente_nome": "SanDisk",
+   "listagem": "2026-06-26",
+   "pagina": "https://corgiam.com/sndc",
+   "sem_carteira": true
+  },
+  {
    "ticker": "BITU",
    "yahoo": "BITU",
    "bolsa": "NYSE Arca",

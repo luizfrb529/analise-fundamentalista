@@ -1115,3 +1115,59 @@ h1 .tag-dom { font-size: .8rem; }
 .ag-q { width: 24px; text-align: center; }
 .ag-h4 { margin: 14px 0 8px; font-size: .9rem; color: var(--txt-2); }
 .ag-h4:first-child { margin-top: 0; }
+
+/* ---------------- agenda econômica em formato de calendário */
+.tooltip.rica { white-space: normal; max-width: 360px; }
+.ag-tt-tit { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.ag-tt-tit span { font-size: .72rem; color: var(--txt-3); white-space: nowrap; }
+.ag-tt-sub { color: var(--txt-3); font-size: .74rem; }
+.ag-tt-val { display: grid; grid-template-columns: repeat(3, auto); gap: 12px; margin: 7px 0 5px; padding: 6px 0; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.ag-tt-val span { display: flex; flex-direction: column; font-size: .7rem; color: var(--txt-3); }
+.ag-tt-val b { font-size: .86rem; color: var(--txt); font-variant-numeric: tabular-nums; }
+.ag-tt-txt { margin-top: 5px; color: var(--txt-2); }
+.ag-nav { display: flex; align-items: center; gap: 8px; }
+.ag-nav h3 { margin: 0; min-width: 0; }
+.ag-nav .btn { min-width: 32px; font-size: 1.05rem; line-height: 1; }
+.ag-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; background: var(--borda); gap: 1px; }
+.ag-sem { background: var(--sup-2); text-align: center; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--txt-3); padding: 7px 0; }
+.ag-cel { background: var(--sup); min-height: 108px; padding: 6px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0; outline: none; }
+.ag-grade.semana .ag-cel { min-height: 200px; }
+.ag-cel:hover { background: var(--sup-2); }
+.ag-cel:focus-visible { box-shadow: inset 0 0 0 2px var(--acento); }
+.ag-cel.fds { background: color-mix(in srgb, var(--sup) 80%, var(--sup-2)); }
+.ag-cel.fora { opacity: .45; }
+.ag-cel.sel { box-shadow: inset 0 0 0 2px var(--acento); }
+.ag-cel-cab { display: flex; justify-content: space-between; align-items: center; }
+.ag-num { font-size: .82rem; font-weight: 600; color: var(--txt-2); width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-variant-numeric: tabular-nums; }
+.ag-cel.hoje .ag-num { background: var(--acento); color: var(--sobre-acento, #fff); }
+.ag-qtd { font-size: .66rem; color: var(--txt-3); }
+.ag-evs { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ag-ev { display: flex; align-items: center; gap: 5px; font-size: .72rem; line-height: 1.25; padding: 3px 5px; border-radius: 6px; background: var(--sup-2); border-left: 3px solid var(--ag-cor, var(--borda-forte)); min-width: 0; cursor: default; }
+.ag-ev:hover { background: var(--sup-3); }
+.ag-ev-br { --ag-cor: var(--serie, #3b82f6); }
+.ag-ev-us { --ag-cor: var(--serie-2, #94a3b8); }
+.ag-ev-cn { --ag-cor: var(--alerta, #d97706); }
+.ag-ev.saiu { color: var(--txt-3); }
+.ag-ev-pais { font-style: normal; font-size: .6rem; font-weight: 700; color: var(--txt-3); flex: none; }
+.ag-ev-hora { font-variant-numeric: tabular-nums; color: var(--txt-3); flex: none; }
+.ag-ev-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.ag-ev-val { flex: none; font-variant-numeric: tabular-nums; color: var(--txt); }
+.ag-grade.semana .ag-ev { display: grid; grid-template-columns: auto auto 1fr; gap: 2px 6px; padding: 5px 7px; }
+.ag-grade.semana .ag-ev-nome { grid-column: 1 / -1; order: 1; white-space: normal; font-weight: 500; color: var(--txt); }
+.ag-grade.semana .ag-ev.saiu .ag-ev-nome { color: var(--txt-2); }
+.ag-grade.semana .ag-ev-val { justify-self: end; }
+@media (max-width: 900px) {
+  .ag-ev-pais, .ag-ev-hora { display: none; }
+  .ag-grade.semana { grid-template-columns: minmax(0, 1fr); }
+  .ag-grade.semana .ag-sem { display: none; }
+  .ag-grade.semana .ag-cel { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .ag-cel { min-height: 62px; padding: 4px; }
+  .ag-grade.mes .ag-evs { flex-direction: row; flex-wrap: wrap; gap: 3px; }
+  .ag-grade.mes .ag-ev { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--ag-cor); }
+  .ag-grade.mes .ag-ev > * { display: none; }
+}
+.ag-legenda { display: flex; gap: 14px; margin-top: 8px; font-size: .74rem; color: var(--txt-3); }
+.ag-legenda span { display: inline-flex; align-items: center; gap: 5px; }
+.ag-legenda i { width: 9px; height: 9px; border-radius: 50%; background: var(--ag-cor); }
