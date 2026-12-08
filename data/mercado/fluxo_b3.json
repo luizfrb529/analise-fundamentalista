@@ -1,27 +1,27 @@
 {
- "atualizado_em": "2026-12-04T21:10:55",
- "pregao": "2026-12-02",
- "pregao_anterior": "2026-12-01",
+ "atualizado_em": "2026-12-08T02:08:14",
+ "pregao": "2026-12-03",
+ "pregao_anterior": "2026-12-02",
  "dia": {
-  "institucional": -385245000.0,
-  "instituicao_financeira": 999250000.0,
-  "estrangeiro": -1289272000.0,
-  "pessoa_fisica": 436041000.0,
-  "outros": 239225000.0
+  "institucional": -848215000.0,
+  "instituicao_financeira": 862429000.0,
+  "estrangeiro": -608398000.0,
+  "pessoa_fisica": 450459000.0,
+  "outros": 143725000.0
  },
  "mes": {
-  "institucional": -988099000.0,
-  "instituicao_financeira": 1495583000.0,
-  "estrangeiro": -1997692000.0,
-  "pessoa_fisica": 1100778000.0,
-  "outros": 389430000.0
+  "institucional": -1836314000.0,
+  "instituicao_financeira": 2358012000.0,
+  "estrangeiro": -2606090000.0,
+  "pessoa_fisica": 1551237000.0,
+  "outros": 533155000.0
  },
  "ano": {
-  "institucional": -48301813000.0,
-  "instituicao_financeira": 4192640000.0,
-  "estrangeiro": 24634562000.0,
-  "pessoa_fisica": 19665910000.0,
-  "outros": -191298000.0
+  "institucional": -49150028000.0,
+  "instituicao_financeira": 5055069000.0,
+  "estrangeiro": 24026164000.0,
+  "pessoa_fisica": 20116369000.0,
+  "outros": -47573000.0
  },
  "meses_faltando": [],
  "por_mes": {
@@ -103,22 +103,14 @@
    "outros": -294654000.0
   },
   "2026-12": {
-   "institucional": -988099000.0,
-   "instituicao_financeira": 1495583000.0,
-   "estrangeiro": -1997692000.0,
-   "pessoa_fisica": 1100778000.0,
-   "outros": 389430000.0
+   "institucional": -1836314000.0,
+   "instituicao_financeira": 2358012000.0,
+   "estrangeiro": -2606090000.0,
+   "pessoa_fisica": 1551237000.0,
+   "outros": 533155000.0
   }
  },
  "diario": [
-  {
-   "data": "2026-11-09",
-   "institucional": -478714000.0,
-   "instituicao_financeira": 599437000.0,
-   "estrangeiro": -85910000.0,
-   "pessoa_fisica": -34737000.0,
-   "outros": -78000.0
-  },
   {
    "data": "2026-11-10",
    "institucional": -13614000.0,
@@ -246,12 +238,20 @@
    "estrangeiro": -1289272000.0,
    "pessoa_fisica": 436041000.0,
    "outros": 239225000.0
+  },
+  {
+   "data": "2026-12-03",
+   "institucional": -848215000.0,
+   "instituicao_financeira": 862429000.0,
+   "estrangeiro": -608398000.0,
+   "pessoa_fisica": 450459000.0,
+   "outros": 143725000.0
   }
  ],
  "conferencia": {
-  "publicado": "2026-12-04",
-  "pdf_ate": "2026-12-02",
-  "regra": "2026-12-02",
+  "publicado": "2026-12-07",
+  "pdf_ate": "2026-12-03",
+  "regra": "2026-12-03",
   "ok": true
  },
  "fonte": "B3, Boletim Diário do Mercado (BDI), tabela Participação dos investidores: compras e vendas acumuladas no mês, em R$ mil. Pregões recentes pela API do BDI; meses fechados pelos PDFs do BDI publicados logo após o fim de cada mês.",

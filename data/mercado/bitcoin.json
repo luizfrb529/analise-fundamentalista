@@ -1,26 +1,26 @@
 {
- "atualizado_em": "2026-12-06T16:04:39",
+ "atualizado_em": "2026-12-08T02:07:58",
  "empresas": [
   {
    "ticker": "MSTR",
    "nome": "Strategy",
    "moeda": "USD",
-   "btc": 852500.0,
-   "data_btc": "2026-11-29",
-   "fonte_btc": "Strategy, 8-K de 30/11/2026 (SEC), tabela BTC Update",
-   "url_btc": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+   "btc": 853000.0,
+   "data_btc": "2026-12-06",
+   "fonte_btc": "Strategy, 8-K de 07/12/2026 (SEC), tabela BTC Update",
+   "url_btc": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm",
    "acoes": 425712979.0,
    "divida_bruta": 6715414000,
    "caixa": 2501456000,
    "balanco_ate": null,
    "btc_balanco": 847666.0,
    "data_btc_balanco": "2026-09-30",
-   "custo_medio": 75424.0,
-   "custo_total": 64300000000.0,
+   "custo_medio": 75409.0,
+   "custo_total": 64319999999.99999,
    "custo_moeda": "USD",
-   "custo_data": "2026-11-29",
-   "custo_fonte": "Strategy, 8-K de 30/11/2026 (SEC): Average Purchase Price, com taxas e despesas",
-   "custo_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+   "custo_data": "2026-12-06",
+   "custo_fonte": "Strategy, 8-K de 07/12/2026 (SEC): Average Purchase Price, com taxas e despesas",
+   "custo_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm"
   },
   {
    "ticker": "OBTC3",
