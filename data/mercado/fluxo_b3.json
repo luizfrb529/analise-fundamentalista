@@ -1,27 +1,27 @@
 {
- "atualizado_em": "2026-12-10T03:03:07",
- "pregao": "2026-12-07",
- "pregao_anterior": "2026-12-04",
+ "atualizado_em": "2026-12-10T11:01:51",
+ "pregao": "2026-12-08",
+ "pregao_anterior": "2026-12-07",
  "dia": {
-  "institucional": 63045000.0,
-  "instituicao_financeira": -88039000.0,
-  "estrangeiro": -774612000.0,
-  "pessoa_fisica": 512813000.0,
-  "outros": 286793000.0
+  "institucional": 769617000.0,
+  "instituicao_financeira": 89283000.0,
+  "estrangeiro": -1468066000.0,
+  "pessoa_fisica": 440238000.0,
+  "outros": 168928000.0
  },
  "mes": {
-  "institucional": -2118318000.0,
-  "instituicao_financeira": 3819726000.0,
-  "estrangeiro": -5197465000.0,
-  "pessoa_fisica": 2601647000.0,
-  "outros": 894410000.0
+  "institucional": -1348701000.0,
+  "instituicao_financeira": 3909009000.0,
+  "estrangeiro": -6665531000.0,
+  "pessoa_fisica": 3041885000.0,
+  "outros": 1063338000.0
  },
  "ano": {
-  "institucional": -49432032000.0,
-  "instituicao_financeira": 6516783000.0,
-  "estrangeiro": 21434789000.0,
-  "pessoa_fisica": 21166779000.0,
-  "outros": 313682000.0
+  "institucional": -48662415000.0,
+  "instituicao_financeira": 6606066000.0,
+  "estrangeiro": 19966723000.0,
+  "pessoa_fisica": 21607017000.0,
+  "outros": 482610000.0
  },
  "meses_faltando": [],
  "por_mes": {
@@ -103,11 +103,11 @@
    "outros": -294654000.0
   },
   "2026-12": {
-   "institucional": -2118318000.0,
-   "instituicao_financeira": 3819726000.0,
-   "estrangeiro": -5197465000.0,
-   "pessoa_fisica": 2601647000.0,
-   "outros": 894410000.0
+   "institucional": -1348701000.0,
+   "instituicao_financeira": 3909009000.0,
+   "estrangeiro": -6665531000.0,
+   "pessoa_fisica": 3041885000.0,
+   "outros": 1063338000.0
   }
  },
  "diario": [
@@ -246,6 +246,14 @@
    "estrangeiro": -774612000.0,
    "pessoa_fisica": 512813000.0,
    "outros": 286793000.0
+  },
+  {
+   "data": "2026-12-08",
+   "institucional": 769617000.0,
+   "instituicao_financeira": 89283000.0,
+   "estrangeiro": -1468066000.0,
+   "pessoa_fisica": 440238000.0,
+   "outros": 168928000.0
   }
  ],
  "conferencia": {
