@@ -1,27 +1,27 @@
 {
- "atualizado_em": "2026-12-11T06:02:20",
- "pregao": "2026-12-08",
- "pregao_anterior": "2026-12-07",
+ "atualizado_em": "2026-12-11T12:17:41",
+ "pregao": "2026-12-09",
+ "pregao_anterior": "2026-12-08",
  "dia": {
-  "institucional": 769617000.0,
-  "instituicao_financeira": 89283000.0,
-  "estrangeiro": -1468066000.0,
-  "pessoa_fisica": 440238000.0,
-  "outros": 168928000.0
+  "institucional": 1481316000.0,
+  "instituicao_financeira": -64301000.0,
+  "estrangeiro": -1955346000.0,
+  "pessoa_fisica": 299016000.0,
+  "outros": 239315000.0
  },
  "mes": {
-  "institucional": -1348701000.0,
-  "instituicao_financeira": 3909009000.0,
-  "estrangeiro": -6665531000.0,
-  "pessoa_fisica": 3041885000.0,
-  "outros": 1063338000.0
+  "institucional": 132615000.0,
+  "instituicao_financeira": 3844708000.0,
+  "estrangeiro": -8620877000.0,
+  "pessoa_fisica": 3340901000.0,
+  "outros": 1302653000.0
  },
  "ano": {
-  "institucional": -48662415000.0,
-  "instituicao_financeira": 6606066000.0,
-  "estrangeiro": 19966723000.0,
-  "pessoa_fisica": 21607017000.0,
-  "outros": 482610000.0
+  "institucional": -47181099000.0,
+  "instituicao_financeira": 6541765000.0,
+  "estrangeiro": 18011377000.0,
+  "pessoa_fisica": 21906033000.0,
+  "outros": 721925000.0
  },
  "meses_faltando": [],
  "por_mes": {
@@ -103,11 +103,11 @@
    "outros": -294654000.0
   },
   "2026-12": {
-   "institucional": -1348701000.0,
-   "instituicao_financeira": 3909009000.0,
-   "estrangeiro": -6665531000.0,
-   "pessoa_fisica": 3041885000.0,
-   "outros": 1063338000.0
+   "institucional": 132615000.0,
+   "instituicao_financeira": 3844708000.0,
+   "estrangeiro": -8620877000.0,
+   "pessoa_fisica": 3340901000.0,
+   "outros": 1302653000.0
   }
  },
  "diario": [
@@ -246,6 +246,14 @@
    "estrangeiro": -1468066000.0,
    "pessoa_fisica": 440238000.0,
    "outros": 168928000.0
+  },
+  {
+   "data": "2026-12-09",
+   "institucional": 1481316000.0,
+   "instituicao_financeira": -64301000.0,
+   "estrangeiro": -1955346000.0,
+   "pessoa_fisica": 299016000.0,
+   "outros": 239315000.0
   }
  ],
  "conferencia": {
