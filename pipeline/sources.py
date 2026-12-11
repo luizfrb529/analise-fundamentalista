@@ -271,14 +271,23 @@ def brapi_quote(tickers: list[str]) -> dict:
 
 
 # ------------------------------------------------------------------ macro
+def _bcb_json(url: str):
+    # a API do BCB às vezes responde 304 sem corpo, ou 200 com corpo vazio/não-JSON:
+    # pedir sem cache, validar o JSON e repetir com parâmetro único, que fura o cache intermediário.
+    # Sem validar, o .json() quebra a rotina (foi o que derrubou o retorno-mensal em 11/12/2026).
+    cab = {"Cache-Control": "no-cache", "Pragma": "no-cache"}
+    ult = None
+    for i in range(4):
+        try:
+            return get(url if i == 0 else f"{url}&_={int(time.time())}", headers=cab).json()
+        except Exception as e:
+            ult = e
+            time.sleep(2 * (i + 1))
+    raise ult
+
+
 def bcb_sgs(serie: int, ultimos: int = 1) -> list[dict]:
-    # a API do BCB às vezes responde 304 sem corpo; pedir sem cache resolve
-    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados/ultimos/{ultimos}?formato=json"
-    try:
-        return get(url, headers={"Cache-Control": "no-cache", "Pragma": "no-cache"}).json()
-    except Exception:
-        # segunda tentativa com parâmetro único na URL, que fura o cache intermediário
-        return get(f"{url}&_={int(time.time())}", headers={"Cache-Control": "no-cache", "Pragma": "no-cache"}).json()
+    return _bcb_json(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados/ultimos/{ultimos}?formato=json")
 
 
 def bcb_sgs_periodo(serie: int, anos: int = 11) -> list[dict]:
@@ -290,7 +299,7 @@ def bcb_sgs_periodo(serie: int, anos: int = 11) -> list[dict]:
         ini = max(inicio_total, fim.replace(year=fim.year - 9))
         url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados?formato=json"
                f"&dataInicial={ini:%d/%m/%Y}&dataFinal={fim:%d/%m/%Y}")
-        out = get(url, headers={"Cache-Control": "no-cache"}).json() + out
+        out = _bcb_json(url) + out
         fim = ini - dt.timedelta(days=1)
     return out
 
