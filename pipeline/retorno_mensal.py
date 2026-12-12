@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+import requests
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mercado_hist as MH  # noqa: E402
 import sources as S  # noqa: E402
@@ -29,20 +31,31 @@ def ultimo_mes_disponivel() -> str | None:
 
 def main():
     forcar = "--forcar" in sys.argv
-    atual = json.loads(ARQ.read_text(encoding="utf-8")).get("ultimo_mes") if ARQ.exists() else None
-    novo = ultimo_mes_disponivel()
-    if not forcar and atual and novo and novo <= atual:
-        print(f"sem mês novo fechado (arquivo já vai até {atual}); nada a fazer")
-        return
-    fim_mes = {}
-    for k in MH.FIM_MES_ITENS + ("dolar",):
-        c = MH.ITENS[k]
-        if "b3" in c:
-            serie = MH.b3_indice(c["b3"], 1994 if c["b3"] == "IBOV" else 2008)
-        else:
-            serie = [[d.date().isoformat(), float(v)] for d, v in MH.yahoo(c["yf"]).items()]
-        fim_mes[k] = MH.fim_de_mes(serie)
-    MH.mensal(fim_mes)
+    try:
+        atual = json.loads(ARQ.read_text(encoding="utf-8")).get("ultimo_mes") if ARQ.exists() else None
+        novo = ultimo_mes_disponivel()
+        if not forcar and atual and novo and novo <= atual:
+            print(f"sem mês novo fechado (arquivo já vai até {atual}); nada a fazer")
+            return
+        fim_mes = {}
+        for k in MH.FIM_MES_ITENS + ("dolar",):
+            c = MH.ITENS[k]
+            if "b3" in c:
+                serie = MH.b3_indice(c["b3"], 1994 if c["b3"] == "IBOV" else 2008)
+            else:
+                serie = [[d.date().isoformat(), float(v)] for d, v in MH.yahoo(c["yf"]).items()]
+            fim_mes[k] = MH.fim_de_mes(serie)
+        MH.mensal(fim_mes)
+    except (requests.RequestException, RuntimeError, json.JSONDecodeError) as e:
+        # Fonte fora do ar ou instável (BCB respondeu 200 com corpo vazio em 11/12/2026 e
+        # 503 em 12/12/2026): a rotina tenta todo dia do dia 10 ao 28, então sair sem gravar
+        # e tentar amanhã é o comportamento certo. Só vira falha de verdade no fim da janela,
+        # para o mês não ficar sem fechar em silêncio. Erro de código continua quebrando alto.
+        import datetime as dt
+        if dt.date.today().day <= 25:
+            print(f"fonte indisponível ({e}); nada gravado, tenta de novo amanhã")
+            return
+        raise
 
 
 if __name__ == "__main__":
