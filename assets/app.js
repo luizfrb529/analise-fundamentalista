@@ -4187,7 +4187,147 @@ async function agFocus(q) {
   desenhar();
 }
 
+/* =====================================================================
+   ALUGUEL DE AÇÕES: ranking pelo % do free float alugado e radar de short squeeze (data/aluguel/ranking.json)
+   ===================================================================== */
+const nf1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const AL_NIVEIS = [[0.02, "Baixo", "até 2%"], [0.05, "Moderado", "2 a 5%"], [0.10, "Alto", "5 a 10%"], [Infinity, "Muito alto", "10% ou mais"]];
+const alNivel = (p) => AL_NIVEIS.findIndex(([lim]) => p < lim);
+const AL_RADAR = {
+  forte: ["Pressão forte", "Muitos vendidos mantendo ou aumentando a posição, e o preço já subindo contra eles."],
+  curso: ["Em curso", "O preço subiu forte e os vendidos já estão devolvendo as ações (recompra)."],
+  observacao: ["Em observação", "Muitos vendidos, mas o preço ainda não engatou alta."],
+};
+const AL_EST = { aba: "ranking", f: "todas", per: "7", o: "pf", n: 25, busca: "", g: "todos" };
+function alNome(x) {
+  const n = x.no_site ? (A(x.t) || {}).nome || x.nome : x.nome || "";
+  return n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s.&-])([a-zà-ú])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(S\.?a\.?|Sa)$/i, "S.A.") : n;
+}
+function alSpark(v, cls) {
+  const s = (v || []).filter(ok);
+  if (s.length < 2) return '<span class="al-spk vazio"></span>';
+  const W = 72, H = 26, mn = Math.min(...s), mx = Math.max(...s), r = mx - mn || 1;
+  const d = s.map((y, i) => `${i ? "L" : "M"}${((i / (s.length - 1)) * W).toFixed(1)},${(H - 3 - ((y - mn) / r) * (H - 6)).toFixed(1)}`).join("");
+  return `<svg class="al-spk ${cls}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+const alQtd = (v) => (v >= 1e6 ? nf1.format(v / 1e6) + " mi" : v >= 1e3 ? nf1.format(v / 1e3) + " mil" : String(v));
+const alVar = (v, inverso = false) => (ok(v) ? `<span class="${inverso ? sinal(-v) : sinal(v)}">${v > 0 ? "+" : v < 0 ? "−" : ""}${nf1.format(Math.abs(v) * 100)}%</span>` : `<span class="muted">${ND}</span>`);
+function alAcao(x) {
+  const tag = x.no_site ? "a" : "span";
+  return `<${tag} class="al-acao"${x.no_site ? ` href="#/ativo/${x.t}"` : ""}>${logo(x.t)}<span class="al-acao-txt"><b>${x.t}</b><span class="muted">${esc(alNome(x))}${x.setor ? ` · ${esc(x.setor)}` : ""}</span></span></${tag}>`;
+}
 async function pgAluguel(app, q) {
+  const aba = q.get("aba") || "ranking";
+  const abasHtml = (atual) => `<div class="al-abas" role="tablist">${[["ranking", "Ranking"], ["radar", "Radar de short squeeze"], ["taxas", "Taxas e histórico"]].map(([k, n]) => `<button data-aba="${k}" class="${k === atual ? "ativo" : ""}">${n}</button>`).join("")}</div>`;
+  const ligarAbas = () => $$(".al-abas button").forEach((b) => b.onclick = () => { location.hash = `#/aluguel?aba=${b.dataset.aba}`; });
+  if (aba === "taxas") {
+    await pgAluguelTaxas(app, q);
+    app.querySelector(".cab-pagina")?.insertAdjacentHTML("afterend", abasHtml("taxas"));
+    ligarAbas();
+    return;
+  }
+  app.innerHTML = '<div class="carregando"><span></span>Carregando o aluguel de ações</div>';
+  const R = D.cache.alRank || (D.cache.alRank = await j("data/aluguel/ranking.json", null));
+  if (!R || !(R.linhas || []).length) { app.innerHTML = '<div class="cartao"><p class="vazio">Dados de aluguel indisponíveis no momento.</p></div>'; return; }
+  AL_EST.aba = aba;
+  const L = R.linhas, top = L[0];
+  const relevantes = L.filter((x) => x.valor >= 10e6 && ok(x.d7_qtd));
+  const sobe = [...relevantes].sort((a, b) => b.d7_qtd - a.d7_qtd)[0], cai = [...relevantes].sort((a, b) => a.d7_qtd - b.d7_qtd)[0];
+  app.innerHTML = `${trilha([["Aluguel de ações"]])}
+    <div class="cab-pagina"><div><h1>Aluguel de ações</h1>
+      <p>Quanto de cada ação da B3 está alugado, em relação às ações que circulam no mercado (free float). Aluguel alto costuma indicar muita gente vendida, apostando na queda.</p></div>
+      <div class="datas"><span class="pilula"><i></i>Posição de ${dataBR(R.data)}</span><span class="pilula">Fonte: B3 e CVM</span></div></div>
+    <div class="al-resumo">
+      <div class="al-res-item"><span class="muted">Mais alugada</span><b>${top.t}</b><span><b class="al-n${alNivel(top.pct_ff)}">${nf1.format(top.pct_ff * 100)}%</b> do free float</span></div>
+      <div class="al-res-item"><span class="muted">Total alugado</span><b>R$ ${grande(R.valor_total)}</b><span>em ${R.total} ações</span></div>
+      ${sobe ? `<div class="al-res-item"><span class="muted">Aluguel que mais subiu em 7 dias</span><b>${sobe.t}</b><span>${alVar(sobe.d7_qtd, true)} em ações alugadas</span></div>` : ""}
+      ${cai ? `<div class="al-res-item"><span class="muted">Aluguel que mais caiu em 7 dias</span><b>${cai.t}</b><span>${alVar(cai.d7_qtd, true)} em ações alugadas</span></div>` : ""}
+    </div>
+    ${abasHtml(aba)}
+    <div id="al-corpo"></div>`;
+  ligarAbas();
+  if (aba === "radar") alRadar(R); else alRanking(R);
+}
+function alRanking(R) {
+  const L = R.linhas, E = AL_EST;
+  const cont = { todas: L.length, muito: L.filter((x) => x.pct_ff >= 0.10).length, alto: L.filter((x) => x.pct_ff >= 0.05 && x.pct_ff < 0.10).length, subindo: L.filter((x) => x.d7_qtd > 0).length };
+  const corpo = $("#al-corpo");
+  corpo.innerHTML = `<div class="cartao al-cartao">
+    <div class="al-busca"><input id="al-q" type="search" placeholder="Buscar ação ou empresa" value="${esc(E.busca)}" aria-label="Buscar ação ou empresa"></div>
+    <div class="al-filtros">
+      <div class="chips" id="al-chips">${[["todas", "Todas"], ["muito", "Muito alto"], ["alto", "Alto"], ["subindo", "Aluguel subindo"]].map(([k, n]) => `<button class="chip ${E.f === k ? "ativo" : ""}" data-f="${k}">${k === "muito" ? '<i class="al-dot al-b3"></i>' : k === "alto" ? '<i class="al-dot al-b2"></i>' : ""}${n} <span class="al-cont">${cont[k]}</span></button>`).join("")}</div>
+      <div class="al-per"><span class="muted">Variação</span>${[["1", "1D"], ["7", "7D"], ["21", "1M"]].map(([k, n]) => `<button data-p="${k}" class="${E.per === k ? "ativo" : ""}">${n}</button>`).join("")}</div>
+    </div>
+    <div class="al-legenda"><span class="muted">Nível do aluguel:</span>${AL_NIVEIS.map(([, n, f], i) => `<span><i class="al-dot al-b${i}"></i>${n} <span class="muted">${f}</span></span>`).join("")}</div>
+    <div class="al-lista" id="al-lista"></div>
+    <div class="al-mais"><button class="btn" id="al-mais">Mostrar mais ações</button></div>
+    <p class="sub al-nota">% do free float = ações alugadas em aberto (B3) ÷ ações da classe em circulação no mercado (Formulário de Referência entregue à CVM, aplicado à quantidade atual de ações). 7D compara com 5 pregões atrás e 1M com 21 pregões. Desdobramentos e grupamentos são ajustados. Parte do aluguel é arbitragem, long-short ou proteção de outras posições, não aposta na queda. Conteúdo informativo, não é recomendação.</p>
+  </div>`;
+  const desenhar = () => {
+    const per = E.per, b = E.busca.trim().toLowerCase();
+    let v = L.filter((x) => (E.f === "todas" || (E.f === "muito" && x.pct_ff >= 0.10) || (E.f === "alto" && x.pct_ff >= 0.05 && x.pct_ff < 0.10) || (E.f === "subindo" && x.d7_qtd > 0))
+      && (!b || x.t.toLowerCase().includes(b) || alNome(x).toLowerCase().includes(b)));
+    const chave = { pf: (x) => x.pct_ff, qtd: (x) => x.qtd, valor: (x) => x.valor, dias: (x) => x.dias_zerar || 0 }[E.o];
+    v.sort((a, c) => chave(c) - chave(a));
+    const maxPf = Math.max(...L.map((x) => x.pct_ff));
+    const n = per === "1" ? 2 : per === "7" ? 6 : 22;
+    const rotPer = { 1: "1 dia", 7: "7 dias", 21: "1 mês" }[per];
+    const cab = (k, rot) => `<button class="al-ord ${E.o === k ? "ativo" : ""}" data-o="${k}">${rot}${E.o === k ? " ↓" : ""}</button>`;
+    $("#al-lista").innerHTML = `<div class="al-linha al-topo"><span>#</span><span>Ação</span>${cab("pf", "% do free float")}${cab("qtd", `Ações alugadas · ${rotPer}`)}${cab("valor", `Valor alugado · ${rotPer}`)}${cab("dias", 'Dias para zerar <i class="info" data-tip="Ações alugadas divididas pelo volume médio diário negociado (21 pregões). Quanto maior, mais tempo os vendidos levariam para recomprar tudo.">?</i>')}</div>`
+      + (v.slice(0, E.n).map((x, i) => {
+        const nv = alNivel(x.pct_ff), dq = x[`d${per}_qtd`], dv = x[`d${per}_valor`];
+        return `<div class="al-linha"><span class="al-pos">${i + 1}</span>${alAcao(x)}
+          <span class="al-barra-c"><span class="al-barra"><i class="al-b${nv}" style="width:${Math.max(3, (x.pct_ff / maxPf) * 100).toFixed(1)}%"></i></span><b class="al-n${nv}">${nf1.format(x.pct_ff * 100)}%</b></span>
+          <span class="al-mov">${alSpark(x.sq.slice(-n), ok(dq) && dq > 0 ? "sobe" : "cai")}<span><b>${alQtd(x.qtd)}</b>${alVar(dq, true)}</span></span>
+          <span class="al-mov">${alSpark(x.sv.slice(-n), ok(dv) && dv > 0 ? "sobe" : "cai")}<span><b>R$ ${grande(x.valor)}</b>${alVar(dv, true)}</span></span>
+          <span class="al-dias">${ok(x.dias_zerar) ? nf1.format(x.dias_zerar) : ND}</span></div>`;
+      }).join("") || '<p class="vazio">Nenhuma ação neste filtro.</p>');
+    $("#al-mais").parentElement.style.display = v.length > E.n ? "" : "none";
+    $("#al-mais").textContent = `Mostrar mais ações (${Math.min(E.n, v.length)} de ${v.length})`;
+    $$(".al-ord").forEach((b2) => b2.onclick = () => { E.o = b2.dataset.o; desenhar(); });
+  };
+  $$("#al-chips .chip").forEach((b) => b.onclick = () => { E.f = b.dataset.f; E.n = 25; $$("#al-chips .chip").forEach((c) => c.classList.toggle("ativo", c === b)); desenhar(); });
+  $$(".al-per button").forEach((b) => b.onclick = () => { E.per = b.dataset.p; $$(".al-per button").forEach((c) => c.classList.toggle("ativo", c === b)); desenhar(); });
+  $("#al-q").oninput = (e) => { E.busca = e.target.value; E.n = 25; desenhar(); };
+  $("#al-mais").onclick = () => { E.n += 25; desenhar(); };
+  desenhar();
+}
+function alRadar(R) {
+  const E = AL_EST, L = R.linhas.filter((x) => x.radar);
+  const cont = (g) => L.filter((x) => x.radar === g).length;
+  $("#al-corpo").innerHTML = `<p class="al-intro">Short squeeze é quando muitos vendidos precisam recomprar a ação ao mesmo tempo e o preço dispara. O radar cruza o aluguel com o movimento do preço e separa as ações em três grupos, por regras fixas e públicas (veja como funciona no fim da página).</p>
+    <div class="al-grupos">${Object.entries(AL_RADAR).map(([k, [n, d]]) => `<button class="al-grupo g-${k} ${E.g === k ? "ativo" : ""}" data-g="${k}"><span class="al-grupo-cab"><span class="al-selo g-${k}">${n}</span><b>${cont(k)}</b></span><span class="muted">${d}</span></button>`).join("")}</div>
+    <div class="cartao al-cartao" style="margin-top:16px">
+      <div class="cartao-cab"><h3 id="al-rad-tit"></h3><button class="btn peq" id="al-rad-todos">Ver todos os grupos</button></div>
+      <div class="al-lista al-radar" id="al-rad-lista"></div>
+    </div>
+    <div class="cartao al-cartao al-metodo" style="margin-top:16px"><h3>Como o radar funciona</h3>
+      <ul>
+        <li><b>Quem entra:</b> ações com pelo menos 5% do free float alugado e 2 dias ou mais para zerar a posição (ações alugadas ÷ volume médio de 21 pregões).</li>
+        <li><b>Pressão forte:</b> preço subiu 5% ou mais em 20 pregões, está acima da média dos últimos 20 dias, e as ações alugadas não caíram mais de 2% em 5 pregões (vendidos presos, mantendo ou aumentando a posição).</li>
+        <li><b>Em curso:</b> preço subiu 10% ou mais em 20 pregões e as ações alugadas caíram 5% ou mais em 5 pregões (vendidos recomprando).</li>
+        <li><b>Em observação:</b> as demais com nota 5 ou mais: aluguel alto, mas o preço ainda sem alta definida.</li>
+        <li><b>Nota de 0 a 10:</b> % do free float alugado (até 4 pontos, nota cheia em 25%), dias para zerar (até 3, cheia em 10 dias), taxa do aluguel (até 1, cheia em 20% ao ano) e alta do preço em 20 pregões (até 2, cheia em +20%).</li>
+      </ul>
+      <p class="sub">É uma triagem, não recomendação de investimento. Parte do aluguel é arbitragem, long-short ou proteção, e não aposta na queda. Atualizado todo dia útil com a posição do pregão anterior.</p></div>`;
+  const desenhar = () => {
+    const v = L.filter((x) => E.g === "todos" || x.radar === E.g).sort((a, b) => b.nota - a.nota);
+    $("#al-rad-tit").textContent = E.g === "todos" ? `Todas as ações do radar (${v.length})` : `${AL_RADAR[E.g][0]} (${v.length})`;
+    $("#al-rad-todos").style.display = E.g === "todos" ? "none" : "";
+    $$(".al-grupo").forEach((b) => b.classList.toggle("ativo", b.dataset.g === E.g));
+    $("#al-rad-lista").innerHTML = `<div class="al-linha al-topo"><span>Ação</span><span>Nota de squeeze</span><span>% do free float</span><span>Dias para zerar</span><span>Alugadas · 7 dias</span><span>Preço · 20 pregões</span></div>`
+      + (v.map((x) => `<div class="al-linha">${alAcao(x)}
+        <span class="al-nota-c"><span class="al-nota-barra"><i style="width:${x.nota * 10}%"></i></span><b>${nf1.format(x.nota)}</b><span class="al-selo g-${x.radar} peq">${AL_RADAR[x.radar][0]}</span></span>
+        <span><b class="al-n${alNivel(x.pct_ff)}">${nf1.format(x.pct_ff * 100)}%</b></span>
+        <span>${ok(x.dias_zerar) ? nf1.format(x.dias_zerar) : ND}</span>
+        <span>${alVar(x.d7_qtd, true)}</span>
+        <span class="al-mov">${alSpark(x.sp, ok(x.ret20) && x.ret20 > 0 ? "preco-sobe" : "preco-cai")}<span>${ok(x.preco) ? "R$ " + nf2.format(x.preco) : ""}${varHtml(x.ret20)}</span></span></div>`).join("") || '<p class="vazio">Nenhuma ação neste grupo hoje.</p>');
+  };
+  $$(".al-grupo").forEach((b) => b.onclick = () => { E.g = E.g === b.dataset.g ? "todos" : b.dataset.g; desenhar(); });
+  $("#al-rad-todos").onclick = () => { E.g = "todos"; desenhar(); };
+  desenhar();
+}
+async function pgAluguelTaxas(app, q) {
   app.innerHTML = '<div class="carregando"><span></span>Carregando o aluguel de ações</div>';
   const ind = D.cache.alInd || (D.cache.alInd = await j("data/aluguel/indice.json", null));
   if (!ind || !(ind.datas || []).length) { app.innerHTML = '<div class="cartao"><p class="vazio">Dados de aluguel indisponíveis no momento.</p></div>'; return; }
@@ -4195,7 +4335,7 @@ async function pgAluguel(app, q) {
   const tipo = q.get("tipo") || "Ação", porte = q.get("porte") || "todos", minimo = q.get("min") !== "0";
   const tk = (q.get("t") || "").toUpperCase(), met = q.get("m") || "taxa", per = q.get("p") || "3m";
   const dd = D.cache["al" + data] || (D.cache["al" + data] = await j(`data/aluguel/dia/${data}.json`, { linhas: [] }));
-  const ir = (o) => { const x = { d: data, tipo, porte, min: minimo ? "1" : "0", t: tk, m: met, p: per, ...o }; location.hash = `#/aluguel?d=${x.d}&tipo=${encodeURIComponent(x.tipo)}&porte=${x.porte}&min=${x.min}&t=${x.t}&m=${x.m}&p=${x.p}`; };
+  const ir = (o) => { const x = { d: data, tipo, porte, min: minimo ? "1" : "0", t: tk, m: met, p: per, ...o }; location.hash = `#/aluguel?aba=taxas&d=${x.d}&tipo=${encodeURIComponent(x.tipo)}&porte=${x.porte}&min=${x.min}&t=${x.t}&m=${x.m}&p=${x.p}`; };
   const PORTES = { todos: ["Todos os portes", () => true], small: ["Small caps (até R$ 10 bi)", (v) => ok(v) && v <= 10e9], mid: ["Mid caps (R$ 10 bi a R$ 50 bi)", (v) => ok(v) && v > 10e9 && v <= 50e9], large: ["Large caps (acima de R$ 50 bi)", (v) => ok(v) && v > 50e9] };
   const lista = dd.linhas.filter((x) => (tipo === "Todos" || x.tipo === tipo) && (!minimo || x.valor >= 1e6) && (porte === "todos" || PORTES[porte][1](x.vm)))
     .sort((a, b) => (b.taxa || 0) - (a.taxa || 0));

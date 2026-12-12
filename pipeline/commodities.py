@@ -43,6 +43,8 @@ ITENS = [
     ("aco", "Aço (EUA)", "Metais industriais", "yahoo", "HRC=F", "US$ por tonelada curta", "Nova York (Comex)", "Bobina laminada a quente no mercado americano."),
     ("minerio", "Minério de ferro", "Metais industriais", "yahoo", "TIO=F", "US$ por tonelada", "Singapura (via Comex)", "Matéria-prima do aço; base do resultado da Vale."),
     ("celulose", "Celulose", "Florestal", "shfe", "sp", "US$ por tonelada", "Xangai (SHFE), convertida do yuan", "Celulose de fibra longa branqueada negociada na bolsa de Xangai; a China é o maior comprador e o preço é referência para Suzano e Klabin, que vendem sobretudo fibra curta (eucalipto)."),
+    ("pvc", "PVC", "Químicos", "china", "114.vm|V0", "US$ por tonelada", "Dalian (DCE), convertido do yuan", "Resina de PVC (policloreto de vinila), usada em tubos, conexões, fios e perfis da construção civil. A China é o maior produtor e consumidor, e o contrato de Dalian é a referência de preço do produto na Ásia; serve de termômetro para a Unipar e a Braskem. O cloro, matéria-prima do PVC, não tem cotação pública em bolsa."),
+    ("soda", "Soda cáustica", "Químicos", "china", "115.SHM|SH0", "US$ por tonelada", "Zhengzhou (ZCE), convertida do yuan", "Soda cáustica líquida (32%), produzida junto com o cloro na eletrólise do sal. Usada na celulose, no alumínio e em químicos; referência para a Unipar. Contrato de Zhengzhou, convertido em dólar."),
     ("boi", "Boi gordo", "Agro", "cepea", "boi-gordo/boi-gordo-indicador-esalq-bmf|RTBGI", "R$ por arroba", "São Paulo (indicador CEPEA/B3)", "Preço da arroba do boi pronto para abate em São Paulo."),
     ("milho", "Milho", "Agro", "cepea", "milho/indicador-cepea-esalq-milho|RTCNI", "R$ por saca de 60 kg", "Campinas, SP (indicador CEPEA/B3)", "Preço do milho em Campinas (SP)."),
     ("soja", "Soja", "Agro", "cepea", "soja/soja-indicador-cepea-esalq-porto-paranagua|", "R$ por saca de 60 kg", "Porto de Paranaguá, PR (indicador CEPEA)", "Preço da soja para exportação no porto de Paranaguá; referência do agro brasileiro."),
@@ -112,6 +114,27 @@ def shfe(produto: str) -> pd.Series:
     ACUM_SHFE.write_text(json.dumps(acum), encoding="utf-8")
     print(f"SHFE {produto}: {len(faltam)} datas buscadas, série com {len(serie)} dias")
     return pd.Series({pd.Timestamp(k): v["v"] for k, v in acum[produto].items()}, dtype=float).sort_index()
+
+
+def eastmoney(secid: str) -> pd.Series:
+    """Fechamento diário (yuan/t) do contrato principal contínuo na Eastmoney. Descarta a barra do pregão noturno
+    já rotulada com o próximo dia útil (data futura)."""
+    j = S.get(f"https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={secid}&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&end=20500101&lmt=800",
+              headers={"User-Agent": "Mozilla/5.0"}).json()
+    pts = {}
+    for k in (j.get("data") or {}).get("klines") or []:
+        d, c = k.split(",")[:2]
+        if dt.date.fromisoformat(d) <= HOJE:
+            pts[pd.Timestamp(d)] = float(c)
+    return pd.Series(pts, dtype=float).sort_index()
+
+
+def sina_diario(simbolo: str) -> pd.Series:
+    """Fechamento diário do contrato contínuo na Sina Finance (conferência)."""
+    t = S.get(f"https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_x=/InnerFuturesNewService.getDailyKLine?symbol={simbolo}",
+              headers={"Referer": "https://finance.sina.com.cn", "User-Agent": "Mozilla/5.0"}).text
+    dados = json.loads(t[t.index("(") + 1:t.rindex(")")])
+    return pd.Series({pd.Timestamp(x["d"]): float(x["c"]) for x in dados}, dtype=float).sort_index()
 
 
 def sina_ultimo(simbolo: str):
@@ -252,6 +275,25 @@ def main():
                             print(f"ATENÇÃO {nome}: SHFE e Sina diferem {dif:+.1%}")
                 except Exception as e:
                     print(f"conferência {nome}: {e}")
+            elif fonte == "china":
+                secid, sina = cod.split("|")
+                cny = eastmoney(secid)
+                fx = S.precos_yf(["CNY=X"], anos=4).get("CNY=X")
+                fxs = fx["Close"].dropna()
+                fxs.index = pd.to_datetime(fxs.index).tz_localize(None) if getattr(fxs.index, "tz", None) else pd.to_datetime(fxs.index)
+                fxs.index = fxs.index.normalize()
+                s = (cny / fxs.reindex(cny.index, method="ffill")).dropna()
+                nome_fonte = "Bolsa chinesa (contrato principal contínuo, Eastmoney), convertido pelo câmbio do yuan (Yahoo)"
+                try:
+                    sv = sina_diario(sina)
+                    comuns = [d for d in cny.index[-20:] if d in sv.index]
+                    if comuns:
+                        dif = max(abs(cny[d] / sv[d] - 1) for d in comuns)
+                        conf = f"igual à Sina Finance em {len(comuns)} pregões (diferença máxima {dif:.1%}; troca de vencimento principal pode causar pequena diferença)".replace(".", ",")
+                        if dif > 0.03:
+                            print(f"ATENÇÃO {nome}: Eastmoney e Sina diferem até {dif:.1%}")
+                except Exception as e:
+                    print(f"conferência {nome}: {e}")
             elif fonte == "lme":
                 s = lme(cod)
                 nome_fonte = "LME, preço oficial à vista (Westmetall)"
@@ -275,7 +317,7 @@ def main():
             print(f"{nome}: sem dados")
             continue
         um_ano = s[s.index >= s.index[-1] - pd.Timedelta(days=366)]
-        extra = {"conferencia": conf} if fonte in ("cepea", "shfe") and conf else {}
+        extra = {"conferencia": conf} if fonte in ("cepea", "shfe", "china") and conf else {}
         out.append({**extra, "id": id_, "nome": nome, "grupo": grupo, "unidade": unidade, "praca": praca, "explicacao": expl,
                     "fonte": nome_fonte, "codigo": cod, "ao_vivo": id_ if fonte == "yahoo" else None,
                     "historico_desde": s.index[0].strftime("%Y-%m-%d"),
