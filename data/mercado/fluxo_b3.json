@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-11T12:58:31",
+ "atualizado_em": "2026-12-12T05:46:36",
  "pregao": "2026-12-09",
  "pregao_anterior": "2026-12-08",
  "dia": {
@@ -111,14 +111,6 @@
   }
  },
  "diario": [
-  {
-   "data": "2026-11-13",
-   "institucional": -15030000.0,
-   "instituicao_financeira": 28062000.0,
-   "estrangeiro": -85052000.0,
-   "pessoa_fisica": 5664000.0,
-   "outros": 66355000.0
-  },
   {
    "data": "2026-11-16",
    "institucional": -1045272000.0,
@@ -257,9 +249,9 @@
   }
  ],
  "conferencia": {
-  "publicado": "2026-12-10",
-  "pdf_ate": "2026-12-08",
-  "regra": "2026-12-08",
+  "publicado": "2026-12-11",
+  "pdf_ate": "2026-12-09",
+  "regra": "2026-12-09",
   "ok": true
  },
  "fonte": "B3, Boletim Diário do Mercado (BDI), tabela Participação dos investidores: compras e vendas acumuladas no mês, em R$ mil. Pregões recentes pela API do BDI; meses fechados pelos PDFs do BDI publicados logo após o fim de cada mês.",
