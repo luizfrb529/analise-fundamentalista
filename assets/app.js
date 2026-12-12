@@ -655,7 +655,11 @@ function mapaDia(tks, seg, nomeSeg) {
   const ref = dados.reduce((m, x) => (x.data > m ? x.data : m), "");
   const hoje = dados.filter((x) => x.data === ref && x.v !== 0);
   const hora = D.vivoHora ? new Date(D.vivoHora) : null;
-  $("#mapa-hora").textContent = ref ? `Pregão de ${dataBR(ref)}${hora ? ` · preços de ${hora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })} às ${hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""}` : "";
+  // pregão em andamento: mostra a hora do preço de tela; pregão encerrado (noite, fim de semana): só o fechamento
+  const diaHora = hora ? `${hora.getFullYear()}-${String(hora.getMonth() + 1).padStart(2, "0")}-${String(hora.getDate()).padStart(2, "0")}` : "";
+  $("#mapa-hora").textContent = !ref ? "" : hora && diaHora === ref && (hora.getHours() * 100 + hora.getMinutes()) <= 1830
+    ? `Pregão de ${dataBR(ref)} · preços às ${hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`
+    : `Fechamento do pregão de ${dataBR(ref)}`;
   if (!hoje.length) { box.innerHTML = '<p class="vazio">Sem variações do dia para este recorte.</p>'; $("#mapa-nota").textContent = ""; return; }
   const altas = hoje.filter((x) => x.v > 0).sort((a, b) => b.v - a.v), baixas = hoje.filter((x) => x.v < 0).sort((a, b) => a.v - b.v);
   const link = (t) => fii ? `#/fii/${t}` : `#/ativo/${t}`;
@@ -3557,7 +3561,15 @@ function pedirSenha() {
   await Promise.race([precosAoVivo(), new Promise((r) => setTimeout(r, 3000))]);
   faixaMercado();
   animarFaixa();
-  setInterval(precosAoVivo, AO_VIVO.intervaloMs);
+  // a cada minuto busca o preço de tela; se o robô publicou preços novos, a página inicial se redesenha sozinha
+  // (antes só os dados mudavam e o mapa ficava parado até o clique em Atualizar, descolando do relógio da faixa)
+  setInterval(async () => {
+    const antes = D.vivoHora;
+    await precosAoVivo();
+    if (D.vivoHora !== antes && !document.hidden && rota().r === "" && HOME_REDESENHAR.fn && !ATUALIZANDO) {
+      const y = window.scrollY; HOME_REDESENHAR.fn(); window.scrollTo(0, y);
+    }
+  }, AO_VIVO.intervaloMs);
   cotacoesAoVivo();
   setInterval(cotacoesAoVivo, AO_VIVO.intervaloMs);
   rodape();

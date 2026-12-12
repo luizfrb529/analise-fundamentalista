@@ -81,7 +81,8 @@ jobs:
             fi
             publicar || echo "falha ao publicar"
             echo "rodada $rodada publicada às $(date +%H:%M)"
-            sleep 300
+            # cadência fixa de 5 minutos: desconta o tempo gasto na rodada (antes eram 5 min + a rodada, até 10 min)
+            resto=$(( 300 - ($(date +%s) - agora) )); [ "$resto" -gt 20 ] && sleep "$resto" || sleep 20
           done
           # passa o bastão para a próxima execução
           curl -s -X POST -H "Authorization: Bearer ${TOKEN}" -H "Accept: application/vnd.github+json" \
