@@ -4228,6 +4228,20 @@ function alAcao(x) {
   const tag = x.no_site ? "a" : "span";
   return `<${tag} class="al-acao"${x.no_site ? ` href="#/ativo/${x.t}"` : ""}>${logo(x.t)}<span class="al-acao-txt"><b>${x.t}</b><span class="muted">${esc(alNome(x))}${x.setor ? ` · ${esc(x.setor)}` : ""}</span></span></${tag}>`;
 }
+/* dica do ranking: free float da empresa x parte dele que está alugada (vendida) */
+function alDicaFF(x) {
+  const ff = x.ff_acoes, alug = x.qtd, livre = ff ? Math.max(0, ff - alug) : null;
+  const pct = Math.min(100, x.pct_ff * 100);
+  const lin = (rot, val, cls = "") => `<div class="al-dica-l"><span>${rot}</span><b class="${cls}">${val}</b></div>`;
+  const h = `<div class="al-dica"><div class="al-dica-t"><b>${esc(x.t)}</b> <span class="muted">${esc(alNome(x))}</span></div>
+    ${ff ? lin("Free float (ações em circulação)", `${alQtd(ff)} de ações`) : ""}
+    ${ok(x.pct_circ) && x.acoes_classe ? lin("Free float sobre o total da classe", `${nf1.format(x.pct_circ * 100)}% de ${alQtd(x.acoes_classe)}`) : ""}
+    ${lin("Alugadas (posição vendida)", `${alQtd(alug)} de ações`, `al-n${alNivel(x.pct_ff)}`)}
+    ${livre !== null ? lin("Restante do free float", `${alQtd(livre)} de ações`) : ""}
+    <div class="al-dica-barra"><i class="al-b${alNivel(x.pct_ff)}" style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="al-dica-rod"><b class="al-n${alNivel(x.pct_ff)}">${nf1.format(x.pct_ff * 100)}%</b> do free float está alugado</div></div>`;
+  return h.replace(/"/g, "&quot;");
+}
 async function pgAluguel(app, q) {
   const aba = q.get("aba") || "ranking";
   const abasHtml = (atual) => `<div class="al-abas" role="tablist">${[["ranking", "Ranking"], ["radar", "Radar de short squeeze"], ["taxas", "Taxas e histórico"]].map(([k, n]) => `<button data-aba="${k}" class="${k === atual ? "ativo" : ""}">${n}</button>`).join("")}</div>`;
@@ -4282,14 +4296,16 @@ function alRanking(R) {
     const chave = { pf: (x) => x.pct_ff, qtd: (x) => x.qtd, valor: (x) => x.valor, dias: (x) => x.dias_zerar || 0 }[E.o];
     v.sort((a, c) => chave(c) - chave(a));
     const maxPf = Math.max(...L.map((x) => x.pct_ff));
+    const dicaNaLinha = matchMedia("(hover: hover)").matches;   // computador: a linha toda; celular: toque na barra (o nome continua sendo link)
     const n = per === "1" ? 2 : per === "7" ? 6 : 22;
     const rotPer = { 1: "1 dia", 7: "7 dias", 21: "1 mês" }[per];
     const cab = (k, rot) => `<button class="al-ord ${E.o === k ? "ativo" : ""}" data-o="${k}">${rot}${E.o === k ? " ↓" : ""}</button>`;
     $("#al-lista").innerHTML = `<div class="al-linha al-topo"><span>#</span><span>Ação</span>${cab("pf", "% do free float")}${cab("qtd", `Ações alugadas · ${rotPer}`)}${cab("valor", `Valor alugado · ${rotPer}`)}${cab("dias", 'Dias para zerar <i class="info" data-tip="Ações alugadas divididas pelo volume médio diário negociado (21 pregões). Quanto maior, mais tempo os vendidos levariam para recomprar tudo.">?</i>')}</div>`
       + (v.slice(0, E.n).map((x, i) => {
         const nv = alNivel(x.pct_ff), dq = x[`d${per}_qtd`], dv = x[`d${per}_valor`];
-        return `<div class="al-linha"><span class="al-pos">${i + 1}</span>${alAcao(x)}
-          <span class="al-barra-c"><span class="al-barra"><i class="al-b${nv}" style="width:${Math.max(3, (x.pct_ff / maxPf) * 100).toFixed(1)}%"></i></span><b class="al-n${nv}">${nf1.format(x.pct_ff * 100)}%</b></span>
+        const dica = alDicaFF(x);
+        return `<div class="al-linha"${dicaNaLinha ? ` data-tiph="${dica}"` : ""}><span class="al-pos">${i + 1}</span>${alAcao(x)}
+          <span class="al-barra-c"${dicaNaLinha ? "" : ` data-tiph="${dica}"`}><span class="al-barra"><i class="al-b${nv}" style="width:${Math.max(3, (x.pct_ff / maxPf) * 100).toFixed(1)}%"></i></span><b class="al-n${nv}">${nf1.format(x.pct_ff * 100)}%</b></span>
           <span class="al-mov">${alSpark(x.sq.slice(-n), ok(dq) && dq > 0 ? "sobe" : "cai")}<span><b>${alQtd(x.qtd)}</b>${alVar(dq, true)}</span></span>
           <span class="al-mov">${alSpark(x.sv.slice(-n), ok(dv) && dv > 0 ? "sobe" : "cai")}<span><b>R$ ${grande(x.valor)}</b>${alVar(dv, true)}</span></span>
           <span class="al-dias">${ok(x.dias_zerar) ? nf1.format(x.dias_zerar) : ND}</span></div>`;

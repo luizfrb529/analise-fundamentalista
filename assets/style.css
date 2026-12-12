@@ -1260,3 +1260,14 @@ a.al-acao:hover b { text-decoration: underline; }
   .al-mov > span { white-space: nowrap; }
   .al-resumo { gap: 8px; }
 }
+
+/* dica do ranking de aluguel: free float x parte alugada */
+.al-dica { min-width: 260px; display: grid; gap: 6px; }
+.al-dica-t { font-size: 13px; margin-bottom: 2px; }
+.al-dica-t b { margin-right: 4px; }
+.al-dica-l { display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; }
+.al-dica-l span { color: var(--muted, #9aa0a6); }
+.al-dica-l b { font-variant-numeric: tabular-nums; }
+.al-dica-barra { height: 8px; border-radius: 4px; background: rgba(127,127,127,.22); overflow: hidden; margin-top: 4px; }
+.al-dica-barra i { display: block; height: 100%; border-radius: 4px; }
+.al-dica-rod { font-size: 12.5px; }

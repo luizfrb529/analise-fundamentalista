@@ -296,10 +296,14 @@ def ranking():
             continue
         acoes = (cad.get(tk) or {}).get("acoes")
         pf = None
+        ff_acoes = pct_circ = None
         if tk in circ and acoes:
-            pf = x["qtd"] / (acoes * circ[tk])
+            ff_acoes, pct_circ = acoes * circ[tk], circ[tk]
+            pf = x["qtd"] / ff_acoes
         elif (fund.get(tk) or {}).get("aluguel", {}) and (fund[tk]["aluguel"] or {}).get("data") == seq[-1]:
             pf = fund[tk]["aluguel"].get("pct_free_float")
+            if pf:
+                ff_acoes = x["qtd"] / pf
         if pf is None or pf <= 0 or pf > 1.5:
             continue
         pts = _ajustar_eventos([[d, (dias[d].get(tk) or {}).get("qtd"), (dias[d].get(tk) or {}).get("preco")] for d in seq])
@@ -312,7 +316,8 @@ def ranking():
         mm20 = sum(pr[-20:]) / 20 if len(pr) >= 20 else None
         u = univ.get(tk) or {}
         r = {"t": tk, "nome": u.get("nome") or (fund.get(tk) or {}).get("nome") or x.get("nome"), "setor": u.get("setor_macro"),
-             "no_site": tk in univ, "pct_ff": pf, "qtd": x["qtd"], "valor": x["valor"], "taxa": x.get("taxa"), "dias_zerar": x.get("dias_zerar"),
+             "no_site": tk in univ, "pct_ff": pf, "ff_acoes": round(ff_acoes) if ff_acoes else None, "pct_circ": pct_circ,
+             "acoes_classe": acoes if (acoes and pct_circ) else None, "qtd": x["qtd"], "valor": x["valor"], "taxa": x.get("taxa"), "dias_zerar": x.get("dias_zerar"),
              "preco": x.get("preco"), "d1_qtd": var(1), "d7_qtd": var(5), "d21_qtd": var(21), "d1_valor": varv(1), "d7_valor": varv(5), "d21_valor": varv(21),
              "ret5": (pr[-1] / pr[-6] - 1) if len(pr) > 5 else None, "ret20": (pr[-1] / pr[-21] - 1) if len(pr) > 20 else None,
              "acima_mm20": (pr[-1] > mm20) if mm20 else None,
