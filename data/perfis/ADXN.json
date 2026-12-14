@@ -1,0 +1,102 @@
+{
+ "ticker": "ADXN",
+ "revisado_em": "2026-12-14",
+ "resumo": "Biotecnológica suíça pequena, de Genebra, com remédios experimentais para o cérebro, sem nenhum aprovado. Tem CHF 2,2 mi em caixa, suficiente até o 3T27, e a própria empresa aponta dúvida sobre sua continuidade.",
+ "modelo": "A Addex desenvolve moléculas que ajustam receptores do sistema nervoso (moduladores alostéricos) e ganha dinheiro licenciando esses programas para outras farmacêuticas, em troca de taxas, marcos e royalties. Não tem produto aprovado nem receita de vendas; a receita atual é quase só reembolso de custos de patentes. Também detém participações em outras empresas: 8,5% da Neurosterix, criada a partir de programas da própria Addex em 2024, e uma fatia da Stalicla.",
+ "segmentos": [],
+ "segmentos_base": "Receita insignificante (CHF 3,9 mil em 9M26)",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Genebra (Suíça), com ações na bolsa suíça (SIX) e ADS na Nasdaq; cada ADS equivale a 120 ações."
+ },
+ "temas": [
+  {
+   "tema": "Saúde",
+   "relacao": "Desenvolve tratamentos para recuperação após AVC (dipraglurant), tosse crônica e dependência química (GABAB PAM), todos em fase pré-clínica ou à espera de financiamento para testes em pessoas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Addex tem longa experiência em moduladores alostéricos, um tipo de molécula que ajusta a ação de receptores do cérebro com mais precisão, e uma carteira de patentes nessa área. O histórico, porém, inclui vários fracassos: a Janssen devolveu o ADX71149 em 2025 após estudo de fase 2 que não atingiu o objetivo, e a Indivior devolveu o programa GABAB em setembro de 2026. Com caixa pequeno, a empresa depende de parceiros para levar os programas adiante.",
+  "vantagem": {
+   "nivel": "nenhuma clara",
+   "resumo": "Tem patentes e experiência em moduladores alostéricos, mas nenhum produto aprovado, parceiros devolveram programas e falta caixa para avançar sozinha."
+  },
+  "concorrentes": [
+   "Sage Therapeutics",
+   "Cerevel (AbbVie)",
+   "Karuna (Bristol Myers Squibb)"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o dipraglurant está sendo preparado para um estudo de fase 2 em recuperação após AVC, em parceria com a sueca Sinntaxis e a Universidade de Lund. O programa GABAB para dependência química já concluiu os estudos exigidos antes do primeiro teste em humanos, e o de tosse crônica está pronto para iniciá-los, ambos sujeitos a obter financiamento ou parceiro. A participação de 8,5% na Neurosterix foi avaliada em CHF 15,4 mi na rodada de US$ 105 mi de outubro de 2026, valor bem acima do caixa da própria Addex.",
+  "metricas": [
+   {
+    "rotulo": "Participação na Neurosterix",
+    "valor": "8,5% (CHF 15,4 mi)",
+    "periodo": "out/2026"
+   },
+   {
+    "rotulo": "Caixa suficiente até",
+    "valor": "3T27",
+    "periodo": "segundo a empresa, set/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Prejuízo líquido de CHF 5,4 mi em 9M26, dos quais CHF 3,2 mi vieram da participação no prejuízo da Neurosterix; o prejuízo operacional foi de CHF 2,2 mi. A operação consumiu CHF 2,1 mi em nove meses. O caixa era de CHF 2,2 mi, sem dívida, e a empresa diz que ele dura até o 3T27, mas declara incerteza relevante sobre sua continuidade. Financia-se vendendo ações no mercado (programa com a H.C. Wainwright), o que dilui os acionistas.",
+  "caixa": "CHF 2,2 mi",
+  "queima_anual": "cerca de CHF 2,8 mi (operação, ritmo de 9M26)",
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Dúvida relevante sobre a continuidade, declarada pela própria empresa.",
+  "Nenhum produto aprovado e programas dependentes de financiamento ou parceiro.",
+  "Diluição constante pela venda de ações.",
+  "Parceiros já devolveram dois programas (Janssen em 2025 e Indivior em 2026)."
+ ],
+ "momento": "No 3T26 (divulgado em 25/11/2026), a Addex teve prejuízo líquido de CHF 1,9 mi, contra CHF 1,6 mi no 3T25, com aumento das despesas administrativas. Em setembro a Indivior devolveu os direitos do programa GABAB após se fundir com a Supernus. Em outubro a Neurosterix captou US$ 105 mi sem participação da Addex, cuja fatia caiu para 8,5%. O caixa subiu de CHF 1,6 mi em dezembro de 2025 para CHF 2,2 mi com venda de ações.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-25",
+  "positivos": [
+   "Caixa de CHF 2,2 mi, contra CHF 1,6 mi em dez/2025, com venda de ações.",
+   "Despesas de pesquisa caíram para CHF 0,08 mi, contra CHF 0,23 mi no 3T25."
+  ],
+  "negativos": [
+   "Prejuízo líquido de CHF 1,9 mi, contra CHF 1,6 mi no 3T25.",
+   "Prejuízo operacional de CHF 1,1 mi, contra CHF 0,7 mi no 3T25.",
+   "Despesas administrativas quase dobraram, para CHF 1,0 mi."
+  ],
+  "atencao": [
+   "Busca de parceiro ou financiamento para os programas GABAB e dipraglurant.",
+   "Novas vendas de ações para estender o caixa além do 3T27."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Addex: demonstrações financeiras do 3T26 (6-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1574232/000110465926131744/tm2630576d1_ex99-1.htm",
+   "data": "2026-11-25"
+  },
+  {
+   "titulo": "Addex: relatório da administração do 3T26 (6-K, Exhibit 99.2, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1574232/000110465926131744/tm2630576d1_ex99-2.htm",
+   "data": "2026-11-25"
+  },
+  {
+   "titulo": "Addex: resultados do 3T26 (site da empresa)",
+   "url": "https://www.addextherapeutics.com/en/investors/press-releases/addex-therapeutics-reports-2026-third-quarter-financial-results-and-provides-corporate-update/",
+   "data": "2026-11-25"
+  },
+  {
+   "titulo": "The Motley Fool: Addex (ADXN) Q3 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/addex-adxn-q3-2026-earnings-call-transcript/",
+   "data": "2026-12-01"
+  }
+ ],
+ "pendencias": "Valores em francos suíços (CHF), moeda em que a empresa reporta. Não há divisão de receita por país.",
+ "ultimo_resultado": "3T26"
+}

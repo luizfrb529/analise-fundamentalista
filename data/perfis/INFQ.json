@@ -1,0 +1,116 @@
+{
+ "ticker": "INFQ",
+ "revisado_em": "2026-12-14",
+ "resumo": "Empresa americana de computação e sensores quânticos com átomos neutros. Receita de US$ 32,6 mi em 9M26 (alta de 57%), prejuízo crescente e US$ 560 mi em caixa e aplicações, sem dívida.",
+ "modelo": "A Infleqtion usa átomos neutros, presos e controlados por lasers, em duas frentes: computadores quânticos (como o Sqale) e sensores quânticos, como os relógios atômicos ópticos Tiqker, receptores de radiofrequência e sensores de navegação e gravidade. Também vende o software Superstaq. Os clientes são principalmente governos e grandes empresas, como o Departamento de Defesa dos EUA, a NASA e o governo do Reino Unido, com contratos de pesquisa e entrega de equipamentos.",
+ "segmentos": [],
+ "segmentos_base": "A empresa não divulga a divisão da receita entre computação e sensores",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Louisville, Colorado (EUA), com operações nos EUA, na Europa e na Ásia; tem sistemas instalados no centro nacional de computação quântica do Reino Unido e no programa Moonshot do Japão."
+ },
+ "temas": [
+  {
+   "tema": "Computação quântica",
+   "relacao": "Atingiu em 2026 a meta de 30 qubits lógicos trabalhando juntos, com 80 qubits físicos no Sqale, e mira 100 qubits lógicos em 2028."
+  },
+  {
+   "tema": "Defesa e espaço",
+   "relacao": "Ampliou em US$ 20 mi o contrato com a NASA para um sensor quântico de gravidade (total de US$ 40 mi) e recebeu US$ 12 mi para um sistema de rádio voltado à defesa."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Infleqtion é das poucas empresas quânticas listadas que já vendem sensores, além de computadores, o que dá receita maior que a de rivais focadas só em computação. A tecnologia de átomos neutros permite muitos qubits idênticos e opera sem refrigeração extrema do processador. Tem parcerias com NVIDIA, Cisco e Riverlane. Os pontos fracos são a margem bruta negativa no 3T26, a dependência de contratos de governo e a concorrência direta em átomos neutros de QuEra e Pasqal (capital fechado), além de IBM, Google, IonQ e Quantinuum.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Combina computação e sensores quânticos já vendidos a governos, mas a tecnologia ainda não tem uso comercial amplo e os rivais têm mais recursos."
+  },
+  "concorrentes": [
+   "QuEra",
+   "Pasqal",
+   "IonQ",
+   "Quantinuum",
+   "IBM",
+   "Google"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a receita de 2026 deve ser de pelo menos US$ 45,1 mi, o que exige cerca de US$ 12,5 mi no 4T26. A administração cita crescimento da carteira de contratos, sem divulgar o valor, e espera que a computação ganhe peso no negócio. O roteiro prevê 100 qubits lógicos em 2028. O uso comercial em larga escala da computação quântica ainda não está comprovado.",
+  "metricas": [
+   {
+    "rotulo": "Receita projetada",
+    "valor": "pelo menos US$ 45,1 mi",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Qubits lógicos demonstrados",
+    "valor": "30",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Contratos com a NASA",
+    "valor": "US$ 40 mi acumulados",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo operacional de US$ 97,4 mi em 9M26, contra US$ 23,9 mi em 9M25; o prejuízo líquido de US$ 74,1 mi foi amenizado por juros sobre o caixa e um ganho contábil em participação. No 3T26 a operação consumiu US$ 16,3 mi e os investimentos US$ 5,2 mi. A empresa tinha US$ 560 mi em caixa e aplicações e nenhuma dívida, valor que inclui US$ 28 mi temporários de impostos sobre exercício de opções ainda a recolher. O dinheiro veio da fusão com a SPAC Churchill Capital Corp X (US$ 528 mi líquidos), concluída em fevereiro de 2026.",
+  "caixa": "US$ 560 mi",
+  "queima_anual": "cerca de US$ 86 mi (operação e investimentos, ritmo do 3T26)",
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Dependência de contratos com governos.",
+  "Margem bruta negativa no 3T26.",
+  "Tecnologia sem uso comercial comprovado em larga escala.",
+  "Fraquezas materiais nos controles internos, informadas pela própria empresa."
+ ],
+ "momento": "A Infleqtion estreou na NYSE em 17/02/2026, após fusão com a SPAC Churchill Capital Corp X. No 3T26 (divulgado em 16/11/2026), a receita subiu 25% em um ano, para US$ 9,1 mi, e o prejuízo operacional foi de US$ 34,5 mi, contra US$ 6,7 mi no 3T25. A empresa manteve a projeção de receita de pelo menos US$ 45,1 mi em 2026 e atingiu a meta de 30 qubits lógicos.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-16",
+  "positivos": [
+   "Receita de US$ 9,1 mi, alta de 25% sobre o 3T25.",
+   "Receita de 9M26 de US$ 32,6 mi, alta de 57%.",
+   "Meta de 30 qubits lógicos atingida.",
+   "Contrato com a NASA ampliado em US$ 20 mi."
+  ],
+  "negativos": [
+   "Prejuízo operacional de US$ 34,5 mi, contra US$ 6,7 mi no 3T25.",
+   "Custo da receita (US$ 10,3 mi) acima da receita: margem bruta negativa.",
+   "Caixa e aplicações caíram de US$ 582 mi em junho para US$ 560 mi."
+  ],
+  "atencao": [
+   "Receita do 4T26 frente à projeção anual de US$ 45,1 mi.",
+   "Saída dos US$ 28 mi de impostos a recolher do caixa."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Infleqtion: resultados do 3T26 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002007825/000162828026074184/infq-20260930xex991.htm",
+   "data": "2026-11-16"
+  },
+  {
+   "titulo": "Infleqtion: resultados do 3T26 (site da empresa)",
+   "url": "https://infleqtion.com/newsroom/announcements/infleqtion-reports-third-quarter-2026-record-revenue-results-achieves-30-logical-qubit-milestone-and-maintains-full-year-revenue-guidance/",
+   "data": "2026-11-16"
+  },
+  {
+   "titulo": "Business Wire: Infleqtion and Churchill Capital Corp X complete business combination",
+   "url": "https://www.businesswire.com/news/home/20260213539055/en/Infleqtion-and-Churchill-Capital-Corp-X-Complete-Business-Combination",
+   "data": "2026-02-13"
+  },
+  {
+   "titulo": "Morningstar (Business Wire): Infleqtion reports third quarter 2026 results",
+   "url": "https://www.morningstar.com/news/business-wire/20261116153109/infleqtion-reports-third-quarter-2026-record-revenue-results-achieves-30-logical-qubit-milestone-and-maintains-full-year-revenue-guidance",
+   "data": "2026-11-16"
+  }
+ ],
+ "pendencias": "A empresa não divulga a divisão da receita por produto nem por país, nem o valor da carteira de contratos.",
+ "ultimo_resultado": "3T26"
+}

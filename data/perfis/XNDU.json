@@ -1,0 +1,128 @@
+{
+ "ticker": "XNDU",
+ "revisado_em": "2026-12-14",
+ "resumo": "Desenvolvedora canadense de computadores quânticos fotônicos, que usam luz e operam em temperatura ambiente. Receita ainda pequena (US$ 5,6 mi em 9M26), prejuízo crescente e US$ 286,5 mi em caixa.",
+ "modelo": "A Xanadu projeta chips fotônicos e quer construir computadores quânticos tolerantes a falhas que usam partículas de luz como qubits. Hoje a receita vem quase toda de serviços profissionais, como pesquisa contratada pelo programa QBI da DARPA, provas de conceito com empresas (Mitsubishi Chemical, por exemplo) e treinamento em computação quântica (RBC, Booz Allen, Lockheed Martin). A empresa também mantém o PennyLane, software de código aberto para programar computadores quânticos, e oferece acesso a máquinas pela nuvem, que quase não gera receita.",
+ "segmentos": [
+  {
+   "nome": "Serviços profissionais (pesquisa, provas de conceito, treinamento)",
+   "peso_receita": 0.998,
+   "periodo": "9M26",
+   "obs": "Inclui o contrato com a DARPA."
+  },
+  {
+   "nome": "Computação na nuvem e outros",
+   "peso_receita": 0.002,
+   "periodo": "9M26",
+   "obs": null
+  }
+ ],
+ "segmentos_base": "Receita (US$ 5,6 mi em 9M26)",
+ "geografia": {
+  "eua_pct": 0.88,
+  "exterior_pct": 0.12,
+  "periodo": "9M26",
+  "texto": "Sede em Toronto (Canadá), mas cerca de 88% da receita de 9M26 veio de clientes nos EUA, principalmente o governo americano; o Canadá respondeu por cerca de 3%."
+ },
+ "temas": [
+  {
+   "tema": "Computação quântica",
+   "relacao": "Aposta na rota fotônica, diferente dos qubits supercondutores (IBM, Google, Rigetti) e dos íons e átomos (IonQ, Infleqtion). O roteiro prevê até 200 qubits lógicos em 2029 e mais de 1.000 em 2031."
+  },
+  {
+   "tema": "Política industrial do Canadá",
+   "relacao": "Assinou em agosto de 2026 empréstimo federal de C$ 195 mi (cerca de US$ 140 mi), ainda não sacado, para a fábrica e centro de pesquisa de fotônica Inception, em Toronto."
+  }
+ ],
+ "diferencial": {
+  "texto": "A abordagem fotônica permite, segundo a empresa, operar os chips em temperatura ambiente e ligar máquinas por fibra óptica, o que facilitaria montar um centro de dados quântico; os detectores de fótons ainda exigem refrigeração. A empresa tem parcerias de fabricação com GlobalFoundries e ASML e uma base grande de usuários do PennyLane. O ponto fraco é que a perda de luz nos componentes ainda é um obstáculo técnico central, a máquina tolerante a falhas não existe e a receita depende de poucos contratos de governo. Concorre com rivais fotônicos, como a PsiQuantum (capital fechado), e com empresas de outras tecnologias quânticas.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Tecnologia fotônica e software PennyLane são diferenciais, mas a máquina útil ainda não existe e a receita depende de poucos contratos."
+  },
+  "concorrentes": [
+   "PsiQuantum",
+   "IBM",
+   "Google",
+   "IonQ",
+   "Rigetti",
+   "Quantinuum"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo o roteiro apresentado em agosto de 2026, a Xanadu quer chegar a até 200 qubits lógicos em 2029, até 500 em 2030 e mais de 1.000 em 2031, com o objetivo final de um centro de dados quântico. Recebeu aprovação provisória da DARPA para até US$ 10 mi adicionais no programa QBI. A empresa não divulga projeção de receita. Todo o potencial depende de avanços técnicos ainda não comprovados, sobretudo a redução da perda de luz nos chips.",
+  "metricas": [
+   {
+    "rotulo": "Meta de qubits lógicos",
+    "valor": "mais de 1.000",
+    "periodo": "2031"
+   },
+   {
+    "rotulo": "Empréstimo do governo canadense (não sacado)",
+    "valor": "C$ 195 mi",
+    "periodo": "ago/2026"
+   },
+   {
+    "rotulo": "Extensão do contrato com a DARPA",
+    "valor": "até US$ 10 mi",
+    "periodo": "aprovação provisória, 3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Prejuízo líquido de US$ 94,9 mi em 9M26, contra US$ 47,6 mi em 9M25. A operação consumiu US$ 51,9 mi e os investimentos US$ 14,8 mi em nove meses. A empresa tinha US$ 286,5 mi em caixa e US$ 33,3 mi em dívida (empréstimos de programas do governo canadense), o que cobre cerca de três anos no ritmo atual. Financiou-se com a fusão com a SPAC Crane Harbor (março de 2026, US$ 301,6 mi brutos) e com venda de ações pela linha com a Yorkville, que ainda permite emitir até US$ 232,8 mi.",
+  "caixa": "US$ 286,5 mi",
+  "queima_anual": "cerca de US$ 89 mi (operação e investimentos, ritmo de 9M26)",
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Tecnologia fotônica ainda sem máquina tolerante a falhas comprovada.",
+  "Receita pequena e concentrada em contratos de governo, como o da DARPA.",
+  "Diluição pela venda de ações na linha com a Yorkville.",
+  "Liberação do empréstimo canadense depende de condições e prazos do governo."
+ ],
+ "momento": "A Xanadu estreou na Nasdaq e na bolsa de Toronto em 27/03/2026, após fusão com a SPAC Crane Harbor. No 3T26 (divulgado em 11/11/2026), a receita subiu 32% em um ano, para US$ 1,3 mi, puxada pelo contrato com a DARPA, e o prejuízo líquido foi de US$ 32,2 mi, contra US$ 20,3 mi no 3T25. Em agosto assinou o empréstimo de C$ 195 mi com o governo canadense e em outubro anunciou parceria plurianual com a GlobalFoundries.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-11",
+  "positivos": [
+   "Receita de US$ 1,3 mi, alta de 32% sobre o 3T25.",
+   "Receita de 9M26 de US$ 5,6 mi, mais que o dobro de 9M25 (US$ 2,7 mi).",
+   "Empréstimo de C$ 195 mi do governo canadense assinado em agosto."
+  ],
+  "negativos": [
+   "Prejuízo líquido de US$ 32,2 mi, contra US$ 20,3 mi no 3T25.",
+   "Ebitda ajustado negativo em US$ 26,3 mi, contra US$ 15,4 mi negativos no 3T25.",
+   "Caixa caiu de US$ 312,8 mi em junho para US$ 286,5 mi em setembro."
+  ],
+  "atencao": [
+   "Meta de perda de luz do sistema prevista para o fim de 2026.",
+   "Uso da linha de venda de ações com a Yorkville."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Xanadu: resultados do 3T26 (6-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002097163/000209716326000025/exhibit991pressrelease-nov.htm",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "Xanadu: demonstrações financeiras do 3T26 (6-K, Exhibit 99.2, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002097163/000209716326000025/xndu-20260930_d2.htm",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "Quantum Computing Report: Xanadu reports Q3 2026 results with $286M cash balance",
+   "url": "https://quantumcomputingreport.com/xanadu-reports-q3-2026-results-with-286m-cash-balance-and-expanding-rd-commitments/",
+   "data": "2026-11-11"
+  },
+  {
+   "titulo": "The Globe and Mail: Xanadu announces third quarter 2026 results",
+   "url": "https://www.theglobeandmail.com/investing/markets/stocks/XNDU/pressreleases/8789063/xanadu-announces-third-quarter-2026-results/",
+   "data": "2026-11-11"
+  }
+ ],
+ "pendencias": "A empresa não divulga projeção de receita. A divisão por país vem das notas do 6-K.",
+ "ultimo_resultado": "3T26"
+}
