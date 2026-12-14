@@ -1649,7 +1649,16 @@ const PLUGIN_MEDIR = {
   },
 };
 function ativarMedicao(ch, el, mo) {
-  const indice = (e) => { const p = ch.getElementsAtEventForMode(e, "index", { intersect: false }, false); return p.length ? p[0].index : null; };
+  // Índice do ponto mais próximo na horizontal. Fora do gráfico, prende na borda (primeiro ou último ponto).
+  const indice = (e) => {
+    const d = ch.data.datasets[0].data, n = d.length; if (!n) return null;
+    const { left, right } = ch.chartArea, r = el.getBoundingClientRect();
+    const x = Math.max(left, Math.min(right, (e.clientX - r.left) * (ch.width / r.width)));
+    const xy = d[0] !== null && typeof d[0] === "object", xs = ch.scales.x;
+    let melhor = null, dist = Infinity;
+    for (let k = 0; k < n; k++) { const dk = Math.abs(xs.getPixelForValue(xy ? d[k].x : k) - x); if (dk < dist) { dist = dk; melhor = k; } }
+    return melhor;
+  };
   const limpar = () => { if (!ch.$medir) return; ch.$medir = null; ch.options.plugins.tooltip.enabled = true; el.style.cursor = ""; ch.update("none"); };
   el.style.userSelect = "none";
   el.title = "Segure o botão do mouse e arraste para medir a variação entre dois pontos";
@@ -1661,9 +1670,10 @@ function ativarMedicao(ch, el, mo) {
     ch.options.plugins.tooltip.enabled = false; el.style.cursor = "ew-resize";
     ch.update("none");
   });
-  el.addEventListener("mousemove", (e) => { if (!ch.$medir) return; const i = indice(e); if (i != null && i !== ch.$medir.b) { ch.$medir.b = i; ch.draw(); } });
+  // Enquanto o botão estiver pressionado a medição continua, mesmo com o mouse fora do gráfico; só some ao soltar.
+  const mover = (e) => { if (!el.isConnected) { window.removeEventListener("mousemove", mover); window.removeEventListener("mouseup", limpar); return; } if (!ch.$medir) return; if (!(e.buttons & 1)) { limpar(); return; } const i = indice(e); if (i != null && i !== ch.$medir.b) { ch.$medir.b = i; ch.draw(); } };
+  window.addEventListener("mousemove", mover);
   window.addEventListener("mouseup", limpar);
-  el.addEventListener("mouseleave", limpar);
 }
 function graficoLucro(t, h) {
   const el = $("#g-lucro");
