@@ -1,16 +1,6 @@
 {
-"atualizado_em": "2026-12-15T02:11:46",
-"conferidos": [
-{
-"ext": "FDX",
-"bdr": "FDXB34",
-"proporcao": 1,
-"calculada": 0.984,
-"pregoes": 1,
-"volume": 3474.72,
-"ultimo": "2026-12-14"
-}
-],
+"atualizado_em": "2026-12-15T03:37:15",
+"conferidos": [],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
