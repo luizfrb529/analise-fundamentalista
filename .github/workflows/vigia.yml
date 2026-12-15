@@ -9,6 +9,9 @@ on:
   workflow_run:
     workflows: [cotacoes-faixa, atualizar-dados]
     types: [completed]
+  push:
+    branches: [main]
+    paths: [".github/workflows/vigia.yml"]
   workflow_dispatch: {}
 
 permissions:
