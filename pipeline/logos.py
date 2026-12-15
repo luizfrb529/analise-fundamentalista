@@ -83,8 +83,10 @@ def main():
         if arq.exists() and not todos:
             continue
         try:
-            r = sessao.get(URL.format(t), timeout=20)
-            if r.status_code == 200 and svg_valido(r.text):
+            # stock americana não passa pela fonte da B3: lá o código pode ser de outra empresa
+            # (TECK virou o logo do Itaú, por causa de um fundo TECK11)
+            r = None if a.get("tipo") == "STOCK_US" else sessao.get(URL.format(t), timeout=20)
+            if r is not None and r.status_code == 200 and svg_valido(r.text):
                 arq.write_text(normalizar(r.text), encoding="utf-8")
                 baixados += 1
             elif a.get("ticker_exterior") and (a.get("tipo") == "STOCK_US" or str(a.get("tipo", "")).startswith("BDR")):

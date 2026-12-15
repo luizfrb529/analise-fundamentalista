@@ -1,7 +1,7 @@
 """Aba Commodities: cotação, variações e série de 1 ano de petróleo, metais e agro.
 
 Fontes:
-  Yahoo Finance (contratos futuros mais próximos): Brent e WTI (Nymex/ICE), ouro e prata (Comex), platina (Nymex), cobre (Comex),
+  Yahoo Finance (contratos futuros mais próximos): Brent e WTI (Nymex/ICE), ouro e prata (Comex), platina e paládio (Nymex), cobre (Comex),
     aço laminado a quente (Comex, tonelada curta) e minério de ferro (SGX, via Comex TIO).
   LME (London Metal Exchange), preço oficial à vista "cash settlement", publicado pela Westmetall: alumínio,
     níquel e zinco (o Yahoo não tem a LME). O alumínio é conferido com o contrato da Comex.
@@ -36,6 +36,7 @@ ITENS = [
     ("ouro", "Ouro", "Metais preciosos", "yahoo", "GC=F", "US$ por onça troy", "Nova York (Comex)", "Reserva de valor; sobe em momentos de incerteza."),
     ("prata", "Prata", "Metais preciosos", "yahoo", "SI=F", "US$ por onça troy", "Nova York (Comex)", "Metal precioso e industrial (painéis solares, eletrônicos)."),
     ("platina", "Platina", "Metais preciosos", "yahoo", "PL=F", "US$ por onça troy", "Nova York (Nymex)", "Metal precioso usado em catalisadores de veículos, joias e na indústria."),
+    ("paladio", "Paládio", "Metais preciosos", "yahoo", "PA=F", "US$ por onça troy", "Nova York (Nymex)", "Metal precioso usado sobretudo em catalisadores de carros a gasolina; Rússia e África do Sul são os maiores produtores."),
     ("cobre", "Cobre", "Metais industriais", "yahoo", "HG=F", "US$ por libra-peso", "Nova York (Comex)", "Termômetro da atividade industrial e da eletrificação."),
     ("aluminio", "Alumínio", "Metais industriais", "lme", "LME_Al_cash", "US$ por tonelada", "Londres (LME)", "Usado em embalagens, construção e veículos."),
     ("niquel", "Níquel", "Metais industriais", "lme", "LME_Ni_cash", "US$ por tonelada", "Londres (LME)", "Usado em aço inox e baterias."),
