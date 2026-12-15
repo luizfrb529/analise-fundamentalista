@@ -1,23 +1,14 @@
 {
-"atualizado_em": "2026-12-14T22:01:28",
+"atualizado_em": "2026-12-15T02:11:46",
 "conferidos": [
 {
-"ext": "GFI",
-"bdr": "G1FI34",
-"proporcao": 2,
-"calculada": 2.008,
-"pregoes": 5,
-"volume": 1384161.6400000001,
-"ultimo": "2026-12-11"
-},
-{
-"ext": "RIO",
-"bdr": "RIOT34",
+"ext": "FDX",
+"bdr": "FDXB34",
 "proporcao": 1,
-"calculada": 1.003,
-"pregoes": 5,
-"volume": 8544681.38,
-"ultimo": "2026-12-11"
+"calculada": 0.984,
+"pregoes": 1,
+"volume": 3474.72,
+"ultimo": "2026-12-14"
 }
 ],
 "sem_bdr_liquido": [
@@ -74,7 +65,6 @@
 "EXE",
 "EXK",
 "FCEL",
-"FDX",
 "FERG",
 "FIG",
 "FIVE",
