@@ -1,11 +1,11 @@
 # Relatório de cobertura de dados
 
-Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços até 3T2026
+Gerado em 15/12/2026 12:36 | Preços de fechamento de 2026-12-14 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
-| B3SA3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
-| BBAS3 | BANCO | 2026-09-30 | CVM (DFP/ITR, consolidado) | 63/68 | 5 |
+| B3SA3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 98/102 | 4 |
+| BBAS3 | BANCO | 2026-09-30 | CVM (DFP/ITR, consolidado) | 62/68 | 6 |
 | BPAC11 | BANCO | 2026-09-30 | CVM (DFP/ITR, consolidado) | 59/68 | 9 |
 | BBDC4 | BANCO | 2026-09-30 | CVM (DFP/ITR, consolidado) | 63/68 | 5 |
 | ITUB4 | BANCO | 2026-09-30 | CVM (DFP/ITR, consolidado) | 62/68 | 6 |
@@ -17,7 +17,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 | XPBR31 | BANCO | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 52/67 | 15 |
 | BBSE3 | SEGURADORA | 2026-09-30 | CVM (DFP/ITR, consolidado) | 60/64 | 4 |
 | CXSE3 | SEGURADORA | 2026-09-30 | CVM (DFP/ITR, consolidado) | 52/64 | 12 |
-| PSSA3 | SEGURADORA | 2026-09-30 | CVM (DFP/ITR, consolidado) | 61/64 | 3 |
+| PSSA3 | SEGURADORA | 2026-09-30 | CVM (DFP/ITR, consolidado) | 60/64 | 4 |
 | SAUD3 | SEGURADORA | 2026-09-30 | CVM (DFP/ITR, consolidado) | 61/64 | 3 |
 | WIZC3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
 | VALE3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 95/102 | 7 |
@@ -104,7 +104,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 | JHSF3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 100/102 | 2 |
 | RDOR3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 94/102 | 8 |
 | FLRY3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
-| RADL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
+| RADL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 100/102 | 2 |
 | PGMN3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
 | PNVL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
 | VIVT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 97/102 | 5 |
@@ -173,7 +173,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 | C1BL34 | SEGURADORA | 2026-09-30 | SEC EDGAR (XBRL) | 55/63 | 8 |
 | C1BR34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | C1RB34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 52/101 | 49 |
-| C1CJ34 | GERAL | 2025-12-31 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 79/101 | 22 |
+| C1CJ34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 79/101 | 22 |
 | CEGG34 | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 82/101 | 19 |
 | CHCM34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | CMCS34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/101 | 12 |
@@ -240,7 +240,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 | RYTT34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/101 | 14 |
 | S2EA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 62/101 | 39 |
 | SKHY34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 66/101 | 35 |
-| SK1D34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 66/101 | 35 |
+| SK1D34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 68/101 | 33 |
 | S2NW34 | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 71/101 | 30 |
 | S1NP34 | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 93/101 | 8 |
 | T1SO34 | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 75/101 | 26 |
@@ -398,7 +398,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 | PWR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 92/96 | 4 |
 | FPS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 71/96 | 25 |
 | BWXT | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/96 | 7 |
-| CCJ | GERAL | 2025-12-31 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 77/96 | 19 |
+| CCJ | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 77/96 | 19 |
 | UEC | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 49/96 | 47 |
 | RKLB | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 62/96 | 34 |
 | ASTS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 56/96 | 40 |
@@ -461,7 +461,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 | LEN | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 61/96 | 35 |
 | NEE | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 75/96 | 21 |
 | SO | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 70/96 | 26 |
-| DUK | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 68/96 | 28 |
+| DUK | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 74/96 | 22 |
 | ETN | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/96 | 7 |
 | DVA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/96 | 14 |
 | XOM | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 67/96 | 29 |
@@ -665,6 +665,7 @@ Gerado em 15/12/2026 06:01 | Preços de fechamento de 2026-12-14 | Balanços at�
 Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Participação do controlador (`controlador_pct`): FRE sem acionista marcado como controlador (controle difuso)
 
@@ -673,6 +674,7 @@ Indicadores sem valor e motivo:
 
 Indicadores sem valor e motivo:
 
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
 - Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
 - Índice de Basileia (`basileia`): não existe nas demonstrações padronizadas da CVM/SEC; preencher a partir do release em notes.json (campo manuais)
@@ -887,6 +889,7 @@ Indicadores sem valor e motivo:
 
 Indicadores sem valor e motivo:
 
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
 - Índice combinado (`indice_combinado`): não existe nas demonstrações padronizadas da CVM/SEC; preencher a partir do release em notes.json (campo manuais)
 - Sinistralidade (`sinistralidade`): não existe nas demonstrações padronizadas da CVM/SEC; preencher a partir do release em notes.json (campo manuais)
@@ -2177,6 +2180,7 @@ Indicadores sem valor e motivo:
 Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 
 ## PGMN3
 
@@ -2974,8 +2978,6 @@ Indicadores sem valor e motivo:
 
 ## ADBE34
 
-Avisos do pipeline:
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Adobe%22+OR+ADBE34%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -3700,7 +3702,7 @@ Indicadores sem valor e motivo:
 ## C1CJ34
 
 Avisos do pipeline:
-- empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
+- SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 
 Indicadores sem valor e motivo:
 
@@ -5591,8 +5593,6 @@ Indicadores sem valor e motivo:
 
 Indicadores sem valor e motivo:
 
-- Volatilidade anualizada (`volatilidade`): conta não encontrada na fonte ou não aplicável ao modelo
-- Maior queda em 5 anos (`drawdown_5a`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
@@ -7961,7 +7961,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (191,525,129) incompatíveis com o valor de mercado do Yahoo; usadas 226,060,605 (fator 1.18, classes ou ADR)
+- ações da SEC (191,525,129) incompatíveis com o valor de mercado do Yahoo; usadas 246,144,127 (fator 1.285, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -8572,7 +8572,7 @@ Indicadores sem valor e motivo:
 ## IREN
 
 Avisos do pipeline:
-- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 424,357,359 (fator 1.187, classes ou ADR)
+- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 442,559,891 (fator 1.238, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -8984,7 +8984,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 201,095,209 (fator 4.188, classes ou ADR)
+- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 231,112,242 (fator 4.813, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9448,7 +9448,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 267,894,222 (fator 5.881, classes ou ADR)
+- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 296,825,115 (fator 6.516, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9716,7 +9716,7 @@ Indicadores sem valor e motivo:
 ## CCJ
 
 Avisos do pipeline:
-- empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
+- SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 
 Indicadores sem valor e motivo:
 
@@ -9837,7 +9837,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 400,727,994 (fator 1.287, classes ou ADR)
+- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 392,858,797 (fator 1.262, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10943,7 +10943,7 @@ Indicadores sem valor e motivo:
 ## USAR
 
 Avisos do pipeline:
-- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 375,319,931 (fator 2.83, classes ou ADR)
+- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 339,341,945 (fator 2.558, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -11528,13 +11528,13 @@ Indicadores sem valor e motivo:
 
 ## DUK
 
+Avisos do pipeline:
+- SEC em XBRL só até 2026-03-31; LTM até 2026-09-30 pelo yfinance
 
 Indicadores sem valor e motivo:
 
-- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
-- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
 - TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
@@ -11542,10 +11542,6 @@ Indicadores sem valor e motivo:
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
-- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
-- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
 - Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
@@ -12095,7 +12091,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2016-06-30); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 179,051,551 (fator 1.564, classes ou ADR)
+- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 178,148,847 (fator 1.557, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12298,7 +12294,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 174,215,943 (fator 1.317, classes ou ADR)
+- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 174,449,466 (fator 1.319, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13424,7 +13420,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,916,161,169 (fator 10.72, classes ou ADR)
+- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,584,809,304 (fator 10.54, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13755,7 +13751,7 @@ Indicadores sem valor e motivo:
 ## KMB
 
 Avisos do pipeline:
-- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 613,675,322 (fator 1.845, classes ou ADR)
+- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 613,499,124 (fator 1.844, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13802,7 +13798,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2024-04-23); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 457,703,653 (fator 1.314, classes ou ADR)
+- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 456,496,005 (fator 1.31, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13836,7 +13832,7 @@ Indicadores sem valor e motivo:
 ## SKYD
 
 Avisos do pipeline:
-- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,044,222,562 (fator 4.707, classes ou ADR)
+- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,119,169,309 (fator 4.777, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13873,6 +13869,8 @@ Indicadores sem valor e motivo:
 
 ## LVWR
 
+Avisos do pipeline:
+- ações da SEC (205,413,649) incompatíveis com o valor de mercado do Yahoo; usadas 156,596,593 (fator 0.7623, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13985,6 +13983,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - ações da SEC (67,585,452, em 2026-11-19) ajustadas por desdobramento/grupamento posterior (fator 0.04)
+- ações da SEC (2,703,418) incompatíveis com o valor de mercado do Yahoo; usadas 2,303,312 (fator 0.852, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14584,7 +14583,7 @@ Indicadores sem valor e motivo:
 ## LOOP
 
 Avisos do pipeline:
-- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 87,668,417 (fator 1.796, classes ou ADR)
+- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 88,252,096 (fator 1.808, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14870,7 +14869,7 @@ Indicadores sem valor e motivo:
 ## ACHR
 
 Avisos do pipeline:
-- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 958,160,239 (fator 1.224, classes ou ADR)
+- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 932,286,741 (fator 1.191, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15964,7 +15963,7 @@ Indicadores sem valor e motivo:
 ## SUPN
 
 Avisos do pipeline:
-- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 207,724,099 (fator 1.76, classes ou ADR)
+- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 206,162,788 (fator 1.747, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16088,7 +16087,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 523,373,095 (fator 2.701, classes ou ADR)
+- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 520,940,666 (fator 2.688, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16197,7 +16196,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 606,282,518 (fator 4.636, classes ou ADR)
+- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 632,917,115 (fator 4.839, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16718,6 +16717,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
+- ações da SEC (75,845,362) incompatíveis com o valor de mercado do Yahoo; usadas 62,301,543 (fator 0.8214, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16775,7 +16775,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 168,470,011 (fator 1.658, classes ou ADR)
+- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 162,943,606 (fator 1.604, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17531,7 +17531,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (147,831,814) incompatíveis com o valor de mercado do Yahoo; usadas 1,752,435 (fator 0.01185, classes ou ADR)
+- ações da SEC (147,831,814) incompatíveis com o valor de mercado do Yahoo; usadas 1,760,449 (fator 0.01191, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17739,7 +17739,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (1,256,010,314) incompatíveis com o valor de mercado do Yahoo; usadas 1,626,497,697 (fator 1.295, classes ou ADR)
+- ações da SEC (1,256,010,314) incompatíveis com o valor de mercado do Yahoo; usadas 1,614,451,199 (fator 1.285, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -18269,5 +18269,4 @@ Empresas fora do modelo RECUPERACAO com dois ou mais entre PL negativo, Dív.lí
 | TENB | GERAL | patrimônio líquido negativo; dív.líq/EBITDA 5.250219 | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 
 ## Geral
-- ptax: HTTP 304 em https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json&_=1797325335
 - sem histórico: ['BPAC4.SA', 'MGLU4.SA', 'RAIZ3.SA', 'RSUL3.SA', 'TFCO3.SA']
