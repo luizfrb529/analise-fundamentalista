@@ -933,6 +933,17 @@ def processar(ativo: dict, ctx: dict) -> dict:
             for a, d in sec.anuais_yfinance(ext).items():
                 if a not in anuais:
                     anuais[a] = d
+            if not ltm or ltm.get("lucro_liq") is None:
+                # empresa que só divulga resultados semestrais (BHP, Rio Tinto, Gold Fields): LTM = último exercício anual
+                try:
+                    la = sec.ltm_anual_yfinance(ext)
+                    if la.get("lucro_liq") is not None and la.get("_fim") and \
+                            (dt.date.today() - dt.date.fromisoformat(la["_fim"])).days <= 460:
+                        ltm, data_ref = la, la["_fim"]
+                        fonte_fund = "SEC EDGAR (XBRL anual) + yfinance (último exercício anual)"
+                        aviso(t, f"empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em {la['_fim']}")
+                except Exception as e:
+                    aviso(t, f"LTM anual pelo yfinance: {e}")
         elif stock and data_ref and data_ref < (AGORA - dt.timedelta(days=200)).date().isoformat():
             # balanço da SEC parado (empresa deixou de mandar trimestrais em XBRL): LTM mais recente pelo Yahoo, se houver
             try:

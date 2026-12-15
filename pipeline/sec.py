@@ -333,6 +333,49 @@ def ltm_yfinance(ticker: str) -> dict:
     return out
 
 
+def ltm_anual_yfinance(ticker: str) -> dict:
+    """Último exercício anual pelo yfinance, no mesmo formato do LTM. Para empresas que só divulgam resultados
+    semestrais (BHP, Rio Tinto, Gold Fields): sem quatro trimestres, o LTM é o último ano fechado."""
+    import yfinance as yf
+    t = yf.Ticker(ticker)
+    try:
+        inc, bal, cf = t.income_stmt, t.balance_sheet, t.cashflow
+    except Exception:
+        return {}
+    if inc is None or inc.empty:
+        return {}
+    col = inc.columns[0]
+
+    def v(df, nomes, padrao=None):
+        for n in nomes:
+            if df is not None and n in df.index and col in df.columns:
+                x = df.loc[n, col]
+                if x == x:
+                    return float(x)
+        return padrao
+
+    out = {
+        "lucro_liq": v(inc, ["Net Income Common Stockholders", "Net Income"]),
+        "receita": v(inc, ["Total Revenue", "Operating Revenue"]),
+        "ebit": v(inc, ["Operating Income", "EBIT"]),
+        "da": v(inc, ["Reconciled Depreciation"]),
+        "juros_rec": v(inc, ["Interest Income"]),
+        "juros_desp": v(inc, ["Interest Expense"]),
+        "fco": v(cf, ["Operating Cash Flow"]),
+        "capex": v(cf, ["Capital Expenditure"]),
+        "pl": v(bal, ["Stockholders Equity", "Common Stock Equity"]),
+        "ativo": v(bal, ["Total Assets"]),
+        "ativo_circ": v(bal, ["Current Assets"]),
+        "passivo_circ": v(bal, ["Current Liabilities"]),
+        "caixa": v(bal, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"]),
+        "divida_cp": v(bal, ["Current Debt"], 0.0),
+        "divida_lp": v(bal, ["Long Term Debt"], 0.0),
+        "minoritarios": v(bal, ["Minority Interest"], 0.0),
+        "_fim": str(col.date()), "_fonte": "yfinance (último exercício anual)",
+    }
+    return out
+
+
 def anuais_yfinance(ticker: str) -> dict[int, dict]:
     """Exercícios anuais pelo yfinance, para completar anos que a SEC não tem em XBRL."""
     import yfinance as yf
