@@ -1,27 +1,27 @@
 {
- "atualizado_em": "2026-12-15T04:45:06",
- "pregao": "2026-12-10",
- "pregao_anterior": "2026-12-09",
+ "atualizado_em": "2026-12-15T10:18:23",
+ "pregao": "2026-12-11",
+ "pregao_anterior": "2026-12-10",
  "dia": {
-  "institucional": 984804000.0,
-  "instituicao_financeira": -77245000.0,
-  "estrangeiro": -1768503000.0,
-  "pessoa_fisica": 598209000.0,
-  "outros": 262735000.0
+  "institucional": 2495661000.0,
+  "instituicao_financeira": -626765000.0,
+  "estrangeiro": -2385969000.0,
+  "pessoa_fisica": 386887000.0,
+  "outros": 130185000.0
  },
  "mes": {
-  "institucional": 1117419000.0,
-  "instituicao_financeira": 3767463000.0,
-  "estrangeiro": -10389380000.0,
-  "pessoa_fisica": 3939110000.0,
-  "outros": 1565388000.0
+  "institucional": 3613080000.0,
+  "instituicao_financeira": 3140698000.0,
+  "estrangeiro": -12775349000.0,
+  "pessoa_fisica": 4325997000.0,
+  "outros": 1695573000.0
  },
  "ano": {
-  "institucional": -46196295000.0,
-  "instituicao_financeira": 6464520000.0,
-  "estrangeiro": 16242874000.0,
-  "pessoa_fisica": 22504242000.0,
-  "outros": 984660000.0
+  "institucional": -43700634000.0,
+  "instituicao_financeira": 5837755000.0,
+  "estrangeiro": 13856905000.0,
+  "pessoa_fisica": 22891129000.0,
+  "outros": 1114845000.0
  },
  "meses_faltando": [],
  "por_mes": {
@@ -103,11 +103,11 @@
    "outros": -294654000.0
   },
   "2026-12": {
-   "institucional": 1117419000.0,
-   "instituicao_financeira": 3767463000.0,
-   "estrangeiro": -10389380000.0,
-   "pessoa_fisica": 3939110000.0,
-   "outros": 1565388000.0
+   "institucional": 3613080000.0,
+   "instituicao_financeira": 3140698000.0,
+   "estrangeiro": -12775349000.0,
+   "pessoa_fisica": 4325997000.0,
+   "outros": 1695573000.0
   }
  },
  "diario": [
@@ -246,6 +246,14 @@
    "estrangeiro": -1768503000.0,
    "pessoa_fisica": 598209000.0,
    "outros": 262735000.0
+  },
+  {
+   "data": "2026-12-11",
+   "institucional": 2495661000.0,
+   "instituicao_financeira": -626765000.0,
+   "estrangeiro": -2385969000.0,
+   "pessoa_fisica": 386887000.0,
+   "outros": 130185000.0
   }
  ],
  "conferencia": {
