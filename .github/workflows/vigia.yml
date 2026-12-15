@@ -1,0 +1,53 @@
+# Vigia do robô de cotações: confere se os dados ao vivo (ramo "mercado") estão em dia e religa o robô se preciso.
+# Roda quando qualquer um dos robôs termina e também por agendamento (o GitHub atrasa e pula agendamentos,
+# por isso ele não é a única garantia).
+name: vigia-cotacoes
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_run:
+    workflows: [cotacoes-faixa, atualizar-dados]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: vigia-cotacoes
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conferir e religar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          api="repos/${GITHUB_REPOSITORY}"
+          agora=$(date +%s)
+          publicado=$(gh api "$api/commits/mercado" --jq .commit.committer.date)
+          idade=$(( (agora - $(date -d "$publicado" +%s)) / 60 ))
+          runs=$(gh api "$api/actions/workflows/mercado.yml/runs?per_page=20")
+          ativas=$(echo "$runs" | jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          echo "última publicação há $idade min; execuções ativas ou na fila: $ativas"
+          if [ "$ativas" -eq 0 ]; then
+            echo "::warning::robô de cotações parado; religando"
+            gh api -X POST "$api/actions/workflows/mercado.yml/dispatches" -f ref=main
+            exit 0
+          fi
+          # execução em andamento há mais de 25 minutos sem publicar nada: travou
+          for id in $(echo "$runs" | jq -r '.workflow_runs[] | select(.status == "in_progress") | .id'); do
+            job=$(gh api "$api/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "cotacoes" and .status == "in_progress")][0].started_at // empty')
+            [ -n "$job" ] || continue
+            ha=$(( (agora - $(date -d "$job" +%s)) / 60 ))
+            if [ "$idade" -gt 25 ] && [ "$ha" -gt 25 ]; then
+              echo "::warning::execução $id travada (sem publicar há $idade min); trocando por uma nova"
+              gh api -X POST "$api/actions/runs/$id/cancel"
+              gh api -X POST "$api/actions/workflows/mercado.yml/dispatches" -f ref=main
+            fi
+          done

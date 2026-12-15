@@ -1,6 +1,6 @@
 """Dados ao vivo do site, gravados no ramo "mercado" pelo robô cotacoes-faixa (.github/workflows/mercado.yml).
 
-  python pipeline/ao_vivo.py precos   saida/precos.json    preço de tela das empresas (a cada 15 min no pregão)
+  python pipeline/ao_vivo.py precos   saida/precos.json [anterior.json]   preço de tela das empresas (a cada 3 min no pregão)
   python pipeline/ao_vivo.py noticias saida/noticias.json  notícias da imprensa de todas as empresas (de hora em hora)
 
 O preço vem do Yahoo Finance, com atraso de até 15 minutos na B3. As notícias vêm do Google News RSS,
@@ -75,6 +75,13 @@ def noticias() -> dict:
 def main():
     modo, saida = sys.argv[1], Path(sys.argv[2])
     dados = precos() if modo == "precos" else noticias()
+    # coleta vazia ou muito incompleta (Yahoo fora do ar ou limitando acessos): não troca o arquivo bom por um pior
+    n = len(dados if modo == "precos" else dados["por_ticker"])
+    antes = 0
+    if modo == "precos" and len(sys.argv) > 3 and Path(sys.argv[3]).exists():
+        antes = len(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")).get("precos") or {})
+    if n == 0 or n < antes * 0.8:
+        sys.exit(f"{modo}: coleta incompleta ({n} empresas, antes {antes}); mantém o arquivo anterior")
     saida.write_text(json.dumps({"atualizado_em": AGORA.isoformat(timespec="seconds"), **({"precos": dados} if modo == "precos" else dados)},
                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{modo}: {len(dados if modo == 'precos' else dados['por_ticker'])} empresas gravadas em {saida}")
