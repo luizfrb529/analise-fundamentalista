@@ -1002,6 +1002,15 @@ tr.sel td { background: var(--acento-fundo); }
 .dv-crono b small { font-weight: 500; color: var(--txt-3); font-size: .74rem; }
 .dv-sub { margin: 6px 0 2px; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--txt-3); }
 .dv-crono > div:not(.dv-sep) { grid-template-columns: minmax(150px, 240px) 1fr 140px; }
+/* quadro de participação no IBOV e no SMLL (página da ação) */
+.idx-b3 { margin-top: 10px; padding: 10px 14px; border-radius: var(--raio); background: #fef3c7; border: 1px solid #f5d77a; color: #5b4209; font-size: .88rem; max-width: 440px; }
+.idx-b3:empty { display: none; }
+.idx-b3 .idx-tit { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.idx-b3 .idx-lin { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.idx-b3 .idx-lin b { color: #3d2c05; }
+.idx-b3 .idx-rod { margin-top: 6px; font-size: .78rem; color: #7a5c17; }
+.idx-b3 .info { color: #7a5c17; border-color: #c9a64a; }
+.idx-b3.fora { background: #fdf8e4; }
 .liq-linha { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .liq-tag { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
 .liq-tag.pos { background: var(--pos-fundo); color: var(--pos); }

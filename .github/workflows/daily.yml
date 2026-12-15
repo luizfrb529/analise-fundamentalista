@@ -96,6 +96,10 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/fluxo_b3.py || echo "fluxo falhou; mantém os dados anteriores"
 
+      - name: Peso no Ibovespa e no Small Cap (carteira do dia da B3)
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/indices_b3.py || echo "índices falharam; mantém os dados anteriores"
+
       - name: Dívida e vencimentos (FRE da CVM e 10-K da SEC)
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/divida.py || echo "dívida falhou; mantém os dados anteriores"

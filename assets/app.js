@@ -528,6 +528,7 @@ async function render() {
     else if (r === "tecnica") await pgTecnica(app, q);
     else app.innerHTML = '<div class="cartao"><h1>Página não encontrada</h1><p><a class="lk" href="#/">Voltar ao início</a></p></div>';
     preencherMM200();
+    preencherIndices();
   } catch (e) {
     console.error(e);
     app.innerHTML = `<div class="cartao"><h2>Erro ao montar a página</h2><p class="sub">${esc(e.message)}</p></div>`;
@@ -1260,6 +1261,7 @@ async function pgAtivo(app, t) {
       <div class="sub mm200-linha" data-mm200="${t}"></div>
       ${liqLinha(ok(p.liquidez_21) ? p.liquidez_21 : i.liquidez_21, pm)}
       <div class="sub">No ano ${varHtml(p.var_ano)} · 12 meses ${varHtml(p.var_12m)}</div>
+      ${A(t).tipo === "ACAO_BR" ? `<div class="idx-b3" data-idx="${t}"></div>` : ""}
       ${pos52 !== null ? `<div class="faixa52"><div class="trilho"><span class="marc" style="left:${pos52}%"></span></div><div class="ext"><span>Mín. 52 semanas ${pm} ${nf2.format(p.min_52s)}</span><span>Máx. ${pm} ${nf2.format(p.max_52s)}</span></div></div>` : ""}</div>
       <div class="linha" style="gap:8px"><a class="btn peq" href="#/retorno?t=${t}&p=10&m=ambos&b=${stk ? "sp500" : "cdi,ipca6"}">Retorno total com ${stk ? "dividendos" : "proventos"}</a><div class="chips" id="px-per"><button class="chip ativo" data-p="1">1A</button><button class="chip" data-p="5">5A</button><button class="chip" data-p="10">10A</button></div></div></div>
     <div class="grafico" style="margin-top:12px"><canvas id="g-preco"></canvas></div>
@@ -4420,6 +4422,23 @@ async function pgTecnica(app, q) {
   const oA = optGraf({ legenda: true });
   charts.push(new Chart($("#g-tec-a"), { type: "line", data: { labels: rot, datasets: [ds("ADX", cort(A.adx), c1, { borderWidth: 2 }), ds("DI+", cort(A.pdi), cor("--pos") || "#33c47a"), ds("DI−", cort(A.mdi), cor("--neg") || "#e5484d"),
     ds("25", rot.map(() => 25), cb, { borderDash: [3, 3], borderWidth: 1 })] }, options: oA }));
+}
+
+/* participação da ação no Ibovespa e no Small Cap (carteira do dia da B3, data/mercado/indices_b3.json) */
+async function preencherIndices() {
+  const els = $$("[data-idx]"); if (!els.length) return;
+  const d = D.cache.idxB3 || (D.cache.idxB3 = await j("data/mercado/indices_b3.json", null));
+  for (const el of els) {
+    if (!d || !d.indices) { el.innerHTML = ""; continue; }
+    const t = el.dataset.idx;
+    const dentro = Object.entries(d.indices).filter(([, x]) => ok(x.part[t]));
+    const dt = Object.values(d.indices)[0].data;
+    const tip = `Fonte: ${d.fonte}, carteira de ${dataBR(dt)}. Peso de cada ação = quantidade teórica definida pela B3 × preço de fechamento, sobre o total do índice. Fundos de índice e investidores que aplicam no índice como um todo, como boa parte do capital estrangeiro, compram as ações nessa proporção. Conferência: ${Object.entries(d.indices).map(([k, x]) => `${k}, ${x.conferencia}`).join("; ")}.`;
+    el.classList.toggle("fora", !dentro.length);
+    el.innerHTML = dentro.length
+      ? `<div class="idx-tit">Faz parte ${dentro.length > 1 ? "dos índices" : "do índice"} <i class="info" data-tip="${esc(tip)}">?</i></div>${dentro.map(([k, x]) => `<div class="idx-lin"><span>${esc(x.nome)} (${k})</span><b>${nf2.format(x.part[t])}% do índice</b></div>`).join("")}<div class="idx-rod">Carteira da B3 de ${dataBR(dt)}, peso calculado sobre o último fechamento · ${dentro.map(([k, x]) => `${k} tem ${x.acoes} ações`).join(" · ")}</div>`
+      : `<div class="idx-tit">Não faz parte do Ibovespa (IBOV) nem do Índice Small Cap (SMLL) <i class="info" data-tip="${esc(tip)}">?</i></div><div class="idx-rod">Carteira da B3 de ${dataBR(dt)}</div>`;
+  }
 }
 
 /* média móvel de 200 dias no quadro de cotação de ações, stocks e FIIs (preços de data/tecnica) */
