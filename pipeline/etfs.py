@@ -617,7 +617,7 @@ def documentos(e: dict) -> list[dict]:
 def montar(e: dict, anterior: dict | None, blocos_cda: dict) -> dict:
     t = e["ticker"]
     d = {k: e.get(k) for k in ("ticker", "nome", "gestora", "indice", "descricao", "bolsa", "moeda", "grupo", "classe", "distribui", "pagina", "ucits",
-                                "etp", "alavancagem", "subjacente", "subjacente_nome", "isin", "emissor", "listagem")}
+                                "etp", "alavancagem", "subjacente", "subjacente_nome", "isin", "emissor", "listagem", "setor", "bdr_de")}
     d["taxa"], d["taxa_fonte"] = e.get("taxa"), "cadastro conferido em duas fontes: " + " e ".join(e.get("taxa_fontes", []))
     try:
         d.update(mercado(e))
@@ -715,6 +715,12 @@ def montar(e: dict, anterior: dict | None, blocos_cda: dict) -> dict:
             d["carteira"]["n_posicoes"] = len(completa)
     elif anterior and anterior.get("carteira"):
         d["carteira"] = anterior["carteira"]
+    if e.get("metal_padrao") and d.get("carteira"):
+        try:
+            import metais_etf
+            d["metais"] = metais_etf.exposicao(d["carteira"], e["metal_padrao"], t)
+        except Exception as ex:
+            print(f"{t}: metais: {ex}")
     try:
         d["documentos"] = documentos(e)
     except Exception as ex:
@@ -753,7 +759,7 @@ def main():
         time.sleep(0.3)
     resumo = [{k: d.get(k) for k in ("ticker", "nome", "gestora", "indice", "bolsa", "moeda", "grupo", "classe", "taxa", "preco", "var_dia", "data_preco",
                                        "var_ano", "var_12m", "dy_12m", "volatilidade", "liquidez_21", "distribui", "ucits",
-                                       "etp", "alavancagem", "subjacente", "subjacente_nome")} |
+                                       "etp", "alavancagem", "subjacente", "subjacente_nome", "setor", "bdr_de")} |
               {"yield": ((d.get("renda_fixa") or {}).get("yield_tela") or (d.get("renda_fixa") or {}).get("ytm") or (d.get("renda_fixa") or {}).get("yield_sec")),
                "duration": (d.get("renda_fixa") or {}).get("duration"), "yahoo": next((e["yahoo"] for e in cad if e["ticker"] == d["ticker"]), None)} for d in idx]
     (SAIDA / "_index.json").write_text(json.dumps({"atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "etfs": resumo},

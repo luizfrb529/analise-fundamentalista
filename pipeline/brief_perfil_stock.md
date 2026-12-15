@@ -42,3 +42,19 @@ Responda SOMENTE com um objeto JSON (sem texto antes ou depois, sem cercas de c�
 }
 
 "temas" tem de 1 a 4 itens; use só temas em que a ligação é real e documentada. "peso_receita" e percentuais são frações (0.35 = 35%) e os pesos somam perto de 1; use null se não houver divisão confiável. Mínimo de 4 fontes, com URLs que você realmente abriu, sendo pelo menos uma documento oficial da empresa (SEC ou RI).
+
+## Campo opcional `metais` (mineradoras)
+
+Para mineradoras, incluir a exposição por metal, que o site mostra no cartão "Exposição por metal" do Sobre:
+
+```json
+"metais": {"principal": "Ouro", "base": "Receita por metal", "periodo": "9M26",
+  "itens": [{"nome": "Ouro", "peso": 0.84, "obs": "US$ 16,5 bi"}, {"nome": "Prata", "peso": 0.08}],
+  "texto": "Qual é o foco e quais metais saem como subprodutos.", "fonte": "Empresa, documento e nota de onde saiu a divisão"}
+```
+
+- A divisão vem da receita por metal no 10-Q, 20-F, 40-F ou MD&A. Se a empresa não publica, estimar com quantidade vendida x preço recebido e dizer na `base` e na `fonte` que é estimativa do site.
+- Os pesos somam perto de 1. `principal` é o metal com maior peso.
+- Nomes com cor própria no site: Ouro, Prata, Cobre, Zinco, Chumbo, Minério de ferro, Carvão, Molibdênio, Níquel, Potássio.
+- O metal principal de cada mineradora também classifica a carteira dos ETFs de mineradoras (`pipeline/metais_etf.py`).
+

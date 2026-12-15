@@ -1,0 +1,146 @@
+{
+ "ticker": "EXK",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Mineradora canadense de prata, com minas no México e no Peru. A mina Terronera entrou em produção comercial em out/2025. Lucrativa, mas cortou a projeção de produção de 2026.",
+ "modelo": "A Endeavour extrai prata e ouro em Guanaceví e Terronera (México) e em Kolpa (Peru), comprada em 2025, que também produz chumbo e zinco. Vendeu Bolañitos em jan/2026. O lucro depende principalmente dos preços da prata e do ouro.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Vancouver (Canadá). Minas no México e no Peru; exploração no Chile e em Nevada."
+ },
+ "temas": [
+  {
+   "tema": "Prata e energia solar",
+   "relacao": "A prata foi 65% da receita bruta em 9M26, e a produção de prata subiu 19% no 3T26."
+  },
+  {
+   "tema": "Risco México",
+   "relacao": "Um bloqueio da comunidade local parou Terronera de 12 a 24 de agosto de 2026."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Endeavour tem uma mina nova de custo baixo (Terronera) e um projeto grande de prata (Pitarrilla). Mas é pequena, Guanaceví está com teores e custos piores, e as operações dependem de boa relação com comunidades no México e no Peru.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Terronera tem custo baixo, mas a empresa é pequena e tem minas de custo alto e risco social."
+  },
+  "concorrentes": [
+   "First Majestic Silver",
+   "Pan American Silver",
+   "Hecla Mining",
+   "Avino Silver & Gold",
+   "Fresnillo"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a prata de 2026 deve ficar entre 7,8 e 8,1 milhões de onças (antes 8,3 a 8,9). O estudo de viabilidade de Pitarrilla, grande depósito de prata no México, deve sair no 4T26, com decisão de construção em meados de 2027, e Kolpa terá a usina ampliada para 2.500 toneladas por dia.",
+  "metricas": [
+   {
+    "rotulo": "Prata projetada",
+    "valor": "7,8 a 8,1 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "42 a 43,5 mil onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Custo total (AISC)",
+    "valor": "US$ 29,54 por onça",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 184,5 mi e lucro de US$ 26,4 mi, com perda de US$ 10,3 mi em derivativos. O caixa das operações foi de US$ 76,5 mi. Tinha US$ 287,9 mi em caixa e US$ 350 mi em debêntures conversíveis.",
+  "caixa": "US$ 287,9 mi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço da prata.",
+  "Bloqueios e conflitos com comunidades.",
+  "Teores menores e custo alto em Guanaceví.",
+  "Diluição pelas debêntures conversíveis.",
+  "Atrasos em Pitarrilla."
+ ],
+ "momento": "No 3T26 (divulgado em 09/11/2026), a produção de prata e ouro subiu sobre o ano anterior, mas o bloqueio em Terronera e os teores menores em Guanaceví levaram ao corte da projeção anual.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Prata 19% e ouro 39% maiores.",
+   "Caixa operacional de US$ 76,5 mi.",
+   "Custo total por onça menor."
+  ],
+  "negativos": [
+   "Projeção de prata cortada.",
+   "Bloqueio parou Terronera por 12 dias.",
+   "Perda de US$ 10,3 mi com derivativos."
+  ],
+  "atencao": [
+   "Estudo de Pitarrilla no 4T26.",
+   "Custo caixa acima da projeção."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Endeavour Silver: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001277866/000117184326007278/exh_991.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Endeavour Silver: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001277866/000162828026072332/q32026endeavoursilvercorp-a.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Earnings Whispers via Finviz: Endeavour Silver, production guidance cut",
+   "url": "https://finviz.com/news/420420/endeavour-silver-beats-on-eps-as-terronera-costs-fall-but-production-guidance-cut-and-pitarrilla-delays-cloud-the-quarter",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Prata",
+  "base": "Receita bruta por metal (antes de taxas de refino)",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Prata",
+    "peso": 0.653,
+    "obs": "US$ 403,9 mi"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.231,
+    "obs": "US$ 142,5 mi"
+   },
+   {
+    "nome": "Chumbo",
+    "peso": 0.052,
+    "obs": "de Kolpa"
+   },
+   {
+    "nome": "Zinco",
+    "peso": 0.052,
+    "obs": "de Kolpa"
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.007
+   },
+   {
+    "nome": "Outros (inclui antimônio)",
+    "peso": 0.006
+   }
+  ],
+  "texto": "Prata é o foco principal, com cerca de dois terços da receita. O ouro vem principalmente de Terronera. Chumbo e zinco ganharam peso com a compra de Kolpa, no Peru.",
+  "fonte": "Endeavour Silver, resultados e MD&A do 3T26, vendas brutas por metal"
+ }
+}

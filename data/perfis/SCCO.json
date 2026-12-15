@@ -5,22 +5,55 @@
  "modelo": "A Southern Copper extrai e processa cobre em minas a céu aberto no México (Buenavista, La Caridad) e no Peru (Toquepala, Cuajone), com fundições e refinarias próprias, e vende cobre, molibdênio, prata e zinco. Os subprodutos reduzem muito o custo do cobre, que fica entre os menores do setor.",
  "segmentos": [],
  "segmentos_base": "Vendas recorde de US$ 4,70 bi no 3T26 (+39,1%); 232.396 t de cobre extraídas",
- "geografia": {"eua_pct": null, "exterior_pct": null, "periodo": null, "texto": "Sede em Phoenix (EUA); minas e operações no México e no Peru, com vendas para Ásia, Américas e Europa."},
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Phoenix (EUA); minas e operações no México e no Peru, com vendas para Ásia, Américas e Europa."
+ },
  "temas": [
-  {"tema": "Cobre e eletrificação", "relacao": "O cobre médio na LME subiu 44,4% em um ano, para US$ 6,41 por libra, puxado por redes elétricas, data centers e veículos elétricos."},
-  {"tema": "Expansão de produção", "relacao": "O projeto Tia Maria, no Peru, está 49,6% concluído e deve começar a operar no 1º semestre de 2028, com 120 mil toneladas por ano."}
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "O cobre médio na LME subiu 44,4% em um ano, para US$ 6,41 por libra, puxado por redes elétricas, data centers e veículos elétricos."
+  },
+  {
+   "tema": "Expansão de produção",
+   "relacao": "O projeto Tia Maria, no Peru, está 49,6% concluído e deve começar a operar no 1º semestre de 2028, com 120 mil toneladas por ano."
+  }
  ],
  "diferencial": {
   "texto": "A Southern Copper tem as maiores reservas de cobre entre as mineradoras listadas e um custo de produção entre os mais baixos do mundo graças aos subprodutos, o que lhe dá margens muito altas em qualquer fase do ciclo. Os pontos fracos são a exposição política e social no Peru e no México, a produção estável e a influência do controlador Grupo México.",
-  "vantagem": {"nivel": "forte", "resumo": "Maiores reservas de cobre entre as mineradoras listadas e custo de produção entre os mais baixos do mundo, garantindo margens muito altas."},
-  "concorrentes": ["Freeport-McMoRan", "BHP", "Codelco", "Antofagasta", "Glencore", "Teck"]
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Maiores reservas de cobre entre as mineradoras listadas e custo de produção entre os mais baixos do mundo, garantindo margens muito altas."
+  },
+  "concorrentes": [
+   "Freeport-McMoRan",
+   "BHP",
+   "Codelco",
+   "Antofagasta",
+   "Glencore",
+   "Teck"
+  ]
  },
  "potencial": {
   "texto": "O potencial vem do preço do cobre e dos projetos de expansão: Tia Maria (2028) e Los Chancas (2031), no Peru, e El Arco, no México, que depende de acordo de energia com o governo. A empresa não traz projeção de produção no release.",
   "metricas": [
-   {"rotulo": "Margem de Ebitda ajustada", "valor": "64,7%", "periodo": "3T26"},
-   {"rotulo": "Custo de caixa líquido de subprodutos", "valor": "US$ 0,09 por libra", "periodo": "3T26"},
-   {"rotulo": "Caixa e aplicações", "valor": "US$ 8,06 bi", "periodo": "set/2026"}
+   {
+    "rotulo": "Margem de Ebitda ajustada",
+    "valor": "64,7%",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Custo de caixa líquido de subprodutos",
+    "valor": "US$ 0,09 por libra",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Caixa e aplicações",
+    "valor": "US$ 8,06 bi",
+    "periodo": "set/2026"
+   }
   ]
  },
  "saude": {
@@ -54,10 +87,58 @@
   ]
  },
  "fontes": [
-  {"titulo": "Southern Copper: resultados do 3T26 (8-K, Exhibit 99.1, SEC)", "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926117588/scco-ex99d1.htm", "data": "2026-10-21"},
-  {"titulo": "Southern Copper: 10-Q do 3T26 (SEC)", "url": "https://www.sec.gov/Archives/edgar/data/0001001838/000110465926120639/scco-20260930x10q.htm", "data": "2026-10"},
-  {"titulo": "SMM: Southern Copper 2026 Q3 output falls 1.1% to 232,396 tonnes", "url": "https://news.metal.com/newscontent/104173689-southern-copper-2026-q3-output-falls-11-qoq-to-232396-tonnes", "data": "2026-10"},
-  {"titulo": "Capital.com: Southern Copper 3Q26 net income jumps 63%", "url": "https://capital.com/en-ae/news/southern-copper-3q26-net-income-jumps-63-year-over-year", "data": "2026-10"}
+  {
+   "titulo": "Southern Copper: resultados do 3T26 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926117588/scco-ex99d1.htm",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "Southern Copper: 10-Q do 3T26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001001838/000110465926120639/scco-20260930x10q.htm",
+   "data": "2026-10"
+  },
+  {
+   "titulo": "SMM: Southern Copper 2026 Q3 output falls 1.1% to 232,396 tonnes",
+   "url": "https://news.metal.com/newscontent/104173689-southern-copper-2026-q3-output-falls-11-qoq-to-232396-tonnes",
+   "data": "2026-10"
+  },
+  {
+   "titulo": "Capital.com: Southern Copper 3Q26 net income jumps 63%",
+   "url": "https://capital.com/en-ae/news/southern-copper-3q26-net-income-jumps-63-year-over-year",
+   "data": "2026-10"
+  }
  ],
- "ultimo_resultado": "3T26"
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Cobre",
+  "base": "Receita por produto",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Cobre",
+    "peso": 0.722,
+    "obs": "US$ 9,56 bi"
+   },
+   {
+    "nome": "Molibdênio",
+    "peso": 0.113,
+    "obs": "US$ 1,49 bi"
+   },
+   {
+    "nome": "Prata",
+    "peso": 0.094,
+    "obs": "US$ 1,25 bi"
+   },
+   {
+    "nome": "Zinco",
+    "peso": 0.035
+   },
+   {
+    "nome": "Outros",
+    "peso": 0.036
+   }
+  ],
+  "texto": "O foco é o cobre, com mais de 70% da receita. Molibdênio e prata são subprodutos relevantes das minas no México e no Peru, e o zinco vem da unidade IMMSA.",
+  "fonte": "Southern Copper, 10-Q do 3T26 (nota 5), vendas por produto"
+ }
 }

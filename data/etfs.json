@@ -810,6 +810,192 @@
    "listagem": "2024-09-25",
    "descricao": "Busca entregar 3 vezes a variação de um dia da ação da Strategy (antiga MicroStrategy), a empresa que mais tem bitcoin em caixa, antes da taxa. A posição em ações é rebalanceada todo dia para voltar a 3 vezes, então, por mais de um dia, o resultado se afasta de 3 vezes a variação da ação no período: perde com o sobe e desce e ganha em tendências firmes. Esta linha é negociada em dólar; o mesmo ETP tem linha em libras (3MST). O Yahoo não ajustou o grupamento de cotas de abril de 2026, então o gráfico e a volatilidade começam depois dele.",
    "pagina": "https://leverageshares.com/en/etps/leverage-shares-3x-long-microstrategy-etp/"
+  },
+  {
+   "ticker": "COPX", "metal_padrao": "Cobre",
+   "yahoo": "COPX",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "Global X Copper Miners",
+   "gestora": "Global X",
+   "indice": "Solactive Global Copper Miners",
+   "descricao": "Mineradoras de cobre do mundo todo, de grandes a pequenas, listadas em vários países. A cota tende a acompanhar o preço do cobre com oscilação maior, porque o lucro das mineradoras varia mais que o metal.",
+   "taxa": 0.0065,
+   "taxa_fontes": [
+    "Yahoo Finance",
+    "ETF Central"
+   ],
+   "sec_series": "S000028727"
+  },
+  {
+   "ticker": "COPP", "metal_padrao": "Cobre",
+   "yahoo": "COPP",
+   "bolsa": "Nasdaq",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "Sprott Copper Miners",
+   "gestora": "Sprott",
+   "indice": "Nasdaq Sprott Copper Miners",
+   "descricao": "Mineradoras com a maior parte da receita vinda do cobre, mais uma parcela em cobre físico. Carteira mais concentrada em produtoras puras de cobre que a do COPX.",
+   "taxa": 0.0065,
+   "taxa_fontes": [
+    "Sprott (página do ETF)",
+    "Seeking Alpha"
+   ],
+   "sec_series": "S000084097"
+  },
+  {
+   "ticker": "SIL", "metal_padrao": "Prata",
+   "yahoo": "SIL",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "Global X Silver Miners",
+   "gestora": "Global X",
+   "indice": "Solactive Global Silver Miners",
+   "descricao": "Mineradoras de prata do mundo todo, com peso maior nas grandes produtoras. A cota oscila mais que o preço da prata.",
+   "taxa": 0.0065,
+   "taxa_fontes": [
+    "Yahoo Finance",
+    "ETF Central"
+   ],
+   "sec_series": "S000028730"
+  },
+  {
+   "ticker": "SILJ", "metal_padrao": "Prata",
+   "yahoo": "SILJ",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "Amplify Junior Silver Miners",
+   "gestora": "Amplify ETFs",
+   "indice": "Nasdaq Metals Focused Junior Silver Miners",
+   "descricao": "Mineradoras de prata menores e em fase de expansão, além de empresas em exploração. Oscila bem mais que o SIL e que o preço da prata.",
+   "taxa": 0.0069,
+   "taxa_fontes": [
+    "Yahoo Finance",
+    "ETF Central"
+   ],
+   "sec_series": "S000082279"
+  },
+  {
+   "ticker": "GDX", "metal_padrao": "Ouro",
+   "yahoo": "GDX",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "VanEck Gold Miners",
+   "gestora": "VanEck",
+   "indice": "MarketVector Global Gold Miners",
+   "descricao": "As maiores mineradoras de ouro do mundo, como Newmont, Agnico Eagle e Barrick. A cota tende a amplificar as variações do preço do ouro.",
+   "taxa": 0.0051,
+   "taxa_fontes": [
+    "Yahoo Finance",
+    "VanEck"
+   ],
+   "sec_series": "S000009191"
+  },
+  {
+   "ticker": "GDXJ", "metal_padrao": "Ouro",
+   "yahoo": "GDXJ",
+   "bolsa": "NYSE Arca",
+   "moeda": "USD",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "VanEck Junior Gold Miners",
+   "gestora": "VanEck",
+   "indice": "MarketVector Global Junior Gold Miners",
+   "descricao": "Mineradoras de ouro de porte médio e pequeno, mais arriscadas que as do GDX. Oscila mais que o GDX e que o preço do ouro.",
+   "taxa": 0.0052,
+   "taxa_fontes": [
+    "VanEck (página do ETF)",
+    "Yahoo Finance"
+   ],
+   "sec_series": "S000026955"
+  },
+  {
+   "ticker": "BCPX39", "metal_padrao": "Cobre",
+   "yahoo": "BCPX39.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "Global X Copper Miners (BDR)",
+   "gestora": "Global X",
+   "indice": "Solactive Global Copper Miners",
+   "descricao": "BDR do ETF americano COPX, negociado na B3 em reais. Cada BDR representa cotas do COPX, então acompanha o ETF de origem convertido pelo dólar. Mineradoras de cobre do mundo todo, de grandes a pequenas, listadas em vários países. A cota tende a acompanhar o preço do cobre com oscilação maior, porque o lucro das mineradoras varia mais que o metal.",
+   "taxa": 0.0065,
+   "taxa_fontes": [
+    "taxa do ETF de origem COPX",
+    "Yahoo Finance",
+    "ETF Central"
+   ],
+   "sec_series": "S000028727",
+   "bdr_de": "COPX"
+  },
+  {
+   "ticker": "BSIL39", "metal_padrao": "Prata",
+   "yahoo": "BSIL39.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "Global X Silver Miners (BDR)",
+   "gestora": "Global X",
+   "indice": "Solactive Global Silver Miners",
+   "descricao": "BDR do ETF americano SIL, negociado na B3 em reais. Cada BDR representa cotas do SIL, então acompanha o ETF de origem convertido pelo dólar. Mineradoras de prata do mundo todo, com peso maior nas grandes produtoras. A cota oscila mais que o preço da prata.",
+   "taxa": 0.0065,
+   "taxa_fontes": [
+    "taxa do ETF de origem SIL",
+    "Yahoo Finance",
+    "ETF Central"
+   ],
+   "sec_series": "S000028730",
+   "bdr_de": "SIL"
+  },
+  {
+   "ticker": "GDXB39", "metal_padrao": "Ouro",
+   "yahoo": "GDXB39.SA",
+   "bolsa": "B3",
+   "moeda": "BRL",
+   "grupo": "acoes_ext",
+   "classe": "acoes",
+   "distribui": true,
+   "setor": "Anticrise",
+   "nome": "VanEck Gold Miners (BDR)",
+   "gestora": "VanEck",
+   "indice": "MarketVector Global Gold Miners",
+   "descricao": "BDR do ETF americano GDX, negociado na B3 em reais. Cada BDR representa cotas do GDX, então acompanha o ETF de origem convertido pelo dólar. As maiores mineradoras de ouro do mundo, como Newmont, Agnico Eagle e Barrick. A cota tende a amplificar as variações do preço do ouro.",
+   "taxa": 0.0051,
+   "taxa_fontes": [
+    "taxa do ETF de origem GDX",
+    "Yahoo Finance",
+    "VanEck"
+   ],
+   "sec_series": "S000009191",
+   "bdr_de": "GDX"
   }
  ]
 }

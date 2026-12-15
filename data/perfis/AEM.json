@@ -1,0 +1,123 @@
+{
+ "ticker": "AEM",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Uma das maiores produtoras de ouro do mundo, canadense, com minas no Canadá, Finlândia, Austrália e México. Muito lucrativa, com caixa líquido de US$ 3,4 bi.",
+ "modelo": "A Agnico Eagle extrai ouro em Detour Lake, Canadian Malartic, LaRonde, Meadowbank, Meliadine, Macassa e Goldex (Canadá), Kittilä (Finlândia), Fosterville (Austrália) e Pinos Altos (México). Quase toda a receita vem do ouro. O lucro depende do preço do ouro e do custo por onça.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Toronto (Canadá). A maior parte da produção vem do Canadá (Quebec, Ontário e Nunavut), com minas também na Finlândia, Austrália e México."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O preço médio recebido foi de US$ 4.264 por onça no 3T26, 22,7% maior em um ano."
+  },
+  {
+   "tema": "Mineração em país de baixo risco",
+   "relacao": "A maior parte das minas fica no Canadá, região de baixo risco político."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Agnico concentra minas em regiões de baixo risco político, com custo competitivo, reservas longas e balanço muito forte. A escala regional no Canadá dilui custos. Mas o ouro é commodity e o custo por onça vem subindo.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Minas em regiões de baixo risco, escala regional e balanço forte, sem controle sobre o preço do ouro."
+  },
+  "concorrentes": [
+   "Newmont",
+   "Barrick Mining",
+   "Kinross Gold",
+   "AngloGold Ashanti",
+   "Gold Fields"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar no piso da faixa de 3,3 a 3,5 milhões de onças. Os projetos são Hope Bay (Nunavut), com 400 a 435 mil onças por ano previstas, Odyssey em Canadian Malartic e as aquisições na Lapônia (Finlândia).",
+  "metricas": [
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "cerca de 3,3 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Custo total projetado (AISC)",
+    "valor": "perto de US$ 1.550 por onça",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Fluxo de caixa livre",
+    "valor": "US$ 2,9 bi",
+    "periodo": "9M26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 3,58 bi (17% maior), lucro de US$ 1,35 bi e fluxo de caixa livre de US$ 852 mi. Tinha US$ 3,6 bi em caixa e caixa líquido de US$ 3,4 bi.",
+  "caixa": "US$ 3,6 bi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do ouro.",
+  "Custos em alta (diesel, insumos, tarifas).",
+  "Eventos geotécnicos, como em Canadian Malartic.",
+  "Execução de projetos no Ártico canadense.",
+  "Produção menor em minas maduras."
+ ],
+ "momento": "No 3T26 (divulgado em 28/10/2026), o lucro subiu com o ouro, mas a produção caiu 6% por causa de um deslizamento de rocha em Canadian Malartic, que deve reduzir a produção até 2028.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Lucro de US$ 1,35 bi.",
+   "Caixa livre de US$ 852 mi.",
+   "Caixa líquido de US$ 3,4 bi."
+  ],
+  "negativos": [
+   "Produção 6% menor.",
+   "Canadian Malartic 29% menor.",
+   "Custos no teto da projeção."
+  ],
+  "atencao": [
+   "Perda de até 150 mil onças por ano em 2027 e 2028 em Malartic.",
+   "Produção no piso da projeção."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Agnico Eagle: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000002809/000110465926119671/tm2628160d2_ex99-1.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Kitco: Agnico Eagle beats earnings expectations",
+   "url": "https://www.kitco.com/news/article/2026-10-28/agnico-eagle-beats-earnings-expectations-higher-gold-prices-offset-rising",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Engineering News: Agnico posts strong third-quarter free cash flow",
+   "url": "https://engineeringnews.co.za/article/agnico-posts-strong-third-quarter-free-cash-flow-2026-10-29",
+   "data": "2026-10-29"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita por metal",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 1.0,
+    "obs": "A empresa informa que praticamente toda a receita vem do ouro"
+   }
+  ],
+  "texto": "Praticamente toda a receita vem do ouro. Prata, zinco e cobre aparecem em pequenas quantidades em algumas minas, como LaRonde, e são descontados do custo, sem receita relevante separada.",
+  "fonte": "Agnico Eagle, resultados do 3T26"
+ }
+}

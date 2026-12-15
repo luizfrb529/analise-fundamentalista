@@ -1,0 +1,122 @@
+{
+ "ticker": "AU",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Uma das maiores produtoras de ouro do mundo, com sede no Reino Unido e minas na África, Austrália e Américas. Lucrativa, com caixa líquido e dividendo trimestral.",
+ "modelo": "A AngloGold Ashanti extrai ouro em minas como Geita (Tanzânia), Obuasi e Iduapriem (Gana), Siguiri (Guiné), Sukari (Egito), Kibali (Congo, em sociedade), Tropicana e Sunrise Dam (Austrália), Cuiabá (Brasil) e Cerro Vanguardia (Argentina). Toda a receita reportada é de ouro.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede formal no Reino Unido e escritório principal em Denver (EUA). Minas na África, Austrália, Brasil e Argentina; projetos em Nevada (EUA)."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O preço médio recebido foi de US$ 4.239 por onça no 3T26."
+  },
+  {
+   "tema": "Risco na África",
+   "relacao": "A maior parte da produção vem de países africanos, com risco político e fiscal."
+  }
+ ],
+ "diferencial": {
+  "texto": "A AngloGold tem escala global e reservas grandes, e ganhou a mina Sukari (Egito) ao comprar a Centamin. Mas boa parte das minas fica em países de risco político mais alto, e o custo por onça subiu muito.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Escala e reservas grandes, mas minas em países de risco alto e custo por onça em alta."
+  },
+  "concorrentes": [
+   "Newmont",
+   "Barrick Mining",
+   "Gold Fields",
+   "Agnico Eagle",
+   "Kinross Gold"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar entre 2,8 e 3,17 milhões de onças. As expansões de Geita, Siguiri e Cuiabá, com US$ 750 a 900 mi em três anos, devem somar 300 a 450 mil onças por ano até o fim da década. Em Nevada, o projeto Arthur recebeu aprovação para a fase de execução.",
+  "metricas": [
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "2,8 a 3,17 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Fluxo de caixa livre",
+    "valor": "US$ 2,6 bi",
+    "periodo": "9M26"
+   },
+   {
+    "rotulo": "Dividendo do 3T26",
+    "valor": "US$ 0,71 por ação",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de ouro de US$ 2,56 bi, lucro de US$ 787 mi e fluxo de caixa livre de US$ 722 mi. Tinha dívida de US$ 1,8 bi e caixa líquido de US$ 1,26 bi, com liquidez de cerca de US$ 4,5 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do ouro.",
+  "Risco político e fiscal em países africanos.",
+  "Custos em alta.",
+  "Produção menor em minas como Obuasi e Iduapriem.",
+  "Execução dos projetos em Nevada."
+ ],
+ "momento": "No 3T26 (divulgado em 05/11/2026), o lucro e o caixa líquido subiram com o ouro, mas a produção caiu 9% e o custo total por onça subiu para US$ 2.170.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Caixa livre de US$ 722 mi.",
+   "Caixa líquido de US$ 1,26 bi.",
+   "Projeção anual mantida."
+  ],
+  "negativos": [
+   "Produção caiu para 696 mil onças.",
+   "Custo total subiu para US$ 2.170 por onça."
+  ],
+  "atencao": [
+   "Impostos pagos mais que dobraram.",
+   "Investimentos 45% maiores."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "AngloGold Ashanti: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001973832/000197383226000171/agaq3sep2026earningsrelease.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Business Wire via FinancialContent: AngloGold Ashanti Q3 2026 earnings release",
+   "url": "https://www.financialcontent.com/article/bizwire-2026-11-5-anglogold-ashanti-q3-30-september-2026-earnings-release-and-dividend-declaration",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Engineering News: AngloGold full-year guidance reaffirmed",
+   "url": "https://engineeringnews.co.za/article/anglogold-full-year-guidance-reaffirmed-strong-fourth-quarter-under-way-2026-11-05",
+   "data": "2026-11-05"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita reportada",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 1.0,
+    "obs": "Receita de ouro de US$ 2,56 bi; nenhum outro metal aparece na receita"
+   }
+  ],
+  "texto": "A receita reportada é toda de ouro. Pequenas quantidades de prata e outros subprodutos, quando existem, são descontadas do custo.",
+  "fonte": "AngloGold Ashanti, resultados do 3T26"
+ }
+}

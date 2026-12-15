@@ -1,0 +1,133 @@
+{
+ "ticker": "CDE",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Mineradora americana de ouro e prata, com sete minas nos EUA, Canadá e México. Depois de comprar a New Gold, o ouro passou a ser cerca de dois terços da receita. Lucrativa, com caixa líquido e recompra de ações.",
+ "modelo": "A Coeur extrai ouro e prata em Rochester, Kensington e Wharf (EUA), Palmarejo e Las Chispas (México), Rainy River e New Afton (Canadá), esta também com cobre. O lucro depende dos preços do ouro e da prata.",
+ "geografia": {
+  "eua_pct": 0.34,
+  "exterior_pct": 0.66,
+  "periodo": "3T26",
+  "texto": "Sede em Chicago (EUA). No 3T26, as operações nos EUA, no Canadá e no México foram cerca de 34%, 36% e 30% da receita."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O ouro gerou 66% da receita do 3T26, com preço médio de US$ 3.979 por onça."
+  },
+  {
+   "tema": "Prata e energia solar",
+   "relacao": "A prata respondeu por 27% da receita do trimestre, com 4,2 milhões de onças produzidas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Coeur tem minas só na América do Norte, região de menor risco político, e ganhou escala ao comprar a New Gold (Rainy River e New Afton). Mas o custo de produção de várias minas é alto e a produção do ano deve ficar no piso da projeção.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Minas só na América do Norte e escala maior após a New Gold, mas custos altos em parte das minas."
+  },
+  "concorrentes": [
+   "Hecla Mining",
+   "Pan American Silver",
+   "First Majestic Silver",
+   "Kinross Gold",
+   "Agnico Eagle"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o fluxo de caixa livre de 2026 deve passar de US$ 1,3 bi aos preços assumidos, com produção no piso da faixa: cerca de 630 mil onças de ouro e 18,7 milhões de onças de prata.",
+  "metricas": [
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "cerca de 630 mil onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Prata projetada",
+    "valor": "cerca de 18,7 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Fluxo de caixa livre",
+    "valor": "US$ 240,2 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 983,6 mi (77% maior), lucro de US$ 109,4 mi e fluxo de caixa livre de US$ 240,2 mi; recomprou US$ 111 mi em ações. Tinha US$ 1,17 bi em caixa e dívida de US$ 701,7 mi, com caixa líquido de cerca de US$ 471 mi.",
+  "caixa": "US$ 1,17 bi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda dos preços do ouro e da prata.",
+  "Custos altos em minas como Rainy River.",
+  "Produção abaixo da projeção.",
+  "Chuvas e falhas de equipamento.",
+  "Integração da New Gold."
+ ],
+ "momento": "No 3T26 (divulgado em 04/11/2026), receita e caixa cresceram muito com a New Gold, mas chuvas e uma falha mecânica em New Afton reduziram a produção.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita 77% maior.",
+   "Caixa livre de US$ 240,2 mi.",
+   "Recompra de US$ 111 mi."
+  ],
+  "negativos": [
+   "Lucro menor que um ano antes.",
+   "Prata 12% menor em um ano.",
+   "Rainy River produziu menos."
+  ],
+  "atencao": [
+   "Produção no piso da projeção.",
+   "Seguro de US$ 70 mi previsto para o 4T26."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Coeur Mining: resultados do 3T26 (8-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000215466/000021546626000054/a3q26earningsreleaseex-991.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Coeur Mining: 10-Q do 3T26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000215466/000021546626000053/cde-20260930.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Zacks: Coeur Q3 earnings call highlights",
+   "url": "https://www.zacks.com/stock/news/3025917/coeur-q3-earnings-call-highlights-the-need-for-a-strong-finish",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita por metal",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 0.623,
+    "obs": "US$ 1,82 bi"
+   },
+   {
+    "nome": "Prata",
+    "peso": 0.325,
+    "obs": "US$ 952 mi"
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.051,
+    "obs": "US$ 150 mi, de New Afton"
+   }
+  ],
+  "texto": "A Coeur era vista como empresa de prata, mas hoje o ouro é quase dois terços da receita, sobretudo depois da compra da New Gold. A prata vem principalmente de Palmarejo, Las Chispas e Rochester. O cobre é subproduto de New Afton.",
+  "fonte": "Coeur Mining, 10-Q do 3T26 (nota 4) e releases trimestrais; 9M26 somado pelos trimestres"
+ }
+}

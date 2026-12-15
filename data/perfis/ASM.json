@@ -1,0 +1,132 @@
+{
+ "ticker": "ASM",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Pequena mineradora canadense de prata, ouro e cobre, com a mina Avino e o projeto La Preciosa no México. Sem dívida bancária, mas cortou a projeção de 2026 e tem custos em alta.",
+ "modelo": "A Avino extrai prata, ouro e cobre na mina Avino, perto de Durango (México), e começou a desenvolver La Preciosa, ao lado. Vende concentrado de cobre, prata e ouro. O lucro depende dos preços da prata, do cobre e do ouro.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Vancouver (Canadá). Minas e projetos no estado de Durango, México."
+ },
+ "temas": [
+  {
+   "tema": "Prata e energia solar",
+   "relacao": "A prata foi 55% da receita do 3T26, com preço médio de US$ 63,33 por onça."
+  },
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "O cobre é cerca de um quarto da receita estimada, produzido junto com a prata na mina Avino."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Avino tem reservas grandes para seu porte (127 milhões de onças de prata equivalente provadas e prováveis) e caixa sem dívida bancária. Mas é muito pequena, depende de uma região do México e o custo por onça subiu muito.",
+  "vantagem": {
+   "nivel": "nenhuma clara",
+   "resumo": "Reservas grandes para o porte, mas empresa muito pequena, concentrada em uma região e com custos em alta."
+  },
+  "concorrentes": [
+   "Endeavour Silver",
+   "First Majestic Silver",
+   "Pan American Silver",
+   "Hecla Mining"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar entre 2,2 e 2,5 milhões de onças de prata equivalente (antes 2,4 a 2,7), no piso ou pouco abaixo. O crescimento depende de La Preciosa, com usina própria em preparação.",
+  "metricas": [
+   {
+    "rotulo": "Produção projetada",
+    "valor": "2,2 a 2,5 milhões de onças de prata equivalente",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Custo total projetado (AISC)",
+    "valor": "US$ 30 a 32 por onça",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Reservas provadas e prováveis",
+    "valor": "127 milhões de onças de prata equivalente",
+    "periodo": "abr/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 33,4 mi (59% maior) e lucro de US$ 6,1 mi (21% menor). O caixa das operações foi de US$ 12,7 mi. Tinha US$ 138,2 mi em caixa e nenhuma dívida bancária, só financiamento de equipamentos.",
+  "caixa": "US$ 138,2 mi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda dos preços da prata e do cobre.",
+  "Custos por onça em alta.",
+  "Teor menor em La Preciosa.",
+  "Concentração em uma região do México.",
+  "Liquidez baixa da ação."
+ ],
+ "momento": "No 3T26 (divulgado em 04/11/2026), a receita subiu com os preços, mas a empresa cortou a projeção de produção e elevou a de custo.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Receita 59% maior.",
+   "Prata 15% maior.",
+   "Caixa operacional 52% maior."
+  ],
+  "negativos": [
+   "Lucro 21% menor.",
+   "Custo total subiu para US$ 34,71 por onça.",
+   "Projeção de produção cortada."
+  ],
+  "atencao": [
+   "Usina própria de La Preciosa.",
+   "Cobre 8% menor."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Avino: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000316888/000147793226006673/avino_ex991.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Avino: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000316888/000147793226006672/avino_ex992.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Panabee: Avino Silver & Gold Mines Q3 revenue jumps 59%",
+   "url": "https://www.panabee.com/news/avino-silver-gold-mines-earnings-q3-2026",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Prata",
+  "base": "Receita por metal (prata informada pela empresa; ouro e cobre estimados)",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Prata",
+    "peso": 0.55,
+    "obs": "Informado pela empresa"
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.236,
+    "obs": "Estimado: 1,2 milhão de libras x US$ 14.433 por tonelada"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.214,
+    "obs": "Estimado: 1.732 onças x US$ 4.261"
+   }
+  ],
+  "texto": "Prata é o foco principal, com 55% da receita. O restante se divide quase igualmente entre cobre e ouro, que saem no mesmo concentrado da mina Avino. A empresa só informa o percentual da prata; cobre e ouro foram estimados pelo site com a produção e os preços recebidos.",
+  "fonte": "Avino, resultados e MD&A do 3T26; cobre e ouro estimados pelo site"
+ }
+}

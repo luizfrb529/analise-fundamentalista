@@ -1,0 +1,132 @@
+{
+ "ticker": "GFI",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Produtora de ouro sul-africana, com minas na Austrália, Gana, África do Sul, Chile e Peru. Lucrativa, com dívida baixa, e prepara a mina Windfall, no Canadá.",
+ "modelo": "A Gold Fields extrai ouro em St Ives, Agnew, Granny Smith e Gruyere (Austrália), Tarkwa (Gana), South Deep (África do Sul), Salares Norte (Chile, ouro e prata) e Cerro Corona (Peru, cobre e ouro). Divulga resultados financeiros a cada semestre e produção a cada trimestre.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Joanesburgo (África do Sul). Minas na Austrália, Gana, África do Sul, Chile e Peru; projeto Windfall no Quebec (Canadá)."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O preço médio recebido foi de US$ 4.278 por onça no 3T26."
+  },
+  {
+   "tema": "Prata e cobre como subprodutos",
+   "relacao": "Salares Norte (ouro e prata) e Cerro Corona (cobre e ouro) somam 27% da produção em ouro equivalente."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Gold Fields tem minas diversificadas em vários países e uma mina nova de custo muito baixo (Salares Norte, US$ 437 por onça). O balanço é forte. Mas o custo médio subiu 26% em um ano e as licenças de Tarkwa (Gana) vencem em abril de 2027 sem renovação definida.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Diversificação e Salares Norte de custo baixo, mas custo médio em alta e incerteza nas licenças de Gana."
+  },
+  "concorrentes": [
+   "AngloGold Ashanti",
+   "Newmont",
+   "Northern Star",
+   "Agnico Eagle",
+   "Kinross Gold"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar no teto da faixa de 2,4 a 2,6 milhões de onças, com custo total (AISC) de US$ 1.800 a 2.000. Windfall (Quebec) recebeu a autorização de construção em 30/10/2026 e deve produzir cerca de 300 mil onças por ano.",
+  "metricas": [
+   {
+    "rotulo": "Ouro equivalente projetado",
+    "valor": "perto de 2,6 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Custo total (AISC)",
+    "valor": "US$ 1.965 por onça",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Dívida líquida sobre EBITDA",
+    "valor": "0,13 vez",
+    "periodo": "set/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "A empresa divulga lucro e caixa só a cada semestre. No 3T26, a dívida líquida subiu para US$ 981 mi (US$ 410 mi sem arrendamentos), após pagar US$ 878 mi em dividendos e recomprar US$ 215 mi em ações; a dívida equivale a 0,13 vez o EBITDA.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do ouro.",
+  "Renovação das licenças de Tarkwa (Gana) em 2027.",
+  "Custos em alta.",
+  "Risco político e fiscal na África.",
+  "Execução de Windfall."
+ ],
+ "momento": "Na atualização do 3T26 (divulgada em 05/11/2026), a produção ficou dentro do plano e a projeção anual foi mantida no teto; Windfall foi autorizada e a proposta pela Northern Star não avançou.",
+ "destaques_resultado": {
+  "trimestre": "3T26 (produção)",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Windfall autorizada para construção.",
+   "Salares Norte com custo de US$ 437 por onça.",
+   "Projeção no teto da faixa."
+  ],
+  "negativos": [
+   "Custo total 26% maior em um ano.",
+   "Dívida líquida subiu para US$ 981 mi."
+  ],
+  "atencao": [
+   "Licenças de Tarkwa vencem em abril de 2027.",
+   "Proposta à Northern Star recusada."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Gold Fields: resultados operacionais do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001172724/000162828026070691/q32026operationalresults.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Morningstar (Dow Jones): Gold Fields backs 2026 guidance",
+   "url": "https://www.morningstar.com/news/dow-jones/202611053333/gold-fields-backs-2026-guidance-after-third-quarter-update",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Mining Weekly: Gold Fields Q3 output steady as better Q4 expected",
+   "url": "https://www.miningweekly.com/article/gold-fields-q3-output-steady-as-better-q4-expected-2026-11-05",
+   "data": "2026-11-05"
+  }
+ ],
+ "ultimo_resultado": null,
+ "metais": {
+  "principal": "Ouro",
+  "base": "Produção em onças de ouro equivalente, por tipo de mina",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 0.726,
+    "obs": "Minas só de ouro na Austrália, Gana e África do Sul"
+   },
+   {
+    "nome": "Ouro e prata (Salares Norte)",
+    "peso": 0.225,
+    "obs": "135,9 mil onças equivalentes"
+   },
+   {
+    "nome": "Cobre e ouro (Cerro Corona)",
+    "peso": 0.049,
+    "obs": "29,4 mil onças equivalentes"
+   }
+  ],
+  "texto": "O foco é o ouro. A empresa converte a prata de Salares Norte (Chile) e o cobre de Cerro Corona (Peru) em onças de ouro equivalente e não publica a receita por metal no trimestre; essas duas minas somam 27% da produção equivalente, e parte dela também é ouro.",
+  "fonte": "Gold Fields, resultados operacionais do 3T26"
+ }
+}

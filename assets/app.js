@@ -1028,7 +1028,8 @@ function pgAtivos(app, q) {
   </div>
   <div class="aviso-verde">Clique em uma empresa para a análise completa. Ordenado pelo maior valor de mercado; clique no cabeçalho para mudar.</div>
   <div id="t-tabela"></div>
-  <p class="sub" style="margin-top:10px"><span id="t-qtd"></span> · Passe o mouse sobre o nome da coluna para ver a fórmula · <a class="lk" href="#/filtros">Filtros avançados</a></p>`;
+  <p class="sub" style="margin-top:10px"><span id="t-qtd"></span> · Passe o mouse sobre o nome da coluna para ver a fórmula · <a class="lk" href="#/filtros">Filtros avançados</a></p>
+  ${etfsDoSetor(T.setor, T.seg)}`;
   const colunas = () => T.preset === "personalizado" ? T.colunas : PRESETS[T.preset].cols;
   const lista = () => {
     let l = filtroSeg(D.tickers, T.seg);
@@ -1052,6 +1053,39 @@ function pgAtivos(app, q) {
   $("#t-csv").onclick = () => exportarTabela(T.setor ? `ativos_${T.setor}` : "ativos", lista(), colunas());
   painelColunas($("#btn-colunas"), $("#painel-colunas"), () => { T.preset = "personalizado"; $$("#t-preset .chip").forEach((x) => x.classList.toggle("ativo", x.dataset.p === "personalizado")); desenhar(); });
   desenhar();
+}
+// Mineradoras e ETFs de mineradoras: quanto vem de cada metal e qual é o foco principal.
+// m = { principal, base, periodo, itens: [{ nome, peso, obs }], texto, fonte }
+const COR_METAL = { "Ouro": "#c9a227", "Prata": "#9ca3af", "Cobre": "#b87333", "Zinco": "#6b8fa3", "Chumbo": "#5f6b76", "Minério de ferro": "#8a5a44", "Carvão": "#3f3f46", "Molibdênio": "#7c8aa0", "Níquel": "#7a8b6f", "Potássio": "#a37b9a" };
+function blocoMetais(m) {
+  if (!m || !(m.itens || []).length) return "";
+  const pc = (x) => ok(x) ? nf0.format(x * 100) + "%" : ND;
+  const fim = (x) => /^Caixa/.test(x.nome) ? 1 : 0;
+  const itens = [...m.itens].sort((a, b) => fim(a) - fim(b) || (b.peso || 0) - (a.peso || 0));
+  const per = /^\d{4}-\d{2}-\d{2}$/.test(m.periodo || "") ? m.periodo.split("-").reverse().join("/") : m.periodo;
+  return `<div class="cartao"><div class="cartao-cab"><div><h3>Exposição por metal</h3><p class="sub">${esc(m.base || "Receita")}${per ? ` · ${esc(per)}` : ""}</p></div>${m.principal ? `<span class="badge saude pos">Foco principal: ${esc(m.principal)}</span>` : ""}</div>
+    <div class="barra-metais">${itens.filter((x) => x.peso > 0).map((x) => `<i style="width:${Math.min(100, x.peso * 100)}%;background:${COR_METAL[x.nome] || "var(--txt-3)"}" data-tip="${esc(x.nome)}: ${pc(x.peso)}"></i>`).join("")}</div>
+    <div class="barras">${itens.map((x) => `<div class="linha-barra"><span>${esc(x.nome)}</span><span class="barra"><i style="left:0;width:${Math.min(100, (x.peso || 0) * 100)}%;background:${COR_METAL[x.nome] || "var(--txt-3)"}"></i></span><span class="num">${pc(x.peso)}</span></div>${x.obs ? `<p class="sub" style="margin:-4px 0 8px">${esc(x.obs)}</p>` : ""}`).join("")}</div>
+    ${m.texto ? `<p style="color:var(--txt-2);margin-top:10px">${esc(m.texto)}</p>` : ""}${m.fonte ? `<p class="sub" style="margin-top:6px">Fonte: ${esc(m.fonte)}</p>` : ""}</div>`;
+}
+// ETFs ligados a um setor (campo "setor" no cadastro de ETFs): aparecem abaixo da tabela de empresas do setor.
+function etfsDoSetor(setor, seg) {
+  if (!setor) return "";
+  const l = (D.etfs || []).filter((e) => e.setor === setor && (seg === "STOCK" ? domEtf(e) === "eua" : seg && seg.startsWith("BDR") ? domEtf(e) === "bdr" : seg === "ACAO_BR" ? false : true))
+    .sort((a, b) => (a.bdr_de || a.ticker).localeCompare(b.bdr_de || b.ticker) || (a.bdr_de ? 1 : -1));
+  if (!l.length) return "";
+  return `<section class="secao" style="margin-top:22px"><div class="secao-cab"><h2 class="titulo-barra">ETFs de ${esc(setor)}</h2><a class="lk" href="#/etfs">Ver todos os ETFs →</a></div>
+  <div class="cartao"><div class="tabela-wrap"><table class="resp"><thead><tr><th>ETF</th><th>Domicílio</th><th>Gestora</th><th class="n">Preço</th><th class="n">Dia</th><th class="n" title="Taxa total ao ano cobrada pela gestora">Taxa adm. total</th><th class="n">Dividendos</th><th class="n">Volatilidade</th><th class="n">Rent. ano</th><th class="n">Rent. 12 meses</th></tr></thead><tbody>
+  ${l.map((e) => { const m = moedaEtf(e), px = etfPreco(e), vol = etfVol(e.volatilidade);
+    return `<tr><td data-label="ETF" class="cel-empresa"><a class="empresa" href="#/etf/${e.ticker}">${logo(e.ticker)}<span class="nomes"><span class="tk">${e.ticker}</span><span class="nm">${esc(e.nome)}</span></span></a></td>
+      <td data-label="Domicílio">${tagDom(e)}</td><td data-label="Gestora">${esc(e.gestora || "")}</td>
+      <td class="n" data-label="Preço">${ok(px.preco) ? m + " " + nf2.format(px.preco) : ND}</td><td class="n" data-label="Dia">${varHtml(px.var_dia)}</td>
+      <td class="n" data-label="Taxa adm. total">${fmtU(e.taxa, "pct")}</td>
+      <td class="n" data-label="Dividendos" title="Proventos pagos em 12 meses sobre o preço atual">${e.distribui === false ? '<span class="muted">não distribui</span>' : fmtU(e.dy_12m, "pct")}</td>
+      <td class="n" data-label="Volatilidade">${ok(e.volatilidade) ? `${nf2.format(e.volatilidade * 100)}% <span class="liq-tag ${vol.c}">${vol.n}</span>` : ND}</td>
+      <td class="n" data-label="Rent. ano">${varHtml(e.var_ano)}</td><td class="n" data-label="Rent. 12 meses">${varHtml(e.var_12m)}</td></tr>`; }).join("")}
+  </tbody></table></div></div>
+  <p class="sub" style="margin-top:8px">Inclui os BDRs desses ETFs na B3, quando existem. Preço do Yahoo Finance, com atraso de até 15 minutos; taxa da página oficial da gestora, conferida com uma segunda fonte. Rentabilidade sem somar os proventos.</p></section>`;
 }
 function painelColunas(btn, painel, onChange) {
   const T = EST.tab;
@@ -1404,7 +1438,7 @@ async function blocoSobre(t) {
   const segs = pf && (pf.segmentos || []).filter((x) => ok(x.peso_receita));
   const detalhe = pf ? `<div class="sobre-mais" id="sobre-mais" hidden>
       ${pf.modelo ? `<h4>Modelo de negócio</h4><p>${esc(pf.modelo)}</p>` : ""}
-      ${segs && segs.length ? `<h4>${esc(pf.segmentos_base && !/^receita/i.test(pf.segmentos_base) ? pf.segmentos_base + " por segmento" : "Receita por segmento")}${segs[0].periodo ? ` (${esc(segs[0].periodo)})` : ""}</h4><div class="barras">${segs.map((x) => `<div class="linha-barra"${x.obs ? ` data-tip="${esc(x.obs)}"` : ""}><span>${esc(x.nome)}</span><span class="barra"><i style="left:0;width:${Math.min(100, x.peso_receita * 100)}%;background:var(--acento)"></i></span><span class="num">${pct(x.peso_receita)}</span></div>`).join("")}</div>` : ""}
+      ${segs && segs.length ? `<h4>${esc(pf.segmentos_base && !/^receita/i.test(pf.segmentos_base) ? pf.segmentos_base + " por segmento" : "Receita por segmento")}${segs[0].periodo ? ` (${esc(segs[0].periodo)})` : ""}</h4><div class="barras">${segs.map((x) => `<div class="linha-barra"><span>${esc(x.nome)}</span><span class="barra"><i style="left:0;width:${Math.min(100, x.peso_receita * 100)}%;background:var(--acento)"></i></span><span class="num">${pct(x.peso_receita)}</span></div>`).join("")}</div>` : ""}
       ${pf.geografia && pf.geografia.texto ? `<h4>Onde atua</h4><p>${esc(pf.geografia.texto)}</p>` : ""}
       ${pf.moeda && pf.moeda.texto ? `<h4>Exposição a moeda</h4><p>${esc(pf.moeda.texto)}</p>` : ""}
       ${pf.momento ? `<h4>Momento atual</h4><p>${esc(pf.momento)}</p>` : ""}
@@ -1443,7 +1477,7 @@ async function blocoSobre(t) {
         <p class="sub" style="margin-top:10px">Projeções atribuídas à empresa e ao consenso de analistas; não são garantia de resultado.</p></div>
       <div class="cartao"><h3>Ligação com temas do momento</h3>${(pf.temas || []).map((x) => `<div class="tema-item"><span class="badge">${esc(x.tema)}</span><p>${esc(x.relacao)}</p></div>`).join("")}</div>
       <div class="cartao"><h3>Riscos do negócio</h3><ul class="lista-riscos">${(pf.riscos || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    </div>${blocoDr ? `<div style="margin-top:16px">${blocoDr}</div>` : ""}`;
+    </div>${pf.metais ? `<div style="margin-top:16px">${blocoMetais(pf.metais)}</div>` : ""}${blocoDr ? `<div style="margin-top:16px">${blocoDr}</div>` : ""}`;
     alterna0("#sobre-ver", "#sobre-mais", "Ver mais", "Ver menos");
     $$("[data-sec-ir]").forEach((x) => x.onclick = (e) => { e.preventDefault(); irPara($(`#sec-${x.dataset.secIr}`)); });
     return;
@@ -2633,12 +2667,13 @@ function etfVol(v) {
 const TIP_VOL = "Volatilidade: desvio padrão dos retornos diários dos últimos 12 meses, anualizado. Referência usada aqui: baixa abaixo de 8% ao ano (renda fixa curta e títulos públicos), média até 18% (bolsa ampla e diversificada), alta acima disso (setores, países emergentes, small caps, bitcoin).";
 /* domicílio: onde o fundo é constituído e qual regra vale para ele */
 const DOM_ETF = {
+  bdr: { n: "BDR", c: "", tip: "BDR de ETF: recibo negociado na B3, em reais, que representa cotas de um ETF americano. O preço acompanha o ETF de origem convertido pelo dólar. Os proventos do ETF chegam ao investidor já com a retenção de imposto feita nos Estados Unidos." },
   br: { n: "Brasil", c: "", tip: "ETF brasileiro: fundo de índice constituído no Brasil, regulado pela CVM e negociado na B3, em reais." },
   eua: { n: "EUA", c: "dom-eua", tip: "ETF americano: fundo constituído nos Estados Unidos, regulado pela SEC e negociado em bolsa americana, em dólar. Para investidor que não mora nos EUA, os dividendos sofrem retenção de 30% de imposto na fonte, e ativos americanos entram na regra do imposto sobre herança dos EUA (estate tax) acima de US$ 60 mil." },
   etp: { n: "ETP", c: "dom-etp", tip: "ETP (exchange traded product): título de dívida emitido por uma empresa da Irlanda e negociado em bolsa europeia, como um ETF. Fica fora das regras dos fundos UCITS. A emissora compra as ações com o dinheiro dos investidores e as dá em garantia, mas quem compra fica exposto também à emissora. Os alavancados rebalanceiam todo dia e, por mais de um dia, o resultado se afasta do múltiplo da alavancagem." },
   ucits: { n: "UCITS", c: "dom-ucits", tip: "ETF UCITS: fundo no padrão regulatório europeu UCITS, constituído na Irlanda e negociado na Bolsa de Londres. Pelo tratado entre Irlanda e EUA, os dividendos de ações americanas pagam 15% de imposto dentro do fundo (e não 30%), e o fundo não é ativo americano para fins do imposto sobre herança dos EUA. Muitos são de acumulação: reinvestem os proventos em vez de distribuir." },
 };
-function domEtf(e) { return e.bolsa === "B3" ? "br" : e.etp ? "etp" : e.ucits ? "ucits" : "eua"; }
+function domEtf(e) { return e.bdr_de ? "bdr" : e.bolsa === "B3" ? "br" : e.etp ? "etp" : e.ucits ? "ucits" : "eua"; }
 const TIP_ALAV = "Um ETF alavancado busca um múltiplo (2 ou 3 vezes) da variação de UM dia do ativo-base. Ele refaz a exposição todo dia: depois de uma alta compra mais, depois de uma queda vende. Por isso, em mais de um dia o resultado não é o múltiplo da variação do período. Com o ativo oscilando sem direção, a cota perde valor mesmo que o ativo termine onde começou; em tendência firme, ganha ou perde mais que o múltiplo. Uma queda de 33% do ativo num só dia zera a cota de um 3x (50% num 2x).";
 function ativoBase(e) { return e.subjacente ? (D.univMap && D.univMap[e.subjacente] ? `<a class="lk" href="#/ativo/${e.subjacente}">${esc(e.subjacente)}</a>` : esc(e.subjacente_nome ? e.subjacente_nome.charAt(0).toUpperCase() + e.subjacente_nome.slice(1) : e.subjacente)) : ND; }
 function tagDom(e) { const k = domEtf(e), x = DOM_ETF[k]; return `<span class="tag-dom ${x.c}" data-tip="${esc(x.tip)}">${x.n}</span>`; }
@@ -2682,7 +2717,7 @@ function pgEtfs(app, q) {
   app.innerHTML = `${trilha([["ETFs"]])}<div class="cab-pagina"><div><h1>ETFs</h1>
     <p>Fundos de índice da B3 e do exterior: o que cada um faz, quanto cobra, se distribui proventos, quanto oscila e, na renda fixa, o yield e a duration. Nas carteiras de ações, as 10 maiores posições.</p></div></div>
   <div class="chips" style="margin-bottom:14px">${[["todos", "Todos", todos.length], ...ordemG.map((k) => [k, GRUPO_ETF[k], todos.filter((e) => e.grupo === k).length])].filter(([, , n]) => n).map(([k, n, c]) => `<a class="chip${g === k ? " ativo" : ""}" href="${url({ g: k })}">${n} <span class="muted">${c}</span></a>`).join("")}</div>
-  <div class="chips" style="margin-bottom:10px"><span class="sub" style="align-self:center;margin-right:4px">Domicílio</span>${[["", "Todos"], ["br", "Brasil"], ["eua", "EUA"], ["ucits", "UCITS (Irlanda)"], ["etp", "ETP (Irlanda)"]].filter(([k]) => !k || todos.some((e) => domEtf(e) === k)).map(([k, n]) => `<a class="chip${dm === k ? " ativo" : ""}" href="${url({ d: k })}">${n} <span class="muted">${todos.filter((e) => !k || domEtf(e) === k).length}</span></a>`).join("")}</div>
+  <div class="chips" style="margin-bottom:10px"><span class="sub" style="align-self:center;margin-right:4px">Domicílio</span>${[["", "Todos"], ["br", "Brasil"], ["bdr", "BDR"], ["eua", "EUA"], ["ucits", "UCITS (Irlanda)"], ["etp", "ETP (Irlanda)"]].filter(([k]) => !k || todos.some((e) => domEtf(e) === k)).map(([k, n]) => `<a class="chip${dm === k ? " ativo" : ""}" href="${url({ d: k })}">${n} <span class="muted">${todos.filter((e) => !k || domEtf(e) === k).length}</span></a>`).join("")}</div>
   <div class="dom-legenda"><div><b class="tag-dom dom-eua">EUA</b> Fundo constituído nos Estados Unidos, regulado pela SEC, negociado em bolsa americana em dólar. Dividendos com retenção de 30% na fonte para quem não mora nos EUA; entra na regra do imposto sobre herança americano (estate tax) acima de US$ 60 mil.</div>
     <div><b class="tag-dom dom-ucits">UCITS</b> Fundo no padrão europeu UCITS, constituído na Irlanda e negociado em Londres. Dividendos de ações americanas pagam 15% dentro do fundo pelo tratado Irlanda e EUA; não é ativo americano para o estate tax. Muitos acumulam (reinvestem os proventos).</div>${todos.some((e) => e.etp) ? `
     <div><b class="tag-dom dom-etp">ETP</b> Título de dívida de emissora irlandesa negociado em bolsa europeia como um ETF, fora das regras UCITS. As ações compradas ficam em garantia, mas há exposição à emissora.</div>` : ""}</div>
@@ -2729,11 +2764,11 @@ async function pgEtf(app, t) {
 
   <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">O que é</h2></div>
     <div class="grade g2" style="align-items:start">
-      <div class="cartao"><h3>O que o ETF faz</h3><p style="color:var(--txt-2);line-height:1.6">${esc(d.descricao || "")}</p>${d.subjacente && D.univMap && D.univMap[d.subjacente] ? `<a class="btn peq" href="#/ativo/${d.subjacente}">Ver a ação ${esc(d.subjacente)}</a> ` : ""}${d.pagina ? `<a class="btn peq" href="${esc(d.pagina)}" target="_blank" rel="noopener">Página da ${d.etp ? "emissora" : "gestora"} ↗</a>` : ""}</div>
+      <div class="cartao"><h3>O que o ETF faz</h3><p style="color:var(--txt-2);line-height:1.6">${esc(d.descricao || "")}</p>${d.bdr_de ? `<a class="btn peq" href="#/etf/${d.bdr_de}" style="margin-right:6px">Ver o ETF de origem (${esc(d.bdr_de)})</a>` : ""}${d.subjacente && D.univMap && D.univMap[d.subjacente] ? `<a class="btn peq" href="#/ativo/${d.subjacente}">Ver a ação ${esc(d.subjacente)}</a> ` : ""}${d.pagina ? `<a class="btn peq" href="${esc(d.pagina)}" target="_blank" rel="noopener">Página da ${d.etp ? "emissora" : "gestora"} ↗</a>` : ""}</div>
       <div class="cartao"><h3>Ficha</h3><div class="ficha">
-        ${[["Domicílio", { br: "Brasil (CVM)", eua: "Estados Unidos (SEC)", ucits: "Irlanda, padrão europeu UCITS", etp: "Irlanda, ETP (título de dívida, fora do UCITS)" }[domEtf(d)]], ["Ativo-base", d.subjacente ? `${d.subjacente}${d.subjacente_nome ? " (" + d.subjacente_nome + ")" : ""}` : null], ["Alavancagem", d.alavancagem ? `${d.alavancagem} vezes a variação de um dia` : null], ["Índice de referência", d.indice], [d.etp ? "Emissora" : "Gestora", d.emissor || d.gestora], ["ISIN", d.isin], ["Início de negociação", d.listagem ? dataBR(d.listagem) : null], ["Bolsa", d.bolsa], ["Moeda da cota", { BRL: "Real", USD: "Dólar americano", GBP: "Libra esterlina", EUR: "Euro" }[d.moeda] || d.moeda], ["Taxa total ao ano", ok(d.taxa) ? nf2.format(d.taxa * 100) + "%" : null], ["Proventos", d.distribui === false ? (d.grupo === "alternativos" ? "Não distribui" : "Não distribui, reinveste na cota") : d.frequencia ? "Distribui (" + esc(String(d.frequencia).toLowerCase()) + ")" : "Distribui"]].filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
+        ${[["Domicílio", { bdr: `BDR na B3 do ETF americano ${d.bdr_de}`, br: "Brasil (CVM)", eua: "Estados Unidos (SEC)", ucits: "Irlanda, padrão europeu UCITS", etp: "Irlanda, ETP (título de dívida, fora do UCITS)" }[domEtf(d)]], ["Ativo-base", d.subjacente ? `${d.subjacente}${d.subjacente_nome ? " (" + d.subjacente_nome + ")" : ""}` : null], ["Alavancagem", d.alavancagem ? `${d.alavancagem} vezes a variação de um dia` : null], ["Índice de referência", d.indice], [d.etp ? "Emissora" : "Gestora", d.emissor || d.gestora], ["ISIN", d.isin], ["Início de negociação", d.listagem ? dataBR(d.listagem) : null], ["Bolsa", d.bolsa], ["Moeda da cota", { BRL: "Real", USD: "Dólar americano", GBP: "Libra esterlina", EUR: "Euro" }[d.moeda] || d.moeda], ["Taxa total ao ano", ok(d.taxa) ? nf2.format(d.taxa * 100) + "%" : null], ["Proventos", d.distribui === false ? (d.grupo === "alternativos" ? "Não distribui" : "Não distribui, reinveste na cota") : d.frequencia ? "Distribui (" + esc(String(d.frequencia).toLowerCase()) + ")" : "Distribui"]].filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
       </div>${domEtf(d) !== "br" ? `<p class="sub dom-nota"><b class="tag-dom ${DOM_ETF[domEtf(d)].c}">${DOM_ETF[domEtf(d)].n}</b> ${esc(DOM_ETF[domEtf(d)].tip)}</p>` : ""}</div>
-    </div></section>
+    </div>${d.metais ? `<div style="margin-top:16px">${blocoMetais(d.metais)}</div>` : ""}</section>
 
   <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Indicadores</h2></div><div class="ind-grade">
     ${ind("Taxa total", fmtU(d.taxa, "pct"), "ao ano, com administração, gestão e custódia", true)}

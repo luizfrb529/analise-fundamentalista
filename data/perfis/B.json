@@ -108,5 +108,29 @@
  ],
  "pendencias": "",
  "revisado_em": "2026-12-01",
- "revisao": "manual"
+ "revisao": "manual",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita por produto",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 0.893,
+    "obs": "US$ 13,9 bi"
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.083,
+    "obs": "US$ 1,3 bi"
+   },
+   {
+    "nome": "Outros subprodutos",
+    "peso": 0.024,
+    "obs": "Subprodutos das minas de ouro e cobre"
+   }
+  ],
+  "texto": "O foco é o ouro, com cerca de 89% da receita. O cobre é a segunda frente e deve crescer com a expansão de Lumwana (Zâmbia) e o projeto Reko Diq (Paquistão).",
+  "fonte": "Barrick, MD&A do 3T26, receita por produto"
+ }
 }

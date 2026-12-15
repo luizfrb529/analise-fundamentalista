@@ -1,0 +1,128 @@
+{
+ "ticker": "KGC",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Produtora canadense de ouro, com minas nos EUA, Brasil, Mauritânia e Chile. Lucrativa, com caixa líquido de US$ 1,9 bi e recompra de ações.",
+ "modelo": "A Kinross extrai ouro em Tasiast (Mauritânia), Paracatu (Brasil), La Coipa (Chile, ouro e prata), Fort Knox, Round Mountain e Bald Mountain (EUA). Desenvolve Great Bear (Canadá). O lucro depende do preço do ouro e do custo por onça.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Toronto (Canadá). Minas na Mauritânia, Brasil (Paracatu, MG), Chile e EUA; projeto Great Bear em Ontário."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O preço médio recebido foi de US$ 4.249 por onça no 3T26, 23% maior em um ano."
+  },
+  {
+   "tema": "Brasil",
+   "relacao": "Paracatu, em Minas Gerais, é a maior mina da empresa, com 146 mil onças no 3T26."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Kinross tem minas grandes e de vida longa, como Tasiast e Paracatu, e devolve metade do caixa livre aos acionistas. Mas a produção caiu no 3T26 por problemas em La Coipa e Fort Knox, e Great Bear ainda depende de licenças.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Minas grandes e de vida longa, mas produção em queda e projeto principal ainda sem licença final."
+  },
+  "concorrentes": [
+   "Agnico Eagle",
+   "Newmont",
+   "Barrick Mining",
+   "AngloGold Ashanti",
+   "Gold Fields"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar entre 1,84 e 1,86 milhão de onças equivalentes, com custo total (AISC) de US$ 1.850 a 1.900. Round Mountain Fase X deve produzir a partir de 2028, Great Bear tem primeira produção planejada para 2028 e Redbird 1 (Bald Mountain) começou em out/2026.",
+  "metricas": [
+   {
+    "rotulo": "Ouro equivalente projetado",
+    "valor": "1,84 a 1,86 milhão de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Recompras",
+    "valor": "US$ 710 mi",
+    "periodo": "9M26"
+   },
+   {
+    "rotulo": "Caixa líquido",
+    "valor": "US$ 1,9 bi",
+    "periodo": "set/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, vendas de US$ 1,77 bi e lucro de US$ 583,2 mi. O fluxo de caixa livre atribuível caiu 59%, para US$ 281,3 mi. Tinha US$ 2,6 bi em caixa, dívida de cerca de US$ 750 mi e caixa líquido de US$ 1,9 bi.",
+  "caixa": "US$ 2,6 bi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do ouro.",
+  "Produção menor em La Coipa, Fort Knox e Round Mountain.",
+  "Licenças de Great Bear.",
+  "Risco político na Mauritânia.",
+  "Custos em alta."
+ ],
+ "momento": "No 3T26 (divulgado em 28/10/2026), o lucro e a margem subiram com o ouro, mas a produção e o caixa livre caíram; a empresa elevou para 50% a parcela do caixa livre devolvida aos acionistas.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Lucro ajustado de US$ 591,3 mi.",
+   "Margem por onça 19% maior.",
+   "Primeiro ouro de Redbird 1."
+  ],
+  "negativos": [
+   "Produção caiu para 425 mil onças.",
+   "Caixa livre 59% menor.",
+   "La Coipa produziu metade."
+  ],
+  "atencao": [
+   "Licenças de Great Bear.",
+   "Recuperação de La Coipa após o inverno."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Kinross: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000701818/000110465926119698/tm2628014d1_ex99-1.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Kinross: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000701818/000117184326006917/exh_991.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Reporte Minero: Kinross Gold Q3 2026",
+   "url": "https://www.reporteminero.cl/noticia/noticias/2026/10/kinross-gold-q3-2026-resultados-produccion-retorno-capital",
+   "data": "2026-10"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita estimada por metal (onças vendidas x preço)",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 0.979,
+    "obs": "1,38 milhão de onças vendidas"
+   },
+   {
+    "nome": "Prata",
+    "peso": 0.021,
+    "obs": "1,8 milhão de onças vendidas, principalmente de La Coipa"
+   }
+  ],
+  "texto": "Praticamente só ouro. A prata vem de La Coipa, no Chile, e é pequena. A empresa reporta a produção em onças de ouro equivalente.",
+  "fonte": "Kinross, MD&A do 3T26; divisão estimada pelo site com as onças vendidas"
+ }
+}

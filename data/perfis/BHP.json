@@ -1,0 +1,141 @@
+{
+ "ticker": "BHP",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Maior mineradora do mundo, com sede na Austrália. Cobre e minério de ferro dividem quase igualmente a receita, com carvão metalúrgico e um projeto de potássio no Canadá. Muito lucrativa e paga dividendos altos.",
+ "modelo": "A BHP extrai e vende cobre (Escondida e Pampa Norte no Chile, Copper South Australia), minério de ferro (Western Australia) e carvão metalúrgico (BMA, em sociedade com a Mitsubishi). O lucro depende principalmente dos preços do cobre e do minério de ferro, e da demanda da China.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Melbourne (Austrália). Minas na Austrália, no Chile e no Peru; projeto de potássio Jansen no Canadá. Vende principalmente para a China e outros países da Ásia."
+ },
+ "temas": [
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "O cobre gerou mais de US$ 18 bi de EBITDA no ano fiscal de 2026, 54% do total do grupo."
+  },
+  {
+   "tema": "Construção na China",
+   "relacao": "O minério de ferro, ainda 41% da receita, depende do ritmo da siderurgia chinesa."
+  }
+ ],
+ "diferencial": {
+  "texto": "A BHP tem minas grandes, de vida longa e custo baixo, como Escondida (maior mina de cobre do mundo) e as minas de ferro do oeste da Austrália, ligadas a ferrovias e portos próprios. A escala dilui custos e sustenta os dividendos mesmo com preços menores. Ainda assim, vende commodities e não controla o preço.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Ativos de classe mundial e custo baixo em cobre e minério de ferro, sem controle sobre os preços das commodities."
+  },
+  "concorrentes": [
+   "Rio Tinto",
+   "Vale",
+   "Freeport-McMoRan",
+   "Glencore",
+   "Anglo American"
+  ]
+ },
+ "potencial": {
+  "texto": "O crescimento vem do cobre (projetos Vicuña, na Argentina e no Chile, e Resolution, nos EUA) e do potássio: Jansen Stage 1 estava 84% concluído, com primeira produção prevista para meados de 2027, e a fase 2 para o fim do ano fiscal de 2031, segundo a empresa.",
+  "metricas": [
+   {
+    "rotulo": "Produção de cobre",
+    "valor": "1.953 mil toneladas",
+    "periodo": "AF26"
+   },
+   {
+    "rotulo": "Produção de minério de ferro",
+    "valor": "265 milhões de toneladas",
+    "periodo": "AF26"
+   },
+   {
+    "rotulo": "Jansen (potássio), fase 1",
+    "valor": "84% concluída",
+    "periodo": "jun/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No ano fiscal encerrado em junho de 2026, a receita foi de US$ 58,8 bi (15% maior) e o lucro de US$ 9,8 bi. O caixa das operações somou US$ 21,8 bi e a dívida líquida caiu para US$ 8,7 bi, de US$ 12,9 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "jun/2026"
+ },
+ "riscos": [
+  "Queda do preço do minério de ferro com desaceleração da China.",
+  "Queda do preço do cobre.",
+  "Custos e atrasos em projetos grandes, como Jansen.",
+  "Passivos de acidentes ambientais, como Samarco (Brasil).",
+  "Risco político e de royalties no Chile e no Peru."
+ ],
+ "momento": "No ano fiscal de 2026, divulgado em 18/08/2026, o cobre passou a ser a maior fonte de receita e de lucro da BHP, à frente do minério de ferro.",
+ "destaques_resultado": {
+  "trimestre": "Ano fiscal 2026 (jul/25 a jun/26)",
+  "divulgado_em": "2026-08-18",
+  "positivos": [
+   "Receita de US$ 58,8 bi, 15% maior.",
+   "EBITDA do cobre acima de US$ 18 bi.",
+   "Dívida líquida caiu US$ 4,2 bi."
+  ],
+  "negativos": [
+   "Produção de cobre 3% menor.",
+   "Carvão com margem baixa."
+  ],
+  "atencao": [
+   "Jansen (potássio) em fase final de obra.",
+   "Dependência da demanda chinesa."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "BHP: relatório anual 2026 (20-F, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312526354647/bhp-20260630.htm",
+   "data": "2026-08-18"
+  },
+  {
+   "titulo": "BHP: resultados do ano fiscal encerrado em 30/06/2026",
+   "url": "https://www.bhp.com/news/media-centre/releases/2026/08/bhp-results-for-the-full-year-ended-30-june-2026",
+   "data": "2026-08-18"
+  },
+  {
+   "titulo": "Canberra Times: Big Australian's copper bet continues to pay off",
+   "url": "https://www.canberratimes.com.au/story/9332274/big-australians-copper-bet-continues-to-pay-off/",
+   "data": "2026-08"
+  }
+ ],
+ "ultimo_resultado": null,
+ "metais": {
+  "principal": "Cobre",
+  "base": "Receita por produto",
+  "periodo": "Ano fiscal 2026 (jul/25 a jun/26)",
+  "itens": [
+   {
+    "nome": "Cobre",
+    "peso": 0.417,
+    "obs": "US$ 24,5 bi"
+   },
+   {
+    "nome": "Minério de ferro",
+    "peso": 0.406,
+    "obs": "US$ 23,9 bi"
+   },
+   {
+    "nome": "Carvão",
+    "peso": 0.095,
+    "obs": "Carvão metalúrgico e térmico, US$ 5,6 bi"
+   },
+   {
+    "nome": "Ouro, prata, urânio e outros",
+    "peso": 0.077,
+    "obs": "Subprodutos das minas de cobre, US$ 4,5 bi"
+   },
+   {
+    "nome": "Outros",
+    "peso": 0.004
+   }
+  ],
+  "texto": "O cobre ficou à frente do minério de ferro, mas por pouco: os dois somam mais de 80% da receita. Ouro, prata, urânio, zinco e molibdênio saem como subprodutos das minas de cobre. O carvão fica fora do núcleo de metais, e o potássio (Jansen) ainda não produz.",
+  "fonte": "BHP, relatório anual 2026 (20-F), nota 2, receita por segmento"
+ }
+}

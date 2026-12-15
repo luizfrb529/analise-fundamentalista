@@ -85,6 +85,15 @@ def validar(j: dict, ticker: str, stock: bool | None = None) -> list[str]:
                 itens = dr.get(k)
                 if not isinstance(itens, list) or not mi <= len(itens) <= ma or not all(isinstance(x, str) and x.strip() for x in itens):
                     erros.append(f"destaques_resultado.{k} precisa de {mi} a {ma} itens de texto")
+    mt = j.get("metais")
+    if mt is not None:   # mineradoras: exposição por metal (opcional)
+        itens = mt.get("itens") if isinstance(mt, dict) else None
+        if not isinstance(itens, list) or not itens or not all(isinstance(x, dict) and x.get("nome") and isinstance(x.get("peso"), (int, float)) for x in itens):
+            erros.append("metais.itens precisa de itens com nome e peso")
+        elif not 0.9 <= sum(x["peso"] for x in itens) <= 1.1:
+            erros.append("metais: pesos devem somar perto de 100%")
+        if isinstance(mt, dict) and not (mt.get("principal") and mt.get("fonte")):
+            erros.append("metais precisa de principal e fonte")
     moeda = {} if stock else (j.get("moeda") or {})
     for k in ("receita_em_dolar", "divida_em_dolar"):
         if moeda.get(k) not in NIVEIS:

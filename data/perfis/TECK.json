@@ -1,0 +1,127 @@
+{
+ "ticker": "TECK",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Mineradora canadense de cobre e zinco, com minas no Canadá, Chile, Peru e EUA. Está em fusão com a Anglo American para formar uma das maiores produtoras de cobre do mundo. Lucrativa e com caixa líquido.",
+ "modelo": "A Teck extrai cobre (Highland Valley no Canadá, Quebrada Blanca e Carmen de Andacollo no Chile, participação em Antamina no Peru) e zinco (Red Dog no Alasca e a refinaria de Trail, no Canadá). Vendeu o negócio de carvão em 2024. O lucro depende dos preços do cobre e do zinco.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Vancouver (Canadá). Minas no Canadá, Chile, Peru e Alasca (EUA). Reporta em dólares canadenses."
+ },
+ "temas": [
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "Com o cobre em alta, o lucro bruto do segmento de cobre mais que dobrou no 3T26, para C$ 1,58 bi."
+  },
+  {
+   "tema": "Consolidação do setor",
+   "relacao": "A fusão com a Anglo American, ainda pendente de aprovações como a da China, criaria uma das maiores produtoras de cobre."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Teck tem minas de cobre de vida longa e uma das maiores operações de zinco do mundo, com Red Dog. A fusão com a Anglo American traria escala e sinergias estimadas em US$ 800 mi por ano. Mas Quebrada Blanca, seu maior projeto, ainda opera abaixo do potencial por obras na barragem de rejeitos e clima.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Ativos de cobre de vida longa e escala em zinco, sem controle sobre preços e com execução irregular em Quebrada Blanca."
+  },
+  "concorrentes": [
+   "Freeport-McMoRan",
+   "Southern Copper",
+   "Glencore",
+   "First Quantum",
+   "Anglo American"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de cobre de 2026 deve ficar entre 455 e 530 mil toneladas, e a de Quebrada Blanca entre 200 e 235 mil toneladas. As obras da barragem de rejeitos de Quebrada Blanca devem terminar no 1T27. A fusão com a Anglo American segue no prazo de 12 a 18 meses desde o anúncio.",
+  "metricas": [
+   {
+    "rotulo": "Produção de cobre projetada",
+    "valor": "455 a 530 mil toneladas",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Zinco em concentrado projetado",
+    "valor": "410 a 460 mil toneladas",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "EBITDA ajustado",
+    "valor": "C$ 2,3 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de C$ 4,5 bi e lucro de C$ 1,59 bi. Tinha C$ 6,7 bi em caixa, dívida de C$ 4,8 bi incluindo arrendamentos e caixa líquido de C$ 1,9 bi.",
+  "caixa": "C$ 6,7 bi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do cobre ou do zinco.",
+  "Problemas operacionais em Quebrada Blanca.",
+  "Fusão com a Anglo American não aprovada ou com condições duras.",
+  "Clima extremo no Chile.",
+  "Risco regulatório e político no Chile e no Peru."
+ ],
+ "momento": "No 3T26 (divulgado em 28/10/2026), o lucro subiu com o cobre em alta, mas Quebrada Blanca produziu menos por causa do clima; a fusão com a Anglo American aguarda aprovações.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Lucro de C$ 1,59 bi.",
+   "EBITDA ajustado 97% maior.",
+   "Caixa líquido de C$ 1,9 bi."
+  ],
+  "negativos": [
+   "Quebrada Blanca produziu 47,2 mil t, abaixo do 2T26.",
+   "Clima extremo afetou operações no Chile."
+  ],
+  "atencao": [
+   "Aprovação da fusão com a Anglo American.",
+   "Obras da barragem de Quebrada Blanca até o 1T27."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Teck: resultados do 3T26 (release)",
+   "url": "https://investingnews.com/teck-reports-unaudited-third-quarter-results-for-2026/",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Teck: resultados do 3T26 (Seeking Alpha)",
+   "url": "https://seekingalpha.com/pr/20704752",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Mining Weekly: Teck reports profitable third quarter as Anglo merger nears completion",
+   "url": "https://www.miningweekly.com/article/teck-reports-profitable-third-quarter-as-anglo-merger-nears-completion-2026-10-29",
+   "data": "2026-10-29"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Cobre",
+  "base": "Receita por segmento",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Cobre",
+    "peso": 0.542,
+    "obs": "C$ 2,45 bi, inclui o molibdênio de Quebrada Blanca"
+   },
+   {
+    "nome": "Zinco",
+    "peso": 0.458,
+    "obs": "C$ 2,07 bi, receita total menos a do cobre; inclui chumbo e outros produtos da refinaria de Trail"
+   }
+  ],
+  "texto": "O cobre é o foco principal e a frente de crescimento. O zinco ainda é uma parte grande da receita, junto com chumbo e outros produtos da refinaria de Trail. Em 2025, o cobre foi 62% da receita e o zinco 38%.",
+  "fonte": "Teck, resultados do 3T26 (receita do cobre e total) e MD&A de 2025"
+ }
+}

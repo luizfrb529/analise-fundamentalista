@@ -1,0 +1,144 @@
+{
+ "ticker": "HBM",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Mineradora canadense de cobre e ouro, com minas no Peru e no Canadá e o projeto Copper World nos EUA. O ouro já é mais de um terço da receita. Lucrativa, com dívida líquida praticamente zerada.",
+ "modelo": "A Hudbay extrai cobre e ouro em Constancia (Peru), Snow Lake (Manitoba, Canadá, mais focada em ouro) e Copper Mountain (Colúmbia Britânica, Canadá). Vende concentrados de cobre, ouro, zinco, prata e molibdênio. O lucro depende dos preços do cobre e do ouro.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Toronto (Canadá). Minas no Peru e no Canadá; projetos Copper World e Cactus no Arizona e Mason em Nevada (EUA)."
+ },
+ "temas": [
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "O projeto Copper World, no Arizona, teve a aprovação final de investimento em out/2026 e deve elevar a produção para cerca de 250 mil t de cobre por ano."
+  },
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O ouro, principalmente de Snow Lake, foi 38% da receita em 9M26 e reduz o custo do cobre."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Hudbay tem custo de cobre muito baixo depois de descontar o ouro e a prata vendidos junto (custo caixa negativo no 3T26), e uma carteira de projetos de cobre nos EUA, país com pouca oferta nova. É bem menor que as grandes do setor e depende de poucas minas.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Custo baixo graças ao ouro e projetos de cobre nos EUA, mas porte pequeno e poucas minas."
+  },
+  "concorrentes": [
+   "Freeport-McMoRan",
+   "Teck Resources",
+   "Ero Copper",
+   "First Quantum",
+   "Capstone Copper"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, Copper World (com a Mitsubishi) deve começar a produzir no 2º semestre de 2029, com cerca de 102 mil t de cobre por ano nos 10 primeiros anos. Para 2026, projeta 110 a 138 mil t de cobre e 217 a 272 mil onças de ouro.",
+  "metricas": [
+   {
+    "rotulo": "Cobre projetado",
+    "valor": "110 a 138 mil toneladas",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "217 a 272 mil onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Fluxo de caixa livre",
+    "valor": "US$ 201,9 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita recorde de US$ 765,9 mi, lucro de US$ 149,5 mi e fluxo de caixa livre de US$ 201,9 mi. Tinha US$ 788,7 mi em caixa (US$ 290,1 mi reservados para Copper World) e dívida de US$ 838,7 mi; a dívida líquida ficou praticamente em zero.",
+  "caixa": "US$ 788,7 mi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do cobre ou do ouro.",
+  "Custos acima do previsto no Peru e na Colúmbia Britânica.",
+  "Execução e custo de Copper World.",
+  "Risco social e político no Peru.",
+  "Queda da produção de ouro em Constancia."
+ ],
+ "momento": "No 3T26 (divulgado em 12/11/2026), a receita foi recorde e a dívida líquida foi zerada; Copper World recebeu a aprovação final de investimento.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-12",
+  "positivos": [
+   "Receita recorde de US$ 765,9 mi.",
+   "Fluxo de caixa livre de US$ 201,9 mi.",
+   "Aprovação final de Copper World."
+  ],
+  "negativos": [
+   "Lucro menor que um ano antes.",
+   "Custo acima da projeção no Peru e na Colúmbia Britânica.",
+   "Ouro de Constancia caiu para 5,3 mil onças."
+  ],
+  "atencao": [
+   "Ritmo de obras de Copper World.",
+   "Custo por libra subiu frente ao 2T26."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Hudbay: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001322422/000106299326005991/exhibit99-2.htm",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Hudbay: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001322422/000106299326005991/exhibit99-3.htm",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Grafa: Hudbay Minerals Q3 2026 record revenue",
+   "url": "https://grafa.com/en/news/united-states/hudbay-minerals-q3-2026-record-revenue-765-million",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Cobre",
+  "base": "Receita por metal",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Cobre",
+    "peso": 0.534,
+    "obs": "US$ 1,15 bi"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.377,
+    "obs": "US$ 811 mi, principalmente de Snow Lake"
+   },
+   {
+    "nome": "Prata",
+    "peso": 0.04
+   },
+   {
+    "nome": "Molibdênio",
+    "peso": 0.027
+   },
+   {
+    "nome": "Zinco",
+    "peso": 0.019
+   },
+   {
+    "nome": "Outros",
+    "peso": 0.003
+   }
+  ],
+  "texto": "O foco é o cobre, mas o ouro já é mais de um terço da receita e cresce com Snow Lake, em Manitoba, que é praticamente uma mina de ouro. Prata, molibdênio e zinco saem como subprodutos.",
+  "fonte": "Hudbay, MD&A do 3T26, receita por metal"
+ }
+}

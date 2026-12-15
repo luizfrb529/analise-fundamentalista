@@ -1,0 +1,128 @@
+{
+ "ticker": "ERO",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Mineradora de cobre com todas as operações no Brasil (Bahia, Pará e Mato Grosso), com uma mina de ouro. Lucrativa, reduzindo a dívida e com o projeto Furnas em sociedade com a Vale.",
+ "modelo": "A Ero Copper extrai cobre em Caraíba (Bahia) e Tucumã (Pará) e ouro em Xavantina (Mato Grosso), além de recuperar ouro de estoques antigos de concentrado. Vende concentrado de cobre e ouro. O lucro depende do preço do cobre e do câmbio, porque os custos são em reais.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Vancouver (Canadá), com todas as minas no Brasil. Os custos são em reais e a receita em dólares."
+ },
+ "temas": [
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "A Ero produziu 18,3 mil toneladas de cobre no 3T26, entre Caraíba e Tucumã."
+  },
+  {
+   "tema": "Real e custos",
+   "relacao": "O real mais forte elevou o custo: a projeção de custo caixa do cobre subiu para US$ 2,25 a 2,45 por libra."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Ero conhece bem a geologia do Vale do Curaçá e tem uma carteira de crescimento no Brasil, como Furnas, projeto de cobre e ouro no Pará em sociedade com a Vale. Mas é pequena, depende de poucas minas, e o custo do cobre está subindo.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Experiência operacional no Brasil e projeto Furnas com a Vale, mas porte pequeno e custos em alta."
+  },
+  "concorrentes": [
+   "Hudbay Minerals",
+   "Capstone Copper",
+   "Vale Base Metals",
+   "Freeport-McMoRan",
+   "Teck Resources"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de cobre de 2026 deve ficar entre 67,5 e 77,5 mil toneladas. Em Furnas, a perfuração da fase 3 terminou mais de dois anos antes do prazo e o estudo de pré-viabilidade está previsto para 2027.",
+  "metricas": [
+   {
+    "rotulo": "Cobre projetado",
+    "valor": "67,5 a 77,5 mil toneladas",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "75 a 80 mil onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Dívida líquida sobre EBITDA",
+    "valor": "0,5 vez",
+    "periodo": "set/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita recorde de US$ 348,0 mi e lucro de US$ 116,2 mi. O caixa das operações foi de US$ 191,2 mi e a dívida líquida caiu cerca de US$ 100 mi no trimestre, para US$ 353,5 mi. Tinha US$ 114,1 mi em caixa.",
+  "caixa": "US$ 114,1 mi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do cobre.",
+  "Real mais forte, que eleva os custos.",
+  "Atrasos em obras e na mina de Surubim.",
+  "Custo alto do ouro em Xavantina.",
+  "Concentração de todas as minas em um só país."
+ ],
+ "momento": "No 3T26 (divulgado em 02/11/2026), lucro e caixa recordes e dívida menor; a empresa elevou a projeção de custo do cobre e reduziu a de ouro extraído.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Lucro de US$ 116,2 mi.",
+   "Caixa operacional recorde de US$ 191,2 mi.",
+   "Dívida líquida caiu para US$ 353,5 mi."
+  ],
+  "negativos": [
+   "Projeção de custo do cobre elevada.",
+   "Projeção de ouro extraído reduzida.",
+   "Custo do ouro em Xavantina subiu muito."
+  ],
+  "atencao": [
+   "Filtros de rejeitos de Tucumã no 4T26.",
+   "Câmbio do real."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Ero Copper: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001853860/000162828026068971/erocopper-mdax2026q3.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "Ero Copper: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001853860/000162828026068971/erocopper-pressreleasex202.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "Kalkine: Ero Copper reports record Q3 2026 results, cuts net debt",
+   "url": "https://kalkine.ca/news/mining/ero-copper-corp-tsxero-reports-record-q3-2026-results-cuts-net-debt-to-usd-3535-million",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Cobre",
+  "base": "Receita por metal",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Cobre",
+    "peso": 0.774,
+    "obs": "US$ 693,0 mi, de Caraíba e Tucumã"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.226,
+    "obs": "US$ 202,5 mi, de Xavantina e de estoques antigos de concentrado"
+   }
+  ],
+  "texto": "Cobre é o foco, com cerca de três quartos da receita. O ouro vem de uma mina própria (Xavantina) e, em 2026, também de estoques antigos de concentrado, que são uma receita temporária.",
+  "fonte": "Ero Copper, MD&A do 3T26, receita por metal"
+ }
+}

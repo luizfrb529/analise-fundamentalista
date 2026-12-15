@@ -1,0 +1,150 @@
+{
+ "ticker": "RIO",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Uma das maiores mineradoras do mundo, anglo-australiana. Metade da receita ainda vem do minério de ferro; alumínio e cobre crescem, com a mina Oyu Tolgoi (Mongólia) e o projeto Simandou (Guiné). Lucrativa e paga dividendos.",
+ "modelo": "A Rio Tinto extrai minério de ferro (Pilbara, Austrália), produz bauxita, alumina e alumínio, e cobre (Kennecott nos EUA, Escondida em sociedade, Oyu Tolgoi). Também tem minerais industriais, ouro como subproduto e lítio. O lucro depende principalmente do preço do minério de ferro e da China.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sedes em Londres e Melbourne. Minas na Austrália, Canadá, Mongólia, EUA, Chile, Guiné, Madagascar e outros países. A China é a principal compradora do minério de ferro."
+ },
+ "temas": [
+  {
+   "tema": "Cobre e eletrificação",
+   "relacao": "A produção de cobre subiu 11% em 2025 com a expansão subterrânea de Oyu Tolgoi, e o EBITDA do cobre mais que dobrou, para US$ 7,4 bi."
+  },
+  {
+   "tema": "Construção na China",
+   "relacao": "O minério de ferro ainda é 49% da receita e 56% do EBITDA dos segmentos."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Rio Tinto tem as minas de ferro de Pilbara, de custo muito baixo e com logística própria, e grandes ativos de bauxita e alumínio com energia hidrelétrica no Canadá. A escala e o custo baixo sustentam margens altas. Mas vende commodities, sem controle de preço, e depende muito da China.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Minério de ferro de custo muito baixo e escala global, sem controle sobre o preço e com forte dependência da China."
+  },
+  "concorrentes": [
+   "BHP",
+   "Vale",
+   "Fortescue",
+   "Freeport-McMoRan",
+   "Alcoa"
+  ]
+ },
+ "potencial": {
+  "texto": "O crescimento vem do cobre (Oyu Tolgoi em produção subterrânea), do minério de ferro de Simandou, cujo primeiro embarque foi em dezembro de 2025, e do lítio. A empresa reorganizou as operações em três grupos: minério de ferro, alumínio e lítio, e cobre.",
+  "metricas": [
+   {
+    "rotulo": "Receita",
+    "valor": "US$ 57,6 bi",
+    "periodo": "2025"
+   },
+   {
+    "rotulo": "EBITDA subjacente",
+    "valor": "US$ 25,4 bi",
+    "periodo": "2025"
+   },
+   {
+    "rotulo": "Dividendo ordinário",
+    "valor": "US$ 4,02 por ação",
+    "periodo": "2025"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Em 2025, lucro de US$ 10,0 bi (14% menor) e lucro subjacente de US$ 10,9 bi, estável. O caixa das operações foi de US$ 16,8 bi, mas os investimentos em Simandou e no cobre elevaram a dívida líquida para US$ 14,4 bi, de US$ 5,5 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "dez/2025"
+ },
+ "riscos": [
+  "Queda do preço do minério de ferro.",
+  "Desaceleração da construção na China.",
+  "Custos e prazos de Simandou e Oyu Tolgoi.",
+  "Dívida líquida mais alta.",
+  "Risco político em países como Guiné e Mongólia."
+ ],
+ "momento": "O último resultado anual completo é o de 2025, divulgado em 19/02/2026. A empresa passou a priorizar cobre e alumínio, e Simandou começou a embarcar minério.",
+ "destaques_resultado": {
+  "trimestre": "Ano de 2025",
+  "divulgado_em": "2026-02-19",
+  "positivos": [
+   "Produção em cobre equivalente 8% maior.",
+   "EBITDA do cobre mais que dobrou.",
+   "Primeiro embarque de Simandou."
+  ],
+  "negativos": [
+   "Lucro 14% menor.",
+   "Dívida líquida subiu para US$ 14,4 bi."
+  ],
+  "atencao": [
+   "Preço do minério de ferro em queda.",
+   "Acidente fatal em Simandou."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Rio Tinto: relatório anual 2025 (20-F, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+   "data": "2026-02-19"
+  },
+  {
+   "titulo": "Rio Tinto: resultados de 2025",
+   "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-solid-results-underpinned-by-8-cueq-production-and-sharper-cost-discipline",
+   "data": "2026-02-19"
+  },
+  {
+   "titulo": "Business Wire: Rio Tinto, resultados de 2025",
+   "url": "https://www.businesswire.com/news/home/20260218891051/en/",
+   "data": "2026-02-19"
+  }
+ ],
+ "ultimo_resultado": null,
+ "metais": {
+  "principal": "Minério de ferro",
+  "base": "Receita por produto",
+  "periodo": "2025",
+  "itens": [
+   {
+    "nome": "Minério de ferro",
+    "peso": 0.492,
+    "obs": "US$ 28,4 bi"
+   },
+   {
+    "nome": "Alumínio, alumina e bauxita",
+    "peso": 0.267,
+    "obs": "US$ 15,4 bi"
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.116,
+    "obs": "US$ 6,7 bi"
+   },
+   {
+    "nome": "Minerais industriais",
+    "peso": 0.041,
+    "obs": "Dióxido de titânio, boratos e sal"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.033,
+    "obs": "Subproduto do cobre, US$ 1,9 bi"
+   },
+   {
+    "nome": "Lítio",
+    "peso": 0.016
+   },
+   {
+    "nome": "Outros e frete",
+    "peso": 0.034
+   }
+  ],
+  "texto": "O foco principal é o minério de ferro, metade da receita. O cobre é só 12% da receita, mas já responde por 27% do EBITDA dos segmentos (US$ 7,4 bi de US$ 27,1 bi) e é a principal frente de crescimento. O ouro vem como subproduto das minas de cobre.",
+  "fonte": "Rio Tinto, relatório anual 2025 (20-F), nota 6, receita por produto"
+ }
+}

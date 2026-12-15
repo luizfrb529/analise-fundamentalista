@@ -121,10 +121,21 @@ def revisar(client, brief: str, ativo: dict, fundamentals: dict) -> dict:
     }
     pedido = (f"{brief}\n\n## Empresa\n{json.dumps(contexto, ensure_ascii=False, indent=1)}\n\n"
               f"## Perfil atual (revise e atualize; mantenha o que continua correto)\n{json.dumps(P.limpar(atual), ensure_ascii=False, indent=1) if atual else '(sem perfil)'}")
+    mineradora = bool(atual.get("metais")) or ativo.get("setor_macro") == "Anticrise"
+    if mineradora:   # exposição por metal: refeita a cada resultado novo, com a receita por metal do último documento
+        pedido += ("\n\n## Exposição por metal (obrigatória)\nEsta empresa é mineradora: inclua o campo metais (ver brief) com a receita por metal "
+                   "do resultado mais recente (trimestre ou acumulado do ano), atualizando periodo, pesos, texto e fonte.")
     mensagens = [{"role": "user", "content": pedido}]
     for tentativa in range(2):
         j = extrair_json(pedir(client, mensagens))
         erros = P.validar(j, t, ativo["tipo"] == "STOCK_US") if j is not None else ["a resposta não trouxe um JSON válido"]
+        if j is not None and mineradora:
+            mt = j.get("metais") or {}
+            if not mt:
+                erros.append("falta o campo metais (exposição por metal da mineradora)")
+            elif (atual.get("metais") or {}).get("periodo") and mt.get("periodo") == atual["metais"]["periodo"] and ult.get("rotulo") \
+                    and ult.get("rotulo") != atual.get("ultimo_resultado"):
+                erros.append(f"metais.periodo continua {mt.get('periodo')}: atualize com a receita por metal do {ult.get('rotulo')}")
         if not erros:
             j["revisado_em"] = HOJE
             j["ultimo_resultado"] = ult.get("rotulo")

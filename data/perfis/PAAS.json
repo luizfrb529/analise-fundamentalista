@@ -1,0 +1,139 @@
+{
+ "ticker": "PAAS",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Uma das maiores produtoras de prata do mundo, canadense, com minas nas Américas. Apesar do nome, dois terços da receita vêm do ouro. Lucrativa, com caixa líquido e recompra de ações.",
+ "modelo": "A Pan American extrai prata e ouro em minas no México, Peru, Bolívia, Argentina, Chile, Brasil e Canadá, divididas em um segmento de prata e um de ouro. Vende metal refinado e concentrados com zinco, chumbo e cobre. O lucro depende dos preços da prata e do ouro.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Vancouver (Canadá). Minas no México, Peru, Bolívia, Argentina, Chile, Brasil (Jacobina) e Canadá; Escobal (Guatemala) está parada sem data para voltar."
+ },
+ "temas": [
+  {
+   "tema": "Prata e energia solar",
+   "relacao": "A prata média recebida foi de US$ 63,74 por onça no 3T26, e o custo total da prata caiu para US$ 11,21."
+  },
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O ouro gerou cerca de dois terços da receita em 9M26, com preço médio de US$ 4.267 no 3T26."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Pan American tem uma das maiores carteiras de minas de prata do mundo, espalhada por vários países, o que reduz o risco de cada mina. O custo da prata é baixo. Mas o segmento de ouro tem custo alto e em alta, e várias minas ficam em países com risco político.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Carteira grande e diversificada de prata com custo baixo, mas ouro de custo alto e minas em países de risco político."
+  },
+  "concorrentes": [
+   "First Majestic Silver",
+   "Hecla Mining",
+   "Coeur Mining",
+   "Fresnillo",
+   "Endeavour Silver"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a prata de 2026 deve ficar no piso da faixa de 25 a 27 milhões de onças e o ouro entre 660 e 680 mil onças. Os projetos são La Colorada Skarn (México), a otimização de Jacobina (Brasil) e o estudo de Timmins (Canadá).",
+  "metricas": [
+   {
+    "rotulo": "Prata projetada",
+    "valor": "cerca de 25 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "660 a 680 mil onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Devolvido aos acionistas",
+    "valor": "US$ 701 mi",
+    "periodo": "9M26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 1,0 bi e lucro de US$ 357 mi. O fluxo de caixa livre atribuível foi de US$ 377 mi e US$ 300 mi voltaram aos acionistas. Tinha US$ 1,9 bi em caixa e aplicações, dívida de US$ 844 mi e linha de crédito de US$ 1,5 bi sem uso.",
+  "caixa": "US$ 1,9 bi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda dos preços da prata e do ouro.",
+  "Custos altos no segmento de ouro.",
+  "Risco político na Argentina, Bolívia, Peru e Guatemala.",
+  "Sismicidade e inspeções em Jacobina (Brasil).",
+  "Imposto de renda mais alto."
+ ],
+ "momento": "No 3T26 (divulgado em 04/11/2026), caixa e lucro fortes com a prata em alta, mas a empresa cortou pela segunda vez a projeção de ouro, por causa de Jacobina, e elevou o custo projetado do ouro.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Caixa livre de US$ 377 mi.",
+   "Custo da prata caiu para US$ 11,21 por onça.",
+   "US$ 300 mi devolvidos aos acionistas."
+  ],
+  "negativos": [
+   "Projeção de ouro cortada para 660 a 680 mil onças.",
+   "Custo do ouro subiu para US$ 2.281 por onça."
+  ],
+  "atencao": [
+   "Prata no piso da projeção.",
+   "Escobal sem data para voltar."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Pan American Silver: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000771992/000077199226000075/paasq32026newsreleaseex995.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Pan American Silver: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000771992/000077199226000075/paas09-30x2026mdaex992.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Earnings Whispers via Finviz: Pan American Silver, second gold guidance cut",
+   "url": "https://finviz.com/news/417458/pan-american-silver-tops-eps-estimates-on-metal-prices-but-a-second-gold-guidance-cut-exposes-operating-slippage",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita estimada por metal (quantidade vendida x preço médio recebido)",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 0.666,
+    "obs": "cerca de US$ 2,2 bi"
+   },
+   {
+    "nome": "Prata",
+    "peso": 0.288,
+    "obs": "cerca de US$ 960 mi"
+   },
+   {
+    "nome": "Zinco",
+    "peso": 0.031
+   },
+   {
+    "nome": "Chumbo",
+    "peso": 0.008
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.006
+   }
+  ],
+  "texto": "Apesar de ser conhecida como empresa de prata, o ouro gera cerca de dois terços da receita, porque as minas de ouro (Jacobina, El Peñón, Shahuindo, Timmins) vendem muito em valor. A prata é a segunda fonte e a marca da empresa. Zinco, chumbo e cobre saem como subprodutos.",
+  "fonte": "Pan American Silver, MD&A do 3T26; cálculo do site com quantidades vendidas e preços recebidos (exclui Juanicipio)"
+ }
+}

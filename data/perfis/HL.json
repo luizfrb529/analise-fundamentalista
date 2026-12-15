@@ -1,0 +1,139 @@
+{
+ "ticker": "HL",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Maior produtora de prata dos EUA, com minas no Alasca, em Idaho e no Yukon (Canadá). Sem dívida bancária, com caixa livre recorde no 3T26.",
+ "modelo": "A Hecla extrai prata em Greens Creek (Alasca), Lucky Friday (Idaho) e Keno Hill (Yukon, Canadá). Greens Creek também produz ouro, zinco e chumbo. Vende concentrados e metal. O lucro depende principalmente do preço da prata.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Coeur d'Alene, Idaho (EUA). Minas nos EUA e no Canadá; exploração em Nevada."
+ },
+ "temas": [
+  {
+   "tema": "Prata e energia solar",
+   "relacao": "A prata gerou cerca de 70% da receita de metais em 9M26, com preço médio de US$ 63,62 por onça no 3T26."
+  },
+  {
+   "tema": "Minerais críticos nos EUA",
+   "relacao": "É a maior produtora de prata dos EUA e também produz zinco e chumbo no país."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Hecla tem minas de prata longevas em países de baixo risco político e custo caixa negativo em Greens Creek, graças ao ouro, zinco e chumbo vendidos junto. Mas Keno Hill terá a produção reduzida até a licença ser ampliada, o que a empresa estima para meados de 2029.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Minas de prata longevas nos EUA e Canadá com custo baixo, mas Keno Hill limitada até 2029."
+  },
+  "concorrentes": [
+   "Pan American Silver",
+   "Coeur Mining",
+   "First Majestic Silver",
+   "Fresnillo",
+   "Endeavour Silver"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a prata de 2026 deve ficar entre 15,3 e 16,1 milhões de onças, com custo total (AISC) de US$ 11,50 a 12,50 por onça. Projetos: circuito de pirita em Greens Creek (mais 1,0 a 1,2 milhão de onças por ano) e o possível reinício de Midas, em Nevada.",
+  "metricas": [
+   {
+    "rotulo": "Prata projetada",
+    "valor": "15,3 a 16,1 milhões de onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Custo total projetado (AISC)",
+    "valor": "US$ 11,50 a 12,50 por onça",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Fluxo de caixa livre",
+    "valor": "US$ 151 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, vendas de US$ 394,8 mi, lucro de US$ 149,6 mi e fluxo de caixa livre recorde de US$ 151 mi. Tinha US$ 692 mi em caixa, sem dívida (exceto arrendamentos), e uma linha de crédito de US$ 500 mi sem uso.",
+  "caixa": "US$ 692 mi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço da prata.",
+  "Keno Hill com produção reduzida até a nova licença.",
+  "Custos altos em Lucky Friday.",
+  "Acidentes e paradas em minas subterrâneas.",
+  "Investimentos maiores em exploração."
+ ],
+ "momento": "No 3T26 (divulgado em 04/11/2026), caixa livre recorde e projeção de custo melhor, mas a empresa vai reduzir a produção de Keno Hill até a licença ser ampliada.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Caixa livre recorde de US$ 151 mi.",
+   "Lucro de US$ 149,6 mi.",
+   "Sem dívida bancária."
+  ],
+  "negativos": [
+   "Keno Hill será reduzida até meados de 2029.",
+   "Investimento 32% maior que no 2T26."
+  ],
+  "atencao": [
+   "Imposto mais alto no trimestre.",
+   "Aprovação do circuito de pirita."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Hecla Mining: resultados do 3T26 (8-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000719413/000119312526445747/hl-ex99_1.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Hecla Mining: 10-Q do 3T26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000119312526445748/hl-20260930.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "Earnings Whispers via Finviz: Hecla posts record free cash flow",
+   "url": "https://finviz.com/news/416152/hecla-posts-record-free-cash-flow-and-better-cost-guidance-but-a-multi-year-keno-hill-curtailment-clouds-the-growth-story",
+   "data": "2026-11"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Prata",
+  "base": "Receita de metais (antes de taxas de refino)",
+  "periodo": "9M26",
+  "itens": [
+   {
+    "nome": "Prata",
+    "peso": 0.696,
+    "obs": "US$ 767,1 mi"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.14,
+    "obs": "US$ 154,6 mi, de Greens Creek"
+   },
+   {
+    "nome": "Zinco",
+    "peso": 0.098
+   },
+   {
+    "nome": "Chumbo",
+    "peso": 0.064
+   },
+   {
+    "nome": "Cobre",
+    "peso": 0.001
+   }
+  ],
+  "texto": "Prata é o foco principal, com cerca de 70% da receita de metais. Ouro, zinco e chumbo vêm de Greens Creek e reduzem o custo da prata. A empresa também tem uma pequena receita com serviços ambientais.",
+  "fonte": "Hecla Mining, 10-Q do 3T26, vendas por metal"
+ }
+}

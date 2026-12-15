@@ -1,0 +1,133 @@
+{
+ "ticker": "AG",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Mineradora canadense focada em prata, com minas no México e uma casa de moeda própria nos EUA. Lucrativa e com caixa alto, mas o 3T26 teve greve em San Dimas.",
+ "modelo": "A First Majestic extrai prata e ouro em Los Gatos (70%), Santa Elena, San Dimas e La Encantada, todas no México. Vende metal e concentrados com zinco e chumbo, e parte da prata em moedas e barras pela First Mint. A mina de ouro Jerritt Canyon (Nevada) está parada, com retomada prevista para o 2º semestre de 2027.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Vancouver (Canadá). Minas no México; casa de moeda e a mina Jerritt Canyon em Nevada (EUA)."
+ },
+ "temas": [
+  {
+   "tema": "Prata e energia solar",
+   "relacao": "A prata foi 62% da receita do 3T26, com preço médio de US$ 61,52 por onça (59% maior em um ano)."
+  },
+  {
+   "tema": "Risco México",
+   "relacao": "Todas as minas em operação ficam no México; uma disputa trabalhista parou San Dimas em set/2026."
+  }
+ ],
+ "diferencial": {
+  "texto": "A First Majestic é uma das empresas mais concentradas em prata da bolsa americana e vende parte da produção direto ao varejo pela própria casa de moeda. Mas depende só do México, e os custos subiram muito no 3T26.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Alta exposição à prata e venda direta ao varejo, mas concentrada no México e com custos em alta."
+  },
+  "concorrentes": [
+   "Pan American Silver",
+   "Hecla Mining",
+   "Endeavour Silver",
+   "Fresnillo",
+   "Coeur Mining"
+  ]
+ },
+ "potencial": {
+  "texto": "O crescimento vem da expansão de Santa Elena para 3.500 toneladas por dia, do aumento de Los Gatos para 4.000 toneladas por dia e da retomada de Jerritt Canyon, prevista para o 2º semestre de 2027. A projeção anual de San Dimas foi retirada por causa da greve.",
+  "metricas": [
+   {
+    "rotulo": "Receita",
+    "valor": "US$ 394,1 mi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Margem por onça (AISC)",
+    "valor": "US$ 31,95 por onça equivalente",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Caixa total",
+    "valor": "US$ 1,23 bi",
+    "periodo": "set/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 394,1 mi (38% maior) e lucro de US$ 74,5 mi. O fluxo de caixa livre foi de US$ 85,5 mi, depois de US$ 73,7 mi em impostos e acordos fiscais. Tinha US$ 1,23 bi em caixa, incluindo US$ 162,9 mi restritos.",
+  "caixa": "US$ 1,23 bi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço da prata.",
+  "Greves e conflitos trabalhistas no México.",
+  "Disputas fiscais com o SAT (México).",
+  "Custos em alta.",
+  "Execução da retomada de Jerritt Canyon."
+ ],
+ "momento": "No 3T26 (divulgado em 05/11/2026), receita e lucro subiram com a prata, mas a produção caiu com a greve em San Dimas, que teve a projeção anual retirada.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Receita 38% maior.",
+   "Margem por onça de US$ 31,95.",
+   "Produção recorde em La Encantada."
+  ],
+  "negativos": [
+   "Greve parou San Dimas.",
+   "Prata 11% e ouro 17% menores.",
+   "Custo por onça subiu 46%."
+  ],
+  "atencao": [
+   "Acordo fiscal de US$ 30,7 mi no trimestre.",
+   "Projeção de San Dimas retirada."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "First Majestic: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001308648/000162828026070594/ag-2026q3financialnrxex995.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "First Majestic: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001308648/000162828026070594/ag-2026q3mdaxex992.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "Investing News: First Majestic announces Q3 2026 financial results",
+   "url": "https://investingnews.com/first-majestic-announces-q3-2026-financial-results-and-quarterly-dividend-payment/",
+   "data": "2026-11-05"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Prata",
+  "base": "Receita por metal",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Prata",
+    "peso": 0.62,
+    "obs": "cerca de US$ 244 mi"
+   },
+   {
+    "nome": "Ouro",
+    "peso": 0.28,
+    "obs": "cerca de US$ 110 mi"
+   },
+   {
+    "nome": "Zinco e chumbo",
+    "peso": 0.1,
+    "obs": "Restante da receita, principalmente zinco e chumbo de Los Gatos"
+   }
+  ],
+  "texto": "Prata é o foco principal, com 62% da receita. O ouro vem principalmente de Santa Elena e San Dimas. Zinco e chumbo saem como subprodutos de Los Gatos; a empresa não detalha a divisão entre os dois.",
+  "fonte": "First Majestic, resultados do 3T26 (62% prata e 28% ouro, informados pela empresa)"
+ }
+}

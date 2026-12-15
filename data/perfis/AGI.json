@@ -1,0 +1,123 @@
+{
+ "ticker": "AGI",
+ "revisado_em": "2026-12-14",
+ "segmentos": [],
+ "segmentos_base": null,
+ "resumo": "Produtora canadense de ouro, com minas em Ontário e no México. Lucrativa, encerrou os hedges antigos de ouro no 3T26 e mira cerca de 1 milhão de onças por ano em 2030.",
+ "modelo": "A Alamos extrai ouro no Island Gold District (Island Gold e Magino) e em Young-Davidson, ambos em Ontário (Canadá), e no distrito de Mulatos (México). Desenvolve Lynn Lake (Manitoba). Vende ouro refinado, com um pouco de prata. O lucro depende do preço do ouro.",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Toronto (Canadá). Minas em Ontário (Canadá) e no México; projeto Lynn Lake em Manitoba."
+ },
+ "temas": [
+  {
+   "tema": "Ouro como reserva de valor",
+   "relacao": "O preço médio recebido foi de US$ 4.258 por onça no 3T26."
+  },
+  {
+   "tema": "Mineração em país de baixo risco",
+   "relacao": "A maior parte da produção vem de Ontário, com recorde de 68,7 mil onças no Island Gold District no 3T26."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Alamos tem minas em regiões de baixo risco e o Island Gold District, de teor alto e vida longa, com expansão em andamento. Mas a produção do 3T26 caiu, o custo por onça subiu e o poço de Island Gold atrasou um trimestre.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Minas de alto teor em região de baixo risco com crescimento próprio, mas custo em alta e obras com atraso."
+  },
+  "concorrentes": [
+   "Agnico Eagle",
+   "Kinross Gold",
+   "Equinox Gold",
+   "Newmont",
+   "Barrick Mining"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a produção de 2026 deve ficar entre 510 e 560 mil onças, e o 4T26 entre 140 e 160 mil. A meta é chegar a cerca de 1 milhão de onças por ano em 2030, com a expansão de Island Gold e Lynn Lake, que deve começar a produzir no 1º semestre de 2029.",
+  "metricas": [
+   {
+    "rotulo": "Ouro projetado",
+    "valor": "510 a 560 mil onças",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Meta de longo prazo",
+    "valor": "cerca de 1 milhão de onças por ano",
+    "periodo": "2030"
+   },
+   {
+    "rotulo": "Fluxo de caixa livre",
+    "valor": "US$ 320,8 mi",
+    "periodo": "9M26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "No 3T26, receita de US$ 510,4 mi (10% maior), lucro de US$ 165,6 mi e fluxo de caixa livre de US$ 75,6 mi, depois de gastar US$ 86,2 mi para encerrar hedges antigos de ouro. Tinha US$ 597,4 mi em caixa e recebeu US$ 160 mi em out/2026 pela venda de projetos na Turquia.",
+  "caixa": "US$ 597,4 mi",
+  "queima_anual": null,
+  "periodo": "set/2026"
+ },
+ "riscos": [
+  "Queda do preço do ouro.",
+  "Atrasos no poço de Island Gold e na usina PDA.",
+  "Custos em alta e teores menores.",
+  "Execução de Lynn Lake.",
+  "Risco no México."
+ ],
+ "momento": "No 3T26 (divulgado em 28/10/2026), a receita subiu com o ouro, mas a produção caiu 16% e o custo total por onça subiu para US$ 1.956; o poço de Island Gold atrasou para meados de 2027.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-28",
+  "positivos": [
+   "Island Gold com produção recorde.",
+   "Receita 10% maior.",
+   "Hedges antigos de ouro encerrados."
+  ],
+  "negativos": [
+   "Produção caiu para 119 mil onças.",
+   "Custo total subiu para US$ 1.956 por onça.",
+   "Lucro 40% menor que um ano antes."
+  ],
+  "atencao": [
+   "Poço de Island Gold em meados de 2027.",
+   "4T26 precisa de 140 a 160 mil onças."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Alamos Gold: resultados do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001178819/000117881926000094/ex991alamosgoldq32026earni.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Alamos Gold: MD&A do 3T26 (6-K, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001178819/000117881926000094/ex99209302026mda.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "Morningstar (GlobeNewswire): Alamos Gold Reports Third Quarter 2026 Results",
+   "url": "https://www.morningstar.com/news/globe-newswire/9855552/alamos-gold-reports-third-quarter-2026-results",
+   "data": "2026-10-28"
+  }
+ ],
+ "ultimo_resultado": "3T26",
+ "metais": {
+  "principal": "Ouro",
+  "base": "Receita por metal",
+  "periodo": "3T26",
+  "itens": [
+   {
+    "nome": "Ouro",
+    "peso": 1.0,
+    "obs": "118.361 onças vendidas; a receita inclui uma pequena venda de prata, que a empresa não separa"
+   }
+  ],
+  "texto": "Praticamente só ouro. A prata sai em pequena quantidade junto com o ouro e entra na receita sem valor separado.",
+  "fonte": "Alamos Gold, resultados do 3T26"
+ }
+}
