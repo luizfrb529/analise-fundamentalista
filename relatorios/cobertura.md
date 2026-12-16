@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 16/12/2026 06:35 | Preços de fechamento de 2026-12-15 | Balanços até 3T2026
+Gerado em 16/12/2026 07:12 | Preços de fechamento de 2026-12-15 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
