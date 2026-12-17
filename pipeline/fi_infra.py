@@ -6,6 +6,7 @@ Os FI-Infra não entregam o Informe de FII nem usam o FundosNet. Fontes (todas a
     (os ativos sob sigilo temporário entram só pelo total do tipo, como a CVM publica).
   - CVM Dados Abertos, Documentos eventuais: regulamento, demonstrações, fatos relevantes, assembleias.
   - B3, proventos em dinheiro do fundo listado (valor, data com, pagamento).
+  - B3, documentos do fundo listado (ou a gestora): relatório mensal do gestor, em relatorios_infra.py.
   - Yahoo Finance: preço e histórico de proventos, usados para conferir a B3 e completar anos antigos.
 
 Os fundos ficam em data/fiis.json com "tipo": "infra" e o CNPJ. O histórico mensal do informe diário fica
@@ -23,6 +24,7 @@ from pathlib import Path
 import pandas as pd
 
 import fiis as F
+import relatorios_infra as R
 import sources as S
 
 CACHE = Path(__file__).resolve().parent / ".cache" / "fi"
@@ -242,7 +244,7 @@ def documentos_cvm(cnpj_fmt: str) -> list[dict]:
 
 
 # ---------------------------------------------------------------- montagem
-def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame | None, anterior: dict | None) -> dict:
+def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame | None, anterior: dict | None, relatorios: list[dict] | None = None) -> dict:
     t = fii["ticker"]
     cnpj = F.so_digitos(fii["cnpj"])
     cf = fmt_cnpj(cnpj)
@@ -337,7 +339,8 @@ def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame
                        "Não é um FII: não tem imóveis e informa à CVM pelo informe diário e pela carteira mensal (CDA). "
                        + (f"Pela carteira de {F.mes_extenso(ref_cda)}, olhando através dos fundos master: " + "; ".join(partes) + "." if partes else "")
                        + (f" {pct(comp['sigilo'] / tot)} da carteira está sob sigilo temporário na CVM (aparece só pelo total do tipo de ativo)." if comp["sigilo"] > 0.01 * tot else ""))}
-    docs = documentos_cvm(cf)
+    rels = [R.como_documento(x) for x in relatorios or []]
+    docs = sorted(rels + documentos_cvm(cf), key=lambda x: x["entrega"] or x.get("mes") or "", reverse=True)
     return {
         "ticker": t, "cnpj": cnpj, "tipo": "infra", "atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "sobre": sobre,
         "cadastro": {"nome": fii.get("nome_cvm") or fii.get("nome"), "nome_curto": fii.get("nome"), "segmento": "FI-Infra (debêntures incentivadas)",
@@ -348,8 +351,8 @@ def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame
                        "por_tipo": sorted([{"nome": k, "valor": v} for k, v in tipos.items()], key=lambda x: -x["valor"]),
                        "por_segmento": [], "vencimento_contratos": [], "indexador_contratos": [], "vencimento_ativos": [], "setor_inquilinos": [],
                        "carteira_top": comp["carteira"], "sigilo": comp["sigilo"]},
-        "imoveis": [], "documentos": docs, "relatorio_gerencial": None,
-        "fontes": {"cvm": "CVM Dados Abertos: Informe Diário, Carteira (CDA) e Documentos eventuais de fundos", "b3": "B3: proventos do fundo listado",
+        "imoveis": [], "documentos": docs, "relatorio_gerencial": rels[0] if rels else None,
+        "fontes": {"cvm": "CVM Dados Abertos: Informe Diário, Carteira (CDA) e Documentos eventuais de fundos", "b3": "B3: proventos e relatório mensal do fundo listado",
                    "preco": "Yahoo Finance (B3)"},
     }
 
@@ -360,13 +363,18 @@ def montar_todos(lista: list[dict], pxs: dict) -> list[dict]:
         return []
     hist = historico([fmt_cnpj(f["cnpj"]) for f in infra])
     cda = cda_mais_recente()
+    try:
+        rels = R.atualizar(infra)
+    except Exception as e:
+        print(f"relatórios mensais dos FI-Infra: {e}")
+        rels = {t: v["itens"] for t, v in R.carregar().items()}
     out = []
     for f in infra:
         t = f["ticker"]
         arq = F.SAIDA / f"{t}.json"
         anterior = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else None
         try:
-            out.append(montar(f, hist, cda, pxs.get(t + ".SA"), anterior))
+            out.append(montar(f, hist, cda, pxs.get(t + ".SA"), anterior, rels.get(t)))
         except Exception as e:
             print(f"{t}: {e}")
     return out

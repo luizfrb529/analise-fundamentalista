@@ -2861,7 +2861,7 @@ async function pgFii(app, t) {
   const conf = d.conferencia_proventos || {};
   const GRUPOS_DOC = [["todos", "Todos"], ["gerencial", "Relatórios gerenciais"], ["rendimentos", "Rendimentos"], ["fato", "Fatos relevantes"], ["comunicado", "Comunicados"], ["assembleia", "Assembleias"], ["informe", "Informes da CVM"], ["outros", "Outros"]];
   const grupoDoc = (x) => { const k = `${x.categoria} ${x.tipo}`.toLowerCase(); return /gerencial/.test(k) ? "gerencial" : /rendimento|amortiza/.test(k) ? "rendimentos" : /fato relevante/.test(k) ? "fato" : /comunicado|aviso aos cotistas/.test(k) ? "comunicado" : /assembl|edital|ata\b/.test(k) ? "assembleia" : /informes periódicos|informe|demonstra/.test(k) ? "informe" : "outros"; };
-  const docs = [...(d.documentos || [])].sort((x, y) => String(y.entrega || "").localeCompare(String(x.entrega || "")));
+  const docs = [...(d.documentos || [])].sort((x, y) => String(y.entrega || y.mes || "").localeCompare(String(x.entrega || x.mes || "")));
   const quando = (e) => e ? `${dataBR(e.slice(0, 10))}${e.length > 10 ? " às " + e.slice(11, 16) : ""}` : "n/d";
   const rel = d.relatorio_gerencial;
   const ind = (rot, val, det = "", dest = false) => `<div class="ind${dest ? " principal" : ""}"><div class="rot">${rot}</div><div class="val">${val}</div><div class="det">${det || "&nbsp;"}</div></div>`;
@@ -2887,7 +2887,7 @@ async function pgFii(app, t) {
         ${sb.objetivo ? `<div class="fii-objetivo"><span class="rot">${sb.objetivo.tipo === "descricao" ? "Descrição do fundo" : "Objetivo do fundo"}</span><p>${esc(sb.objetivo.texto)}</p><span class="sub">Fonte: ${sb.objetivo.link ? `<a class="lk" href="${esc(sb.objetivo.link)}" target="_blank" rel="noopener">${esc(sb.objetivo.fonte)} ↗</a>` : esc(sb.objetivo.fonte)}</span></div>` : ""}
         <p style="color:var(--txt-2);line-height:1.55">${esc(sb.texto || "")}</p>
         <div class="sobre-destaques q4">${(ehInfra ? [["papel", "Debêntures"], ["publicos", "Títulos públicos"], ["caixa", "Caixa"], ["outros", "Outros"]] : ehAgro ? [["papel", "Papel do agro"], ["fiis", "Cotas de fundos"], ["caixa", "Caixa"], ["tijolo", "Imóveis rurais"]] : [["papel", "Papel (CRI e CRA)"], ["tijolo", /^agro/.test(sb.perfil || "") ? "Terras agrícolas" : /^energia/.test(sb.perfil || "") ? "Imóveis" : "Tijolo"], ["fiis", "Cotas de FII"], ["caixa", "Caixa"]]).map(([k, n]) => `<div><span>${n}</span><b>${fmtU((sb.grupos || {})[k] || 0, "pct")}</b></div>`).join("")}</div>
-        ${rel ? `<a class="btn peq" href="${esc(rel.link)}" target="_blank" rel="noopener">Último relatório gerencial (${esc(rel.referencia)}) ↗</a>` : ""}</div>
+        ${rel ? `<a class="btn peq" href="${esc(rel.link)}" target="_blank" rel="noopener">${ehInfra ? "Último relatório mensal" : "Último relatório gerencial"} (${esc(rel.referencia)}) ↗</a>` : ""}</div>
       <div class="cartao"><h3>Ficha</h3><div class="ficha">
         ${[["Público-alvo", sb.publico ? sb.publico[0].toUpperCase() + sb.publico.slice(1) : null], [ehInfra ? "Tipo" : "Segmento (CVM)", c.segmento], ["Mandato", c.mandato], ["Gestão", c.gestao], ["Administrador", c.administrador], ["Gestor", c.gestor], ["Início", c.inicio ? dataBR(c.inicio) : null], ["Prazo", c.prazo], ["CNPJ", (d.cnpj || "").replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")]].filter(([, v]) => v).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
       </div></div>
@@ -2940,7 +2940,11 @@ async function pgFii(app, t) {
     </tbody></table></div></details>` : ""}
   </section>
 
-  <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Relatórios e comunicados</h2><p class="sub" style="margin:0">${ehInfra ? "Documentos oficiais enviados à CVM (regulamento, demonstrações, fatos relevantes e assembleias); o relatório mensal do gestor fica no site da gestora. Notícias de jornal não entram." : "Documentos oficiais do fundo no FundosNet (B3); notícias de jornal não entram."}</p></div>
+  <section class="secao"><div class="secao-cab"><h2 class="titulo-barra">Relatórios e comunicados</h2><p class="sub" style="margin:0">${ehInfra ? `Relatório mensal do gestor ${/XP/.test((rel || {}).categoria || "") ? "publicado pela gestora" : "entregue à B3"} e documentos enviados à CVM (regulamento, demonstrações, fatos relevantes e assembleias). Notícias de jornal não entram.` : "Documentos oficiais do fundo no FundosNet (B3); notícias de jornal não entram."}</p></div>
+    ${ehInfra && rel ? (() => {
+      const rs = docs.filter((x) => grupoDoc(x) === "gerencial" && x.mes).sort((x, y) => y.mes.localeCompare(x.mes)), cap = (s) => s[0].toUpperCase() + s.slice(1);
+      return `<div class="cartao" style="margin-bottom:14px"><div class="rel-mensal"><div><h3>Relatório mensal do gestor</h3><p class="sub" style="margin:4px 0 0">${esc(cap(rel.referencia))}${rel.entrega ? ` · entregue em ${dataBR(rel.entrega.slice(0, 10))}` : ""} · PDF oficial</p></div><a class="btn" href="${esc(rel.link)}" target="_blank" rel="noopener">Abrir relatório ↗</a></div>${rs.length > 1 ? `<div class="sub" style="margin:14px 0 8px">Meses anteriores</div><div class="chips">${rs.slice(1, 13).map((x) => `<a class="chip" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(cap(x.referencia))}</a>`).join("")}</div>` : ""}</div>`;
+    })() : ""}
     <div class="cartao"><div class="chips" id="fii-doc-filtro" style="margin-bottom:10px">${GRUPOS_DOC.filter(([k]) => k === "todos" || docs.some((x) => grupoDoc(x) === k)).map(([k, n], i) => `<button class="chip${i === 0 ? " ativo" : ""}" data-g="${k}">${n} <span class="muted">${k === "todos" ? docs.length : docs.filter((x) => grupoDoc(x) === k).length}</span></button>`).join("")}</div>
       <div id="fii-docs"></div><button class="btn peq" id="fii-docs-mais" hidden>Ver mais</button></div></section>`;
 
@@ -2948,7 +2952,7 @@ async function pgFii(app, t) {
   let filtroDoc = "todos", limiteDoc = 15;
   const desenharDocs = () => {
     const l = docs.filter((x) => filtroDoc === "todos" || grupoDoc(x) === filtroDoc);
-    $("#fii-docs").innerHTML = l.slice(0, limiteDoc).map((x) => `<div class="noticia"><div class="doc-data">Entregue em ${quando(x.entrega)}</div><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.tipo || x.categoria)}${x.especie ? ` · ${esc(x.especie)}` : ""}</a>${grupoDoc(x) === "gerencial" ? ' <span class="badge pos">Relatório</span>' : grupoDoc(x) === "fato" ? ' <span class="badge alerta">Fato relevante</span>' : ""}<div class="meta">${esc(x.categoria)}${x.referencia ? ` · ${/assembl/i.test(x.categoria) ? "assembleia em" : "referente a"} ${esc(x.referencia)}` : ""}</div></div>`).join("") || '<p class="vazio">Nenhum documento deste tipo.</p>';
+    $("#fii-docs").innerHTML = l.slice(0, limiteDoc).map((x) => `<div class="noticia"><div class="doc-data">${x.entrega || !x.mes ? `Entregue em ${quando(x.entrega)}` : `Mês de ${esc(x.referencia)}`}</div><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.tipo || x.categoria)}${x.especie ? ` · ${esc(x.especie)}` : ""}</a>${grupoDoc(x) === "gerencial" ? ' <span class="badge pos">Relatório</span>' : grupoDoc(x) === "fato" ? ' <span class="badge alerta">Fato relevante</span>' : ""}<div class="meta">${esc(x.categoria)}${x.referencia ? ` · ${/assembl/i.test(x.categoria) ? "assembleia em" : "referente a"} ${esc(x.referencia)}` : ""}</div></div>`).join("") || '<p class="vazio">Nenhum documento deste tipo.</p>';
     $("#fii-docs-mais").hidden = l.length <= limiteDoc;
   };
   desenharDocs();
