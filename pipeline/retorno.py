@@ -199,7 +199,9 @@ def main():
     stocks = {a["ticker"] for a in universo if a.get("tipo") == "STOCK_US"}
     tickers = [a["ticker"] for a in universo] + [f["ticker"] for f in fiis]
     sim = {t: (t if t in stocks else t + ".SA") for t in tickers}   # stocks americanas não levam .SA
-    dfs = S.precos_yf(list(sim.values()) + ["^BVSP", "^SP500TR"], anos=ANOS)
+    import cotahist
+    dfs = cotahist.completar_fundos(S.precos_yf(list(sim.values()) + ["^BVSP", "^SP500TR"], anos=ANOS))
+    infra = {f["ticker"] for f in fiis if f.get("tipo") == "infra"}
     try:
         import rendimentos_fii
         rend_fii = rendimentos_fii.todos(dfs)
@@ -235,6 +237,14 @@ def main():
             obj["inicio_limitado"] = limitado
             obj["fonte_proventos"] = ", ".join(rendimentos_fii.NOMES[f] for f in rendimentos_fii.PRIORIDADE if info["meses_por_fonte"].get(f))
             obj["conferencia"] = {k: v for k, v in info.items() if k != "exemplos_conflito"}
+        elif t in infra and (RAIZ / "data" / "fiis" / f"{t}.json").exists():
+            # FI-Infra: rendimentos da ficha (B3), porque o Yahoo deixa de registrar alguns meses
+            pv = json.loads((RAIZ / "data" / "fiis" / f"{t}.json").read_text(encoding="utf-8")).get("proventos", [])
+            rend = {}
+            for p in pv:
+                rend[p["data_base"]] = rend.get(p["data_base"], 0) + p["valor"]
+            obj["semanal"] = serie_semanal_fii(df["Close"].dropna().resample("W-FRI").last().dropna(), rend, None)
+            obj["fonte"] = "B3 e Yahoo Finance"
         else:
             obj["semanal"] = serie_semanal(df)
             if t in prov_b3:

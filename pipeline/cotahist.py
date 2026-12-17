@@ -73,6 +73,44 @@ def desdobramentos(serie: list, limite: float = 1.8) -> list[dict]:
     return ev
 
 
+def completar_fundos(dfs: dict, minimo: int = 30) -> dict:
+    """Fundo da lista (data/fiis.json) que o Yahoo quase não cobre (PREE11 tinha só o pregão do dia): completa os
+    pregões que faltam com o arquivo oficial da B3. `dfs` é o retorno de sources.precos_yf (chaves com .SA).
+    Só preços e volume: os rendimentos desses fundos vêm da B3, pela ficha do fundo."""
+    import pandas as pd
+    dados = Path(__file__).resolve().parents[1] / "data"
+    fundos = {f["ticker"] for f in json.loads((dados / "fiis.json").read_text(encoding="utf-8"))}
+    curtos = {t for t in fundos if t + ".SA" in dfs and len(dfs[t + ".SA"]) < minimo}
+    if not curtos:
+        return dfs
+    linhas = {t: {} for t in curtos}
+    try:
+        for ano in (dt.date.today().year - 1, dt.date.today().year):
+            p = arquivo(ano)
+            if not p:
+                continue
+            with zipfile.ZipFile(p) as z, z.open(z.namelist()[0]) as f:
+                for x in io.TextIOWrapper(f, encoding="latin1"):
+                    cod = x[12:24].strip()
+                    if cod in linhas and x.startswith("01") and x[24:27] == "010":
+                        linhas[cod][pd.Timestamp(f"{x[2:6]}-{x[6:8]}-{x[8:10]}")] = {
+                            "High": int(x[69:82]) / 100, "Low": int(x[82:95]) / 100, "Close": int(x[108:121]) / 100, "Volume": int(x[152:170])}
+    except Exception as e:
+        print(f"COTAHIST não completou {sorted(curtos)}: {e}")
+        return dfs
+    for t, ls in linhas.items():
+        y = dfs[t + ".SA"].copy()
+        if len(ls) <= len(y):
+            continue
+        y.index = (y.index.tz_localize(None) if y.index.tz is not None else y.index).normalize()
+        b = pd.DataFrame.from_dict(ls, orient="index").sort_index()
+        b["Adj Close"], b["Dividends"], b["Stock Splits"] = b["Close"], 0.0, 0.0
+        b = b[[c for c in b.columns if c in y.columns]]
+        dfs[t + ".SA"] = b = pd.concat([b[~b.index.isin(y.index)], y[b.columns]]).sort_index()
+        print(f"{t}: B3 (COTAHIST) completa o Yahoo, {len(b)} pregões desde {b.index[0]:%d/%m/%Y}")
+    return dfs
+
+
 if __name__ == "__main__":
     s = series(set(sys.argv[1:]))
     for t, v in s.items():

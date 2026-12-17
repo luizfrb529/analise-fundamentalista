@@ -23,7 +23,8 @@ def main():
     stocks = {a["ticker"] for a in univ if a.get("tipo") == "STOCK_US"}
     tickers = [a["ticker"] for a in univ] + [f["ticker"] for f in fiis]
     sim = {t: (t if t in stocks else t + ".SA") for t in tickers}
-    dfs = S.precos_yf(list(sim.values()), anos=3, ohlc=True)
+    import cotahist
+    dfs = cotahist.completar_fundos(S.precos_yf(list(sim.values()), anos=3, ohlc=True))
     SAIDA.mkdir(parents=True, exist_ok=True)
     n = 0
     for t in tickers:

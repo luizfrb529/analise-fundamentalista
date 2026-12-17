@@ -547,5 +547,84 @@
   },
   "perfil": "energia (usinas solares)",
   "rotulo_outros": "participações em sociedades donas das usinas"
+ },
+ {
+  "ticker": "IFRI11",
+  "nome": "Itaú Infra CDI",
+  "tipo": "infra",
+  "cnpj": "53556099000179",
+  "nome_cvm": "ITAÚ FIC DE FUNDOS INCENTIVADOS DE INVEST FINANCEIRO EM INFRAESTR CDI RF CRÉD PRIV - RESP LIMITADA",
+  "setor": "FI-Infra",
+  "administrador": "Intrag DTVM",
+  "gestor": "Itaú Unibanco Asset Management",
+  "inicio": "2024-01-18",
+  "objetivo": {
+   "texto": "Valorizar as cotas comprando cotas de fundos incentivados de infraestrutura (Lei 12.431), com a meta de acompanhar 100% do CDI. A meta não é promessa nem garantia de retorno.",
+   "fonte": "Regulamento do fundo na CVM, 07/11/2025",
+   "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_77996_167767_2025_11.pdf"
+  }
+ },
+ {
+  "ticker": "CPTI11",
+  "nome": "Capitânia Infra",
+  "tipo": "infra",
+  "cnpj": "38065012000177",
+  "nome_cvm": "CAPITANIA FI FINANCEIRO EM COTAS DE FUNDOS INCENTIVADOS DE INVESTIMENTO EM INFRAESTRUTURA RENDA FIXA",
+  "setor": "FI-Infra",
+  "administrador": "BTG Pactual Serviços Financeiros DTVM",
+  "gestor": "Capitânia Invest",
+  "objetivo": {
+   "texto": "Valorizar as cotas investindo principalmente em ativos de infraestrutura, com no mínimo 95% do patrimônio em fundos incentivados (Lei 12.431). O regulamento não fixa um índice como meta de retorno.",
+   "fonte": "Regulamento do fundo na CVM, 17/06/2026",
+   "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_45201_196037_2026_06.pdf"
+  }
+ },
+ {
+  "ticker": "DIVS11",
+  "nome": "Sparta Infra Inflação Longa",
+  "tipo": "infra",
+  "cnpj": "58390457000130",
+  "nome_cvm": "SPARTA INFRA INFLAÇÃO LONGA FI EM COTAS DE FI EM INFRAESTRUTURA RENDA FIXA - RESP LIMITADA",
+  "setor": "FI-Infra",
+  "administrador": "BNY Mellon Serviços Financeiros DTVM",
+  "gestor": "Sparta",
+  "inicio": "2024-12-09",
+  "objetivo": {
+   "texto": "Valorizar as cotas comprando cotas de fundos incentivados de infraestrutura (Lei 12.431), com a meta de acompanhar o IDkA IPCA 5A (título público de 5 anos ligado à inflação) mais 2% ao ano. A meta não é promessa nem garantia de retorno.",
+   "fonte": "Regulamento do fundo na CVM, 12/12/2024",
+   "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_85942_114225_2024_12.pdf"
+  }
+ },
+ {
+  "ticker": "PREE11",
+  "nome": "Sparta Infra Estratégico",
+  "tipo": "infra",
+  "cnpj": "65654838000144",
+  "nome_cvm": "SPARTA INFRA ESTRATÉGICO FIF EM COTAS DE FUNDOS INCENTIVADOS DE INV EM INFR RENDA FIXA RESP LIMITADA",
+  "setor": "FI-Infra",
+  "administrador": "BTG Pactual Serviços Financeiros DTVM",
+  "gestor": "Sparta",
+  "inicio": "2026-03-11",
+  "objetivo": {
+   "texto": "Valorizar as cotas investindo no mínimo 95% do patrimônio em cotas de fundos incentivados de infraestrutura (Lei 12.431), com a meta de acompanhar o IDkA Pré 2A (título público prefixado de 2 anos) mais 2% ao ano. A meta não é promessa nem garantia de retorno.",
+   "fonte": "Regulamento do fundo na CVM, 18/03/2026",
+   "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_95112_184150_2026_03.pdf"
+  }
+ },
+ {
+  "ticker": "XPID11",
+  "nome": "XP Infra",
+  "tipo": "infra",
+  "cnpj": "37404867000112",
+  "nome_cvm": "XP FIF CL DE INVESTIMENTO EM COTAS DE FUNDOS INCENTIVADOS DE INVESTIMENTO EM INFRA RF RESP LIMITADA",
+  "setor": "FI-Infra",
+  "administrador": "Genial Investimentos CVM",
+  "gestor": "XP Vista Asset Management",
+  "publico": "qualificado",
+  "objetivo": {
+   "texto": "Gerar rendimentos comprando cotas de fundos incentivados de infraestrutura (Lei 12.431), com a meta de acompanhar os títulos do Tesouro ligados à inflação de prazo parecido com o da carteira, mais 0,50% a 1,00% ao ano. A meta não é promessa nem garantia de retorno.",
+   "fonte": "Regulamento do fundo na CVM, 01/10/2026",
+   "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_44437_204967_2026_10_1xCQHB.pdf"
+  }
  }
 ]

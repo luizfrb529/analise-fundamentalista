@@ -697,7 +697,8 @@ def main():
     anos = list(range(HOJE.year - 3, HOJE.year + 1))
     cvm = carregar_cvm(anos)
     geral = cvm["mensal"]["geral"].sort_values("Data_Referencia").drop_duplicates("_cnpj", keep="last") if not cvm["mensal"]["geral"].empty else pd.DataFrame()
-    pxs = S.precos_yf([f["ticker"] + ".SA" for f in lista], anos=11)
+    import cotahist
+    pxs = cotahist.completar_fundos(S.precos_yf([f["ticker"] + ".SA" for f in lista], anos=11))
     SAIDA.mkdir(parents=True, exist_ok=True)
     indice = []
     import fi_infra  # FI-Infra: fontes próprias (informe diário e carteira da CVM, proventos da B3)

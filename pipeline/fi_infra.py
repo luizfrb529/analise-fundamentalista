@@ -255,6 +255,9 @@ def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame
         cotas = v["pl"] / v["vp_cota"] if v.get("pl") and v.get("vp_cota") else None
         mensal.append({"ref": ym, "pl": v.get("pl"), "vp_cota": v.get("vp_cota"), "cotas": cotas, "cotistas": v.get("cotistas"), "ativo": None,
                        "dy_mes": None, "rent_efetiva": None, "rent_patrimonial": None, "taxa_adm_mes": None})
+        # fundo com as cotas na central depositária pode informar 1 cotista (a própria central): não é o número real
+        if (mensal[-1]["cotistas"] or 0) <= 1:
+            mensal[-1]["cotistas"] = None
     ult = mensal[-1]
     # rendimentos: B3 (oficial) + o que já estava publicado + Yahoo para os anos antigos
     prov = {(p["data_base"], p["tipo"]): p for p in (anterior or {}).get("proventos", []) if p.get("fonte") == "B3"}
@@ -297,7 +300,8 @@ def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame
         var_ano = preco / float(fa.iloc[-1]) - 1 if len(fa) else None
         um = c[c.index >= c.index[-1] - pd.Timedelta(days=365)]
         mn, mx = float(um.min()), float(um.max())
-        var_12m = preco / float(um.iloc[0]) - 1 if len(um) > 1 else None
+        # fundo com menos de 12 meses de bolsa fica sem a variação de 12 meses
+        var_12m = preco / float(um.iloc[0]) - 1 if len(um) > 1 and um.index[0] <= c.index[-1] - pd.Timedelta(days=350) else None
         if "Volume" in px:
             liq = float((px["Close"] * px["Volume"]).dropna().iloc[-21:].mean())
     rend = [p for p in proventos if p["tipo"] == "Rendimento"]
@@ -324,7 +328,8 @@ def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame
     pct = lambda x: f"{x * 100:.1f}".replace(".", ",") + "%"  # noqa: E731
     partes = [f"{k.lower()} {pct(v / tot)}" for k, v in sorted(tipos.items(), key=lambda x: -x[1])]
     deb = tipos.get("Debêntures de infraestrutura", 0) / tot
-    sobre = {"perfil": "FI-Infra", "publico": "qualquer investidor (público em geral)",
+    qualificado = fii.get("publico") == "qualificado"  # registro da classe na CVM e regulamento
+    sobre = {"perfil": "FI-Infra", "publico": "investidores qualificados" if qualificado else "qualquer investidor (público em geral)",
              "grupos": {"papel": deb, "publicos": tipos.get("Títulos públicos", 0) / tot, "caixa": (caixa or 0) / tot,
                         "outros": max(0.0, 1 - deb - (tipos.get("Títulos públicos", 0) + (caixa or 0)) / tot)},
              "texto": ("FI-Infra: fundo que investe, por meio de fundos master, em debêntures incentivadas de infraestrutura (Lei 12.431). "
@@ -336,7 +341,8 @@ def montar(fii: dict, hist: dict, cda: tuple[str | None, dict], px: pd.DataFrame
     return {
         "ticker": t, "cnpj": cnpj, "tipo": "infra", "atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "sobre": sobre,
         "cadastro": {"nome": fii.get("nome_cvm") or fii.get("nome"), "nome_curto": fii.get("nome"), "segmento": "FI-Infra (debêntures incentivadas)",
-                     "mandato": None, "gestao": "Ativa", "administrador": None, "publico": "Público em geral", "inicio": None, "prazo": None, "site": None},
+                     "mandato": None, "gestao": "Ativa", "administrador": fii.get("administrador"), "gestor": fii.get("gestor"),
+                     "publico": "Investidores qualificados" if qualificado else "Público em geral", "inicio": fii.get("inicio"), "prazo": None, "site": None},
         "indicadores": ind, "mensal": mensal, "proventos": proventos, "conferencia_proventos": conferencia,
         "composicao": {"ref_mensal": ref_cda, "ref_trimestral": None,
                        "por_tipo": sorted([{"nome": k, "valor": v} for k, v in tipos.items()], key=lambda x: -x["valor"]),
