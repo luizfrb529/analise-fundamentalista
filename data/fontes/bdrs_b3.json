@@ -1,16 +1,6 @@
 {
-"atualizado_em": "2026-12-17T11:01:02",
-"conferidos": [
-{
-"ext": "MRNA",
-"bdr": "M1RN34",
-"proporcao": 20,
-"calculada": 20.031,
-"pregoes": 5,
-"volume": 22016973.77,
-"ultimo": "2026-12-16"
-}
-],
+"atualizado_em": "2026-12-17T14:16:24",
+"conferidos": [],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
