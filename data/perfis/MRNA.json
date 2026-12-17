@@ -1,0 +1,160 @@
+{
+ "ticker": "MRNA",
+ "revisado_em": "2026-12-17",
+ "resumo": "Empresa americana de vacinas e remédios de RNA mensageiro. A receita ainda vem quase toda das vacinas de covid-19; a aposta é a terapia personalizada contra o câncer, desenvolvida com a Merck.",
+ "modelo": "A Moderna vende vacinas feitas com a tecnologia de RNA mensageiro: Spikevax e mNEXSPIKE (covid-19), mRESVIA (vírus sincicial), mFLUSIVA (gripe) e uma vacina combinada de gripe e covid. Nos EUA, vende principalmente para distribuidores. Fora de lá, entrega para governos, com contratos de vários anos com Reino Unido, Canadá e Austrália. A receita é sazonal e se concentra no segundo semestre.",
+ "segmentos": [
+  {
+   "nome": "Vacinas de covid-19",
+   "peso_receita": 0.947,
+   "periodo": "3T26",
+   "obs": "US$ 1,24 bi (Spikevax e mNEXSPIKE)."
+  },
+  {
+   "nome": "Vacina contra o vírus sincicial",
+   "peso_receita": 0.022,
+   "periodo": "3T26",
+   "obs": "US$ 29 mi (mRESVIA)."
+  },
+  {
+   "nome": "Outras receitas",
+   "peso_receita": 0.031,
+   "periodo": "3T26",
+   "obs": "US$ 40 mi em parcerias, licenças e subsídios."
+  }
+ ],
+ "segmentos_base": "Receita total de US$ 1,31 bi no 3T26",
+ "geografia": {
+  "eua_pct": 0.594,
+  "exterior_pct": 0.406,
+  "periodo": "3T26",
+  "texto": "Receita de US$ 780 mi nos EUA e de US$ 533 mi em outros países no 3T26. Para 2026, a empresa projeta cerca de metade da receita em cada um."
+ },
+ "temas": [
+  {
+   "tema": "Vacina personalizada contra o câncer",
+   "relacao": "O intismeran, feito sob medida para o tumor de cada paciente, reduziu em 42% o risco de volta do melanoma ou morte, junto com o Keytruda, na comparação com o Keytruda sozinho (estudo de fase 3). Custos e lucros são divididos meio a meio com a Merck."
+  },
+  {
+   "tema": "Vacinas respiratórias",
+   "relacao": "A procura por vacinas de covid-19 sustenta a receita atual. A mFLUSIVA, de gripe, foi aprovada nos EUA em agosto de 2026 e teve lançamento limitado nesta temporada."
+  },
+  {
+   "tema": "Doenças raras",
+   "relacao": "A empresa aguarda o resultado do estudo decisivo do tratamento para acidemia propiônica, previsto por ela para 2026."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Moderna domina uma plataforma de RNA mensageiro que permite desenvolver e atualizar produtos com rapidez, e tem fábricas próprias. A unidade de Marlborough foi construída para produzir terapias individualizadas. Cinco produtos já foram aprovados. Os pontos fracos são a dependência da covid-19, mercado em que a Pfizer é a principal rival, e as disputas de patentes: em setembro de 2026, o Escritório Europeu de Patentes revogou uma das patentes que a empresa usava contra Pfizer e BioNTech.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Plataforma de RNA mensageiro comprovada, fábricas próprias e dados de fase 3 em câncer; porém as patentes são contestadas e a receita depende de um só tipo de vacina."
+  },
+  "concorrentes": [
+   "Pfizer",
+   "BioNTech",
+   "Novavax",
+   "GSK",
+   "Sanofi",
+   "CSL"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa elevou a projeção de crescimento da receita em 2026 para uma faixa de 15% a 25%, contra até 10% antes. Para 2027, cita como motores a vacina de gripe, novas aprovações na Europa, contratos na América Latina e na Ásia e o possível lançamento do intismeran em melanoma, com cerca de 22 mil pacientes elegíveis por ano nos EUA. O intismeran ainda não tem aprovação, e Moderna e Merck preparam os pedidos aos reguladores. O programa reúne nove estudos de fase 2 e 3 em vários tumores.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento da receita projetado",
+    "valor": "15% a 25%",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Redução do risco de recorrência ou morte no melanoma",
+    "valor": "42%",
+    "periodo": "out/2026"
+   },
+   {
+    "rotulo": "Custos de caixa projetados",
+    "valor": "cerca de US$ 4 bi",
+    "periodo": "2027"
+   },
+   {
+    "rotulo": "Pacientes elegíveis nos EUA (melanoma)",
+    "valor": "cerca de 22 mil por ano",
+    "periodo": "estimativa da empresa"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Teve lucro no 3T26, mas acumula prejuízo de US$ 2,79 bi em 12 meses, o que inclui US$ 0,88 bi de um acordo judicial sobre patentes. Consumiu US$ 1,97 bi de caixa no período, já contando investimentos. Tinha US$ 8,0 bi em caixa e aplicações em setembro, dos quais US$ 2,8 bi em aplicações de longo prazo, o que cobre cerca de 16 trimestres nesse ritmo. Em setembro captou US$ 3,0 bi em notas conversíveis sem juros, que vencem em 2032 e podem virar ações; a dívida total é de US$ 3,55 bi.",
+  "caixa": "US$ 8,0 bi",
+  "queima_anual": "US$ 1,97 bi",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Cerca de 95% da receita vem de vacinas de covid-19, cuja procura caiu desde a pandemia: a receita recuou 40% em 2025.",
+  "Disputas de patentes: um recurso no acordo com Arbutus e Genevant pode gerar pagamento adicional de até US$ 1,3 bi, e há ações de BioNTech, CureVac e Sanofi, entre outras.",
+  "O intismeran depende de aprovação, e os dados de sobrevida global ainda não estão maduros.",
+  "Custos de caixa previstos entre US$ 4 bi e US$ 4,5 bi por ano de 2027 a 2030, por causa do investimento em câncer."
+ ],
+ "momento": "No 3T26 (divulgado em 06/11/2026), a receita subiu 29%, para US$ 1,31 bi, e a empresa lucrou US$ 162 mi, contra prejuízo de US$ 200 mi um ano antes. Em 12/11/2026, no encontro com analistas, projetou custos de caixa de cerca de US$ 4 bi em 2027. Em 17/12/2026, Merck e Moderna informaram que o intismeran com Keytruda atingiu o critério de eficácia definido para uma análise intermediária de fase 2 em câncer de bexiga, com 210 pacientes. Essa análise não teve teste estatístico formal e os números não foram divulgados; o estudo segue até a análise final. As ações subiram até 40% antes da abertura do mercado nesse dia.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-06",
+  "positivos": [
+   "Receita de US$ 1,31 bi no 3T26, alta de 29% em um ano, puxada pelas vendas fora dos EUA.",
+   "Lucro de US$ 162 mi (US$ 0,38 por ação), contra prejuízo de US$ 200 mi no 3T25.",
+   "Gasto com pesquisa caiu 27%, para US$ 583 mi.",
+   "Projeção de crescimento da receita em 2026 subiu para 15% a 25%."
+  ],
+  "negativos": [
+   "Custo das vendas subiu 54%, para US$ 318 mi.",
+   "Vendas de produtos nos EUA caíram de US$ 782 mi para US$ 771 mi.",
+   "Prejuízo de US$ 1,96 bi nos nove primeiros meses de 2026."
+  ],
+  "atencao": [
+   "Pedidos de aprovação do intismeran em melanoma.",
+   "Resultado do estudo em acidemia propiônica.",
+   "Recurso judicial que pode custar até US$ 1,3 bi."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Moderna: resultados do 3T26 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000194/exhibit9912026q3pressrelea.htm",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "Moderna: relatório trimestral 10-Q do 3T26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "Moderna: apresentação do Analyst Day 2026",
+   "url": "https://irp.cdn-website.com/89dd0539/files/uploaded/Moderna+Analyst+Day+2026_FINAL.pdf",
+   "data": "2026-11-12"
+  },
+  {
+   "titulo": "Merck e Moderna: estudo INTerpath-005 em câncer de bexiga",
+   "url": "https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/",
+   "data": "2026-12-17"
+  },
+  {
+   "titulo": "Yahoo Finance: Moderna stock soars on early bladder cancer shot results",
+   "url": "https://finance.yahoo.com/healthcare/article/moderna-stock-soars-on-early-bladder-cancer-shot-results-131418080.html",
+   "data": "2026-12-17"
+  },
+  {
+   "titulo": "Moderna: resultados de 2025 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000015/exhibit9912025q4pressrelea.htm",
+   "data": "2026-02-13"
+  },
+  {
+   "titulo": "Moderna: emissão de notas conversíveis (8-K, Exhibit 99.2, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1682852/000119312526378505/d108896dex992.htm",
+   "data": "2026-09-01"
+  }
+ ],
+ "pendencias": "Crescimento esperado pelo consenso de analistas não confirmado em duas fontes.",
+ "ultimo_resultado": "3T26"
+}

@@ -984,9 +984,9 @@ def processar(ativo: dict, ctx: dict) -> dict:
                     hist_sh = [(e, v * fc) for e, v in hist_sh]
             except Exception as e:
                 aviso(t, f"conferência do número de ações: {e}")
-        if stock and ltm and moeda_rep == "USD" and gm not in ("BANCO", "SEGURADORA") and data_ref:
+        if ltm and moeda_rep == "USD" and gm not in ("BANCO", "SEGURADORA") and data_ref:
             # dívida conferida com o balanço trimestral do Yahoo: a SEC tem dezenas de contas de dívida e às vezes
-            # a empresa usa uma que não lemos (conversíveis, notas). Se a SEC mostrar bem menos, vale o Yahoo.
+            # a empresa usa uma que não lemos (conversíveis, notas). Se a SEC mostrar bem menos, vale o Yahoo. Vale para a stock e para o BDR: a empresa é a mesma e os números têm de ser iguais.
             try:
                 qb = yx.quarterly_balance_sheet
                 col = [c for c in qb.columns if abs((c.date() - dt.date.fromisoformat(data_ref)).days) <= 45]
