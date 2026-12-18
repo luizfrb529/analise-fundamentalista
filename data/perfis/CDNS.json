@@ -1,0 +1,136 @@
+{
+ "ticker": "CDNS",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das duas líderes mundiais em software de projeto de chips (EDA), ao lado da Synopsys. Muito lucrativa, com receita crescendo 22% no 3T26 e carteira recorde de US$ 8,2 bi.",
+ "modelo": "A Cadence vende licenças de software, quase sempre em contratos de vários anos, que engenheiros usam para projetar, verificar e testar chips e placas eletrônicas. Também vende equipamentos de emulação e prototipagem de chips, licencia blocos prontos de circuitos (IP) de interface e memória e oferece software de simulação de sistemas (placas, encapsulamento, fluidos e eletromagnetismo). Os clientes são fabricantes de chips, grandes empresas de tecnologia e de nuvem, e indústrias como a automotiva e a aeroespacial.",
+ "segmentos": [
+  {
+   "nome": "Core EDA (software de projeto e verificação de chips e equipamentos de emulação)",
+   "peso_receita": 0.69,
+   "periodo": "3T26",
+   "obs": "Alta de 20% sobre o 3T25."
+  },
+  {
+   "nome": "Semiconductor IP (blocos de circuitos)",
+   "peso_receita": 0.15,
+   "periodo": "3T26",
+   "obs": "Alta de 24% sobre o 3T25."
+  },
+  {
+   "nome": "System Design and Analysis (placas, encapsulamento e simulação)",
+   "peso_receita": 0.16,
+   "periodo": "3T26",
+   "obs": "Alta de 30% sobre o 3T25."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Sede na Califórnia (EUA). No 3T26, as Américas responderam por 43% da receita, a China por 16%, o resto da Ásia por 19%, Europa, Oriente Médio e África por 15% e o Japão por 7%. A empresa não separa os EUA das Américas."
+ },
+ "temas": [
+  {
+   "tema": "Chips para inteligência artificial",
+   "relacao": "Chips de IA são maiores e mais complexos e exigem mais software de projeto, verificação e emulação. A empresa atribui a alta de 22% da receita no 3T26 ao avanço de projetos ligados à IA."
+  },
+  {
+   "tema": "IA aplicada ao projeto de chips",
+   "relacao": "Lançou o Maestro, conjunto de modelos de IA especializados em projeto de chips e sistemas, e diz ter mais de 100 clientes usando seus agentes de IA (AI Super Agents)."
+  },
+  {
+   "tema": "Data centers e nuvem",
+   "relacao": "Grandes empresas de nuvem que desenham os próprios chips estão entre os clientes que mais cresceram em software e em blocos de IP, segundo a empresa."
+  },
+  {
+   "tema": "Geopolítica",
+   "relacao": "A China respondeu por 16% da receita no 3T26; regras de exportação dos EUA para a China afetam parte das vendas."
+  }
+ ],
+ "diferencial": {
+  "texto": "O software de projeto de chips é praticamente um duopólio entre Cadence e Synopsys, com a Siemens EDA bem atrás. Os engenheiros são treinados nessas ferramentas e os fluxos de projeto são certificados com as fábricas de chips, o que torna a troca lenta, cara e arriscada. A Cadence é forte em verificação, emulação de chips e projeto analógico e de placas. É menor que a Synopsys em blocos de IP e não tem o porte em simulação de engenharia que a Synopsys ganhou com a Ansys.",
+  "concorrentes": [
+   "Synopsys",
+   "Siemens EDA",
+   "Keysight",
+   "Ansys (Synopsys)",
+   "Arm"
+  ],
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Duopólio com a Synopsys em software de projeto de chips, com engenheiros treinados e fluxos certificados com as fábricas, de troca muito difícil."
+  }
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a receita de 2026 deve ficar entre US$ 6,387 bi e US$ 6,417 bi, alta de cerca de 21%, com lucro ajustado de US$ 8,37 a US$ 8,43 por ação e geração de caixa nas operações de cerca de US$ 2,0 bi; a projeção foi elevada no 3T26. A carteira de pedidos (backlog) chegou ao recorde de US$ 8,2 bi em setembro de 2026, dos quais US$ 4,2 bi devem virar receita nos 12 meses seguintes. O crescimento depende da continuidade dos investimentos em chips de IA e das regras de exportação para a China.",
+  "metricas": [
+   {
+    "rotulo": "Receita projetada",
+    "valor": "US$ 6,387 bi a US$ 6,417 bi",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Lucro ajustado por ação projetado",
+    "valor": "US$ 8,37 a US$ 8,43",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Backlog",
+    "valor": "US$ 8,2 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro líquido de US$ 992,5 mi nos nove meses até setembro de 2026 e caixa das operações de US$ 1,41 bi no mesmo período. Tinha US$ 1,45 bi em caixa e US$ 2,48 bi em dívida (notas), dos quais cerca de US$ 0,5 bi vencem em até 12 meses. Usou US$ 800 mi em recompra de ações em 2026 até setembro, e o conselho aprovou mais US$ 2,5 bi para recompras em outubro.",
+  "caixa": "US$ 1,45 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Exposição à China e às regras de exportação dos EUA.",
+  "Margem operacional contábil em queda (26,2% no 3T26, ante 31,8% um ano antes).",
+  "Concorrência com a Synopsys, que ampliou a oferta com a compra da Ansys.",
+  "Dependência do ciclo de investimento das fabricantes de chips."
+ ],
+ "momento": "No 3T26 (divulgado em 26/10/2026), a receita subiu 22%, para US$ 1,633 bi, com alta nos três segmentos. O lucro líquido ficou estável em US$ 289,7 mi (US$ 1,05 por ação, igual ao 3T25), e o lucro ajustado subiu para US$ 2,11 por ação, de US$ 1,93. A empresa elevou a projeção de receita de 2026 para alta de cerca de 21%.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-26",
+  "positivos": [
+   "Receita de US$ 1,633 bi, alta de 22% sobre os US$ 1,339 bi do 3T25.",
+   "Backlog recorde de US$ 8,2 bi, ante US$ 8,1 bi em junho de 2026.",
+   "Lucro ajustado de US$ 2,11 por ação, ante US$ 1,93 no 3T25.",
+   "Nova autorização de recompra de US$ 2,5 bi."
+  ],
+  "negativos": [
+   "Margem operacional contábil caiu para 26,2%, de 31,8% no 3T25.",
+   "Lucro contábil de US$ 1,05 por ação, igual ao do 3T25, apesar da receita maior."
+  ],
+  "atencao": [
+   "Fatia da China subiu para 16% da receita no 3T26, de 13% no 1T26."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados do 3T26 da Cadence (Exhibit 99.01)",
+   "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000116/cdns10262026ex9901.htm",
+   "data": "2026-10-26"
+  },
+  {
+   "titulo": "SEC: comentário do diretor financeiro sobre o 3T26 (Exhibit 99.02)",
+   "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000116/cfocommentary10262026ex9902.htm",
+   "data": "2026-10-26"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q) do 3T26",
+   "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm",
+   "data": "2026-10-28"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

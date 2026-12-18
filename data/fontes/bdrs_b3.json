@@ -1,6 +1,16 @@
 {
-"atualizado_em": "2026-12-18T16:52:36",
-"conferidos": [],
+"atualizado_em": "2026-12-18T17:19:16",
+"conferidos": [
+{
+"ext": "CDNS",
+"bdr": "C1DN34",
+"proporcao": 34,
+"calculada": 33.929,
+"pregoes": 5,
+"volume": 2885046.69,
+"ultimo": "2026-12-17"
+}
+],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
