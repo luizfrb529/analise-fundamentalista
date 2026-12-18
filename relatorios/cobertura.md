@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços até 3T2026
+Gerado em 17/12/2026 21:54 | Preços de fechamento de 2026-12-16 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -88,14 +88,14 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | LEVE3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 94/102 | 8 |
 | POMO4 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 94/102 | 8 |
 | RAPT4 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 82/102 | 20 |
-| KEPL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 93/102 | 9 |
+| KEPL3 | GERAL | None | None | 0/102 | 102 |
 | TASA4 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 86/102 | 16 |
 | RENT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 90/102 | 12 |
 | MOVI3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 90/102 | 12 |
 | VAMO3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 91/102 | 11 |
 | MILS3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 87/102 | 15 |
 | PRNR3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 83/102 | 19 |
-| SIMH3 | HOLDING | 2026-09-30 | CVM (DFP/ITR, consolidado) | 87/104 | 17 |
+| SIMH3 | HOLDING | 2026-09-30 | CVM (DFP/ITR, consolidado) | 85/104 | 19 |
 | RAIL3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 91/102 | 11 |
 | ECOR3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 87/102 | 15 |
 | SEQL3 | RECUPERACAO | 2026-09-30 | CVM (DFP/ITR, consolidado) | 68/92 | 24 |
@@ -173,7 +173,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | C1BL34 | SEGURADORA | 2026-09-30 | SEC EDGAR (XBRL) | 55/63 | 8 |
 | C1BR34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | C1RB34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 52/101 | 49 |
-| C1CJ34 | GERAL | 2025-12-31 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 73/101 | 28 |
+| C1CJ34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 73/101 | 28 |
 | CEGG34 | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 82/101 | 19 |
 | CHCM34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 86/101 | 15 |
 | CMCS34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/101 | 12 |
@@ -194,9 +194,9 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | FCXO34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 72/101 | 29 |
 | FSLR34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 91/101 | 10 |
 | F1SL34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 54/101 | 47 |
-| GEOO34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 69/101 | 32 |
+| GEOO34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 68/101 | 33 |
 | G2EV34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 54/101 | 47 |
-| G1MI34 | GERAL | 2026-08-30 | SEC EDGAR (XBRL) | 83/101 | 18 |
+| G1MI34 | GERAL | 2026-11-29 | SEC EDGAR (XBRL) | 83/101 | 18 |
 | G1LW34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 88/101 | 13 |
 | GSGI34 | BANCO | 2026-09-30 | SEC EDGAR (XBRL) | 52/67 | 15 |
 | HOME34 | GERAL | 2026-11-01 | SEC EDGAR (XBRL) | 88/101 | 13 |
@@ -240,9 +240,9 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | RYTT34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/101 | 14 |
 | S2EA34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 62/101 | 39 |
 | SKHY34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 62/101 | 39 |
-| SK1D34 | GERAL | None | None | 0/101 | 101 |
+| SK1D34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 68/101 | 33 |
 | S2NW34 | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 71/101 | 30 |
-| S1NP34 | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 93/101 | 8 |
+| S1NP34 | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 92/101 | 9 |
 | T1SO34 | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 73/101 | 28 |
 | STMN34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 83/101 | 18 |
 | S1TX34 | GERAL | 2026-10-02 | SEC EDGAR (XBRL) | 98/101 | 3 |
@@ -269,7 +269,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | B1DX34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 85/101 | 16 |
 | CNIC34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 67/101 | 34 |
 | SSFO34 | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 92/101 | 9 |
-| DEEC34 | GERAL | 2026-08-02 | SEC EDGAR (XBRL) | 91/101 | 10 |
+| DEEC34 | GERAL | 2026-11-01 | SEC EDGAR (XBRL) | 90/101 | 11 |
 | E1CL34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 87/101 | 14 |
 | EQIX34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/101 | 19 |
 | M1SC34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 90/101 | 11 |
@@ -303,7 +303,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | FDXB34 | GERAL | 2026-05-31 | SEC EDGAR (XBRL) | 81/101 | 20 |
 | M1RN34 | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 65/101 | 36 |
 | MULT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 95/102 | 7 |
-| IGTI11 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 82/102 | 20 |
+| IGTI11 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 81/102 | 21 |
 | MLAS3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 89/102 | 13 |
 | INTB3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 93/102 | 9 |
 | SEER3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 94/102 | 8 |
@@ -395,11 +395,11 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | CEG | GERAL | 2026-06-30 | SEC EDGAR (XBRL) | 80/96 | 16 |
 | GEV | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 52/96 | 44 |
 | BE | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 74/96 | 22 |
-| FCEL | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 60/96 | 36 |
+| FCEL | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 60/96 | 36 |
 | PWR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 92/96 | 4 |
 | FPS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 71/96 | 25 |
 | BWXT | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/96 | 7 |
-| CCJ | GERAL | 2025-12-31 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 77/96 | 19 |
+| CCJ | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 77/96 | 19 |
 | UEC | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 49/96 | 47 |
 | RKLB | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 62/96 | 34 |
 | ASTS | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 56/96 | 40 |
@@ -462,7 +462,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | LEN | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 61/96 | 35 |
 | NEE | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 75/96 | 21 |
 | SO | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 70/96 | 26 |
-| DUK | GERAL | 2026-03-31 | SEC EDGAR (XBRL) | 68/96 | 28 |
+| DUK | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 74/96 | 22 |
 | ETN | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 89/96 | 7 |
 | DVA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/96 | 14 |
 | XOM | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 67/96 | 29 |
@@ -472,7 +472,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | NEM | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 64/96 | 32 |
 | NUE | GERAL | 2026-10-03 | SEC EDGAR (XBRL) | 80/96 | 16 |
 | LPX | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 80/96 | 16 |
-| GE | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 65/96 | 31 |
+| GE | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 64/96 | 32 |
 | RTX | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 83/96 | 13 |
 | LMT | GERAL | 2026-09-27 | SEC EDGAR (XBRL) | 85/96 | 11 |
 | BA | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 77/96 | 19 |
@@ -500,7 +500,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | INTU | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 91/96 | 5 |
 | WDAY | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 78/96 | 18 |
 | ADSK | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 86/96 | 10 |
-| SNPS | GERAL | 2026-07-31 | SEC EDGAR (XBRL) | 89/96 | 7 |
+| SNPS | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 88/96 | 8 |
 | CRWD | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 50/96 | 46 |
 | AKAM | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 84/96 | 12 |
 | PATH | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 62/96 | 34 |
@@ -537,7 +537,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | DKNG | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 59/96 | 37 |
 | NKE | GERAL | 2026-08-31 | SEC EDGAR (XBRL) | 73/96 | 23 |
 | LULU | GERAL | 2026-11-01 | SEC EDGAR (XBRL) | 70/96 | 26 |
-| GIS | GERAL | 2026-08-30 | SEC EDGAR (XBRL) | 79/96 | 17 |
+| GIS | GERAL | 2026-11-29 | SEC EDGAR (XBRL) | 79/96 | 17 |
 | KMB | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 82/96 | 14 |
 | AMCR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 79/96 | 17 |
 | QSR | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 70/96 | 26 |
@@ -588,7 +588,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | BDX | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 83/96 | 13 |
 | CNI | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 67/96 | 29 |
 | CRM | GERAL | 2026-10-31 | SEC EDGAR (XBRL) | 88/96 | 8 |
-| DE | GERAL | 2026-08-02 | SEC EDGAR (XBRL) | 87/96 | 9 |
+| DE | GERAL | 2026-11-01 | SEC EDGAR (XBRL) | 86/96 | 10 |
 | ECL | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 83/96 | 13 |
 | EQIX | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 80/96 | 16 |
 | EXE | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 84/96 | 12 |
@@ -619,7 +619,7 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 | SLDP | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 49/96 | 47 |
 | ENVX | GERAL | 2026-10-04 | SEC EDGAR (XBRL) | 59/96 | 37 |
 | MVST | GERAL | 2026-09-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 56/96 | 40 |
-| ARQQ | GERAL | 2025-09-30 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 48/96 | 48 |
+| ARQQ | GERAL | 2025-09-30 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 49/96 | 47 |
 | JOBY | GERAL | 2026-09-30 | SEC EDGAR (XBRL) | 55/96 | 41 |
 | EH | GERAL | 2026-06-30 | SEC EDGAR (XBRL anual) + yfinance (LTM trimestral) | 47/96 | 49 |
 | EVTL | GERAL | 2025-12-31 | SEC EDGAR (XBRL anual) + yfinance (último exercício anual) | 44/96 | 52 |
@@ -663,6 +663,8 @@ Gerado em 17/12/2026 16:52 | Preços de fechamento de 2026-12-16 | Balanços at�
 
 ## B3SA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -679,6 +681,8 @@ Indicadores sem valor e motivo:
 
 ## BBAS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -697,6 +701,7 @@ Indicadores sem valor e motivo:
 ## BPAC11
 
 Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 - sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
@@ -753,6 +758,9 @@ Indicadores sem valor e motivo:
 
 ## BRSR6
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -777,6 +785,8 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - Desdobramento de 2021-12-02: Yahoo 2, B3 200; usado o da B3
 - Grupamento de 2021-12-02: Yahoo 200, B3 0.01; usado o da B3
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -799,6 +809,9 @@ Indicadores sem valor e motivo:
 
 ## SANB11
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -926,6 +939,8 @@ Indicadores sem valor e motivo:
 
 ## CXSE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -949,6 +964,8 @@ Indicadores sem valor e motivo:
 
 ## PSSA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -964,6 +981,8 @@ Indicadores sem valor e motivo:
 
 ## SAUD3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1015,6 +1034,9 @@ Indicadores sem valor e motivo:
 
 ## GGBR4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1033,6 +1055,8 @@ Indicadores sem valor e motivo:
 
 ## CSNA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1063,6 +1087,9 @@ Indicadores sem valor e motivo:
 
 ## USIM5
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1090,6 +1117,9 @@ Indicadores sem valor e motivo:
 
 ## FESA4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1149,6 +1179,9 @@ Indicadores sem valor e motivo:
 
 ## PETR4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1168,6 +1201,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (792,111,206) difere da B3 (872,495,263); usado CVM
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1186,6 +1220,8 @@ Indicadores sem valor e motivo:
 
 ## RECV3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1205,6 +1241,8 @@ Indicadores sem valor e motivo:
 
 ## BRAV3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1232,6 +1270,8 @@ Indicadores sem valor e motivo:
 
 ## OPCT3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1261,6 +1301,8 @@ Indicadores sem valor e motivo:
 
 ## UGPA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1276,6 +1318,8 @@ Indicadores sem valor e motivo:
 
 ## PASS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1301,6 +1345,9 @@ Indicadores sem valor e motivo:
 ## CSAN3
 
 Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- participação em RAIL3 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
+- participação em RAIZ4 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
 - participação em PASS3 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
 
 Indicadores sem valor e motivo:
@@ -1332,6 +1379,7 @@ Indicadores sem valor e motivo:
 ## RAIZ55
 
 Avisos do pipeline:
+- total de ações CVM (10,349,849,641) difere da B3 (139,655,834,452); usado CVM
 - sem preço da classe ON; usado preço do papel
 - sem preço da classe PN; usado preço do papel
 
@@ -1361,6 +1409,9 @@ Indicadores sem valor e motivo:
 
 ## BRKM5
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1389,6 +1440,9 @@ Indicadores sem valor e motivo:
 
 ## UNIP6
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1409,6 +1463,9 @@ Indicadores sem valor e motivo:
 
 ## DEXP3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1426,6 +1483,8 @@ Indicadores sem valor e motivo:
 
 ## SUZB3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1446,6 +1505,9 @@ Indicadores sem valor e motivo:
 
 ## KLBN11
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1467,6 +1529,8 @@ Indicadores sem valor e motivo:
 
 ## RANI3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1483,6 +1547,8 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - Bonificacao de 2025-12-19 (fator 1.26284) só consta na B3; incluído no ajuste de preços, proventos e ações
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1505,6 +1571,9 @@ Indicadores sem valor e motivo:
 
 ## ALUP11
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1535,6 +1604,9 @@ Indicadores sem valor e motivo:
 
 ## ISAE4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1554,6 +1626,8 @@ Indicadores sem valor e motivo:
 
 ## AURE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1583,6 +1657,8 @@ Indicadores sem valor e motivo:
 
 ## EGIE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1599,6 +1675,9 @@ Indicadores sem valor e motivo:
 
 ## CMIG4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1615,6 +1694,8 @@ Indicadores sem valor e motivo:
 
 ## EQTL3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1633,6 +1714,8 @@ Indicadores sem valor e motivo:
 
 ## CPFE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1650,6 +1733,7 @@ Indicadores sem valor e motivo:
 ## CPLE3
 
 Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 - sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
@@ -1666,6 +1750,8 @@ Indicadores sem valor e motivo:
 
 ## ENEV3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1688,6 +1774,7 @@ Indicadores sem valor e motivo:
 ## SBSP3
 
 Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 - sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
@@ -1706,6 +1793,9 @@ Indicadores sem valor e motivo:
 
 ## SAPR11
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1721,6 +1811,8 @@ Indicadores sem valor e motivo:
 
 ## CSMG3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1739,6 +1831,8 @@ Indicadores sem valor e motivo:
 
 ## MGLU3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1795,6 +1889,8 @@ Indicadores sem valor e motivo:
 
 ## LJQQ3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1827,6 +1923,8 @@ Indicadores sem valor e motivo:
 
 ## GMAT3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1846,6 +1944,8 @@ Indicadores sem valor e motivo:
 
 ## AZZA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1860,6 +1960,8 @@ Indicadores sem valor e motivo:
 
 ## GRND3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1901,6 +2003,8 @@ Indicadores sem valor e motivo:
 
 ## CEAB3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1921,6 +2025,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1952,6 +2057,8 @@ Indicadores sem valor e motivo:
 
 ## SBFG3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -1972,6 +2079,8 @@ Indicadores sem valor e motivo:
 
 ## AMOB3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2029,6 +2138,8 @@ Indicadores sem valor e motivo:
 
 ## MRVE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2059,6 +2170,8 @@ Indicadores sem valor e motivo:
 
 ## TEND3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2075,6 +2188,8 @@ Indicadores sem valor e motivo:
 
 ## DIRR3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2090,6 +2205,8 @@ Indicadores sem valor e motivo:
 
 ## PLPL3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2149,6 +2266,8 @@ Indicadores sem valor e motivo:
 
 ## EVEN3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2170,6 +2289,8 @@ Indicadores sem valor e motivo:
 
 ## TRIS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2190,6 +2311,8 @@ Indicadores sem valor e motivo:
 
 ## EZTC3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2204,6 +2327,8 @@ Indicadores sem valor e motivo:
 
 ## LAVV3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2221,6 +2346,8 @@ Indicadores sem valor e motivo:
 
 ## MDNE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2255,6 +2382,8 @@ Indicadores sem valor e motivo:
 
 ## EMBJ3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2275,6 +2404,9 @@ Indicadores sem valor e motivo:
 
 ## SHUL4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2289,6 +2421,8 @@ Indicadores sem valor e motivo:
 
 ## ROMI3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2305,6 +2439,8 @@ Indicadores sem valor e motivo:
 
 ## TUPY3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2336,6 +2472,8 @@ Indicadores sem valor e motivo:
 
 ## LEVE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2350,6 +2488,9 @@ Indicadores sem valor e motivo:
 
 ## POMO4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2364,6 +2505,9 @@ Indicadores sem valor e motivo:
 
 ## RAPT4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2390,21 +2534,119 @@ Indicadores sem valor e motivo:
 
 ## KEPL3
 
+Avisos do pipeline:
+- falha no processamento: HTTPSConnectionPool(host='sistemaswebb3-listados.b3.com.br', port=443): Read timed out. (read timeout=60)
 
 Indicadores sem valor e motivo:
 
+- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 21 pregões (`liquidez_21`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez média 63 pregões (`liquidez_63`): conta não encontrada na fonte ou não aplicável ao modelo
+- Volatilidade anualizada (`volatilidade`): conta não encontrada na fonte ou não aplicável ao modelo
+- Beta (`beta`): histórico de preço curto
+- Maior queda em 5 anos (`drawdown_5a`): conta não encontrada na fonte ou não aplicável ao modelo
+- Free float (`free_float`): FRE sem acionista marcado como controlador (controle difuso)
+- P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
+- P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
+- PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
+- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
+- P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
+- EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
+- TIR implícita por lucro (`tir_lucro`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita (principal) (`tir_implicita`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Taxa de desconto de referência (`taxa_referencia`): conta não encontrada na fonte ou não aplicável ao modelo
+- g (crescimento de longo prazo) (`g`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
+- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
+- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
+- Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
+- % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
+- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
+- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
+- Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Prazo médio de estoque (`pme`): empresa sem estoques relevantes
+- Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
+- Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
+- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
+- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
 - ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
+- CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
+- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
+- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
+- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
+- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
+- Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com lucro crescendo (`consist_lucro`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
+- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
+- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
+- Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
+- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
+- DY médio 5a (`dy_medio_5a`): sem proventos suficientes nos últimos 5 anos
+- Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos seguidos pagando (`anos_pagando`): conta não encontrada na fonte ou não aplicável ao modelo
+- Anos com corte (`anos_corte`): sem proventos suficientes nos últimos 5 anos
 - % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
+- Número de ações (`acoes`): conta não encontrada na fonte ou não aplicável ao modelo
+- Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
+- Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Participação do controlador (`controlador_pct`): FRE sem acionista marcado como controlador (controle difuso)
+- Tag along (`tag_along`): conta não encontrada na fonte ou não aplicável ao modelo
+- Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
+- Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
+- Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
+- Nota por critérios (`nota_criterios`): conta não encontrada na fonte ou não aplicável ao modelo
 - WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
+- Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
+- Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
+- Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## TASA4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2429,6 +2671,8 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - Bonificacao de 2025-12-29 (fator 1.03846) só consta na B3; incluído no ajuste de preços, proventos e ações
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2447,6 +2691,8 @@ Indicadores sem valor e motivo:
 
 ## MOVI3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2482,6 +2728,8 @@ Indicadores sem valor e motivo:
 
 ## MILS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2503,6 +2751,8 @@ Indicadores sem valor e motivo:
 
 ## PRNR3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2528,6 +2778,11 @@ Indicadores sem valor e motivo:
 
 ## SIMH3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- participação em VAMO3 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
+- participação em MOVI3 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
+- participação em JSLG3 não encontrada no FRE como participação direta (pode ser indireta, via veículo); informe em notes.json > manuais > participacoes
 
 Indicadores sem valor e motivo:
 
@@ -2548,9 +2803,13 @@ Indicadores sem valor e motivo:
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
+- Soma das partes listadas (`soma_partes`): conta não encontrada na fonte ou não aplicável ao modelo
+- Desconto de holding (`desconto_holding`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## RAIL3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2568,6 +2827,8 @@ Indicadores sem valor e motivo:
 
 ## ECOR3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2591,6 +2852,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - quantidade de ações da CVM ajustada por desdobramento/grupamento posterior ao ITR (fator 0.00666667)
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2621,6 +2883,8 @@ Indicadores sem valor e motivo:
 
 ## LOGG3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2643,6 +2907,8 @@ Indicadores sem valor e motivo:
 
 ## ALOS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2659,6 +2925,8 @@ Indicadores sem valor e motivo:
 
 ## JHSF3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2673,6 +2941,8 @@ Indicadores sem valor e motivo:
 
 ## RDOR3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2691,6 +2961,8 @@ Indicadores sem valor e motivo:
 
 ## FLRY3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2706,6 +2978,8 @@ Indicadores sem valor e motivo:
 
 ## RADL3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2720,6 +2994,8 @@ Indicadores sem valor e motivo:
 
 ## PGMN3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2735,6 +3011,8 @@ Indicadores sem valor e motivo:
 
 ## PNVL3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2771,6 +3049,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - Desdobramento de 2025-07-02 (fator 100) consta na B3, mas o preço não confirma (salto 0.97); não aplicado
 - Grupamento de 2025-07-02 (fator 0.01) consta na B3, mas o preço não confirma (salto 0.97); não aplicado
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2797,6 +3076,8 @@ Indicadores sem valor e motivo:
 
 ## FIQE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2812,6 +3093,8 @@ Indicadores sem valor e motivo:
 
 ## COGN3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2871,6 +3154,8 @@ Indicadores sem valor e motivo:
 
 ## CSED3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2889,6 +3174,8 @@ Indicadores sem valor e motivo:
 
 ## SLCE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2905,6 +3192,8 @@ Indicadores sem valor e motivo:
 
 ## AGRO3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2924,6 +3213,8 @@ Indicadores sem valor e motivo:
 
 ## SOJA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2943,6 +3234,8 @@ Indicadores sem valor e motivo:
 
 ## TTEN3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2962,6 +3255,8 @@ Indicadores sem valor e motivo:
 
 ## SMTO3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -2977,6 +3272,8 @@ Indicadores sem valor e motivo:
 
 ## JALL3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3002,6 +3299,8 @@ Indicadores sem valor e motivo:
 
 ## MDIA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3016,6 +3315,8 @@ Indicadores sem valor e motivo:
 
 ## CAML3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3034,6 +3335,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (991,717,887) difere da B3 (914,670,865); usado CVM
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3057,6 +3359,8 @@ Indicadores sem valor e motivo:
 
 ## MBRF3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3113,6 +3417,8 @@ Indicadores sem valor e motivo:
 
 ## CSUD3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3131,6 +3437,7 @@ Avisos do pipeline:
 - Desdobramento de 2023-05-31: Yahoo 0.1, B3 10; usado o da B3
 - Grupamento de 2023-05-31: Yahoo 10, B3 0.01; usado o da B3
 - total de ações CVM (104,382,720) difere da B3 (96,313,553); usado CVM
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3167,6 +3474,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (81,246,922) difere da B3 (85,608,392); usado CVM
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3182,6 +3490,8 @@ Indicadores sem valor e motivo:
 
 ## SMFT3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3209,6 +3519,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - total de ações CVM (276,605,020) difere da B3 (292,613,740); usado CVM
 - número de ações fixado em 137,236,580: OranjeBTC, comunicado da semana até 22/11/2026: 137.236.580 ações ON fora da tesouraria (2.878 satoshis por ação); Yahoo: 138,5 milhões
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -3517,6 +3828,8 @@ Indicadores sem valor e motivo:
 
 ## QUBT34
 
+Avisos do pipeline:
+- proporção declarada 1 difere da implícita pelo preço 0.84
 
 Indicadores sem valor e motivo:
 
@@ -4372,7 +4685,7 @@ Indicadores sem valor e motivo:
 ## C1CJ34
 
 Avisos do pipeline:
-- empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
+- SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 
 Indicadores sem valor e motivo:
 
@@ -4432,8 +4745,6 @@ Indicadores sem valor e motivo:
 
 ## CHCM34
 
-Avisos do pipeline:
-- proporção declarada 61 difere da implícita pelo preço 50.61
 
 Indicadores sem valor e motivo:
 
@@ -4963,8 +5274,6 @@ Indicadores sem valor e motivo:
 
 ## F1SL34
 
-Avisos do pipeline:
-- proporção declarada 10 difere da implícita pelo preço 11.09
 
 Indicadores sem valor e motivo:
 
@@ -5050,6 +5359,7 @@ Indicadores sem valor e motivo:
 - ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 19 exercícios ou extremos negativos
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -5998,8 +6308,6 @@ Indicadores sem valor e motivo:
 
 ## OXYP34
 
-Avisos do pipeline:
-- proporção declarada 6 difere da implícita pelo preço 5.22
 
 Indicadores sem valor e motivo:
 
@@ -6257,112 +6565,42 @@ Indicadores sem valor e motivo:
 
 ## SK1D34
 
-Avisos do pipeline:
-- sem preço no yfinance
 
 Indicadores sem valor e motivo:
 
-- Valor da firma (EV) (`ev`): conta não encontrada na fonte ou não aplicável ao modelo
-- Liquidez média 21 pregões (`liquidez_21`): conta não encontrada na fonte ou não aplicável ao modelo
-- Liquidez média 63 pregões (`liquidez_63`): conta não encontrada na fonte ou não aplicável ao modelo
-- Volatilidade anualizada (`volatilidade`): conta não encontrada na fonte ou não aplicável ao modelo
-- Beta (`beta`): histórico de preço curto
-- Maior queda em 5 anos (`drawdown_5a`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/L (`pl`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- P/VP (`pvp`): conta não encontrada na fonte ou não aplicável ao modelo
-- P/EBITDA (`p_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- P/EBIT (`p_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
-- P/Ativo (`p_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
-- P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
-- EV/EBITDA (`ev_ebitda`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- EV/EBIT (`ev_ebit`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
-- LPA (`lpa`): conta não encontrada na fonte ou não aplicável ao modelo
-- VPA (`vpa`): conta não encontrada na fonte ou não aplicável ao modelo
 - PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- Earnings Yield (`earnings_yield`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
-- FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - P/L vs média própria 5a (`pl_vs_media5`): múltiplo atual ou médio sem valor positivo
 - EV/EBITDA vs média própria 5a (`evebitda_vs_media5`): múltiplo atual ou médio sem valor positivo
 - TIR implícita por lucro (`tir_lucro`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- TIR implícita (principal) (`tir_implicita`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento histórico de referência (`cresc_historico_ref`): conta não encontrada na fonte ou não aplicável ao modelo
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
-- Taxa de desconto de referência (`taxa_referencia`): conta não encontrada na fonte ou não aplicável ao modelo
-- g (crescimento de longo prazo) (`g`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dívida bruta (`divida_bruta`): conta não encontrada na fonte ou não aplicável ao modelo
-- Caixa (`caixa`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dívida líquida (`divida_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dív. líq./PL (`divliq_pl`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
-- PL/Ativos (`pl_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
-- Passivos/Ativos (`passivos_ativos`): conta não encontrada na fonte ou não aplicável ao modelo
-- Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
-- Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
-- Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
-- Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
-- % dívida no curto prazo (`divida_cp_pct`): conta não encontrada na fonte ou não aplicável ao modelo
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
-- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
-- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
-- Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Ciclo financeiro (`ciclo_financeiro`): empresa sem estoques relevantes
-- ROE (`roe`): conta não encontrada na fonte ou não aplicável ao modelo
-- ROA (`roa`): conta não encontrada na fonte ou não aplicável ao modelo
-- ROIC (`roic`): conta não encontrada na fonte ou não aplicável ao modelo
-- ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR receita 5a (`cagr_receita_5a`): extremo da série negativo ou ausente
-- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR receita 10a (`cagr_receita_10a`): histórico disponível de 2 exercícios ou extremos negativos
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
-- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 2 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
-- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 0 exercícios ou extremos negativos
+- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 2 exercícios ou extremos negativos
 - CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
-- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 0 exercícios ou extremos negativos
-- CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
+- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 2 exercícios ou extremos negativos
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Receita LTM vs LTM anterior (`cresc_receita_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
-- Anos com receita crescendo (`consist_receita`): conta não encontrada na fonte ou não aplicável ao modelo
-- Anos com lucro crescendo (`consist_lucro`): conta não encontrada na fonte ou não aplicável ao modelo
-- FCO (`fco`): conta não encontrada na fonte ou não aplicável ao modelo
-- Capex (`capex`): conta não encontrada na fonte ou não aplicável ao modelo
-- FCL (`fcl`): conta não encontrada na fonte ou não aplicável ao modelo
-- EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
-- Capex/Depreciação (`capex_depreciacao`): conta não encontrada na fonte ou não aplicável ao modelo
 - Conversão de caixa (`conversao_caixa`): FCL negativo ou lucro negativo
-- Proventos por ação 12m (`dpa_12m`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dividend Yield 12m (`dy`): conta não encontrada na fonte ou não aplicável ao modelo
-- DY médio 5a (`dy_medio_5a`): sem proventos suficientes nos últimos 5 anos
 - Payout (`payout`): conta não encontrada na fonte ou não aplicável ao modelo
-- Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
-- Anos seguidos pagando (`anos_pagando`): conta não encontrada na fonte ou não aplicável ao modelo
-- Anos com corte (`anos_corte`): sem proventos suficientes nos últimos 5 anos
-- % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
-- Número de ações (`acoes`): conta não encontrada na fonte ou não aplicável ao modelo
 - Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
 - Estabilidade de margem (`estab_margem`): conta não encontrada na fonte ou não aplicável ao modelo
 - Qualidade contábil (Piotroski F-Score) (`piotroski`): conta não encontrada na fonte ou não aplicável ao modelo
-- Nota por critérios (`nota_criterios`): conta não encontrada na fonte ou não aplicável ao modelo
-- WACC (`wacc`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida em R$ (`aluguel_valor`): conta não encontrada na fonte ou não aplicável ao modelo
 - Posição vendida sobre o free float (`aluguel_pct_ff`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dias para cobrir (`aluguel_dias`): conta não encontrada na fonte ou não aplicável ao modelo
-- Preço justo do BDR (`bdr_preco_justo`): conta não encontrada na fonte ou não aplicável ao modelo
-- Ágio/deságio do BDR (`bdr_agio`): conta não encontrada na fonte ou não aplicável ao modelo
 
 ## S2NW34
 
@@ -6406,6 +6644,7 @@ Indicadores sem valor e motivo:
 Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -7016,13 +7255,12 @@ Indicadores sem valor e motivo:
 
 ## DEEC34
 
-Avisos do pipeline:
-- dívida da SEC (17.11 bi) bem abaixo da do Yahoo (63.79 bi) em 2026-08-02; usada a do Yahoo
 
 Indicadores sem valor e motivo:
 
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
 - Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
 - Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -7527,7 +7765,7 @@ Indicadores sem valor e motivo:
 ## U2PS34
 
 Avisos do pipeline:
-- proporção declarada 21 difere da implícita pelo preço 18.34
+- proporção declarada 21 difere da implícita pelo preço 18.81
 
 Indicadores sem valor e motivo:
 
@@ -7799,8 +8037,6 @@ Indicadores sem valor e motivo:
 
 ## F1TN34
 
-Avisos do pipeline:
-- proporção declarada 12 difere da implícita pelo preço 14.05
 
 Indicadores sem valor e motivo:
 
@@ -8020,6 +8256,8 @@ Indicadores sem valor e motivo:
 
 ## MULT3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8033,12 +8271,16 @@ Indicadores sem valor e motivo:
 
 ## IGTI11
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
 - FCF Yield (`fcf_yield`): FCL negativo ou lucro negativo
 - TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
+- TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR - título de referência (`tir_spread_ref`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
@@ -8059,6 +8301,8 @@ Indicadores sem valor e motivo:
 
 ## MLAS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8078,6 +8322,8 @@ Indicadores sem valor e motivo:
 
 ## INTB3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8093,6 +8339,8 @@ Indicadores sem valor e motivo:
 
 ## SEER3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8107,6 +8355,8 @@ Indicadores sem valor e motivo:
 
 ## PFRM3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8125,6 +8375,8 @@ Indicadores sem valor e motivo:
 
 ## ALLD3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8141,6 +8393,8 @@ Indicadores sem valor e motivo:
 
 ## GGPS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8160,6 +8414,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (351,894,205) difere da B3 (403,868,805); usado CVM
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8180,6 +8435,8 @@ Indicadores sem valor e motivo:
 
 ## ABEV3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8193,6 +8450,8 @@ Indicadores sem valor e motivo:
 
 ## ASAI3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8214,6 +8473,8 @@ Indicadores sem valor e motivo:
 
 ## BIOM3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8247,6 +8508,9 @@ Indicadores sem valor e motivo:
 
 ## BRAP4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8290,6 +8554,9 @@ Indicadores sem valor e motivo:
 
 ## CLSC4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8305,6 +8572,8 @@ Indicadores sem valor e motivo:
 
 ## HBSA3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8336,6 +8605,8 @@ Indicadores sem valor e motivo:
 
 ## HYPE3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8351,6 +8622,8 @@ Indicadores sem valor e motivo:
 
 ## LOGN3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8372,6 +8645,8 @@ Indicadores sem valor e motivo:
 
 ## MYPK3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8408,6 +8683,8 @@ Indicadores sem valor e motivo:
 
 ## PCAR3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8439,6 +8716,8 @@ Indicadores sem valor e motivo:
 
 ## PDTC3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8467,6 +8746,8 @@ Indicadores sem valor e motivo:
 
 ## MELK3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8487,6 +8768,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8508,6 +8790,8 @@ Indicadores sem valor e motivo:
 
 ## CBAV3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8533,6 +8817,8 @@ Indicadores sem valor e motivo:
 
 ## DXCO3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8567,6 +8853,9 @@ Indicadores sem valor e motivo:
 
 ## GOAU4
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
+- sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8586,6 +8875,7 @@ Indicadores sem valor e motivo:
 ## IRBR3
 
 Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 - sem preço da classe PN; usado preço do papel
 
 Indicadores sem valor e motivo:
@@ -8612,6 +8902,8 @@ Indicadores sem valor e motivo:
 
 ## ORVR3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8633,6 +8925,8 @@ Indicadores sem valor e motivo:
 
 ## TOTS3
 
+Avisos do pipeline:
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8669,6 +8963,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - Desdobramento de 2021-06-25 (fator 100) consta na B3, mas o preço não confirma (salto 1.03); não aplicado
 - Grupamento de 2021-06-25 (fator 0.01) consta na B3, mas o preço não confirma (salto 1.03); não aplicado
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8692,6 +8987,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - total de ações CVM (137,288,000) difere da B3 (147,554,631); usado CVM
+- sem preço da classe ON; usado preço do papel
 
 Indicadores sem valor e motivo:
 
@@ -8950,7 +9246,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (191,525,129) incompatíveis com o valor de mercado do Yahoo; usadas 227,190,912 (fator 1.186, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9561,7 +9856,7 @@ Indicadores sem valor e motivo:
 ## IREN
 
 Avisos do pipeline:
-- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 464,583,261 (fator 1.3, classes ou ADR)
+- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 455,433,167 (fator 1.274, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9974,7 +10269,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 230,553,771 (fator 4.801, classes ou ADR)
+- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 226,906,112 (fator 4.725, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10029,7 +10324,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (26,188,972) incompatíveis com o valor de mercado do Yahoo; usadas 33,500,868 (fator 1.279, classes ou ADR)
+- ações da SEC (26,188,972) incompatíveis com o valor de mercado do Yahoo; usadas 33,474,175 (fator 1.278, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10244,7 +10539,7 @@ Indicadores sem valor e motivo:
 ## IONQ
 
 Avisos do pipeline:
-- ações da SEC (432,462,651) incompatíveis com o valor de mercado do Yahoo; usadas 512,614,275 (fator 1.185, classes ou ADR)
+- ações da SEC (432,462,651) incompatíveis com o valor de mercado do Yahoo; usadas 510,451,985 (fator 1.18, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10441,7 +10736,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 289,396,211 (fator 6.353, classes ou ADR)
+- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 288,875,395 (fator 6.341, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10632,11 +10927,11 @@ Indicadores sem valor e motivo:
 - Dív. líq./EBITDA (`divliq_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dív. líq./EBIT (`divliq_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
-- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 17 exercícios ou extremos negativos
+- CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 18 exercícios ou extremos negativos
 - CAGR lucro 5a (`cagr_lucro_5a`): extremo da série negativo ou ausente
-- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 17 exercícios ou extremos negativos
+- CAGR lucro 10a (`cagr_lucro_10a`): histórico disponível de 18 exercícios ou extremos negativos
 - CAGR LPA 5a (`cagr_lpa_5a`): extremo da série negativo ou ausente
-- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 17 exercícios ou extremos negativos
+- CAGR LPA 10a (`cagr_lpa_10a`): histórico disponível de 18 exercícios ou extremos negativos
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Lucro LTM vs LTM anterior (`cresc_lucro_ltm`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -10664,7 +10959,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (274,527,094) incompatíveis com o valor de mercado do Yahoo; usadas 327,572,382 (fator 1.193, classes ou ADR)
+- ações da SEC (274,527,094) incompatíveis com o valor de mercado do Yahoo; usadas 325,229,252 (fator 1.185, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10710,7 +11005,7 @@ Indicadores sem valor e motivo:
 ## CCJ
 
 Avisos do pipeline:
-- empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
+- SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 
 Indicadores sem valor e motivo:
 
@@ -10831,7 +11126,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 446,945,743 (fator 1.436, classes ou ADR)
+- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 451,906,982 (fator 1.451, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -11948,7 +12243,7 @@ Indicadores sem valor e motivo:
 ## USAR
 
 Avisos do pipeline:
-- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 419,499,993 (fator 3.163, classes ou ADR)
+- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 416,554,615 (fator 3.141, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12533,13 +12828,13 @@ Indicadores sem valor e motivo:
 
 ## DUK
 
+Avisos do pipeline:
+- SEC em XBRL só até 2026-03-31; LTM até 2026-09-30 pelo yfinance
 
 Indicadores sem valor e motivo:
 
-- P/Receita (PSR) (`psr`): conta não encontrada na fonte ou não aplicável ao modelo
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
-- EV/Receita (`ev_receita`): conta não encontrada na fonte ou não aplicável ao modelo
 - TIR implícita por caixa (`tir_caixa`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - TIR implícita por DCF reverso (`tir_dcf`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Crescimento implícito (`cresc_implicito`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
@@ -12547,10 +12842,6 @@ Indicadores sem valor e motivo:
 - Implícito - histórico (`cresc_gap`): lucro ou FCL médio negativo, ou margem FCL média <= 0 (sem fluxo positivo para descontar)
 - Cobertura de juros (`cobertura_juros`): despesa financeira não identificada
 - Margem bruta (`margem_bruta`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
-- Margem EBITDA (`margem_ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem EBIT (`margem_ebit`): conta não encontrada na fonte ou não aplicável ao modelo
-- Margem líquida (`margem_liquida`): conta não encontrada na fonte ou não aplicável ao modelo
-- Giro do ativo (`giro_ativo`): conta não encontrada na fonte ou não aplicável ao modelo
 - Prazo médio de recebimento (`pmr`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
 - Prazo médio de estoque (`pme`): empresa sem estoques relevantes
 - Prazo médio de pagamento (`pmp`): conta de custo, recebíveis ou fornecedores não identificada no plano de contas
@@ -12847,6 +13138,7 @@ Indicadores sem valor e motivo:
 - ROIC - custo de capital (`roic_spread`): conta não encontrada na fonte ou não aplicável ao modelo
 - CAGR EBITDA 5a (`cagr_ebitda_5a`): extremo da série negativo ou ausente
 - CAGR EBITDA 10a (`cagr_ebitda_10a`): histórico disponível de 19 exercícios ou extremos negativos
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - EBITDA (`ebitda`): conta não encontrada na fonte ou não aplicável ao modelo
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 
@@ -13100,7 +13392,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2016-06-30); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 179,841,094 (fator 1.571, classes ou ADR)
+- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 179,872,263 (fator 1.572, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13303,7 +13595,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 191,682,904 (fator 1.449, classes ou ADR)
+- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 191,456,054 (fator 1.447, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13525,6 +13817,7 @@ Indicadores sem valor e motivo:
 Indicadores sem valor e motivo:
 
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - CAGR dividendo por ação 5a (`cagr_dpa_5a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -14429,7 +14722,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 20,048,264,260 (fator 10.79, classes ou ADR)
+- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 20,074,684,152 (fator 10.8, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14760,7 +15053,7 @@ Indicadores sem valor e motivo:
 ## KMB
 
 Avisos do pipeline:
-- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 614,214,820 (fator 1.847, classes ou ADR)
+- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 613,135,890 (fator 1.843, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14807,7 +15100,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2024-04-23); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 461,500,532 (fator 1.325, classes ou ADR)
+- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 460,195,333 (fator 1.321, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14841,7 +15134,7 @@ Indicadores sem valor e motivo:
 ## SKYD
 
 Avisos do pipeline:
-- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,536,100,620 (fator 5.166, classes ou ADR)
+- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,579,015,871 (fator 5.206, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14879,7 +15172,7 @@ Indicadores sem valor e motivo:
 ## LVWR
 
 Avisos do pipeline:
-- ações da SEC (205,413,649) incompatíveis com o valor de mercado do Yahoo; usadas 367,141,731 (fator 1.787, classes ou ADR)
+- ações da SEC (205,413,649) incompatíveis com o valor de mercado do Yahoo; usadas 379,874,581 (fator 1.849, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14992,7 +15285,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - ações da SEC (67,585,452, em 2026-11-19) ajustadas por desdobramento/grupamento posterior (fator 0.04)
-- ações da SEC (2,703,418) incompatíveis com o valor de mercado do Yahoo; usadas 1,601,323 (fator 0.5923, classes ou ADR)
+- ações da SEC (2,703,418) incompatíveis com o valor de mercado do Yahoo; usadas 1,567,962 (fator 0.58, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15154,7 +15447,7 @@ Indicadores sem valor e motivo:
 ## TE
 
 Avisos do pipeline:
-- ações da SEC (300,601,542) incompatíveis com o valor de mercado do Yahoo; usadas 210,778,258 (fator 0.7012, classes ou ADR)
+- ações da SEC (300,601,542) incompatíveis com o valor de mercado do Yahoo; usadas 221,587,028 (fator 0.7371, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15594,7 +15887,7 @@ Indicadores sem valor e motivo:
 ## LOOP
 
 Avisos do pipeline:
-- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 90,250,646 (fator 1.849, classes ou ADR)
+- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 87,814,999 (fator 1.799, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15647,7 +15940,7 @@ Indicadores sem valor e motivo:
 ## AQMS
 
 Avisos do pipeline:
-- ações da SEC (3,604,464) incompatíveis com o valor de mercado do Yahoo; usadas 2,062,554 (fator 0.5722, classes ou ADR)
+- ações da SEC (3,604,464) incompatíveis com o valor de mercado do Yahoo; usadas 2,102,604 (fator 0.5833, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15882,7 +16175,7 @@ Indicadores sem valor e motivo:
 ## ACHR
 
 Avisos do pipeline:
-- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 969,131,621 (fator 1.238, classes ou ADR)
+- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 994,731,329 (fator 1.271, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15935,7 +16228,7 @@ Indicadores sem valor e motivo:
 ## ONDS
 
 Avisos do pipeline:
-- ações da SEC (570,552,341) incompatíveis com o valor de mercado do Yahoo; usadas 679,259,003 (fator 1.191, classes ou ADR)
+- ações da SEC (570,552,341) incompatíveis com o valor de mercado do Yahoo; usadas 676,853,084 (fator 1.186, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16591,13 +16884,12 @@ Indicadores sem valor e motivo:
 
 ## DE
 
-Avisos do pipeline:
-- dívida da SEC (17.11 bi) bem abaixo da do Yahoo (63.79 bi) em 2026-08-02; usada a do Yahoo
 
 Indicadores sem valor e motivo:
 
 - P/Capital de giro (`p_capital_giro`): capital de giro ou ativo circulante líquido negativo
 - P/Ativo circulante líquido (`p_acl`): capital de giro ou ativo circulante líquido negativo
+- PEG (`peg`): lucro, EBIT, EBITDA ou PL negativo/ausente (múltiplo sem sentido)
 - Liquidez corrente (`liquidez_corrente`): conta não encontrada na fonte ou não aplicável ao modelo
 - Liquidez seca (`liquidez_seca`): conta não encontrada na fonte ou não aplicável ao modelo
 - Liquidez imediata (`liquidez_imediata`): conta não encontrada na fonte ou não aplicável ao modelo
@@ -16980,7 +17272,7 @@ Indicadores sem valor e motivo:
 ## SUPN
 
 Avisos do pipeline:
-- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 208,172,818 (fator 1.764, classes ou ADR)
+- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 208,276,375 (fator 1.765, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17104,7 +17396,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 530,118,662 (fator 2.735, classes ou ADR)
+- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 528,241,011 (fator 2.726, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17217,7 +17509,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 630,024,202 (fator 4.817, classes ou ADR)
+- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 631,568,450 (fator 4.829, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17263,7 +17555,7 @@ Indicadores sem valor e motivo:
 ## SERV
 
 Avisos do pipeline:
-- ações da SEC (87,884,752) incompatíveis com o valor de mercado do Yahoo; usadas 108,073,420 (fator 1.23, classes ou ADR)
+- ações da SEC (87,884,752) incompatíveis com o valor de mercado do Yahoo; usadas 107,249,194 (fator 1.22, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17634,8 +17926,6 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-09-30
-- ações da SEC desatualizadas (última em 2024-09-30); usado o número do Yahoo
-- número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
 
 Indicadores sem valor e motivo:
 
@@ -17684,7 +17974,6 @@ Indicadores sem valor e motivo:
 - Dividendos pagos / FCL (`dividendos_sobre_fcl`): conta não encontrada na fonte ou não aplicável ao modelo
 - Anos com corte (`anos_corte`): sem proventos suficientes nos últimos 5 anos
 - % JCP nos proventos 12m (`jcp_pct_12m`): sem proventos nos últimos 12 meses
-- Diluição 3a (`diluicao_3a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Diluição 5a (`diluicao_5a`): composição do capital na CVM só existe a partir de 2020 ou quantidade histórica estimada
 - Recompras LTM (`recompras_ltm`): sem linha de recompra na DFC
 
@@ -17797,7 +18086,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 177,970,684 (fator 1.752, classes ou ADR)
+- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 176,784,418 (fator 1.74, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -18761,7 +19050,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (1,256,010,314) incompatíveis com o valor de mercado do Yahoo; usadas 1,669,621,298 (fator 1.329, classes ou ADR)
+- ações da SEC (1,256,010,314) incompatíveis com o valor de mercado do Yahoo; usadas 1,671,363,469 (fator 1.331, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -19009,7 +19298,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (262,323,863) incompatíveis com o valor de mercado do Yahoo; usadas 315,240,570 (fator 1.202, classes ou ADR)
+- ações da SEC (262,323,863) incompatíveis com o valor de mercado do Yahoo; usadas 314,099,777 (fator 1.197, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -19246,7 +19535,6 @@ Indicadores sem valor e motivo:
 ## MRNA
 
 Avisos do pipeline:
-- ações da SEC (404,620,975) incompatíveis com o valor de mercado do Yahoo; usadas 478,571,680 (fator 1.183, classes ou ADR)
 - dívida da SEC (0.59 bi) bem abaixo da do Yahoo (3.55 bi) em 2026-09-30; usada a do Yahoo
 
 Indicadores sem valor e motivo:
@@ -19304,7 +19592,7 @@ Empresas fora do modelo RECUPERACAO com dois ou mais entre PL negativo, Dív.lí
 | A2XO34 | GERAL | dív.líq/EBITDA 6.3506; EBIT não cobre juros (0.60x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | D2KN34 | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-21.98x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | F1SL34 | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-4.91x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
-| G1MI34 | GERAL | dív.líq/EBITDA 34.683338; EBIT não cobre juros (-0.39x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
+| G1MI34 | GERAL | dív.líq/EBITDA 58.914665; EBIT não cobre juros (-0.69x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | KHCB34 | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-5.09x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | N2ET34 | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-31.85x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | S2NW34 | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-120.78x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
@@ -19323,7 +19611,7 @@ Empresas fora do modelo RECUPERACAO com dois ou mais entre PL negativo, Dív.lí
 | CORZ | GERAL | patrimônio líquido negativo; dív.líq/EBITDA com EBITDA negativo | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | VICI | GERAL | dív.líq/EBITDA 51.248416; EBIT não cobre juros (0.38x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | DKNG | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-21.98x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
-| GIS | GERAL | dív.líq/EBITDA 34.683338; EBIT não cobre juros (-0.39x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
+| GIS | GERAL | dív.líq/EBITDA 58.914665; EBIT não cobre juros (-0.69x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | LVWR | GERAL | patrimônio líquido negativo; dív.líq/EBITDA com EBITDA negativo | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | EOSE | GERAL | patrimônio líquido negativo; dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-6.98x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 | PCT | GERAL | dív.líq/EBITDA com EBITDA negativo; EBIT não cobre juros (-2.94x) | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
@@ -19337,5 +19625,4 @@ Empresas fora do modelo RECUPERACAO com dois ou mais entre PL negativo, Dív.lí
 | TENB | GERAL | patrimônio líquido negativo; dív.líq/EBITDA 5.250219 | monitorar: conferir se houve pedido de recuperação judicial ou extrajudicial |
 
 ## Geral
-- NTN-B: HTTPSConnectionPool(host='www.tesourotransparente.gov.br', port=443): Max retries exceeded with url: /ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.tesourotransparente.gov.br', port=443) at 0x7f677615f110>, 'Connection to www.tesourotransparente.gov.br timed out. (connect timeout=300)'))
-- sem histórico: ['BPAC4.SA', 'MGLU4.SA', 'RAIZ3.SA', 'RSUL3.SA', 'TFCO3.SA']
+- NTN-B: HTTPSConnectionPool(host='www.tesourotransparente.gov.br', port=443): Max retries exceeded with url: /ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.tesourotransparente.gov.br', port=443) at 0x72fc782621e0>, 'Connection to www.tesourotransparente.gov.br timed out. (connect timeout=300)'))
