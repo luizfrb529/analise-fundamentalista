@@ -89,6 +89,10 @@ jobs:
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/commodities.py || echo "commodities falharam; mantém os dados anteriores"
 
+      - name: Juros futuros (B3, curva DI x pré e ajuste dos contratos DI1; ANBIMA na conferência)
+        if: steps.checar.outputs.pular != 'sim'
+        run: timeout 900 python pipeline/juros_futuros.py || echo "juros futuros falharam; mantém os dados anteriores"
+
       - name: Empresas com bitcoin (posição divulgada; Strategy pelo 8-K semanal)
         if: steps.checar.outputs.pular != 'sim'
         run: python pipeline/bitcoin_tesouraria.py || echo "bitcoin falhou; mantém os dados anteriores"

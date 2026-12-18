@@ -519,6 +519,7 @@ async function render() {
     else if (r === "saudaveis") pgSaudaveis(app, q);
     else if (r === "superciclo") pgSuperciclo(app);
     else if (r === "commodities") await pgCommodities(app);
+    else if (r === "juros") await pgJuros(app, q);
     else if (r === "bitcoin") await pgBitcoin(app);
     else if (r === "gurus") await pgGurus(app);
     else if (r === "guru") await pgGuru(app, p, q);
@@ -3524,6 +3525,147 @@ async function pgCommodities(app) {
   };
   desenhar();
   PAGINA_VIVA.fn = () => { if (rota().r === "commodities") desenhar(); };
+}
+
+/* =====================================================================
+   JUROS FUTUROS (DI): curva da B3 ao vivo (cotações com atraso de até 15 min, buscadas pelo navegador
+   no botão Atualizar) e histórico oficial (data/mercado/juros_futuros.json, pipeline/juros_futuros.py)
+   ===================================================================== */
+const DI_API = "https://cotacao.b3.com.br/mds/api/v1/DerivativeQuotation/DI1";
+const DI_MES = { F: "jan", G: "fev", H: "mar", J: "abr", K: "mai", M: "jun", N: "jul", Q: "ago", U: "set", V: "out", X: "nov", Z: "dez" };
+const diNome = (c) => `DI ${DI_MES[c[3]]}/${c.slice(4, 6)}`;
+const DI_TIPS = {
+  oque: "O DI futuro é um contrato negociado na B3 que mostra quanto o mercado espera que o CDI renda, em média, do dia de hoje até o vencimento. A taxa é em % ao ano, base 252 dias úteis. Taxa subindo indica que o mercado passou a esperar juros mais altos naquele prazo.",
+  pp: "Variação em pontos percentuais (p.p.): diferença entre a taxa de agora e a taxa da data de referência. Exemplo: de 13,50% para 13,60% é +0,10 p.p.",
+  curva: "Cada ponto é um vencimento de DI futuro. A linha de hoje usa a última taxa negociada na B3 (atraso de até 15 minutos); as outras usam a taxa oficial de ajuste do fechamento daquela data. Prazo em anos a partir de cada data, para comparar a curva de um dia com a de outro.",
+  vert: "Prazos fixos da curva DI x pré oficial da B3 (Taxas Referenciais), em dias úteis: 6 meses = 126, 1 ano = 252, 2 anos = 504, 3 anos = 756, 5 anos = 1.260 e 10 anos = 2.520. Entre dois vencimentos, a B3 e o site usam juros exponenciais.",
+  conf: "Conferência com a curva prefixada da ANBIMA, feita com títulos públicos (LTN e NTN-F). Não é o mesmo instrumento do DI, por isso diferenças de alguns décimos são normais.",
+  inc: "Diferença entre a taxa de 10 anos e a de 1 ano. Positiva: o mercado cobra mais para emprestar por mais tempo. Negativa (curva invertida): espera de juros menores à frente.",
+};
+const DI_VIVO = { hora: null, itens: {}, erro: false };
+async function diBuscarVivo() {
+  try {
+    const r = await fetch(`${DI_API}?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(), itens = {};
+    for (const x of j.Scty || []) {
+      const q = x.SctyQtn || {}, a = (x.asset || {}).AsstSummry || {};
+      if (!/^DI1[FGHJKMNQUVXZ]\d\d$/.test(x.symb || "")) continue;
+      itens[x.symb] = { venc: a.mtrtyCode, taxa: ok(q.curPrc) ? q.curPrc : null, anterior: ok(q.prvsDayAdjstmntPric) ? q.prvsDayAdjstmntPric : null,
+        negocios: a.traddCtrctsQty || 0, compra: (x.buyOffer || {}).price, venda: (x.sellOffer || {}).price };
+    }
+    const m = String((j.Msg || {}).dtTm || "").match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    Object.assign(DI_VIVO, { itens, hora: m ? { dia: `${m[1]}-${m[2]}-${m[3]}`, hm: `${m[4]}:${m[5]}` } : null, erro: !Object.keys(itens).length });
+  } catch (e) { DI_VIVO.erro = true; }
+}
+function diValorEm(serie, alvo) {   // taxa no último pregão até a data alvo
+  let v = null;
+  for (const [d, x] of serie || []) { if (d <= alvo) v = x; else break; }
+  return v;
+}
+const diPP = (v) => ok(v) ? `<span class="${sinal(v)}">${v > 0 ? "+" : ""}${nf2.format(v)} p.p.</span>` : ND;
+const diTaxa = (v) => ok(v) ? `${nf2.format(v)}%` : ND;
+async function pgJuros(app, q = {}) {
+  app.innerHTML = '<div class="carregando"><span></span>Carregando a curva de juros</div>';
+  const [d] = await Promise.all([D.cache.di || j("data/mercado/juros_futuros.json", null), diBuscarVivo()]);
+  if (!d || !(d.contratos || []).length) { app.innerHTML = '<div class="cartao"><p class="vazio">Curva de juros indisponível no momento.</p></div>'; return; }
+  D.cache.di = d;
+  const periodo = ["1", "2", "5"].includes(q.p) ? q.p : "1";
+  const hojeISO = new Date().toISOString().slice(0, 10);
+  const desenhar = () => {
+    destruirGraficos();
+    const hc = d.historico_contratos || {}, hv = d.historico_vertices || {};
+    const hoje = new Date();
+    // taxa atual de cada contrato: última negociada hoje na B3; sem negócio, o ajuste oficial mais recente
+    const lista = d.contratos.map((c) => {
+      const v = DI_VIVO.itens[c.codigo] || {};
+      const vivo = ok(v.taxa) && DI_VIVO.hora && DI_VIVO.hora.dia > d.data;
+      const ref = vivo ? (ok(v.anterior) ? v.anterior : c.taxa) : c.taxa;
+      const atual = vivo ? v.taxa : c.taxa;
+      const anos = (new Date(c.vencimento) - hoje) / (365.25 * 864e5);
+      const serie = hc[c.codigo] || [];
+      const base = (dias) => { const x = new Date(vivo ? hoje : d.data); x.setDate(x.getDate() - dias); return diValorEm(serie, x.toISOString().slice(0, 10)); };
+      const dif = (b) => ok(atual) && ok(b) ? atual - b : null;
+      return { ...c, atual, vivo, anos, dia: vivo ? dif(ref) : dif(serie.length > 1 ? serie[serie.length - 2][1] : null),
+        sem: dif(base(7)), mes: dif(base(30)), ano: dif(base(365)), serie, negocios: vivo ? v.negocios : c.contratos };
+    }).filter((c) => c.anos > 0);
+    const algumVivo = lista.some((c) => c.vivo);
+    const jan = lista.filter((c) => c.codigo[3] === "F" && c.anos > 0.2 && c.anos <= 11);
+    const grupos = [["Curto prazo (até 2 anos)", jan.filter((c) => c.anos <= 2.2)], ["Médio prazo (de 2 a 5 anos)", jan.filter((c) => c.anos > 2.2 && c.anos <= 5.2)], ["Longo prazo (acima de 5 anos)", jan.filter((c) => c.anos > 5.2)]];
+    const horaTxt = algumVivo ? `Cotação da B3 hoje às ${DI_VIVO.hora.hm}, com atraso de até 15 minutos` : `Taxa de ajuste do fechamento de ${dataBR(d.data)}${DI_VIVO.erro ? " (cotação ao vivo da B3 indisponível agora)" : ""}`;
+    const card = (c) => {
+      const s12 = c.serie.filter(([x]) => x >= new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10));
+      const pts = c.vivo ? [...s12, [hojeISO, c.atual]] : s12;
+      return `<div class="cartao cm-card">
+        <div class="cm-topo"><span class="cm-nome">${diNome(c.codigo)} <i class="info" data-tip="${esc(`Contrato ${c.codigo}, vence em ${dataBR(c.vencimento)} (daqui a ${nf2.format(c.anos)} anos). ${DI_TIPS.oque}`)}">?</i></span>
+          <span class="cm-hora">${c.vivo ? "hoje " + DI_VIVO.hora.hm : dataBR(d.data)}</span></div>
+        <div class="cm-preco"><b>${diTaxa(c.atual)}</b> <span class="cm-dia">${diPP(c.dia)}</span> <span class="muted">no dia</span></div>
+        <div class="cm-sub muted">ao ano · vence em ${dataBR(c.vencimento)}</div>
+        ${sparkSvg(pts)}
+        <div class="cm-pils"><span class="cm-pil">1 semana ${diPP(c.sem)}</span><span class="cm-pil">1 mês ${diPP(c.mes)}</span><span class="cm-pil">12 meses ${diPP(c.ano)}</span></div>
+      </div>`;
+    };
+    const ult = (k) => { const s = hv[k] || []; return s.length ? s[s.length - 1][1] : null; };
+    const inc = ok(ult("10a")) && ok(ult("1a")) ? ult("10a") - ult("1a") : null;
+    const conf = d.conferencia || {}, cv = conf.vertices || {};
+    const tabVert = (d.vertices || []).map((v) => {
+      const s = hv[v.id] || [], a = ult(v.id), b = (dias) => { const x = new Date(d.data); x.setDate(x.getDate() - dias); return diValorEm(s, x.toISOString().slice(0, 10)); };
+      const df = (x) => ok(a) && ok(x) ? a - x : null;
+      return `<tr><td><b>${esc(v.nome)}</b></td><td class="n">${diTaxa(a)}</td><td class="n">${diPP(df(b(7)))}</td><td class="n">${diPP(df(b(30)))}</td><td class="n">${diPP(df(b(365)))}</td><td class="n">${cv[v.id] ? diTaxa(cv[v.id].anbima) : ND}</td></tr>`;
+    }).join("");
+    app.innerHTML = `${trilha([["Juros Futuros"]])}<div class="cab-pagina"><div><h1>Juros Futuros</h1>
+      <p>Curva de juros futuros da B3 (DI): quanto o mercado espera de juros no curto, no médio e no longo prazo, e como isso mudou. <i class="info" data-tip="${esc(DI_TIPS.oque)}">?</i></p></div>
+      <div class="linha"><span class="sub">${esc(horaTxt)}</span><button class="btn peq" id="di-atualizar" title="Buscar a última taxa negociada na B3">${ICONE_ATUALIZAR} Atualizar</button></div></div>
+      <div class="cartao"><div class="cartao-cab"><h3>Curva de juros <i class="info" data-tip="${esc(DI_TIPS.curva)}">?</i></h3>
+        <span class="sub">Inclinação (10 anos menos 1 ano) no ajuste de ${dataBR(d.data)}: ${diPP(inc)} <i class="info" data-tip="${esc(DI_TIPS.inc)}">?</i></span></div>
+        <div style="height:340px"><canvas id="g-di-curva"></canvas></div></div>
+      ${grupos.filter(([, xs]) => xs.length).map(([g, xs]) => `<h2 class="cm-grupo">${esc(g)}</h2><div class="cm-grade">${xs.map(card).join("")}</div>`).join("")}
+      <div class="cartao" style="margin-top:18px"><div class="cartao-cab al-cab"><h3>Histórico por prazo <i class="info" data-tip="${esc(DI_TIPS.vert)}">?</i></h3>
+        <div class="linha">${[["1", "1 ano"], ["2", "2 anos"], ["5", "5 anos"]].map(([v, n]) => `<button class="btn peq ${v === periodo ? "" : "btn-contorno"}" data-di-p="${v}">${n}</button>`).join("")}</div></div>
+        <div style="height:340px"><canvas id="g-di-hist"></canvas></div>
+        <div class="tabela-wrap" style="margin-top:14px"><table class="resp"><thead><tr><th>Prazo</th><th class="n">Taxa em ${dataBR(d.data)}</th><th class="n">1 semana <i class="info" data-tip="${esc(DI_TIPS.pp)}">?</i></th><th class="n">1 mês</th><th class="n">12 meses</th><th class="n">ANBIMA <i class="info" data-tip="${esc(DI_TIPS.conf)}">?</i></th></tr></thead><tbody>${tabVert}</tbody></table></div></div>
+      <div class="cartao" style="margin-top:18px"><div class="cartao-cab"><h3>Todos os vencimentos</h3></div>
+        <div class="tabela-wrap alta"><table class="resp"><thead><tr><th>Contrato</th><th>Vencimento</th><th class="n">Taxa ${algumVivo ? "agora" : "de ajuste"}</th><th class="n">No dia <i class="info" data-tip="${esc(DI_TIPS.pp)}">?</i></th><th class="n">1 mês</th><th class="n">Contratos negociados</th></tr></thead><tbody>
+        ${lista.map((c) => `<tr><td data-label="Contrato"><b>${c.codigo}</b> <small class="muted">${diNome(c.codigo)}</small></td><td data-label="Vencimento">${dataBR(c.vencimento)}</td><td class="n" data-label="Taxa">${diTaxa(c.atual)}</td><td class="n" data-label="No dia">${diPP(c.dia)}</td><td class="n" data-label="1 mês">${diPP(c.mes)}</td><td class="n" data-label="Contratos">${ok(c.negocios) ? new Intl.NumberFormat("pt-BR").format(c.negocios) : ND}</td></tr>`).join("")}
+        </tbody></table></div></div>
+      <p class="sub" style="margin-top:14px">Fontes: B3. Taxa ao vivo pelas cotações da B3 (atraso de até 15 minutos), buscada quando a página abre e a cada clique em Atualizar. Histórico pela curva DI x pré das Taxas Referenciais da B3 (arquivo diário do pregão) e taxa de ajuste dos contratos DI1 pelo Boletim Diário da B3, atualizados todo dia pelo robô do site. Conferência com a curva prefixada da ANBIMA de ${dataBR(conf.data)}. Conteúdo informativo, não é recomendação.</p>`;
+    // gráfico da curva
+    const el = $("#g-di-curva");
+    if (el && window.Chart) {
+      const ds = [], linha = (label, pts, c, tracejado) => ds.push({ label, data: pts, borderColor: c, backgroundColor: c, borderWidth: tracejado ? 1.4 : 2.2, borderDash: tracejado ? [5, 4] : [], pointRadius: tracejado ? 0 : 2.5, showLine: true, tension: 0.25 });
+      if (algumVivo) linha(`Hoje ${DI_VIVO.hora.hm}`, lista.filter((c) => c.vivo && c.anos <= 11).map((c) => ({ x: c.anos, y: c.atual })), cor("--serie"));
+      const fech = (ds0) => (d.curvas[ds0] || []).map(([dc, , tx]) => ({ x: dc / 365.25, y: tx }));
+      const mc = d.marcos || {};
+      linha(`Ajuste de ${dataBR(mc.ultimo)}`, d.contratos.map((c) => ({ x: (new Date(c.vencimento) - new Date(d.data)) / (365.25 * 864e5), y: c.taxa })).filter((p) => p.x > 0 && p.x <= 11), algumVivo ? cor("--txt-3") : cor("--serie"), algumVivo);
+      if (mc["1m"]) linha(`1 mês antes (${dataBR(mc["1m"])})`, fech(mc["1m"]), "#e8a33d", true);
+      if (mc["1a"]) linha(`1 ano antes (${dataBR(mc["1a"])})`, fech(mc["1a"]), "#c678dd", true);
+      const o = optGraf({});
+      o.interaction = { mode: "nearest", intersect: false };
+      o.scales.x = { ...o.scales.x, type: "linear", min: 0, max: 11, ticks: { ...o.scales.x.ticks, stepSize: 1, maxTicksLimit: 12, autoSkip: false, callback: (v) => Number.isInteger(v) ? `${v} ${v === 1 ? "ano" : "anos"}` : "" } };
+      o.scales.y.ticks.callback = (v) => `${nf2.format(v)}%`;
+      o.plugins.tooltip.callbacks = { title: (it) => `Prazo de ${nf2.format(it[0].parsed.x)} anos`, label: (ctx) => `${ctx.dataset.label}: ${nf2.format(ctx.parsed.y)}%` };
+      o.plugins.tooltip.itemSort = undefined;
+      charts.push(new Chart(el, { type: "scatter", data: { datasets: ds }, options: o }));
+    }
+    // histórico dos prazos fixos
+    const eh = $("#g-di-hist");
+    if (eh && window.Chart) {
+      const corte = new Date(d.data); corte.setFullYear(corte.getFullYear() - +periodo);
+      const c0 = corte.toISOString().slice(0, 10);
+      const cores = ["#56b6c2", "#5b8def", "#33c47a", "#e8a33d", "#e06c75", "#c678dd"];
+      const ds = (d.vertices || []).map((v, i) => ({ label: v.nome, data: (hv[v.id] || []).filter(([x]) => x >= c0).map(([x, y]) => ({ x: new Date(x).getTime(), y })),
+        borderColor: cores[i % cores.length], backgroundColor: cores[i % cores.length], borderWidth: 1.6, pointRadius: 0, showLine: true, hidden: v.id === "6m" || v.id === "3a" }));
+      const o = optGraf({});
+      o.scales.x = { ...o.scales.x, type: "linear", ticks: { ...o.scales.x.ticks, callback: (v) => { const x = new Date(v); return `${String(x.getMonth() + 1).padStart(2, "0")}/${String(x.getFullYear()).slice(2)}`; } } };
+      o.scales.y.ticks.callback = (v) => `${nf2.format(v)}%`;
+      o.plugins.tooltip.callbacks = { title: (it) => dataBR(new Date(it[0].parsed.x).toISOString().slice(0, 10)), label: (ctx) => `${ctx.dataset.label}: ${nf2.format(ctx.parsed.y)}%` };
+      charts.push(new Chart(eh, { type: "scatter", data: { datasets: ds }, options: o }));
+    }
+    $$("[data-di-p]").forEach((b) => b.onclick = () => { location.hash = `#/juros?p=${b.dataset.diP}`; });
+    const bt = $("#di-atualizar");
+    bt.onclick = async () => { bt.disabled = true; bt.classList.add("girando"); await diBuscarVivo(); desenhar(); };
+  };
+  desenhar();
 }
 
 /* =====================================================================
