@@ -1,7 +1,7 @@
 # Roda o pipeline nos dias úteis de manhã (a partir das 9h) e depois do fechamento (a partir das 18h30) e faz commit dos JSON.
 # O agendamento do GitHub atrasa ou pula disparos; por isso há horários de reserva, e cada disparo agendado
 # só roda o pipeline se a última atualização tiver mais de 4 horas (senão encerra em segundos).
-# Uma mudança neste arquivo dispara uma rodada completa na hora (última: inclusão de Netskope, SailPoint, F5, Rubrik, Commvault e Rapid7, com os BDRs F1FI34 e R2PD34, 18/12/2026).
+# Uma mudança neste arquivo dispara uma rodada completa na hora (última: inclusão de Cipher Digital e SharonAI e limite de 4 h, 18/12/2026).
 name: atualizar-dados
 
 on:
@@ -20,10 +20,15 @@ on:
 permissions:
   contents: write
 
+# uma rodada por vez: a seguinte espera a anterior terminar, sem cancelar nenhuma
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120   # o pipeline completo (ações, FIIs, retorno, histórico) passa de 30 min; o GitHub permite até 6 h
+    timeout-minutes: 240   # o pipeline completo passa de 1h30 e já estourou 2 h em 18/12/2026; o GitHub permite até 6 h
     steps:
       - uses: actions/checkout@v4
 
