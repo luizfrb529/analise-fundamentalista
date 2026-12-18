@@ -1,0 +1,130 @@
+{
+ "ticker": "CIFR",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "3T26",
+ "resumo": "Antiga mineradora de bitcoin que virou desenvolvedora de data centers para IA, alugados por contratos longos. Começou a receber aluguel em 2026 e investe pesado com dívida.",
+ "modelo": "A Cipher Digital constrói e opera grandes data centers no Texas e aluga a capacidade a empresas de nuvem e laboratórios de IA, em contratos de 10 a 20 anos (computação de alto desempenho, HPC). Ainda tem receita de mineração de bitcoin, que perde peso à medida que os aluguéis começam.",
+ "segmentos": [
+  {
+   "nome": "Mineração de bitcoin",
+   "peso_receita": 0.78,
+   "periodo": "3T26",
+   "obs": "US$ 20,8 mi no trimestre, ante US$ 71,7 mi no 3T25."
+  },
+  {
+   "nome": "Aluguel de data centers (HPC)",
+   "peso_receita": 0.22,
+   "periodo": "3T26",
+   "obs": "US$ 5,9 mi, primeira receita de aluguel."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 1.0,
+  "exterior_pct": 0.0,
+  "periodo": "3T26",
+  "texto": "Opera nos Estados Unidos, com os campi Barber Lake, Black Pearl e Stingray no Texas."
+ },
+ "temas": [
+  {
+   "tema": "Data centers",
+   "relacao": "Carteira de projetos de cerca de 5,9 GW, com novas fases entrando em operação a partir do fim de 2026."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Barber Lake está alugado a um grande laboratório de IA por 20 anos, com receita contratada de cerca de US$ 9,1 bi."
+  },
+  {
+   "tema": "Energia",
+   "relacao": "Desenvolve gasodutos para até 2,5 GW de geração própria a gás, para não depender só da rede elétrica do Texas."
+  },
+  {
+   "tema": "Cripto",
+   "relacao": "Mineração de bitcoin ainda gerou 78% da receita no 3T26, em queda."
+  }
+ ],
+ "diferencial": {
+  "texto": "O principal ativo da Cipher é o acesso a energia em grande escala no Texas, com classificações de carga aprovadas condicionalmente pelo operador da rede (ERCOT) para 2,6 GW. Energia disponível é hoje o gargalo dos data centers de IA, o que dá valor a terrenos já conectados. Os contratos longos com inquilinos de grande porte dão previsibilidade. Por outro lado, a empresa tem pouco histórico como operadora de data centers e concorre com rivais maiores, como Core Scientific, IREN e Applied Digital.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Acesso a energia em grande escala no Texas e contratos de 10 a 20 anos; ainda sem histórico longo como operadora de data centers."
+  },
+  "concorrentes": [
+   "Core Scientific",
+   "IREN",
+   "Applied Digital",
+   "TeraWulf",
+   "Hut 8"
+  ]
+ },
+ "potencial": {
+  "texto": "A ampliação do contrato de Barber Lake elevou a receita contratada do campus para cerca de US$ 9,1 bi, com entrega em fases alinhadas ao inquilino. Black Pearl e Stingray (100 MW, previsto para 2027) devem entrar em operação nos próximos trimestres. A empresa negocia inquilinos para 270 MW disponíveis em 2027. Tudo depende de concluir as obras no prazo e de financiamento.",
+  "metricas": [
+   {
+    "rotulo": "Receita contratada em Barber Lake",
+    "valor": "cerca de US$ 9,1 bi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Carteira de projetos",
+    "valor": "cerca de 5,9 GW",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "O prejuízo acumulado subiu cerca de US$ 350 mi nos nove meses de 2026, e o Ebitda ajustado do 3T26 foi negativo em US$ 10 mi. A construção é financiada com dívida: o passivo total chegou a US$ 7,0 bi em 30/09/2026, ante US$ 3,5 bi no fim de 2025, inclusive US$ 850 mi em notas conversíveis com vencimento em 2032. Tinha US$ 656,0 mi em caixa.",
+  "caixa": "US$ 656,0 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Atrasos ou estouro de custo nas obras dos data centers.",
+  "Dívida alta e dependência de novos financiamentos.",
+  "Concentração em poucos inquilinos.",
+  "Diluição por notas conversíveis e emissão de ações."
+ ],
+ "momento": "No 3T26, a receita caiu para US$ 26,7 mi, de US$ 71,7 mi, com a mineração de bitcoin encolhendo, e a empresa registrou a primeira receita de aluguel de HPC, de US$ 5,9 mi. Em 2026 ampliou para 20 anos o contrato de Barber Lake, emitiu US$ 850 mi em notas conversíveis e converteu em ações mais de 90% das notas com vencimento em 2030.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Primeira receita de aluguel de data center (HPC), de US$ 5,9 mi.",
+   "Contrato de Barber Lake ampliado para 20 anos, com receita contratada de cerca de US$ 9,1 bi.",
+   "Classificação condicional de carga de 1 GW em Colchis pela ERCOT."
+  ],
+  "negativos": [
+   "Receita total de US$ 26,7 mi, queda de 63% sobre o 3T25.",
+   "Ebitda ajustado negativo de US$ 10 mi."
+  ],
+  "atencao": [
+   "Entrada em operação das fases de Black Pearl e Barber Lake.",
+   "Novos contratos para os 270 MW disponíveis em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados da Cipher Digital (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000047/exh991-q326_earningsxprxvf.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: apresentação do 3T26 (Exhibit 99.2)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000047/cipherdigital_businessup.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q) do 3T26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K) de 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000009/cifr-20251231.htm",
+   "data": "2026-02-24"
+  }
+ ],
+ "pendencias": "Números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

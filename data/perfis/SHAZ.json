@@ -1,0 +1,120 @@
+{
+ "ticker": "SHAZ",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "3T26",
+ "resumo": "Nuvem de GPUs para IA (neocloud) com data centers na Austrália e na Nova Zelândia, em fase de construção. A receita ainda é pequena e o prejuízo é alto, mas há US$ 9,6 bi em contratos.",
+ "modelo": "A SharonAI aluga capacidade de processamento em GPUs da NVIDIA a laboratórios de IA e grandes empresas, em contratos de vários anos com pagamento obrigatório (take-or-pay). Instala os servidores em data centers de parceiros, com energia própria nos locais, e financia os equipamentos com dívida garantida pelas GPUs e pelos contratos.",
+ "segmentos": [
+  {
+   "nome": "Computação em GPU para IA",
+   "peso_receita": 1.0,
+   "periodo": "3T26",
+   "obs": "Receita de US$ 9,9 mi no trimestre."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "texto": "Data centers na Austrália e na Nova Zelândia, com clientes globais. A ação é negociada na Nasdaq."
+ },
+ "temas": [
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Fornece GPUs NVIDIA B300 e GB300 para treinar e rodar modelos de IA."
+  },
+  {
+   "tema": "Data centers",
+   "relacao": "Espera ter 212 MW de capacidade em 2027, dos quais 129 MW já contratados."
+  },
+  {
+   "tema": "Soberania digital",
+   "relacao": "Vende computação de IA mantida em território australiano, para clientes que exigem dados no país."
+  }
+ ],
+ "diferencial": {
+  "texto": "A SharonAI aposta em energia já disponível nos locais de seus data centers na Austrália e na Nova Zelândia, sem depender de novas ligações à rede, e em contratos longos com clientes de grau de investimento. A oferta de computação de IA no próprio país atrai governos e empresas reguladas. É uma empresa pequena e recente frente a CoreWeave, Nebius e IREN, com pouco histórico de operação e alta dependência de financiamento.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Energia disponível e posição local na Austrália, mas pouco histórico e escala pequena frente às rivais globais."
+  },
+  "concorrentes": [
+   "CoreWeave",
+   "Nebius",
+   "IREN",
+   "Lambda",
+   "Firmus"
+  ]
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, o valor total de contratos chegou a cerca de US$ 9,6 bi, com prazo médio de 5,5 anos. Ela espera que a receita anualizada (ARR) passe de cerca de US$ 50 mi em setembro de 2026 para US$ 400 mi a US$ 450 mi em janeiro de 2027, quando novos clusters começarem a faturar. Isso depende de concluir testes e verificação da NVIDIA e de obter novos financiamentos.",
+  "metricas": [
+   {
+    "rotulo": "Valor total de contratos (TCV)",
+    "valor": "cerca de US$ 9,6 bi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "ARR esperado em janeiro de 2027",
+    "valor": "US$ 400 mi a 450 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo e queima de caixa",
+  "texto": "Prejuízo de US$ 43,8 mi no 3T26 e de US$ 494,2 mi em nove meses. Tinha US$ 1,3 bi em caixa e US$ 1,0 bi em notas conversíveis com vencimento em 2032; o passivo total chegou a US$ 2,7 bi. Em dezembro de 2026, fechou empréstimo de até US$ 400 mi com fundos da Brookfield, garantido pelas GPUs.",
+  "caixa": "US$ 1,3 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Execução: entregar e colocar para faturar os clusters no prazo.",
+  "Dívida crescente e dependência de novos financiamentos.",
+  "Diluição por notas conversíveis e emissões de ações.",
+  "Concentração em poucos clientes grandes."
+ ],
+ "momento": "No 3T26, a receita foi de US$ 9,9 mi, ante US$ 0,5 mi um ano antes, e o prejuízo foi de US$ 43,8 mi. A empresa assinou contratos de US$ 1,32 bi com um laboratório global de IA e, depois do trimestre, de cerca de US$ 1,0 bi e US$ 170 mi. Trocou diretor financeiro e de operações e, em 17/12/2026, contratou empréstimo de até US$ 400 mi com a Brookfield.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-16",
+  "positivos": [
+   "Receita de US$ 9,9 mi, ante US$ 0,5 mi no 3T25.",
+   "Contrato de US$ 1,32 bi por cinco anos com um laboratório global de IA.",
+   "Caixa de US$ 1,3 bi em 30/09/2026."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 43,8 mi, ante US$ 1,6 mi no 3T25.",
+   "Ebitda ajustado negativo de US$ 25,8 mi."
+  ],
+  "atencao": [
+   "Início do faturamento dos clusters em janeiro de 2027.",
+   "Novas linhas de dívida garantidas por GPUs."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados da SharonAI (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226052409/ex99-1.htm",
+   "data": "2026-11-16"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q) do 3T26",
+   "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226052382/form10-q.htm",
+   "data": "2026-11-16"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K) de 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226014068/form10-k.htm",
+   "data": "2026-03-31"
+  },
+  {
+   "titulo": "SEC: 8-K sobre o empréstimo com fundos da Brookfield",
+   "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057289/form8-k.htm",
+   "data": "2026-12-18"
+  }
+ ],
+ "pendencias": "Números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}
