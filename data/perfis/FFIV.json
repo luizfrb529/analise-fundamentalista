@@ -1,0 +1,130 @@
+{
+ "ticker": "FFIV",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana que entrega e protege aplicativos e APIs, com equipamentos, software e serviços. É lucrativa, gera caixa e recompra ações.",
+ "modelo": "A F5 vende equipamentos e software que distribuem o tráfego e protegem aplicativos e interfaces de programação (APIs) contra ataques, em data centers e nuvens. Cerca de metade da receita vem de serviços recorrentes de suporte e manutenção; a outra metade, de sistemas e software, inclusive por assinatura.",
+ "segmentos": [
+  {
+   "nome": "Serviços",
+   "peso_receita": 0.475,
+   "periodo": "ano fiscal 26",
+   "obs": "US$ 1,623 bi, alta de 3%."
+  },
+  {
+   "nome": "Sistemas (equipamentos)",
+   "peso_receita": 0.27,
+   "periodo": "ano fiscal 26",
+   "obs": "US$ 923 mi, alta de 31%."
+  },
+  {
+   "nome": "Software",
+   "peso_receita": 0.255,
+   "periodo": "ano fiscal 26",
+   "obs": "US$ 870 mi, alta de 8%."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "ano fiscal 26",
+  "texto": "Américas 53%, Europa, Oriente Médio e África 31% e Ásia-Pacífico 16% da receita no ano fiscal até 30/09/2026."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Firewall de aplicativos web e proteção de APIs, área que a empresa diz ganhar peso com ataques feitos com IA."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Distribui e protege o tráfego de aplicações de IA e de agentes em nuvens híbridas."
+  },
+  {
+   "tema": "Data centers",
+   "relacao": "Venda de sistemas subiu 31% no ano fiscal de 2026, com renovação de equipamentos em data centers."
+  }
+ ],
+ "diferencial": {
+  "texto": "A F5 é referência em entrega de aplicativos (balanceamento de carga) há décadas, com base instalada grande em bancos, operadoras e governos. Os equipamentos ficam no centro das redes dos clientes, o que torna a troca arriscada e cara. É menos forte em segurança nativa de nuvem, onde Cloudflare, Akamai e os próprios provedores de nuvem competem.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Base instalada grande e equipamentos críticos nas redes dos clientes, com alto custo de troca."
+  },
+  "concorrentes": [
+   "Cloudflare",
+   "Akamai",
+   "Citrix (NetScaler)",
+   "Palo Alto Networks",
+   "Imperva (Thales)"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o ano fiscal de 2027 (até 30/09/2027), a empresa projeta crescimento de receita de 8% a 9% e lucro por ação ajustado de US$ 18,00 a US$ 18,30. O conselho aprovou mais US$ 1,5 bi para recompra de ações, além dos US$ 322 mi restantes do programa anterior.",
+  "metricas": [
+   {
+    "rotulo": "Receita do ano fiscal 26",
+    "valor": "US$ 3,417 bi (+11%)",
+    "periodo": "ano fiscal 26"
+   },
+   {
+    "rotulo": "Nova autorização de recompra",
+    "valor": "US$ 1,5 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro líquido de US$ 722 mi no ano fiscal até 30/09/2026, alta de 4%. Gerou US$ 959,5 mi de caixa nas operações e usou US$ 601 mi em recompra de ações no ano. Tinha US$ 1,59 bi em caixa.",
+  "caixa": "US$ 1,59 bi",
+  "queima_anual": "não se aplica (lucrativa)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Crescimento de serviços baixo, de 3% ao ano.",
+  "Venda de equipamentos depende de ciclos de renovação dos clientes.",
+  "Concorrência de serviços de segurança em nuvem."
+ ],
+ "momento": "No trimestre até 30/09/2026 (4T fiscal 26), a receita subiu 13%, para US$ 917 mi, com receita de produtos 23% maior. O lucro líquido foi de US$ 186 mi, ante US$ 190 mi, e a margem operacional contábil caiu para 23,1%, de 25,4%. A empresa ampliou o programa de recompra em US$ 1,5 bi.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Receita de US$ 917 mi, alta de 13% sobre o mesmo trimestre de 2025.",
+   "Sistemas cresceram 29% e software 19%.",
+   "Nova autorização de recompra de US$ 1,5 bi."
+  ],
+  "negativos": [
+   "Lucro líquido de US$ 186 mi, abaixo dos US$ 190 mi de um ano antes.",
+   "Margem operacional contábil caiu para 23,1%, de 25,4%."
+  ],
+  "atencao": [
+   "Projeção de crescimento de 8% a 9% no ano fiscal de 2027, abaixo dos 11% de 2026."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de F5 (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000074/ex991-q426earningsreleasef.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000074/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000077/ffiv-20260930.htm",
+   "data": "2026-11-17"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000067/ffiv-20260630.htm",
+   "data": "2026-08-06"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

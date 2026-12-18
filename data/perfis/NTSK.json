@@ -1,0 +1,120 @@
+{
+ "ticker": "NTSK",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "4T26",
+ "resumo": "Empresa americana de segurança em nuvem e de rede (SASE), que protege o acesso de usuários, dados e agentes de IA. Abriu capital em setembro de 2025 e ainda tem prejuízo.",
+ "modelo": "A Netskope vende assinaturas da plataforma Netskope One, que reúne proteção de acesso à web, à nuvem e a aplicativos privados, prevenção de vazamento de dados e rede definida por software, rodando na rede própria NewEdge. Cobra por usuário e por módulo, em contratos plurianuais com empresas e governos.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas da plataforma Netskope One",
+   "peso_receita": 1.0,
+   "periodo": "4T26",
+   "obs": "Receita de US$ 233,3 mi no trimestre até 31/10/2026."
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "9M fiscal 27",
+  "texto": "Américas 55%, Europa, Oriente Médio e África 26% e Ásia-Pacífico e Japão 19% da receita nos nove meses até 31/10/2026."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Protege o acesso de funcionários e sistemas a aplicativos, nuvem e internet, no modelo de confiança zero."
+  },
+  {
+   "tema": "Segurança para IA",
+   "relacao": "Lançou controles para ações de agentes de IA (Skylight) e um marketplace de agentes, citados como motor de demanda no 4T26."
+  },
+  {
+   "tema": "Software como serviço",
+   "relacao": "Receita anual recorrente (ARR) de US$ 960 mi em 31/10/2026, alta de 27% em um ano."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Netskope é especialista em segurança de dados e de acesso pela nuvem, com rede privada própria (NewEdge), o que reduz a dependência de nuvens de terceiros. Atende mais de 30 empresas da lista Fortune 100, segundo a empresa. Concorre com rivais maiores e lucrativos, como Zscaler e Palo Alto, que vendem pacotes mais amplos e têm mais escala. A troca de fornecedor envolve reconfigurar redes e políticas, o que tende a reter clientes.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Rede privada própria e foco em proteção de dados, com alto custo de troca; ainda sem a escala das líderes do setor."
+  },
+  "concorrentes": [
+   "Zscaler",
+   "Palo Alto Networks",
+   "Cloudflare",
+   "Cisco",
+   "Fortinet"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o ano fiscal de 2027 (até 31/01/2027), a empresa projeta receita de US$ 899 mi a US$ 901 mi e margem de caixa livre de cerca de 2%. A Netskope estima seu mercado endereçável em US$ 336 bi. O ARR novo do trimestre foi recorde, com alta de 30% em um ano, segundo a empresa.",
+  "metricas": [
+   {
+    "rotulo": "Receita anual recorrente (ARR)",
+    "valor": "US$ 960 mi (+27%)",
+    "periodo": "4T26"
+   },
+   {
+    "rotulo": "Receita projetada no ano fiscal 27",
+    "valor": "US$ 899 mi a 901 mi",
+    "periodo": "4T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo por ação de US$ 0,37 no trimestre, contra US$ 1,85 um ano antes, quando houve despesa de ações ligada à abertura de capital. Gerou caixa livre de US$ 25,1 mi no trimestre. Tem cerca de US$ 1,1 bi em caixa e aplicações e US$ 765 mi em notas conversíveis.",
+  "caixa": "US$ 1,1 bi",
+  "queima_anual": "não se aplica (caixa livre positivo)",
+  "periodo": "4T26"
+ },
+ "riscos": [
+  "Prejuízo contábil ainda elevado, com forte despesa de remuneração em ações.",
+  "Concorrência de empresas maiores e lucrativas, como Zscaler e Palo Alto.",
+  "Notas conversíveis podem diluir os acionistas.",
+  "Troca de diretor financeiro em dezembro de 2026."
+ ],
+ "momento": "No trimestre até 31/10/2026 (3T fiscal 27), a receita subiu 27%, para US$ 233,3 mi, e a margem bruta contábil foi a 75%, de 58%. O prejuízo operacional caiu para US$ 70,7 mi, de US$ 447,0 mi. A empresa elevou a projeção de receita do ano e trocou o diretor financeiro em 02/12/2026.",
+ "destaques_resultado": {
+  "trimestre": "4T26",
+  "divulgado_em": "2026-12-02",
+  "positivos": [
+   "Receita de US$ 233,3 mi, alta de 27% sobre o mesmo trimestre de 2025.",
+   "ARR de US$ 960 mi, alta de 27% em um ano.",
+   "Caixa livre de US$ 25,1 mi, contra US$ 10,6 mi um ano antes."
+  ],
+  "negativos": [
+   "Prejuízo operacional contábil de US$ 70,7 mi, margem negativa de 30%.",
+   "Margem operacional ajustada ainda negativa, de 3%."
+  ],
+  "atencao": [
+   "Projeção de margem operacional ajustada negativa no 4T fiscal 27.",
+   "Transição do diretor financeiro."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Netskope (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-ex99_1.htm",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q)",
+   "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485434/ntsk-20261031.htm",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526135011/ck0002063196-20260131.htm",
+   "data": "2026-03-31"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

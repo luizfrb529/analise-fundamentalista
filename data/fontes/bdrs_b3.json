@@ -1,6 +1,25 @@
 {
-"atualizado_em": "2026-12-18T02:12:07",
-"conferidos": [],
+"atualizado_em": "2026-12-18T10:24:01",
+"conferidos": [
+{
+"ext": "FFIV",
+"bdr": "F1FI34",
+"proporcao": 4,
+"calculada": 3.957,
+"pregoes": 4,
+"volume": 6376404.24,
+"ultimo": "2026-12-17"
+},
+{
+"ext": "RPD",
+"bdr": "R2PD34",
+"proporcao": 12,
+"calculada": 11.998,
+"pregoes": 5,
+"volume": 3204191.6799999997,
+"ultimo": "2026-12-17"
+}
+],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
@@ -44,6 +63,7 @@
 "CRCL",
 "CRDO",
 "CRWV",
+"CVLT",
 "DOCN",
 "EDIT",
 "EH",
@@ -100,6 +120,7 @@
 "NAUT",
 "NBIS",
 "NTLA",
+"NTSK",
 "NUAI",
 "NVTS",
 "NYT",
@@ -116,10 +137,12 @@
 "QLYS",
 "QNT",
 "QSR",
+"RBRK",
 "RDDT",
 "RKLB",
 "RY",
 "S",
+"SAIL",
 "SANA",
 "SERV",
 "SIRI",

@@ -1,7 +1,7 @@
 # Roda o pipeline nos dias úteis de manhã (a partir das 9h) e depois do fechamento (a partir das 18h30) e faz commit dos JSON.
 # O agendamento do GitHub atrasa ou pula disparos; por isso há horários de reserva, e cada disparo agendado
 # só roda o pipeline se a última atualização tiver mais de 4 horas (senão encerra em segundos).
-# Uma mudança neste arquivo dispara uma rodada completa na hora (última: inclusão da Moderna e dívida dos BDRs igual à da stock, 17/12/2026).
+# Uma mudança neste arquivo dispara uma rodada completa na hora (última: inclusão de Netskope, SailPoint, F5, Rubrik, Commvault e Rapid7, com os BDRs F1FI34 e R2PD34, 18/12/2026).
 name: atualizar-dados
 
 on:

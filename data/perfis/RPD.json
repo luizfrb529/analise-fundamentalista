@@ -1,0 +1,120 @@
+{
+ "ticker": "RPD",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de operações de segurança gerenciadas e gestão de vulnerabilidades. A receita está em leve queda e a empresa passa por reestruturação.",
+ "modelo": "A Rapid7 vende assinaturas da plataforma Command, que encontra vulnerabilidades e exposições, e serviços gerenciados de detecção e resposta a ataques (MDR), em que sua equipe monitora o cliente. Atende cerca de 11.800 clientes, muitos de porte médio.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas de produtos",
+   "peso_receita": 0.97,
+   "periodo": "3T26",
+   "obs": "US$ 206,1 mi no trimestre até 30/09/2026."
+  },
+  {
+   "nome": "Serviços profissionais",
+   "peso_receita": 0.03,
+   "periodo": "3T26"
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 0.7,
+  "exterior_pct": 0.3,
+  "periodo": "9M26",
+  "texto": "Estados Unidos 70% da receita nos nove meses até 30/09/2026."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Gestão de vulnerabilidades e monitoramento gerenciado de ataques."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Desenvolve um centro de operações de segurança autônomo, com agentes de IA trabalhando com analistas."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Rapid7 é conhecida em gestão de vulnerabilidades e mantém o Metasploit, ferramenta de testes de invasão muito usada. O serviço gerenciado combina tecnologia própria e analistas, o que cria relação longa com clientes médios. A receita e o ARR estão em queda, e rivais maiores, como CrowdStrike e Palo Alto, oferecem pacotes mais amplos.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Marca forte em vulnerabilidades, mas receita em queda e concorrentes maiores com plataformas mais amplas."
+  },
+  "concorrentes": [
+   "Tenable",
+   "Qualys",
+   "CrowdStrike",
+   "Palo Alto Networks",
+   "Arctic Wolf"
+  ]
+ },
+ "potencial": {
+  "texto": "Para 2026, a empresa projeta receita de US$ 841 mi a US$ 843 mi, queda de cerca de 2%, ARR de cerca de US$ 812 mi e caixa livre de cerca de US$ 130 mi. O novo presidente executivo diz que a estabilização é um trabalho de vários trimestres.",
+  "metricas": [
+   {
+    "rotulo": "ARR",
+    "valor": "US$ 819,7 mi (-2,2%)",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Caixa livre projetado em 2026",
+    "valor": "cerca de US$ 130 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro líquido de US$ 3,5 mi no trimestre, contra US$ 9,8 mi um ano antes, e caixa livre de US$ 26,5 mi. Tem US$ 731,6 mi em caixa e títulos públicos e notas conversíveis com vencimentos em 2027 e 2029, das quais US$ 598,8 mi vencem em até um ano.",
+  "caixa": "US$ 731,6 mi",
+  "queima_anual": "não se aplica (caixa livre positivo)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Receita e ARR em queda.",
+  "Notas conversíveis de US$ 598,8 mi com vencimento em até um ano.",
+  "Execução da reestruturação conduzida pelo novo presidente executivo."
+ ],
+ "momento": "No 3T26, a receita caiu 2,5%, para US$ 212,4 mi, e o ARR caiu 2,2%, para US$ 819,7 mi. O lucro operacional contábil foi de US$ 9,0 mi e o caixa livre, de US$ 26,5 mi. A empresa concentra recursos no negócio principal e em serviços com IA.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-04",
+  "positivos": [
+   "Lucro operacional contábil de US$ 9,0 mi.",
+   "Caixa livre de US$ 26,5 mi no trimestre."
+  ],
+  "negativos": [
+   "Receita de US$ 212,4 mi, queda de 2,5% sobre o 3T25.",
+   "ARR de US$ 819,7 mi, queda de 2,2% em um ano.",
+   "Lucro líquido caiu para US$ 3,5 mi, de US$ 9,8 mi."
+  ],
+  "atencao": [
+   "Projeção de nova queda do ARR no 4T26.",
+   "Refinanciamento das notas que vencem em 2027."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Rapid7 (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000049/q32026rapid78-kex991.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000049/",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000050/rp-20260930.htm",
+   "data": "2026-11-04"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm",
+   "data": "2026-02-19"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

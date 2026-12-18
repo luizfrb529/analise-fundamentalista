@@ -1,0 +1,123 @@
+{
+ "ticker": "RBRK",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "4T26",
+ "resumo": "Empresa americana de proteção e recuperação de dados contra ataques (ciber-resiliência), vendida por assinatura em nuvem. Cresce cerca de 30% ao ano e ainda tem prejuízo contábil.",
+ "modelo": "A Rubrik vende assinaturas que fazem cópias imutáveis dos dados das empresas, detectam ataques como ransomware e permitem recuperar sistemas e identidades. Também oferece ferramentas para governar o uso de dados por agentes de IA. Quase toda a receita é recorrente, de assinaturas.",
+ "segmentos": [
+  {
+   "nome": "Assinaturas",
+   "peso_receita": 0.95,
+   "periodo": "4T26",
+   "obs": "US$ 439,4 mi no trimestre até 31/10/2026."
+  },
+  {
+   "nome": "Manutenção e outros",
+   "peso_receita": 0.05,
+   "periodo": "4T26"
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "9M fiscal 27",
+  "texto": "Américas 70%, Europa, Oriente Médio e África 24% e Ásia-Pacífico 5% da receita nos nove meses até 31/10/2026."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Recuperação de dados e sistemas após ataques de ransomware e de identidade."
+  },
+  {
+   "tema": "Segurança para IA",
+   "relacao": "Lançou o Rubrik Agent Cloud e o Code Guardian, que usa modelos da Anthropic para testar código em ambiente isolado."
+  },
+  {
+   "tema": "Software como serviço",
+   "relacao": "ARR em nuvem de US$ 1,59 bi em 31/10/2026, alta de 36%."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Rubrik nasceu com arquitetura de backup imutável e em nuvem, o que a ajudou a tomar espaço de fornecedores tradicionais de backup. O produto guarda os dados críticos do cliente, o que torna a troca lenta e arriscada. Tem 3.206 clientes com mais de US$ 100 mil de ARR. Concorre com Cohesity, Commvault e Veeam, com preços agressivos no setor.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Guarda os dados críticos dos clientes, com alto custo de troca, e arquitetura moderna frente a rivais antigos."
+  },
+  "concorrentes": [
+   "Cohesity (Veritas)",
+   "Commvault",
+   "Veeam",
+   "Dell Technologies",
+   "Druva"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o ano fiscal de 2027 (até 31/01/2027), a empresa elevou as projeções: receita de US$ 1,732 bi a US$ 1,734 bi, ARR de assinaturas de US$ 1,900 bi a US$ 1,904 bi e caixa livre de US$ 332 mi a US$ 342 mi. A margem de contribuição do ARR deve ficar perto de 17,5%.",
+  "metricas": [
+   {
+    "rotulo": "ARR de assinaturas",
+    "valor": "US$ 1,78 bi (+32%)",
+    "periodo": "4T26"
+   },
+   {
+    "rotulo": "Clientes com ARR acima de US$ 100 mil",
+    "valor": "3.206 (+22%)",
+    "periodo": "4T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo por ação de US$ 0,23 no trimestre, menor que os US$ 0,32 de um ano antes. Gerou US$ 96,3 mi de caixa livre no trimestre. Tem US$ 1,78 bi em caixa e aplicações e US$ 1,13 bi em notas conversíveis; o patrimônio líquido é negativo.",
+  "caixa": "US$ 1,78 bi",
+  "queima_anual": "não se aplica (caixa livre positivo)",
+  "periodo": "4T26"
+ },
+ "riscos": [
+  "Prejuízo contábil e patrimônio líquido negativo.",
+  "Notas conversíveis de US$ 1,13 bi podem diluir os acionistas.",
+  "Concorrência e pressão de preço no mercado de proteção de dados."
+ ],
+ "momento": "No trimestre até 31/10/2026 (3T fiscal 27), a receita subiu 32%, para US$ 461,5 mi, e o ARR de assinaturas cresceu 32%, para US$ 1,78 bi. A margem bruta contábil caiu para 78,9%, de 80,5%. A empresa superou as próprias projeções e elevou as do ano.",
+ "destaques_resultado": {
+  "trimestre": "4T26",
+  "divulgado_em": "2026-11-30",
+  "positivos": [
+   "Receita de US$ 461,5 mi, alta de 32% sobre o mesmo trimestre de 2025.",
+   "Caixa livre de US$ 96,3 mi, contra US$ 76,9 mi um ano antes.",
+   "Margem de contribuição do ARR subiu para 16,4%, de 10,3%."
+  ],
+  "negativos": [
+   "Prejuízo por ação de US$ 0,23 no trimestre.",
+   "Margem bruta contábil caiu para 78,9%, de 80,5%."
+  ],
+  "atencao": [
+   "Crescimento do ARR novo em nuvem ajustado desacelerou para 17%."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Rubrik (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000063/rubrikinc-991pressrelease1.htm",
+   "data": "2026-11-30"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000063/",
+   "data": "2026-11-30"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000068/rbrk-20261031.htm",
+   "data": "2026-12-02"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/rbrk-20260131.htm",
+   "data": "2026-03-19"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

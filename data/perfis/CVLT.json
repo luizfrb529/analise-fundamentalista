@@ -1,0 +1,134 @@
+{
+ "ticker": "CVLT",
+ "revisado_em": "2026-12-18",
+ "ultimo_resultado": "3T26",
+ "resumo": "Empresa americana de backup e recuperação de dados após ataques, em migração para assinaturas e nuvem (SaaS). É lucrativa e gera caixa.",
+ "modelo": "A Commvault vende software e serviços em nuvem para proteger e recuperar dados, aplicativos e identidades (como o Active Directory) em ambientes locais e na nuvem. A maior parte da receita já vem de assinaturas, por prazo ou em nuvem, que substituem as antigas licenças perpétuas.",
+ "segmentos": [
+  {
+   "nome": "Licenças por prazo e suporte",
+   "peso_receita": 0.52,
+   "periodo": "3T26",
+   "obs": "US$ 162,3 mi no trimestre até 30/09/2026."
+  },
+  {
+   "nome": "SaaS (nuvem)",
+   "peso_receita": 0.34,
+   "periodo": "3T26",
+   "obs": "US$ 106,2 mi, alta de 33%."
+  },
+  {
+   "nome": "Licenças e suporte perpétuos",
+   "peso_receita": 0.1,
+   "periodo": "3T26"
+  },
+  {
+   "nome": "Outros serviços",
+   "peso_receita": 0.04,
+   "periodo": "3T26"
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": "1S fiscal 27",
+  "texto": "Américas 61% e demais regiões 39% da receita nos seis meses até 30/09/2026."
+ },
+ "temas": [
+  {
+   "tema": "Cibersegurança",
+   "relacao": "Recuperação limpa de dados e identidades após ataques de ransomware."
+  },
+  {
+   "tema": "Software como serviço",
+   "relacao": "Receita de SaaS de US$ 106 mi no trimestre, alta de 33%."
+  },
+  {
+   "tema": "Inteligência artificial",
+   "relacao": "Protege e recupera sistemas de IA e usa IA para achar pontos de recuperação limpos, segundo a empresa."
+  }
+ ],
+ "diferencial": {
+  "texto": "A Commvault atua há décadas em backup corporativo, com ampla base de clientes grandes e autorização FedRAMP High para dados sensíveis do governo americano. O software protege dados críticos e é difícil de substituir. Enfrenta rivais nascidos na nuvem, como Rubrik, e a Cohesity, que cresceu com a compra da Veritas.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Base grande de clientes corporativos e governo, com dados críticos guardados, o que eleva o custo de troca."
+  },
+  "concorrentes": [
+   "Rubrik",
+   "Cohesity (Veritas)",
+   "Veeam",
+   "Dell Technologies",
+   "Druva"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o ano fiscal de 2027 (até 31/03/2027), a empresa projeta receita de assinaturas de US$ 1,127 bi a US$ 1,133 bi, ARR de assinaturas de US$ 1,205 bi a US$ 1,215 bi, margem operacional ajustada de 21,0% a 21,5% e caixa livre de US$ 255 mi a US$ 265 mi.",
+  "metricas": [
+   {
+    "rotulo": "ARR de assinaturas",
+    "valor": "US$ 1,104 bi (+20%)",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Caixa livre projetado no ano fiscal 27",
+    "valor": "US$ 255 mi a 265 mi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro líquido de US$ 29,1 mi no trimestre, contra US$ 14,7 mi um ano antes, e caixa livre de US$ 71 mi. Tem US$ 897,3 mi em caixa e US$ 883 mi em notas conversíveis emitidas em 2025.",
+  "caixa": "US$ 897,3 mi",
+  "queima_anual": "não se aplica (lucrativa)",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Receita de licenças perpétuas em queda.",
+  "Concorrência de rivais nascidos na nuvem.",
+  "Notas conversíveis podem diluir os acionistas."
+ ],
+ "momento": "No trimestre até 30/09/2026 (2T fiscal 27), a receita total subiu 13%, para US$ 312,4 mi, e a de assinaturas 21%, para US$ 269 mi. O lucro operacional foi de US$ 30 mi, margem de 9,7%. A empresa elevou a projeção de ARR do ano.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Receita de assinaturas de US$ 269 mi, alta de 21% sobre o mesmo trimestre de 2025.",
+   "Lucro líquido de US$ 29,1 mi, quase o dobro de um ano antes.",
+   "Caixa livre de US$ 71 mi."
+  ],
+  "negativos": [
+   "Licença perpétua caiu 40% e suporte perpétuo 23%.",
+   "Margem operacional contábil de 9,7%."
+  ],
+  "atencao": [
+   "Ritmo do ARR novo de assinaturas nos próximos trimestres."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Commvault (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000032/q2fy27pressrelease.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000032/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: relatório trimestral (10-Q)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000035/cvlt-20260930.htm",
+   "data": "2026-10-28"
+  },
+  {
+   "titulo": "SEC: relatório anual (10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000017/cvlt-20260331.htm",
+   "data": "2026-05-11"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}
