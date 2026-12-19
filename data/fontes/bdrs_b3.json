@@ -1,16 +1,6 @@
 {
-"atualizado_em": "2026-12-19T00:49:44",
-"conferidos": [
-{
-"ext": "VRSN",
-"bdr": "VRSN34",
-"proporcao": 4,
-"calculada": 3.96,
-"pregoes": 1,
-"volume": 10406.0,
-"ultimo": "2026-12-18"
-}
-],
+"atualizado_em": "2026-12-19T02:30:32",
+"conferidos": [],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
