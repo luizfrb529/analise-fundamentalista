@@ -1,34 +1,6 @@
 {
-"atualizado_em": "2026-12-20T10:36:31",
-"conferidos": [
-{
-"ext": "CMI",
-"bdr": "C1MI34",
-"proporcao": 56,
-"calculada": 55.75,
-"pregoes": 5,
-"volume": 396.41,
-"ultimo": "2026-12-18"
-},
-{
-"ext": "KMI",
-"bdr": "KMIC34",
-"proporcao": 3,
-"calculada": 3.014,
-"pregoes": 4,
-"volume": 29016.660000000003,
-"ultimo": "2026-12-17"
-},
-{
-"ext": "NRG",
-"bdr": "N1RG34",
-"proporcao": 10,
-"calculada": 9.794,
-"pregoes": 3,
-"volume": 31696.850000000002,
-"ultimo": "2026-12-16"
-}
-],
+"atualizado_em": "2026-12-20T13:46:55",
+"conferidos": [],
 "sem_bdr_liquido": [
 "AAOI",
 "ABCL",
