@@ -1310,6 +1310,15 @@ a.al-acao:hover b { text-decoration: underline; }
 .sc-pil b { font-size: 14px; letter-spacing: .2px; }
 .sc-pil small { font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .sc-pil-bdr { position: absolute; top: -7px; right: -5px; font-style: normal; font-size: 8.5px; font-weight: 700; background: var(--sc); color: #fff; border-radius: 5px; padding: 0 4px; line-height: 13px; }
+.sc-pop { position: fixed; z-index: 80; width: 380px; max-width: calc(100vw - 16px); background: var(--sup); border: 1px solid var(--borda); border-top: 3px solid var(--sc, var(--acento)); border-radius: 10px; padding: 14px 16px 12px; box-shadow: 0 10px 28px rgba(0,0,0,.28); pointer-events: none; font-size: 13px; line-height: 1.45; }
+.sc-pop-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.sc-pop-cab .logo { width: 30px; height: 30px; flex: none; }
+.sc-pop-cab b { font-size: 15px; }
+.sc-pop-cab small { display: block; color: var(--txt-2); font-size: 12px; }
+.sc-pop h5 { margin: 10px 0 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--txt-2); }
+.sc-pop p { margin: 4px 0 0; color: var(--txt); }
+.sc-pop .badge { font-size: 11.5px; }
+.sc-pop-rod { margin-top: 10px !important; padding-top: 8px; border-top: 1px solid var(--borda); font-size: 11.5px; color: var(--txt-2) !important; }
 .sc-rodape { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 10px; }
 .sc-txt { margin: 0; font-size: 13px; line-height: 1.5; opacity: .9; max-width: 980px; }
 .sc-exp { flex: none; display: inline-flex; align-items: center; gap: 6px; background: var(--sup); border: 1px solid var(--borda); color: inherit; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }

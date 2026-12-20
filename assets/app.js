@@ -2584,7 +2584,7 @@ function pgSuperciclo(app) {
   const cols = ["setor_micro", "valor_mercado_brl", "preco", "var_ano", "var_12m", "pl", "psr", "margem_bruta", "margem_liquida", "divliq_ebitda"];
   const bdrDe = {};
   Object.values(D.univMap).forEach((a) => { if (a.tipo && a.tipo.startsWith("BDR") && a.ticker_exterior) bdrDe[a.ticker_exterior] = a.ticker; });
-  const pilula = (t) => { const v = val(t, "var_12m"); return `<a class="sc-pil" href="#/ativo/${t}" title="${esc(A(t).nome)}${bdrDe[t] ? " · BDR " + bdrDe[t] : ""}">${logo(t)}<b>${t}</b>${ok(v) ? `<small class="${sinal(v)}">${v > 0 ? "+" : ""}${nf0.format(v * 100)}%</small>` : ""}${bdrDe[t] ? `<i class="sc-pil-bdr">BDR</i>` : ""}</a>`; };
+  const pilula = (t) => { const v = val(t, "var_12m"); return `<a class="sc-pil" href="#/ativo/${t}" data-t="${t}" aria-label="${esc(A(t).nome)}${bdrDe[t] ? ", BDR " + bdrDe[t] : ""}">${logo(t)}<b>${t}</b>${ok(v) ? `<small class="${sinal(v)}">${v > 0 ? "+" : ""}${nf0.format(v * 100)}%</small>` : ""}${bdrDe[t] ? `<i class="sc-pil-bdr">BDR</i>` : ""}</a>`; };
   const bloco = (g, [tit, sub, corC, l, txt, nota], i) => {
     const ts = l.filter((t) => D.univMap[t]);
     return `<section class="sc-camada" style="--sc:${corC}" data-g="${g}">
@@ -2609,6 +2609,42 @@ function pgSuperciclo(app) {
     const secs = $$(`.sc-camada[data-g="${b.dataset.g}"]`, app), sim = secs.some((x) => $(".sc-det", x).hidden);
     secs.forEach((x) => abrir(x, sim)); b.textContent = sim ? "Ocultar todas" : "Expandir todas";
   });
+  // quadro ao passar o mouse na etiqueta: o Sobre resumido e a vantagem competitiva (só em telas com mouse)
+  if (!matchMedia("(hover: hover)").matches) return;
+  const pop = document.createElement("div");
+  pop.className = "sc-pop"; pop.hidden = true; app.appendChild(pop);
+  let atual = null, timer = 0;
+  const posicionar = (el) => {
+    const b = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, innerWidth - w - 8)) + "px";
+    pop.style.top = (b.bottom + 10 + h > innerHeight && b.top - h - 10 > 0 ? b.top - h - 10 : b.bottom + 10) + "px";
+  };
+  const montar = (t, pf) => {
+    const a = A(t), dif = (pf && pf.diferencial) || {}, vant = dif.vantagem || {}, sd = (pf && pf.saude) || {};
+    const corVant = { "forte": "pos", "moderada": "aten", "fraca": "neg", "nenhuma clara": "neg" }[vant.nivel] || "";
+    const rotVant = { "forte": "Vantagem competitiva forte", "moderada": "Vantagem competitiva moderada", "fraca": "Vantagem competitiva fraca", "nenhuma clara": "Sem vantagem competitiva clara" }[vant.nivel] || "";
+    const corSaude = { "lucrativa": "pos", "lucro recente": "pos", "prejuízo com caixa": "aten", "prejuízo e queima de caixa": "neg" }[sd.situacao] || "";
+    return `<div class="sc-pop-cab">${logo(t)}<div><b>${t}</b>${bdrDe[t] ? ` <span class="sub">· BDR ${bdrDe[t]}</span>` : ""}<small>${esc(a.nome)}${a.setor_micro ? ` · ${esc(a.setor_micro)}` : ""}</small></div></div>
+      ${pf ? `<h5>Sobre</h5><p>${esc(pf.resumo || "")}</p>
+      ${vant.nivel ? `<h5>Vantagem competitiva</h5><span class="badge saude ${corVant}">${esc(rotVant)}</span>${vant.resumo ? `<p>${esc(vant.resumo)}</p>` : ""}` : ""}
+      ${sd.situacao ? `<h5>Saúde financeira</h5><span class="badge saude ${corSaude}">${esc(sd.situacao[0].toUpperCase() + sd.situacao.slice(1))}</span>` : ""}` : `<p class="sub">Texto Sobre ainda não preparado para esta empresa.</p>`}
+      <p class="sc-pop-rod">Clique para abrir a página completa</p>`;
+  };
+  const cache = {};
+  const perfil = (t) => cache[t] || (cache[t] = j(`data/perfis/${t}.json`, null));
+  $$(".sc-pil", app).forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      clearTimeout(timer); atual = el;
+      timer = setTimeout(async () => {
+        const t = el.dataset.t, pf = await perfil(t);
+        if (atual !== el) return;
+        pop.style.setProperty("--sc", getComputedStyle(el).getPropertyValue("--sc"));
+        pop.innerHTML = montar(t, pf); pop.hidden = false; posicionar(el);
+      }, 120);
+    });
+    el.addEventListener("mouseleave", () => { clearTimeout(timer); atual = null; pop.hidden = true; });
+  });
+  addEventListener("scroll", () => { pop.hidden = true; atual = null; }, { passive: true });
 }
 /* ---------------- Para estudar: lista pessoal de teses (ações, BDRs, FIIs e stocks), guardada no navegador */
 const estudarLer = () => lsGet("para_estudar", []);
