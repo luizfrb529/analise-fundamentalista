@@ -2,7 +2,7 @@
  "ticker": "MOD",
  "revisado_em": "2026-12-20",
  "ultimo_resultado": "3T26",
- "resumo": "Antiga Modine, rebatizada Modexus em novembro de 2026: fabrica sistemas de resfriamento para data centers e climatização comercial. As vendas para data centers quase dobraram no trimestre.",
+ "resumo": "Antiga Modine, rebatizada Modexus: fabrica resfriamento para data centers e climatização. Em 08/12/2026 aceitou ser comprada pela Samsung por US$ 267,35 por ação, em dinheiro.",
  "modelo": "A empresa projeta e fabrica sistemas de gerenciamento térmico: resfriadores e unidades de ar para data centers e equipamentos de climatização comercial. Em outubro de 2026 separou o antigo negócio de peças térmicas para veículos (Performance Technologies) em outra empresa.",
  "segmentos": [],
  "segmentos_base": "Receita",
@@ -20,6 +20,10 @@
   {
    "tema": "Resfriamento",
    "relacao": "Chips de IA geram mais calor e exigem sistemas de resfriamento mais potentes."
+  },
+  {
+   "tema": "Fusões e aquisições",
+   "relacao": "Acordo de venda para a Samsung assinado em 08/12/2026, ainda sujeito a aprovação dos acionistas e de órgãos reguladores."
   }
  ],
  "diferencial": {
@@ -36,7 +40,7 @@
   }
  },
  "potencial": {
-  "texto": "A empresa elevou a projeção de receita do negócio principal após a separação. Fechou contratos de longo prazo com fornecedores para atender a carteira de pedidos recorde de data centers.",
+  "texto": "Em 08/12/2026 a empresa assinou acordo para ser comprada pela Samsung Electronics por US$ 267,35 por ação, em dinheiro. Se a compra for concluída, cada ação será trocada por esse valor e deixará de ser negociada.",
   "metricas": []
  },
  "saude": {
@@ -47,9 +51,9 @@
   "periodo": "3T26"
  },
  "riscos": [
+  "A venda para a Samsung depende da aprovação dos acionistas e de órgãos reguladores; se não sair, o preço pode voltar a refletir só o negócio.",
   "Execução da carteira recorde de data centers.",
-  "Concorrência de rivais maiores.",
-  "Custos da separação do negócio automotivo."
+  "Concorrência de rivais maiores."
  ],
  "momento": "No trimestre até 30/09/2026 (3T26; 2T fiscal 27 da empresa, divulgado em 03/11/2026), a receita subiu 35%, para US$ 994,4 mi, e o lucro ajustado por ação subiu 27%, para US$ 1,35. O lucro contábil caiu 32% por impostos da separação.",
  "destaques_resultado": {
@@ -65,10 +69,16 @@
    "Margem bruta caiu 1,6 ponto, para 20,7%."
   ],
   "atencao": [
+   "Acordo de venda para a Samsung a US$ 267,35 por ação, assinado em 08/12/2026.",
    "Separação do negócio automotivo concluída em 01/10/2026."
   ]
  },
  "fontes": [
+  {
+   "titulo": "SEC: 8-K do acordo de fusão com a Samsung Electronics",
+   "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm",
+   "data": "2026-12-09"
+  },
   {
    "titulo": "SEC: comunicado de resultados de Modine (Exhibit 99.1)",
    "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm",
