@@ -517,7 +517,7 @@ async function render() {
     else if (r === "filtros") pgFiltros(app);
     else if (r === "estudar") pgEstudar(app);
     else if (r === "saudaveis") pgSaudaveis(app, q);
-    else if (r === "superciclo") pgSuperciclo(app, q);
+    else if (r === "superciclo") pgSuperciclo(app);
     else if (r === "commodities") await pgCommodities(app);
     else if (r === "juros") await pgJuros(app, q);
     else if (r === "bitcoin") await pgBitcoin(app);
@@ -2541,17 +2541,25 @@ function pgSaudaveis(app, q) {
   $$("[data-fs]").forEach((c) => c.onchange = () => { location.hash = url({ f: $$("[data-fs]").filter((x) => x.checked).map((x) => x.dataset.fs).join(",") }); });
 }
 /* ---------------- Próximo superciclo: temas de uma lista publicada por um investidor no X (dez/2026) */
+/* Ondas de tecnologia: temas de uma lista publicada por um investidor no X (dez/2026), enviada pelo usuário em 03/12/2026 */
 const SUPERCICLO = [
-  ["Onda 1", "Robôs humanoides", ["TSLA", "SYM", "SERV", "FIG", "RBLX"], ""],
-  ["Onda 2", "Baterias de estado sólido", ["QS", "SLDP", "ENVX", "MVST", "TE"], "A lista original cita FREY (FREYR Battery), que hoje se chama T1 Energy (TE)."],
-  ["Onda 3", "Renascimento nuclear", ["SMR", "OKLO", "CEG", "VST", "BWXT"], ""],
-  ["Onda 4", "Computação quântica na prática", ["IONQ", "RGTI", "QBTS", "QUBT", "ARQQ"], ""],
-  ["Onda 5", "eVTOL de baixa altitude", ["JOBY", "ACHR", "EH", "EVTL"], "A lista original cita também LILM (Lilium), que não consta mais no cadastro de empresas da SEC e por isso não está no site."],
-  ["Onda 6", "Internet espacial", ["ASTS", "RKLB", "LUNR", "PL", "BKSY"], ""],
-  ["Onda 7", "Edição genética", ["CRSP", "NTLA", "BEAM", "EDIT", "SANA"], ""],
-  ["Onda 8", "Estágio final da aplicação de IA", ["PLTR", "SOUN", "AI", "PATH", "UPST"], ""],
+  ["Robôs humanoides", "Robôs com forma humana movidos por IA", "#4a6fa5", ["TSLA", "SYM", "SERV", "FIG", "RBLX"],
+    "Robôs com forma humana para fábricas, armazéns e casas, comandados por modelos de IA, além de empresas de automação e de simulação ligadas ao tema. O setor ainda está em testes e primeiros pilotos.", ""],
+  ["Baterias de estado sólido", "A próxima geração de baterias", "#2c7f8a", ["QS", "SLDP", "ENVX", "MVST", "TE"],
+    "Baterias com eletrólito sólido no lugar do líquido, que prometem mais autonomia, recarga mais rápida e mais segurança para carros elétricos. A maioria dessas empresas ainda não produz em escala comercial.", "A lista original cita FREY (FREYR Battery), que hoje se chama T1 Energy (TE)."],
+  ["Renascimento nuclear", "Reatores novos e usinas existentes", "#7a5bb5", ["SMR", "OKLO", "CEG", "VST", "BWXT"],
+    "Reatores pequenos e modulares em desenvolvimento, donas de usinas nucleares e fornecedoras de componentes e combustível. A demanda de energia dos data centers reabriu o interesse pela nuclear.", ""],
+  ["Computação quântica na prática", "Computadores quânticos", "#5a5fc0", ["IONQ", "RGTI", "QBTS", "QUBT", "ARQQ"],
+    "Computadores que usam efeitos da física quântica para resolver certos problemas muito mais rápido que os computadores comuns, e empresas de criptografia preparadas para eles. A receita do setor ainda é pequena e os prejuízos são grandes.", ""],
+  ["eVTOL de baixa altitude", "Táxis aéreos elétricos", "#b07a2a", ["JOBY", "ACHR", "EH", "EVTL"],
+    "Aeronaves elétricas de pouso e decolagem vertical, pensadas como táxis aéreos em cidades. Dependem da certificação das autoridades de aviação para começar a operar comercialmente.", "A lista original cita também LILM (Lilium), que não consta mais no cadastro de empresas da SEC e por isso não está no site."],
+  ["Internet espacial", "Satélites e lançamentos", "#3b6fb6", ["ASTS", "RKLB", "LUNR", "PL", "BKSY"],
+    "Satélites de órbita baixa para internet e celular, observação da Terra por imagens e empresas de foguetes e missões à Lua.", ""],
+  ["Edição genética", "Terapias que corrigem genes", "#a8455e", ["CRSP", "NTLA", "BEAM", "EDIT", "SANA"],
+    "Tratamentos que alteram ou corrigem genes com técnicas como CRISPR, para doenças hereditárias e câncer. A maior parte dos tratamentos ainda está em testes clínicos.", ""],
+  ["Estágio final da aplicação de IA", "Software de IA para empresas", "#2f8f63", ["PLTR", "SOUN", "AI", "PATH", "UPST"],
+    "Empresas de software que vendem aplicações de IA prontas para empresas e governos: análise de dados, assistentes de voz, automação de tarefas e concessão de crédito.", ""],
 ];
-/* Energia para IA: as 7 camadas da infraestrutura de energia por trás da IA (lista de estudo publicada no X, dez/2026) */
 const ENERGIA_IA = [
   ["Geração de energia e concessionárias", "Fornecimento de eletricidade", "#3b6fb6", ["VST", "CEG", "TLN", "NRG", "NEE", "ETR"],
     "Quem produz e entrega a eletricidade da rede: donas de usinas (gás, nuclear, carvão e renováveis) e concessionárias reguladas. Data centers de IA consomem tanto quanto cidades, e essas empresas fecham contratos longos de fornecimento com as grandes de tecnologia."],
@@ -2568,36 +2576,39 @@ const ENERGIA_IA = [
   ["Data centers e nuvem de IA", "Capacidade de computação com energia garantida", "#2d6b52", ["IREN", "CIFR", "WULF", "APLD", "CORZ", "NBIS", "CRWV", "HUT", "GLXY"],
     "Empresas que constroem ou alugam data centers para IA. Muitas eram mineradoras de bitcoin e aproveitam a energia que já tinham contratada; o recurso escasso hoje é energia disponível, não terreno."],
 ];
-const SUPER_TEMAS = [["energia", "Energia para IA"], ["tecnologia", "Ondas de tecnologia"]];
-function pgSuperciclo(app, q = new URLSearchParams()) {
-  const tema = SUPER_TEMAS.some(([k]) => k === q.get("t")) ? q.get("t") : "energia";
-  const modo = q.get("v") === "tabela" ? "tabela" : "camadas";
-  const cols = ["setor_micro", "valor_mercado_brl", "preco", "var_ano", "var_12m", "psr", "margem_bruta", "margem_liquida"];
-  const abas = `<div class="abas" id="sc-tema" style="margin:0">${SUPER_TEMAS.map(([k, n]) => `<button data-v="${k}" class="${k === tema ? "ativo" : ""}">${n}</button>`).join("")}</div>`;
-  let corpo;
-  if (tema === "tecnologia") {
-    corpo = `<p class="sub" style="margin:0 0 14px">Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com cinco empresas americanas em cada um.</p>
-    ${SUPERCICLO.map(([o, tm, l, nota]) => { const ts = l.filter((t) => D.univMap[t]); return `<div class="cartao" style="margin-bottom:14px"><h2 class="titulo-barra">${o}: ${esc(tm)}</h2>${tabela(ts, cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>`; }).join("")}`;
-  } else {
-    const bdrDe = {};
-    Object.values(D.univMap).forEach((a) => { if (a.tipo && a.tipo.startsWith("BDR") && a.ticker_exterior) bdrDe[a.ticker_exterior] = a.ticker; });
-    const modoBt = `<div class="abas" id="sc-modo" style="margin:0">${[["camadas", "Camadas"], ["tabela", "Números"]].map(([k, n]) => `<button data-v="${k}" class="${k === modo ? "ativo" : ""}">${n}</button>`).join("")}</div>`;
-    const chip = (t) => `<a class="sc-chip" href="#/ativo/${t}">${logo(t)}<span class="sc-chip-tx"><b>${t}</b><small>${esc(A(t).nome)}</small></span><span class="sc-chip-v">${varHtml(val(t, "var_12m"))}<small>12 meses</small></span>${bdrDe[t] ? `<span class="sc-bdr" title="BDR negociado na B3">BDR ${bdrDe[t]}</span>` : ""}</a>`;
-    corpo = `<div class="sc-intro"><p class="sub" style="margin:0;max-width:820px">A infraestrutura de energia por trás da inteligência artificial, dividida em sete camadas, da geração de eletricidade até o data center. A divisão segue uma lista de estudo publicada no X em dezembro de 2026; as empresas são exemplos de cada classe, não fornecedoras confirmadas de projetos de IA.</p>${modoBt}</div>
-    ${ENERGIA_IA.map(([tit, sub, corC, l, txt], i) => {
-      const ts = l.filter((t) => D.univMap[t]);
-      return `<section class="sc-camada" style="--sc:${corC}"><div class="sc-cab"><span class="sc-num">${i + 1}</span><div><h2>${esc(tit)}</h2><span class="sc-sub">${esc(sub)}</span></div></div>
-        <p class="sc-txt">${esc(txt)}</p>
-        ${modo === "tabela" ? tabela(ts, cols) : `<div class="sc-chips">${ts.map(chip).join("")}</div>`}</section>`;
-    }).join("")}`;
-  }
+const SUPER_GRUPOS = [
+  ["energia", "Energia para IA", "A infraestrutura de energia por trás da inteligência artificial, em sete camadas, da geração de eletricidade até o data center. Segue uma lista de estudo publicada no X em dezembro de 2026; as empresas são exemplos de cada classe, não fornecedoras confirmadas de projetos de IA.", "Camada", () => ENERGIA_IA.map(([a, b, c, d, e]) => [a, b, c, d, e, ""])],
+  ["tecnologia", "Ondas de tecnologia", "Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com cinco empresas americanas em cada um.", "Onda", () => SUPERCICLO],
+];
+function pgSuperciclo(app) {
+  const cols = ["setor_micro", "valor_mercado_brl", "preco", "var_ano", "var_12m", "pl", "psr", "margem_bruta", "margem_liquida", "divliq_ebitda"];
+  const bdrDe = {};
+  Object.values(D.univMap).forEach((a) => { if (a.tipo && a.tipo.startsWith("BDR") && a.ticker_exterior) bdrDe[a.ticker_exterior] = a.ticker; });
+  const pilula = (t) => { const v = val(t, "var_12m"); return `<a class="sc-pil" href="#/ativo/${t}" title="${esc(A(t).nome)}${bdrDe[t] ? " · BDR " + bdrDe[t] : ""}">${logo(t)}<b>${t}</b>${ok(v) ? `<small class="${sinal(v)}">${v > 0 ? "+" : ""}${nf0.format(v * 100)}%</small>` : ""}${bdrDe[t] ? `<i class="sc-pil-bdr">BDR</i>` : ""}</a>`; };
+  const bloco = (g, [tit, sub, corC, l, txt, nota], i) => {
+    const ts = l.filter((t) => D.univMap[t]);
+    return `<section class="sc-camada" style="--sc:${corC}" data-g="${g}">
+      <div class="sc-linha">
+        <div class="sc-esq"><span class="sc-num">${i + 1}</span><div><h3>${esc(tit)}</h3><span class="sc-sub">${esc(sub)}</span></div></div>
+        <div class="sc-pils">${ts.map(pilula).join("")}</div>
+      </div>
+      <div class="sc-rodape"><p class="sc-txt">${esc(txt)}</p><button class="sc-exp" aria-expanded="false"><span>Expandir</span><i class="seta"></i></button></div>
+      <div class="sc-det" hidden>${tabela(ts, cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>
+    </section>`;
+  };
   app.innerHTML = `${trilha([["Próximos superciclos"]])}<div class="cab-pagina"><div><h1>Próximos superciclos</h1>
-    <p>Temas que podem puxar um ciclo longo de investimento, com as empresas de cada classe e os números de cada uma, para estudo.</p></div>${pilulasData()}</div>
-    <div style="margin:0 0 16px">${abas}</div>${corpo}
-    <p class="sub">Listas de terceiros, reproduzidas como tema de estudo. Não é recomendação de compra ou venda. Muitas dessas empresas ainda dão prejuízo e dependem de captar dinheiro; os preços costumam oscilar muito.</p>`;
+    <p>Temas que podem puxar um ciclo longo de investimento, com as empresas de cada classe. Clique em Expandir para ver os números de cada empresa.</p></div>${pilulasData()}</div>
+    ${SUPER_GRUPOS.map(([g, tit, intro, rot, itens]) => `<div class="sc-grupo">
+      <div class="sc-grupo-cab"><div><h2>${esc(tit)}</h2><p class="sub">${esc(intro)}</p></div><button class="btn-contorno sc-todas" data-g="${g}">Expandir todas</button></div>
+      ${itens().map((x, i) => bloco(g, x, i)).join("")}</div>`).join("")}
+    <p class="sub">Listas de terceiros, reproduzidas como tema de estudo. Não é recomendação de compra ou venda. Muitas dessas empresas ainda dão prejuízo e dependem de captar dinheiro; os preços costumam oscilar muito. A variação nas etiquetas é a dos últimos 12 meses.</p>`;
   ligarLinhas(app);
-  $$("#sc-tema button").forEach((b) => b.onclick = () => { location.hash = `#/superciclo?t=${b.dataset.v}`; });
-  $$("#sc-modo button").forEach((b) => b.onclick = () => { location.hash = `#/superciclo?t=energia&v=${b.dataset.v}`; });
+  const abrir = (sec, sim) => { const b = $(".sc-exp", sec); $(".sc-det", sec).hidden = !sim; sec.classList.toggle("aberta", sim); b.setAttribute("aria-expanded", sim); $("span", b).textContent = sim ? "Ocultar" : "Expandir"; };
+  $$(".sc-camada", app).forEach((sec) => { $(".sc-exp", sec).onclick = () => abrir(sec, $(".sc-det", sec).hidden); });
+  $$(".sc-todas", app).forEach((b) => b.onclick = () => {
+    const secs = $$(`.sc-camada[data-g="${b.dataset.g}"]`, app), sim = secs.some((x) => $(".sc-det", x).hidden);
+    secs.forEach((x) => abrir(x, sim)); b.textContent = sim ? "Ocultar todas" : "Expandir todas";
+  });
 }
 /* ---------------- Para estudar: lista pessoal de teses (ações, BDRs, FIIs e stocks), guardada no navegador */
 const estudarLer = () => lsGet("para_estudar", []);
