@@ -1,0 +1,94 @@
+{
+ "ticker": "EQT",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Maior produtora de gás natural dos EUA, na bacia de Marcellus, que anunciou a compra da Range Resources. Vende gás para usinas, indústrias e exportação, inclusive em contratos longos.",
+ "modelo": "A EQT extrai gás natural na região dos Apalaches (Pensilvânia, Ohio e Virgínia Ocidental) e é dona de dutos de coleta e transporte. A receita depende do volume produzido e do preço do gás, que oscila muito; a empresa usa proteção de preço e contratos de venda de longo prazo.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Produz nos EUA e vende no mercado americano e, por contratos, para exportação de gás liquefeito."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "O novo gasoduto POWER Pipeline ligará os campos da empresa à demanda crescente em Ohio."
+  },
+  {
+   "tema": "Gás natural liquefeito",
+   "relacao": "Assinou contrato de 10 anos de venda de gás liquefeito com a lituana Ignitis."
+  }
+ ],
+ "diferencial": {
+  "texto": "Tem um dos menores custos de produção do setor, grande estoque de poços e dutos próprios, o que dá integração vertical rara entre produtoras. A compra da Range ampliará a escala. O ponto fraco é a dependência do preço do gás, que pode cair muito.",
+  "concorrentes": [
+   "Expand Energy",
+   "Range Resources",
+   "Antero Resources",
+   "Coterra"
+  ],
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Custo baixo de produção e integração com dutos próprios, com grande estoque de reservas."
+  }
+ },
+ "potencial": {
+  "texto": "A compra da Range Resources criará, segundo a empresa, a maior produtora integrada de gás natural dos EUA. A empresa elevou o dividendo em 3%, para US$ 0,68 por ação ao ano.",
+  "metricas": [
+   {
+    "rotulo": "Dívida líquida",
+    "valor": "cerca de US$ 5,5 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Caixa das operações de US$ 1,08 bi no 3T26 e fluxo de caixa livre de US$ 283 mi. A dívida total era de US$ 5,6 bi e a dívida líquida, de cerca de US$ 5,5 bi.",
+  "caixa": "US$ 79 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Preço do gás natural.",
+  "Integração da Range Resources.",
+  "Licenças para novos gasodutos."
+ ],
+ "momento": "No 3T26 (divulgado em 27/10/2026), vendeu 583 bilhões de pés cúbicos equivalentes de gás, com investimento 10% abaixo do piso previsto e custo unitário no piso da projeção. Anunciou a compra da Range Resources.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Investimento de US$ 638 mi, 10% abaixo do piso previsto.",
+   "Custo operacional de US$ 1,09 por mil pés cúbicos, no piso da projeção."
+  ],
+  "negativos": [
+   "Preço do gás caiu durante o trimestre."
+  ],
+  "atencao": [
+   "Compra da Range Resources ainda precisa ser concluída."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de EQT (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/33213/000003321326000054/eqt-ex991earningsreleasexl.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/33213/000003321326000054/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/33213/000003321326000058/eqt-20260930.htm",
+   "data": "2026-10-28"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

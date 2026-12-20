@@ -1,0 +1,101 @@
+{
+ "ticker": "NRG",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Geradora de energia e varejista de eletricidade e gás nos EUA, com 8 milhões de clientes. Ampliou o parque de usinas com a compra de ativos da LS Power e tem projeto de 1,2 GW para data centers.",
+ "modelo": "A NRG produz eletricidade em usinas a gás, carvão e outras fontes, sobretudo no Texas e no leste dos EUA, e vende energia e gás diretamente a residências e empresas com marcas como Reliant e Direct Energy, além de serviços residenciais. Ganha com a margem entre o custo de gerar ou comprar energia e o preço de venda, com receita de capacidade nos mercados do leste.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Opera nos EUA, com foco no Texas (ERCOT) e nos mercados do leste (PJM e Nova York)."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "Tem projeto de 1,2 GW no modelo em que o data center traz a própria geração (BYOP), que a empresa diz seguir no cronograma."
+  },
+  {
+   "tema": "Demanda por energia",
+   "relacao": "Preços de capacidade mais altos no leste dos EUA aumentaram o resultado do 3T26, segundo a empresa."
+  }
+ ],
+ "diferencial": {
+  "texto": "Combina geração própria com uma grande base de clientes no varejo, o que reduz a exposição a preços de atacado. A escala no Texas e no leste e a compra dos ativos da LS Power ampliaram o porte. É mais endividada que geradoras de perfil semelhante e parte do lucro contábil oscila com derivativos de proteção.",
+  "concorrentes": [
+   "Vistra",
+   "Constellation",
+   "Talen Energy",
+   "Calpine"
+  ],
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Escala em geração e varejo de energia, com base de 8 milhões de clientes que ajuda a vender a energia própria."
+  }
+ },
+ "potencial": {
+  "texto": "A empresa reafirmou a projeção de 2026 e lançou a de 2027. Anunciou acordo de US$ 4 bi para vender parte das usinas, com o dinheiro destinado a recompra de ações e redução de dívida. O projeto de 1,2 GW para data center segue, segundo a empresa, dentro do previsto.",
+  "metricas": [
+   {
+    "rotulo": "Venda de usinas anunciada",
+    "valor": "US$ 4 bi",
+    "periodo": "nov/2026"
+   },
+   {
+    "rotulo": "Ebitda ajustado no trimestre",
+    "valor": "US$ 2,01 bi",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 1,19 bi nos nove meses até setembro de 2026, ante US$ 798 mi um ano antes, e caixa das operações de US$ 2,05 bi no mesmo período. A dívida de longo prazo era de US$ 23,1 bi em setembro, elevada pela compra dos ativos da LS Power, e o caixa era de US$ 148 mi.",
+  "caixa": "US$ 148 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dívida elevada após a compra de ativos da LS Power.",
+  "Lucro contábil oscila com derivativos ligados ao gás natural.",
+  "Clima e preços de energia no Texas."
+ ],
+ "momento": "No 3T26 (divulgado em 09/11/2026), o lucro líquido subiu para US$ 561 mi, de US$ 152 mi, com a contribuição dos ativos comprados da LS Power e preços de capacidade mais altos. O lucro ajustado por ação foi de US$ 4,68, ante US$ 2,78.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Lucro líquido de US$ 561 mi, ante US$ 152 mi no 3T25.",
+   "Ebitda ajustado de US$ 2,01 bi, ante US$ 1,21 bi.",
+   "Caixa das operações de US$ 1,10 bi, ante US$ 484 mi."
+  ],
+  "negativos": [
+   "Perdas contábeis com derivativos pela queda do gás natural.",
+   "Juros e depreciação maiores pela compra dos ativos da LS Power."
+  ],
+  "atencao": [
+   "Venda de US$ 4 bi em usinas ainda depende de conclusão."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de NRG (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000025/nrg-20260930.htm",
+   "data": "2026-11-09"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

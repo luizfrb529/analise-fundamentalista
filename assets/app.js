@@ -517,7 +517,7 @@ async function render() {
     else if (r === "filtros") pgFiltros(app);
     else if (r === "estudar") pgEstudar(app);
     else if (r === "saudaveis") pgSaudaveis(app, q);
-    else if (r === "superciclo") pgSuperciclo(app);
+    else if (r === "superciclo") pgSuperciclo(app, q);
     else if (r === "commodities") await pgCommodities(app);
     else if (r === "juros") await pgJuros(app, q);
     else if (r === "bitcoin") await pgBitcoin(app);
@@ -2551,13 +2551,53 @@ const SUPERCICLO = [
   ["Onda 7", "Edição genética", ["CRSP", "NTLA", "BEAM", "EDIT", "SANA"], ""],
   ["Onda 8", "Estágio final da aplicação de IA", ["PLTR", "SOUN", "AI", "PATH", "UPST"], ""],
 ];
-function pgSuperciclo(app) {
+/* Energia para IA: as 7 camadas da infraestrutura de energia por trás da IA (lista de estudo publicada no X, dez/2026) */
+const ENERGIA_IA = [
+  ["Geração de energia e concessionárias", "Fornecimento de eletricidade", "#3b6fb6", ["VST", "CEG", "TLN", "NRG", "NEE", "ETR"],
+    "Quem produz e entrega a eletricidade da rede: donas de usinas (gás, nuclear, carvão e renováveis) e concessionárias reguladas. Data centers de IA consomem tanto quanto cidades, e essas empresas fecham contratos longos de fornecimento com as grandes de tecnologia."],
+  ["Energia no local e células a combustível", "Energia gerada no próprio data center", "#2f8f63", ["BE", "GEV", "CAT", "CMI"],
+    "Equipamentos para gerar energia dentro ou ao lado do data center, sem esperar a ligação com a rede: turbinas a gás, geradores a diesel e a gás e células a combustível. Servem como fonte principal ou como reserva."],
+  ["Gás natural e gasodutos", "Combustível e transporte", "#b07a2a", ["WMB", "KMI", "ET", "EQT"],
+    "Produtoras de gás natural e donas de gasodutos. O gás é a principal fonte das novas usinas que atendem data centers nos EUA; gasodutos ganham tarifas em contratos longos, pouco dependentes do preço do gás."],
+  ["Nuclear e urânio", "Energia firme e combustível", "#7a5bb5", ["OKLO", "SMR", "CCJ", "LEU", "UEC"],
+    "Reatores nucleares pequenos e modulares em desenvolvimento, mineradoras de urânio e fornecedoras de combustível enriquecido. A nuclear gera energia constante e sem carbono, mas os reatores novos ainda dependem de licenças e de provar a tecnologia."],
+  ["Solar e armazenamento de energia", "Renováveis e baterias", "#2c7f8a", ["TE", "FSLR", "FLNC", "EOSE"],
+    "Fabricantes de painéis solares e de sistemas de baterias. A solar é a fonte mais rápida de instalar; as baterias guardam a energia para quando o sol não brilha e estabilizam a rede diante dos picos de consumo."],
+  ["Infraestrutura elétrica e resfriamento", "Distribuição de energia e controle de calor", "#a8455e", ["FPS", "ETN", "VRT", "PWR", "HUBB", "MOD"],
+    "Transformadores, painéis, cabos e obras de rede que levam a energia até os servidores, além dos sistemas que retiram o calor dos chips. Chips de IA esquentam mais e exigem resfriamento mais potente, inclusive com líquido."],
+  ["Data centers e nuvem de IA", "Capacidade de computação com energia garantida", "#2d6b52", ["IREN", "CIFR", "WULF", "APLD", "CORZ", "NBIS", "CRWV", "HUT", "GLXY"],
+    "Empresas que constroem ou alugam data centers para IA. Muitas eram mineradoras de bitcoin e aproveitam a energia que já tinham contratada; o recurso escasso hoje é energia disponível, não terreno."],
+];
+const SUPER_TEMAS = [["energia", "Energia para IA"], ["tecnologia", "Ondas de tecnologia"]];
+function pgSuperciclo(app, q = new URLSearchParams()) {
+  const tema = SUPER_TEMAS.some(([k]) => k === q.get("t")) ? q.get("t") : "energia";
+  const modo = q.get("v") === "tabela" ? "tabela" : "camadas";
   const cols = ["setor_micro", "valor_mercado_brl", "preco", "var_ano", "var_12m", "psr", "margem_bruta", "margem_liquida"];
-  app.innerHTML = `${trilha([["Próximo superciclo"]])}<div class="cab-pagina"><div><h1>Próximo superciclo</h1>
-    <p>Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com cinco empresas americanas em cada um. Aqui estão os números de cada empresa, para estudo.</p></div>${pilulasData()}</div>
-    ${SUPERCICLO.map(([o, tema, l, nota]) => { const ts = l.filter((t) => D.univMap[t]); return `<div class="cartao" style="margin-bottom:14px"><h2 class="titulo-barra">${o}: ${esc(tema)}</h2>${tabela(ts, cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>`; }).join("")}
-    <p class="sub">Lista de terceiros, reproduzida como tema de estudo. Não é recomendação de compra ou venda. Muitas dessas empresas ainda dão prejuízo e dependem de captar dinheiro; os preços costumam oscilar muito.</p>`;
+  const abas = `<div class="abas" id="sc-tema" style="margin:0">${SUPER_TEMAS.map(([k, n]) => `<button data-v="${k}" class="${k === tema ? "ativo" : ""}">${n}</button>`).join("")}</div>`;
+  let corpo;
+  if (tema === "tecnologia") {
+    corpo = `<p class="sub" style="margin:0 0 14px">Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com cinco empresas americanas em cada um.</p>
+    ${SUPERCICLO.map(([o, tm, l, nota]) => { const ts = l.filter((t) => D.univMap[t]); return `<div class="cartao" style="margin-bottom:14px"><h2 class="titulo-barra">${o}: ${esc(tm)}</h2>${tabela(ts, cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>`; }).join("")}`;
+  } else {
+    const bdrDe = {};
+    Object.values(D.univMap).forEach((a) => { if (a.tipo && a.tipo.startsWith("BDR") && a.ticker_exterior) bdrDe[a.ticker_exterior] = a.ticker; });
+    const modoBt = `<div class="abas" id="sc-modo" style="margin:0">${[["camadas", "Camadas"], ["tabela", "Números"]].map(([k, n]) => `<button data-v="${k}" class="${k === modo ? "ativo" : ""}">${n}</button>`).join("")}</div>`;
+    const chip = (t) => `<a class="sc-chip" href="#/ativo/${t}">${logo(t)}<span class="sc-chip-tx"><b>${t}</b><small>${esc(A(t).nome)}</small></span><span class="sc-chip-v">${varHtml(val(t, "var_12m"))}<small>12 meses</small></span>${bdrDe[t] ? `<span class="sc-bdr" title="BDR negociado na B3">BDR ${bdrDe[t]}</span>` : ""}</a>`;
+    corpo = `<div class="sc-intro"><p class="sub" style="margin:0;max-width:820px">A infraestrutura de energia por trás da inteligência artificial, dividida em sete camadas, da geração de eletricidade até o data center. A divisão segue uma lista de estudo publicada no X em dezembro de 2026; as empresas são exemplos de cada classe, não fornecedoras confirmadas de projetos de IA.</p>${modoBt}</div>
+    ${ENERGIA_IA.map(([tit, sub, corC, l, txt], i) => {
+      const ts = l.filter((t) => D.univMap[t]);
+      return `<section class="sc-camada" style="--sc:${corC}"><div class="sc-cab"><span class="sc-num">${i + 1}</span><div><h2>${esc(tit)}</h2><span class="sc-sub">${esc(sub)}</span></div></div>
+        <p class="sc-txt">${esc(txt)}</p>
+        ${modo === "tabela" ? tabela(ts, cols) : `<div class="sc-chips">${ts.map(chip).join("")}</div>`}</section>`;
+    }).join("")}`;
+  }
+  app.innerHTML = `${trilha([["Próximos superciclos"]])}<div class="cab-pagina"><div><h1>Próximos superciclos</h1>
+    <p>Temas que podem puxar um ciclo longo de investimento, com as empresas de cada classe e os números de cada uma, para estudo.</p></div>${pilulasData()}</div>
+    <div style="margin:0 0 16px">${abas}</div>${corpo}
+    <p class="sub">Listas de terceiros, reproduzidas como tema de estudo. Não é recomendação de compra ou venda. Muitas dessas empresas ainda dão prejuízo e dependem de captar dinheiro; os preços costumam oscilar muito.</p>`;
   ligarLinhas(app);
+  $$("#sc-tema button").forEach((b) => b.onclick = () => { location.hash = `#/superciclo?t=${b.dataset.v}`; });
+  $$("#sc-modo button").forEach((b) => b.onclick = () => { location.hash = `#/superciclo?t=energia&v=${b.dataset.v}`; });
 }
 /* ---------------- Para estudar: lista pessoal de teses (ações, BDRs, FIIs e stocks), guardada no navegador */
 const estudarLer = () => lsGet("para_estudar", []);

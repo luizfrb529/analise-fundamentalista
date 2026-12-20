@@ -1,0 +1,94 @@
+{
+ "ticker": "ETR",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Concessionária de energia do sul dos EUA (Arkansas, Louisiana, Mississippi, Texas e Nova Orleans), com contratos para grandes data centers, como o do Google no Arkansas.",
+ "modelo": "A Entergy gera, transmite e distribui eletricidade para cerca de 3 milhões de clientes em quatro estados do sul dos EUA. Atua em mercado regulado: as tarifas são aprovadas pelos órgãos reguladores estaduais, que remuneram o capital investido na rede e nas usinas.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Opera apenas nos EUA, em Arkansas, Louisiana, Mississippi e Texas, além de Nova Orleans."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "A subsidiária do Arkansas ampliou o contrato de fornecimento com o Google, segundo a empresa."
+  },
+  {
+   "tema": "Demanda industrial",
+   "relacao": "A região tem forte expansão industrial e de gás natural liquefeito, que eleva o consumo de energia."
+  }
+ ],
+ "diferencial": {
+  "texto": "Como concessionária regulada, tem monopólio de distribuição na sua área, com remuneração definida pelos reguladores. A região do Golfo atrai indústrias e data centers pelo custo de energia. O lado fraco é a exposição a furacões e tempestades, que geram custos de reconstrução.",
+  "concorrentes": [
+   "Southern Company",
+   "Duke Energy",
+   "NextEra Energy",
+   "AEP"
+  ],
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Monopólio regulado de distribuição de energia em quatro estados, com tarifas que remuneram o capital investido."
+  }
+ },
+ "potencial": {
+  "texto": "A empresa estreitou a faixa de projeção de lucro de 2026 e manteve as metas de longo prazo. Teve aprovada linha de transmissão de US$ 1,2 bi na Louisiana e colocou em operação a usina Orange County no Texas. O conselho elevou o dividendo trimestral em 6%, para US$ 0,68.",
+  "metricas": [
+   {
+    "rotulo": "Dividendo trimestral",
+    "valor": "US$ 0,68 (alta de 6%)",
+    "periodo": "nov/2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 1,81 bi nos nove meses até setembro de 2026, ante US$ 1,52 bi um ano antes. Como toda concessionária, investe muito na rede e se financia com dívida e emissões, com dívida de longo prazo acima de US$ 30 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Furacões e tempestades na costa do Golfo.",
+  "Decisões dos reguladores sobre tarifas.",
+  "Necessidade de muito investimento financiado com dívida."
+ ],
+ "momento": "No 3T26 (divulgado em 02/11/2026), o lucro foi de US$ 940 mi, ou US$ 1,98 por ação, ante US$ 694 mi (US$ 1,53) no 3T25, ajudado pelo clima mais quente, que somou cerca de US$ 0,24 por ação.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Lucro por ação de US$ 1,98, ante US$ 1,53 no 3T25.",
+   "Dividendo trimestral elevado em 6%, para US$ 0,68."
+  ],
+  "negativos": [
+   "Parte da alta (cerca de US$ 0,24 por ação) veio do clima, que não se repete todo ano."
+  ],
+  "atencao": [
+   "Custos da tempestade de inverno Fern em processo de securitização no Mississippi."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Entergy (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/65984/000006598426000322/earningsrelease3q26_ex991.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/65984/000006598426000322/",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/65984/000006598426000325/etr-20260930.htm",
+   "data": "2026-11-02"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

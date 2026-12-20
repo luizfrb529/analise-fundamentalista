@@ -1,0 +1,96 @@
+{
+ "ticker": "HUBB",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante americana de equipamentos elétricos para redes de energia e para instalações como data centers. As vendas da divisão elétrica subiram 51% no 3T26.",
+ "modelo": "A Hubbell fabrica componentes para concessionárias (conectores, isoladores, medidores e automação de rede) e equipamentos elétricos para prédios, fábricas e data centers. Vende principalmente por distribuidores e diretamente a concessionárias.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Connecticut (EUA); a maior parte das vendas é nos EUA."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "A divisão Electrical Solutions cresceu mais de 20% sem aquisições, puxada por data centers, segundo a empresa."
+  },
+  {
+   "tema": "Modernização da rede",
+   "relacao": "Demanda forte de transmissão, distribuição e subestações de concessionárias."
+  }
+ ],
+ "diferencial": {
+  "texto": "Tem marcas conhecidas por eletricistas e concessionárias, ampla linha de produtos especificados em projetos e relação longa com as concessionárias. O ponto fraco é a exposição a preços de matérias-primas como cobre e aço.",
+  "concorrentes": [
+   "Eaton",
+   "ABB",
+   "Schneider Electric",
+   "nVent",
+   "Siemens"
+  ],
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Marcas e produtos especificados por concessionárias e eletricistas há décadas, o que dificulta a troca."
+  }
+ },
+ "potencial": {
+  "texto": "A empresa elevou a projeção de lucro ajustado por ação de 2026 para US$ 20,40 a US$ 20,60, puxada pelo crescimento da divisão elétrica, e diz que a carteira de pedidos continuou crescendo.",
+  "metricas": [
+   {
+    "rotulo": "Lucro ajustado por ação projetado",
+    "valor": "US$ 20,40 a US$ 20,60",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 4,94 por ação no 3T26, com margem operacional de 21,8%. Tinha US$ 334 mi em caixa e US$ 4,8 bi em dívida de longo prazo em setembro de 2026, após aquisições.",
+  "caixa": "US$ 334 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Custo de cobre, aço e outras matérias-primas.",
+  "Integração de aquisições.",
+  "Ciclo de investimento das concessionárias."
+ ],
+ "momento": "No 3T26 (divulgado em 27/10/2026), a receita subiu 25%, para cerca de US$ 1,87 bi (11% sem aquisições), e o lucro ajustado por ação subiu 14%, para US$ 5,91. A projeção do ano foi elevada.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-27",
+  "positivos": [
+   "Receita 25% maior, com 11% de crescimento orgânico.",
+   "Divisão elétrica com alta de 51% nas vendas.",
+   "Margem operacional ajustada de 25,5%, alta de 1,6 ponto."
+  ],
+  "negativos": [
+   "Grid Automation teve queda de cerca de 4% nas vendas."
+  ],
+  "atencao": [
+   "Parte do crescimento veio de aquisições (13 pontos)."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Hubbell (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/exhibit991_10272026.htm",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/",
+   "data": "2026-10-27"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/48898/000162828026067729/hubb-20260930.htm",
+   "data": "2026-10-28"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

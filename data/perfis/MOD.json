@@ -1,0 +1,90 @@
+{
+ "ticker": "MOD",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Antiga Modine, rebatizada Modexus em novembro de 2026: fabrica sistemas de resfriamento para data centers e climatização comercial. As vendas para data centers quase dobraram no trimestre.",
+ "modelo": "A empresa projeta e fabrica sistemas de gerenciamento térmico: resfriadores e unidades de ar para data centers e equipamentos de climatização comercial. Em outubro de 2026 separou o antigo negócio de peças térmicas para veículos (Performance Technologies) em outra empresa.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Wisconsin (EUA), com fábricas nos EUA, Europa e Ásia."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "As vendas da divisão de data centers subiram 95% no trimestre, com pedidos e carteira recordes, segundo a empresa."
+  },
+  {
+   "tema": "Resfriamento",
+   "relacao": "Chips de IA geram mais calor e exigem sistemas de resfriamento mais potentes."
+  }
+ ],
+ "diferencial": {
+  "texto": "Tem experiência longa em troca de calor e contratos com grandes clientes de data centers. A separação do negócio automotivo deixou a empresa focada em resfriamento. O ponto fraco é a margem menor que a de rivais maiores e a concorrência com Vertiv, Schneider e Trane.",
+  "concorrentes": [
+   "Vertiv",
+   "Schneider Electric",
+   "Trane",
+   "Johnson Controls"
+  ],
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Engenharia térmica e clientes em data centers, mas concorre com rivais maiores e de margem mais alta."
+  }
+ },
+ "potencial": {
+  "texto": "A empresa elevou a projeção de receita do negócio principal após a separação. Fechou contratos de longo prazo com fornecedores para atender a carteira de pedidos recorde de data centers.",
+  "metricas": []
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 30,3 mi no trimestre até setembro de 2026, menor que um ano antes por um imposto de US$ 29,5 mi ligado à separação. O Ebitda ajustado subiu 31%, para US$ 136,2 mi. Tinha US$ 151 mi em caixa.",
+  "caixa": "US$ 151 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Execução da carteira recorde de data centers.",
+  "Concorrência de rivais maiores.",
+  "Custos da separação do negócio automotivo."
+ ],
+ "momento": "No trimestre até 30/09/2026 (3T26; 2T fiscal 27 da empresa, divulgado em 03/11/2026), a receita subiu 35%, para US$ 994,4 mi, e o lucro ajustado por ação subiu 27%, para US$ 1,35. O lucro contábil caiu 32% por impostos da separação.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Receita de US$ 994,4 mi, alta de 35%.",
+   "Vendas de data centers 95% maiores.",
+   "Lucro ajustado por ação de US$ 1,35, alta de 27%."
+  ],
+  "negativos": [
+   "Lucro líquido caiu 32%, para US$ 30,3 mi.",
+   "Margem bruta caiu 1,6 ponto, para 20,7%."
+  ],
+  "atencao": [
+   "Separação do negócio automotivo concluída em 01/10/2026."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Modine (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/mod-ex99d1.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926122032/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926122523/mod-20260930x10q.htm",
+   "data": "2026-11-04"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

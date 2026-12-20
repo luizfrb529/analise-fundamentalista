@@ -1,0 +1,97 @@
+{
+ "ticker": "CMI",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fabricante americana de motores diesel e a gás, geradores e componentes. A divisão de geração de energia cresce com a demanda de data centers por geradores de reserva.",
+ "modelo": "A Cummins projeta, fabrica e vende motores para caminhões, ônibus, máquinas e embarcações, além de geradores e sistemas de energia, filtros, peças e transmissões. Os clientes são montadoras de caminhões, fabricantes de equipamentos e operadores de data centers, hospitais e indústrias.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede em Indiana (EUA); vende no mundo todo. No 3T26 as vendas na América do Norte subiram 15% e as internacionais 11%."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "A empresa diz que a demanda global por equipamentos de geração de energia segue muito forte pela construção de data centers; também foi escolhida para fornecer baterias de armazenamento a um grande data center nos EUA."
+  }
+ ],
+ "diferencial": {
+  "texto": "Tem marca forte, grande rede de assistência técnica no mundo e escala em motores e geradores de alta potência. A demanda por geradores para data centers está forte. O ponto fraco é a exposição ao ciclo de caminhões e picapes e a transição para veículos elétricos.",
+  "concorrentes": [
+   "Caterpillar",
+   "Rolls-Royce (MTU)",
+   "Generac",
+   "Volvo",
+   "Daimler Truck"
+  ],
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Escala e rede global de serviço em motores e geradores de alta potência, com marca reconhecida."
+  }
+ },
+ "potencial": {
+  "texto": "A empresa projeta alta de cerca de 10% na receita de 2026 (antes, 10% a 13%) e margem Ebitda de cerca de 18,2%. Espera receita recorde no 4T26 e mantém a meta de devolver 50% do caixa das operações aos acionistas.",
+  "metricas": [
+   {
+    "rotulo": "Crescimento de receita projetado",
+    "valor": "cerca de 10%",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Margem Ebitda projetada",
+    "valor": "cerca de 18,2%",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 1,14 bi no 3T26, com margem Ebitda recorde de 18,9%. Devolveu US$ 661 mi aos acionistas no trimestre em dividendos e recompras e elevou o dividendo trimestral para US$ 2,20, o 17º aumento anual seguido.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Queda na demanda por picapes nos EUA.",
+  "Ciclo de caminhões pesados.",
+  "Transição para veículos elétricos."
+ ],
+ "momento": "No 3T26 (divulgado em 05/11/2026), a receita subiu 13%, para US$ 9,4 bi, e o lucro foi de US$ 1,14 bi (US$ 8,25 por ação), ante US$ 536 mi no 3T25, que tinha baixas de US$ 240 mi. A projeção de receita do ano foi reduzida pela fraqueza das picapes.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Receita de US$ 9,4 bi, alta de 13%.",
+   "Margem Ebitda recorde de 18,9%, ante 14,3%.",
+   "Lucro por ação de US$ 8,25, ante US$ 3,86."
+  ],
+  "negativos": [
+   "Projeção de receita do ano reduzida para cerca de 10%, de 10% a 13%."
+  ],
+  "atencao": [
+   "Demanda por picapes na América do Norte deve seguir fraca até o fim do ano."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Cummins (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/cmi2026q38-kex99.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

@@ -1,0 +1,100 @@
+{
+ "ticker": "KMI",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Uma das maiores empresas de infraestrutura de energia dos EUA, com extensa rede de gasodutos e terminais. Tem carteira recorde de US$ 13,2 bi em projetos de gás natural.",
+ "modelo": "A Kinder Morgan opera gasodutos, terminais e dutos de derivados de petróleo e CO2. A maior parte do resultado vem de tarifas de transporte e armazenagem em contratos longos com clientes de boa qualidade de crédito, pouco dependentes do preço do gás.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Opera nos EUA, com gasodutos no Texas, no Golfo, no sudeste e no meio-oeste."
+ },
+ "temas": [
+  {
+   "tema": "Demanda de energia e data centers",
+   "relacao": "A empresa atribui o crescimento do negócio de gás à exportação de gás liquefeito, à maior demanda de usinas e à expansão industrial."
+  },
+  {
+   "tema": "Novos gasodutos",
+   "relacao": "Projetos como o Southeast Connector e o Permian Link terão capacidade de mais de 2,5 bilhões de pés cúbicos por dia cada."
+  }
+ ],
+ "diferencial": {
+  "texto": "A rede de dutos é extensa, estratégica e muito difícil de replicar pelo custo e pelas licenças. Os contratos longos baseados em tarifa dão previsibilidade ao caixa. O lado fraco é a dívida elevada e o crescimento mais lento que o de empresas de tecnologia.",
+  "concorrentes": [
+   "Williams",
+   "Energy Transfer",
+   "Enbridge",
+   "TC Energy"
+  ],
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Rede de dutos estratégica e difícil de replicar, com contratos longos de tarifa fixa."
+  }
+ },
+ "potencial": {
+  "texto": "A carteira de projetos de expansão chegou a US$ 14,4 bi, dos quais US$ 13,2 bi em gás natural, a maior da história da empresa. O dividendo anualizado é de US$ 1,19 por ação, alta de 2%.",
+  "metricas": [
+   {
+    "rotulo": "Carteira de projetos",
+    "valor": "US$ 14,4 bi",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Dividendo anualizado",
+    "valor": "US$ 1,19",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 764 mi no 3T26, ante US$ 628 mi, e Ebitda ajustado de US$ 2,18 bi. A empresa tinha US$ 918 mi em caixa e dívida de longo prazo acima de US$ 30 bi.",
+  "caixa": "US$ 918 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dívida elevada.",
+  "Custos e licenças dos novos gasodutos.",
+  "Mudanças regulatórias nas tarifas."
+ ],
+ "momento": "No 3T26 (divulgado em 21/10/2026), resultado recorde: lucro de US$ 764 mi, alta de 22%, lucro por ação de US$ 0,34, alta de 21%, e Ebitda ajustado de US$ 2,18 bi, alta de 9%.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-10-21",
+  "positivos": [
+   "Lucro por ação de US$ 0,34, alta de 21%.",
+   "Ebitda ajustado de US$ 2,18 bi, alta de 9%.",
+   "Carteira de projetos de gás recorde de US$ 13,2 bi."
+  ],
+  "negativos": [
+   "Alta do dividendo de 2%, bem abaixo do crescimento do lucro."
+  ],
+  "atencao": [
+   "Novos gasodutos de grande porte dependem de licenças."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Kinder Morgan (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1506307/000150630726000130/kmi2026q38-kex991.htm",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1506307/000150630726000130/",
+   "data": "2026-10-21"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1506307/000150630726000132/kmi-20260930.htm",
+   "data": "2026-10-23"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

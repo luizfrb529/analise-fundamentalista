@@ -1,0 +1,95 @@
+{
+ "ticker": "WMB",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Dona do Transco, maior gasoduto dos EUA, e de redes de coleta e armazenagem de gás. Começou a construir usinas a gás dedicadas a data centers, como o projeto Socrates.",
+ "modelo": "A Williams transporta, armazena e processa gás natural. Seu principal ativo é o Transco, que leva gás do Texas e do Golfo até Nova York. Ganha sobretudo com tarifas de transporte em contratos longos, pouco dependentes do preço do gás.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Opera nos EUA, com rede que cobre a costa leste, o Golfo do México, as Montanhas Rochosas e a região de Haynesville."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "O projeto Socrates, de geração a gás para um data center, entrou em operação antes do prazo, e a empresa diz negociar outros projetos de energia."
+  },
+  {
+   "tema": "Gás natural liquefeito",
+   "relacao": "A compra da Momentum Midstream reforçou a posição em Haynesville para atender exportação de gás, usinas e indústrias."
+  }
+ ],
+ "diferencial": {
+  "texto": "Gasodutos são caros e demoram anos para obter licença, o que cria forte barreira de entrada. O Transco atende a região mais populosa dos EUA, com contratos longos e tarifas reguladas. O ponto fraco é a dívida alta e a dependência de aprovações ambientais para novos projetos.",
+  "concorrentes": [
+   "Kinder Morgan",
+   "Energy Transfer",
+   "Enbridge",
+   "TC Energy"
+  ],
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Rede de gasodutos difícil de replicar, com licenças demoradas e contratos longos de transporte."
+  }
+ },
+ "potencial": {
+  "texto": "A empresa diz caminhar para a metade de cima da projeção de Ebitda ajustado de 2026, de US$ 8,3 bi a US$ 8,5 bi, e mantém a meta de crescimento do Ebitda de mais de 11% ao ano até 2030.",
+  "metricas": [
+   {
+    "rotulo": "Ebitda ajustado projetado",
+    "valor": "US$ 8,3 bi a US$ 8,5 bi",
+    "periodo": "2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro de US$ 699 mi no 3T26, alta de 8%, e caixa das operações de US$ 1,51 bi no trimestre. O fluxo disponível cobre 2,42 vezes o dividendo. A dívida de longo prazo passa de US$ 28 bi.",
+  "caixa": null,
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Dívida elevada.",
+  "Licenças ambientais para novos gasodutos.",
+  "Execução dos projetos de geração de energia."
+ ],
+ "momento": "No 3T26 (divulgado em 02/11/2026), o lucro líquido subiu 8%, para US$ 699 mi (US$ 0,56 por ação), e o Ebitda ajustado subiu 6%, para US$ 2,04 bi. A empresa concluiu a compra da Momentum Midstream.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-02",
+  "positivos": [
+   "Lucro líquido de US$ 699 mi, alta de 8%.",
+   "Ebitda ajustado de US$ 2,04 bi, alta de 6%.",
+   "Projeto Socrates em operação antes do prazo."
+  ],
+  "negativos": [
+   "Crescimento do Ebitda no trimestre (6%) abaixo do acumulado do ano (9%)."
+  ],
+  "atencao": [
+   "Novos projetos de energia ainda não anunciados formalmente."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Williams (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/107263/000010726326000035/wmb_20260930xer.htm",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/107263/000010726326000035/",
+   "data": "2026-11-02"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/107263/000010726326000036/wmb-20260930.htm",
+   "data": "2026-11-02"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

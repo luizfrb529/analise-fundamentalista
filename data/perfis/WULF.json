@@ -1,0 +1,101 @@
+{
+ "ticker": "WULF",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Dona de data centers alugados para computação de IA, ex-mineradora de bitcoin. Tem contrato de 20 anos com a Anthropic, de cerca de US$ 19 bi, com garantia do Google no financiamento.",
+ "modelo": "A TeraWulf constrói e opera campi de data centers com energia contratada e aluga a capacidade para empresas de IA e nuvem (HPC). Ainda minera bitcoin, mas o aluguel para HPC já é 83% da receita.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Opera nos EUA: Lake Mariner (Nova York) e os campi Justified e Muskie (Kentucky)."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "Contrato de 20 anos com a Anthropic para cerca de 401 MW, com receita contratada de cerca de US$ 19 bi."
+  },
+  {
+   "tema": "Bitcoin",
+   "relacao": "A mineração de bitcoin ainda gera parte da receita, cada vez menor."
+  }
+ ],
+ "diferencial": {
+  "texto": "O diferencial é ter energia contratada em grande escala e terrenos prontos, recurso escasso para data centers de IA. Os contratos longos com a Anthropic e outros clientes dão visibilidade. O ponto fraco é a necessidade de muito capital, a execução das obras e a concentração em poucos clientes.",
+  "concorrentes": [
+   "IREN",
+   "Cipher Digital",
+   "Applied Digital",
+   "Core Scientific",
+   "CoreWeave"
+  ],
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Energia contratada e terrenos prontos ajudam, mas rivais buscam o mesmo e a execução ainda está em curso."
+  }
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, 102 MW já geram receita em Lake Mariner e outros 336 MW estão em construção. O campus Justified deve começar a ser entregue no fim de 2027, e o Muskie teve a energia contratada ampliada para 1 GW. A meta é contratar 250 a 500 MW por ano.",
+  "metricas": [
+   {
+    "rotulo": "Contrato com a Anthropic",
+    "valor": "cerca de US$ 19 bi em 20 anos",
+    "periodo": "nov/2026"
+   },
+   {
+    "rotulo": "Capacidade em construção",
+    "valor": "336 MW",
+    "periodo": "3T26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "O lucro de US$ 709,9 mi no 3T26 veio de ganho contábil com warrants; o Ebitda ajustado foi negativo em US$ 12,8 mi. A empresa tinha cerca de US$ 2,4 bi em caixa (incluindo caixa restrito) e se financia com dívida e emissões para as obras.",
+  "caixa": "cerca de US$ 2,4 bi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Execução e custo das obras.",
+  "Dependência de poucos clientes.",
+  "Necessidade de muito capital e diluição.",
+  "Lucro contábil distorcido por warrants."
+ ],
+ "momento": "No 3T26 (divulgado em 06/11/2026), a receita foi de US$ 76,2 mi, dos quais US$ 63,0 mi de aluguel para HPC. O lucro contábil de US$ 709,9 mi veio da variação de warrants; o Ebitda ajustado foi negativo.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-06",
+  "positivos": [
+   "Receita de US$ 76,2 mi, com 83% de aluguel para HPC.",
+   "Garantia do Google para o financiamento do contrato com a Anthropic."
+  ],
+  "negativos": [
+   "Ebitda ajustado negativo em US$ 12,8 mi."
+  ],
+  "atencao": [
+   "Lucro do trimestre veio de ganho contábil não recorrente com warrants."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de TeraWulf (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/a_wulfearningsreleaseq32026.htm",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm",
+   "data": "2026-11-06"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

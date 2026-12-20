@@ -1,0 +1,102 @@
+{
+ "ticker": "FLNC",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Fornecedora de sistemas de armazenamento de energia em baterias para concessionárias e grandes consumidores, criada pela Siemens e pela AES. Tem carteira recorde de US$ 8,9 bi, mas teve prejuízo em 2026.",
+ "modelo": "A Fluence projeta e entrega sistemas de baterias em escala de rede (produto Smartstack), presta serviços de operação e vende software que otimiza a compra e venda de energia armazenada. Os clientes são concessionárias, geradoras de energia renovável e grandes consumidores.",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Sede na Virgínia (EUA); vende nos EUA, Europa, Austrália e Ásia."
+ },
+ "temas": [
+  {
+   "tema": "Armazenamento de energia",
+   "relacao": "Pedidos recordes de US$ 3,5 bi no último trimestre do ano fiscal, mais que o total de 2025."
+  },
+  {
+   "tema": "Data centers e IA",
+   "relacao": "Baterias ajudam a estabilizar a rede diante da demanda crescente de data centers."
+  }
+ ],
+ "diferencial": {
+  "texto": "Tem uma das maiores bases instaladas de baterias de rede do mundo e nasceu da Siemens e da AES. O produto Smartstack tem alta densidade de energia. O ponto fraco é a margem muito baixa, os atrasos do fabricante terceirizado e a concorrência de fabricantes chineses e da Tesla.",
+  "concorrentes": [
+   "Tesla Energy",
+   "Sungrow",
+   "Wärtsilä",
+   "BYD",
+   "CATL"
+  ],
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Base instalada grande, mas margens baixas e forte concorrência chinesa limitam a vantagem."
+  }
+ },
+ "potencial": {
+  "texto": "Segundo a empresa, a carteira de pedidos chegou a US$ 8,9 bi em setembro de 2026, ante US$ 5,3 bi um ano antes, o que sustenta a receita dos próximos anos. A nova diretoria executiva conduz uma reestruturação para melhorar margens e caixa.",
+  "metricas": [
+   {
+    "rotulo": "Backlog",
+    "valor": "US$ 8,9 bi",
+    "periodo": "set/2026"
+   },
+   {
+    "rotulo": "Pedidos no ano fiscal",
+    "valor": "mais de US$ 6,2 bi",
+    "periodo": "ano fiscal 2026"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "Prejuízo de US$ 273,9 mi no ano fiscal até setembro de 2026, ante US$ 68 mi, com margem bruta de só 2,8% por multas de atraso e custos de produtos novos. Tinha US$ 353 mi em caixa no fim do ano fiscal.",
+  "caixa": "US$ 353 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Margem bruta muito baixa.",
+  "Atrasos do fabricante terceirizado.",
+  "Concorrência de fabricantes chineses.",
+  "Troca da diretoria executiva."
+ ],
+ "momento": "No ano fiscal até 30/09/2026 (divulgado em 23/11/2026), a receita ficou estável em US$ 2,3 bi, e o prejuízo subiu para US$ 273,9 mi. No último trimestre, a receita foi de US$ 0,7 bi, ante US$ 1,0 bi, com margem bruta negativa.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-23",
+  "positivos": [
+   "Pedidos recordes de US$ 3,5 bi no 4T fiscal.",
+   "Backlog de US$ 8,9 bi, ante US$ 5,3 bi."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 137,8 mi no trimestre, ante lucro de US$ 24,1 mi.",
+   "Margem bruta de 2,8% no ano, ante 13,1%."
+  ],
+  "atencao": [
+   "Diretor-presidente interino enquanto a empresa se reestrutura."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Fluence (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1868941/000186894126000056/flncq4andfullfy26earningsp.htm",
+   "data": "2026-11-23"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1868941/000186894126000056/",
+   "data": "2026-11-23"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1868941/000186894126000057/flnc-20260930.htm",
+   "data": "2026-11-23"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}

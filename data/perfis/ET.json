@@ -1,0 +1,100 @@
+{
+ "ticker": "ET",
+ "revisado_em": "2026-12-20",
+ "ultimo_resultado": "3T26",
+ "resumo": "Sociedade limitada (MLP) dona de uma das maiores redes de dutos de gás, petróleo e líquidos de gás dos EUA. O investidor compra cotas da sociedade, não ações, com tributação própria nos EUA.",
+ "modelo": "A Energy Transfer coleta, processa, transporta, armazena e exporta gás natural, petróleo e líquidos de gás natural. Ganha principalmente com tarifas e margens de processamento. Por ser uma MLP, distribui a maior parte do caixa aos cotistas, que recebem nos EUA um informe fiscal próprio (K-1).",
+ "segmentos": [],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Opera nos EUA, com forte presença no Texas e no Golfo, e exporta líquidos de gás para outros países."
+ },
+ "temas": [
+  {
+   "tema": "Data centers e IA",
+   "relacao": "Novos gasodutos, como o Hugh Brinson no Texas, atendem a demanda crescente de usinas e data centers."
+  },
+  {
+   "tema": "Exportação de energia",
+   "relacao": "As exportações de líquidos de gás natural subiram 9% no 3T26."
+  }
+ ],
+ "diferencial": {
+  "texto": "É uma das maiores redes integradas de energia dos EUA, do poço ao terminal de exportação, o que permite cobrar em várias etapas. A escala e as licenças são difíceis de replicar. O ponto fraco é a estrutura de MLP, que complica a tributação para investidores estrangeiros, e a dívida alta.",
+  "concorrentes": [
+   "Enterprise Products",
+   "Kinder Morgan",
+   "Williams",
+   "MPLX"
+  ],
+  "vantagem": {
+   "nivel": "forte",
+   "resumo": "Rede integrada de dutos, processamento e exportação de grande escala, difícil de replicar."
+  }
+ },
+ "potencial": {
+  "texto": "A sociedade elevou a projeção de Ebitda ajustado de 2026 para US$ 19,7 bi a US$ 19,9 bi, de US$ 18,8 bi a US$ 19,1 bi, e prevê investir cerca de US$ 7 bi em crescimento em 2027. Anunciou a compra da Vaquero Midstream por cerca de US$ 2,6 bi.",
+  "metricas": [
+   {
+    "rotulo": "Ebitda ajustado projetado",
+    "valor": "US$ 19,7 bi a US$ 19,9 bi",
+    "periodo": "2026"
+   },
+   {
+    "rotulo": "Investimento em crescimento",
+    "valor": "cerca de US$ 7 bi",
+    "periodo": "2027"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "Lucro atribuído aos sócios de US$ 1,21 bi no 3T26, ante US$ 1,02 bi, e fluxo de caixa distribuível de US$ 2,52 bi, alta de 33%. A dívida de longo prazo era de cerca de US$ 68,9 bi em setembro de 2026.",
+  "caixa": "US$ 926 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Estrutura de MLP: tributação diferente para cotistas estrangeiros.",
+  "Dívida elevada.",
+  "Volumes ligados à produção de petróleo e gás."
+ ],
+ "momento": "No 3T26 (divulgado em 03/11/2026), o Ebitda ajustado subiu 31%, para US$ 5,03 bi, e o lucro atribuído aos sócios foi de US$ 1,21 bi, ante US$ 1,02 bi. Os volumes de transporte no Texas bateram recorde.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Ebitda ajustado de US$ 5,03 bi, alta de 31%.",
+   "Fluxo de caixa distribuível de US$ 2,52 bi, alta de 33%.",
+   "Projeção de Ebitda do ano elevada."
+  ],
+  "negativos": [
+   "Investimento em crescimento sobe para cerca de US$ 7 bi em 2027, o que consome caixa."
+  ],
+  "atencao": [
+   "Compra da Vaquero Midstream depende de aprovação regulatória."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "SEC: comunicado de resultados de Energy Transfer (Exhibit 99.1)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1276187/000127618726000066/ex991eterq32026.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: arquivamento completo do comunicado (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1276187/000127618726000066/",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "SEC: relatório trimestral ou anual (10-Q/10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1276187/000127618726000070/et-20260930.htm",
+   "data": "2026-11-05"
+  }
+ ],
+ "pendencias": "Sites de relações com investidores bloqueiam acesso automático; números conferidos nos documentos da SEC.",
+ "revisao": "manual"
+}
