@@ -2632,11 +2632,11 @@ function pgSuperciclo(app) {
   };
   const cache = {};
   const perfil = (t) => cache[t] || (cache[t] = j(`data/perfis/${t}.json`, null));
-  $$(".sc-pil", app).forEach((el) => {
+  [...$$(".sc-pil", app), ...$$(".sc-det tr[data-t] > td:first-child", app)].forEach((el) => {   // etiquetas e a coluna Empresa da tabela expandida
     el.addEventListener("mouseenter", () => {
       clearTimeout(timer); atual = el;
       timer = setTimeout(async () => {
-        const t = el.dataset.t, pf = await perfil(t);
+        const t = el.closest("[data-t]").dataset.t, pf = await perfil(t);
         if (atual !== el) return;
         pop.style.setProperty("--sc", getComputedStyle(el).getPropertyValue("--sc"));
         pop.innerHTML = montar(t, pf); pop.hidden = false; posicionar(el);
