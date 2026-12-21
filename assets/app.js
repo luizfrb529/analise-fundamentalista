@@ -3691,7 +3691,7 @@ const DI_MES = { F: "jan", G: "fev", H: "mar", J: "abr", K: "mai", M: "jun", N: 
 const diNome = (c) => `DI ${DI_MES[c[3]]}/${c.slice(4, 6)}`;
 const DI_TIPS = {
   oque: "O DI futuro é um contrato negociado na B3 que mostra quanto o mercado espera que o CDI renda, em média, do dia de hoje até o vencimento. A taxa é em % ao ano, base 252 dias úteis. Taxa subindo indica que o mercado passou a esperar juros mais altos naquele prazo.",
-  pp: "Variação em pontos percentuais (p.p.): diferença entre a taxa de agora e a taxa da data de referência. Exemplo: de 13,50% para 13,60% é +0,10 p.p.",
+  pp: "Variação da taxa: diferença entre a taxa de agora e a taxa da data de referência. Exemplo: de 13,50% para 13,60% é +0,10%.",
   curva: "Cada ponto é um vencimento de DI futuro. A linha de hoje usa a última taxa negociada na B3 (atraso de até 15 minutos); as outras usam a taxa oficial de ajuste do fechamento daquela data. Prazo em anos a partir de cada data, para comparar a curva de um dia com a de outro.",
   vert: "Prazos fixos da curva DI x pré oficial da B3 (Taxas Referenciais), em dias úteis: 6 meses = 126, 1 ano = 252, 2 anos = 504, 3 anos = 756, 5 anos = 1.260 e 10 anos = 2.520. Entre dois vencimentos, a B3 e o site usam juros exponenciais.",
   conf: "Conferência com a curva prefixada da ANBIMA, feita com títulos públicos (LTN e NTN-F). Não é o mesmo instrumento do DI, por isso diferenças de alguns décimos são normais.",
@@ -3718,7 +3718,7 @@ function diValorEm(serie, alvo) {   // taxa no último pregão até a data alvo
   for (const [d, x] of serie || []) { if (d <= alvo) v = x; else break; }
   return v;
 }
-const diPP = (v) => ok(v) ? `<span class="${sinal(v)}">${v > 0 ? "+" : ""}${nf2.format(v)} p.p.</span>` : ND;
+const diPP = (v) => ok(v) ? `<span class="${sinal(v)}">${v > 0 ? "+" : ""}${nf2.format(v)}%</span>` : ND;
 const diTaxa = (v) => ok(v) ? `${nf2.format(v)}%` : ND;
 async function pgJuros(app, q = {}) {
   app.innerHTML = '<div class="carregando"><span></span>Carregando a curva de juros</div>';
