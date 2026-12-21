@@ -1333,3 +1333,13 @@ a.al-acao:hover b { text-decoration: underline; }
   .sc-rodape { flex-direction: column; align-items: stretch; }
   .sc-exp { justify-content: center; }
 }
+
+/* janela de histórico dos índices: comparação com CDI e IPCA + X% */
+.merc-comp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 10px; background: var(--sup-2, transparent); font-size: 13px; }
+.merc-comp-t { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--txt-2); margin-right: 4px; }
+.merc-comp label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.merc-comp label i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.merc-comp label.desab { color: var(--txt-2); cursor: help; }
+.merc-comp label.desab small { font-size: 11px; }
+.merc-comp input { accent-color: var(--acento); margin: 0; }
+.merc-nums small { font-weight: 400; color: var(--txt-2); font-size: 11px; }

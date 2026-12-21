@@ -1845,6 +1845,38 @@ function modalHistorico(t, k, h) {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharModal(); });
 
 /* ---------------- histórico de um item da faixa de cotações (abre ao clicar) */
+// índices da B3 que podem ser comparados com CDI e IPCA + X% na janela de histórico
+const MERC_COMP_IDX = { ibovespa: "Ibovespa", idiv: "IDIV", smll: "SMLL", ifix: "IFIX" };
+const MERC_COMP = [["cdi", "CDI", 0, "#9aa3ad"], ["ipca4", "IPCA + 4%", 0.04, "#b08968"], ["ipca5", "IPCA + 5%", 0.05, "#d4a373"], ["ipca6", "IPCA + 6%", 0.06, "#e9c46a"]];
+// CDI e IPCA mensais: mensal.json (desde jun/1994) completado pelos meses mais novos de _benchmarks.json; o mês corrente, ainda incompleto, fica de fora
+async function mercBenchMensal() {
+  if (D.cache.mercBench) return D.cache.mercBench;
+  const [m, b] = await Promise.all([D.cache.mensal || j(`data/mercado/mensal.json?v=${encodeURIComponent(D.meta.gerado_em || "")}`, null), D.cache.rtBench || j("data/retorno/_benchmarks.json", null)]);
+  if (m && !D.cache.mensal) D.cache.mensal = m;
+  if (b && !D.cache.rtBench) D.cache.rtBench = b;
+  const mesAtual = new Date().toISOString().slice(0, 7);
+  const junta = (campo) => {
+    const mp = {};
+    if (m && m.meses) m.meses.forEach((x, i) => { if (ok((m[campo] || [])[i])) mp[x] = m[campo][i]; });
+    if (b) (b[campo] || []).forEach(([x, v]) => { if (!(x in mp) && ok(v)) mp[x] = v; });
+    return Object.entries(mp).filter(([x]) => x < mesAtual).sort((p, q) => (p[0] < q[0] ? -1 : 1));
+  };
+  const r = { cdi: junta("cdi"), ipca: junta("ipca") };
+  return (D.cache.mercBench = r.cdi.length && r.ipca.length ? r : null);
+}
+// fator acumulado entre duas datas a partir de taxas mensais (proporcional aos dias do mês); meses sem dado repetem a última taxa publicada
+function fatorMensalEntre(lista, extra, d0, d1) {
+  const mapa = lista._mapa || (lista._mapa = Object.fromEntries(lista)), ultimaTaxa = lista[lista.length - 1][1];
+  let f = 1, a = new Date(d0 + "T12:00:00"); const b = new Date(d1 + "T12:00:00");
+  while (a < b) {
+    const y = a.getFullYear(), mm = a.getMonth(), fimMes = new Date(y, mm + 1, 1, 12), ate = fimMes < b ? fimMes : b;
+    const dias = new Date(y, mm + 1, 0).getDate(), frac = (ate - a) / 864e5 / dias;
+    const r = mapa[`${y}-${String(mm + 1).padStart(2, "0")}`] ?? ultimaTaxa;
+    f *= Math.pow((1 + r) * Math.pow(1 + extra, 1 / 12), frac);
+    a = ate;
+  }
+  return f;
+}
 const MERC_PERIODOS = [["1M", 1 / 12], ["6M", 0.5], ["1A", 1], ["5A", 5], ["10A", 10], ["Máx.", 0]];
 async function modalMercado(k) {
   fecharModal();
@@ -1855,6 +1887,8 @@ async function modalMercado(k) {
   div.onclick = (e) => { if (e.target === div) fecharModal(); };
   if (!D.cache["merc_" + k]) D.cache["merc_" + k] = await j(`data/mercado/${k}.json?v=${encodeURIComponent(D.meta.gerado_em || "")}`, null);
   const h = D.cache["merc_" + k];
+  const comparavel = !!MERC_COMP_IDX[k];
+  const bench = comparavel ? await mercBenchMensal() : null;
   if (document.getElementById("modal") !== div) return;
   const caixa = div.querySelector(".modal");
   if (!h || !h.serie || !h.serie.length) {
@@ -1870,11 +1904,26 @@ async function modalMercado(k) {
   let per = EST.mercPer && periodos.some(([n]) => n === EST.mercPer) ? EST.mercPer : (taxa ? "5A" : "1A");
   caixa.innerHTML = `<div class="cartao-cab"><div><h3>${esc(h.nome)}</h3><p class="sub">Último fechamento: <b>${fv(ult[1])}${h.unidade === "pts" ? " pts" : ""}</b> em ${dataBR(ult[0])}</p></div><button class="btn peq" id="modal-x">Fechar</button></div>
     <div class="segmentado" id="merc-per" style="margin:4px 0 12px">${periodos.map(([n]) => `<button data-p="${n}">${n}</button>`).join("")}</div>
+    ${comparavel ? `<div class="merc-comp" id="merc-comp"><span class="merc-comp-t">Mostrar no gráfico</span>
+      <label><input type="checkbox" data-c="idx"><i style="background:${cor("--serie")}"></i>Com reinvestimento de dividendos</label>
+      <label class="desab" data-tip="${esc(`A B3 calcula o ${MERC_COMP_IDX[k]} como índice de retorno total, com os proventos reinvestidos. A versão sem reinvestimento não tem série histórica nas estatísticas públicas da B3; sem fonte oficial, a opção fica desativada.`)}"><input type="checkbox" disabled>Sem reinvestimento <small>(sem fonte oficial)</small></label>
+      ${bench ? MERC_COMP.map(([c, n, , cc]) => `<label><input type="checkbox" data-c="${c}"><i style="background:${cc}"></i>${n}</label>`).join("") : '<span class="sub">CDI e IPCA indisponíveis no momento.</span>'}</div>` : ""}
     <div class="merc-nums" id="merc-nums"></div>
     <div class="grafico"><canvas id="g-modal"></canvas></div>
     ${proj ? `<div class="merc-proj"><div class="merc-proj-t">Projeção do mercado (Boletim Focus de ${dataBR(proj.data)})</div><div class="merc-proj-l">${proj.pontos.map(([d, v]) => `<div>Fim de ${d.slice(0, 4)}<b>${fv(v)}</b></div>`).join("")}</div></div>` : ""}
-    <p class="sub" style="margin-top:10px">Fonte: ${esc(h.fonte)}.${proj ? " Projeção: mediana das estimativas de instituições financeiras coletadas pelo Banco Central; não é previsão do site." : ""}${taxa ? "" : " Segure o botão do mouse e arraste no gráfico para medir a variação entre dois pontos."}${anosHist > 5 ? " Antes dos últimos 5 anos, o gráfico usa um ponto por semana." : ""}</p>`;
+    <p class="sub" style="margin-top:10px">Fonte: ${esc(h.fonte)}.${comparavel ? ` O ${MERC_COMP_IDX[k]} é um índice de retorno total: já considera os proventos reinvestidos. CDI e IPCA mensais do Banco Central (SGS 12, 4391 e 433); o mês ainda sem dado repete a última taxa mensal publicada. IPCA + X% soma X% ao ano à inflação. Com alguma comparação marcada, o gráfico mostra o retorno acumulado desde o início do período.` : ""}${proj ? " Projeção: mediana das estimativas de instituições financeiras coletadas pelo Banco Central; não é previsão do site." : ""}${taxa ? "" : " Segure o botão do mouse e arraste no gráfico para medir a variação entre dois pontos."}${anosHist > 5 ? " Antes dos últimos 5 anos, o gráfico usa um ponto por semana." : ""}</p>`;
   $("#modal-x").onclick = fecharModal;
+  const sel = new Set(comparavel ? lsGet("merc_comp", ["idx"]) : ["idx"]);
+  if (!bench) MERC_COMP.forEach(([c]) => sel.delete(c));
+  if (!sel.size) sel.add("idx");
+  $$("#merc-comp input[data-c]").forEach((x) => {
+    x.checked = sel.has(x.dataset.c);
+    x.onchange = () => {
+      if (x.checked) sel.add(x.dataset.c); else sel.delete(x.dataset.c);
+      if (!sel.size) { sel.add("idx"); $('#merc-comp input[data-c="idx"]').checked = true; }
+      lsSet("merc_comp", [...sel]); desenhar();
+    };
+  });
   const desenhar = () => {
     EST.mercPer = per;
     $$("#merc-per button").forEach((b) => b.classList.toggle("ativo", b.dataset.p === per));
@@ -1886,26 +1935,42 @@ async function modalMercado(k) {
     const varTxt = `${dv >= 0 ? "+" : ""}${nf2.format(dv * 100)}${taxa ? " p.p." : "%"}`;
     const anosS = (Date.parse(s[s.length - 1][0]) - Date.parse(s[0][0])) / 3.156e10;
     const anual = !taxa && anosS >= 2 ? `<div>Variação média por ano<b>${nf2.format((Math.pow(v1 / v0, 1 / anosS) - 1) * 100)}%</b></div>` : "";
-    $("#merc-nums").innerHTML = `<div>Variação no período<b class="${sinal(dv)}">${varTxt}</b></div><div>Mínima<b>${fv(Math.min(...vs))}</b></div><div>Máxima<b>${fv(Math.max(...vs))}</b></div>${anual}`;
+    // comparações (CDI e IPCA + X%): fator acumulado em cada data do gráfico, desde o início do período
+    const comps = bench ? MERC_COMP.filter(([c]) => sel.has(c)).map(([c, n, x, cc]) => {
+      const lista = x || c !== "cdi" ? bench.ipca : bench.cdi;
+      let f = 1; const fat = s.map(([d], i) => (i ? (f *= fatorMensalEntre(lista, x, s[i - 1][0], d)) : 1));
+      return { c, n, cc, fat };
+    }) : [];
+    const modoComp = comps.length > 0;
+    const verIdx = sel.has("idx");
+    const pctTxt = (x) => `${x >= 0 ? "+" : ""}${nf2.format(x * 100)}%`;
+    const aaTxt = (fim) => (anosS >= 2 ? ` <small>(${nf2.format((Math.pow(fim, 1 / anosS) - 1) * 100)}% a.a.)</small>` : "");
+    $("#merc-nums").innerHTML = (verIdx || !modoComp ? `<div>Variação no período${modoComp ? ` <small>(${esc(MERC_COMP_IDX[k])})</small>` : ""}<b class="${sinal(dv)}">${varTxt}</b></div><div>Mínima<b>${fv(Math.min(...vs))}</b></div><div>Máxima<b>${fv(Math.max(...vs))}</b></div>${anual}` : "")
+      + comps.map((x) => { const fim = x.fat[x.fat.length - 1]; return `<div>${esc(x.n)} no período<b class="${sinal(fim - 1)}">${pctTxt(fim - 1)}${aaTxt(fim)}</b></div>`; }).join("");
     if (graficoModal) { try { graficoModal.destroy(); } catch (e) {} graficoModal = null; }
     if (!window.Chart) return;
     const el = $("#g-modal"), f = taxa ? 100 : 1;
     const pontos = s.map(([d, v]) => ({ x: Date.parse(d), y: v * f }));
     const linha = taxa ? cor("--serie") : dv >= 0 ? cor("--pos") : cor("--neg");
     const g = el.getContext("2d").createLinearGradient(0, 0, 0, 300); g.addColorStop(0, linha + "40"); g.addColorStop(1, linha + "00");
-    const ds = [{ label: h.nome, data: pontos, borderColor: linha, backgroundColor: g, borderWidth: 1.6, pointRadius: 0, fill: true, tension: 0.1 }];
-    if (proj && (!anos || anos >= 1)) ds.push({ label: "Projeção Focus", data: [pontos[pontos.length - 1], ...proj.pontos.map(([d, v]) => ({ x: Date.parse(d), y: v * f }))],
+    let ds = [{ label: h.nome, data: pontos, borderColor: linha, backgroundColor: g, borderWidth: 1.6, pointRadius: 0, fill: true, tension: 0.1 }];
+    if (modoComp) {   // retorno acumulado em % desde o início do período, para o índice e cada comparação marcada
+      ds = verIdx ? [{ label: `${MERC_COMP_IDX[k]} (com reinvestimento)`, data: s.map(([d, v]) => ({ x: Date.parse(d), y: (v / v0 - 1) * 100 })), borderColor: cor("--serie"), backgroundColor: cor("--serie"), borderWidth: 1.8, pointRadius: 0, fill: false, tension: 0.1 }] : [];
+      comps.forEach((x) => ds.push({ label: x.n, data: s.map(([d], i) => ({ x: Date.parse(d), y: (x.fat[i] - 1) * 100 })), borderColor: x.cc, backgroundColor: x.cc, borderWidth: 1.6, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0.1 }));
+    }
+    if (!modoComp && proj && (!anos || anos >= 1)) ds.push({ label: "Projeção Focus", data: [pontos[pontos.length - 1], ...proj.pontos.map(([d, v]) => ({ x: Date.parse(d), y: v * f }))],
       borderColor: cor("--txt-2"), borderDash: [5, 4], borderWidth: 1.6, pointRadius: 3, pointBackgroundColor: cor("--txt-2"), fill: false, tension: 0 });
     const o = optGraf({ legenda: ds.length > 1 });
     const curto = anos && anos <= 1 && ds.length === 1;
     const ultX = ds[ds.length - 1].data[ds[ds.length - 1].data.length - 1].x;
     o.scales.x = { ...o.scales.x, type: "linear", min: pontos[0].x, max: ultX, ticks: { ...o.scales.x.ticks, callback: (v) => new Date(v).toLocaleDateString("pt-BR", curto ? { day: "2-digit", month: "2-digit", timeZone: "UTC" } : { month: "2-digit", year: "numeric", timeZone: "UTC" }) } };
-    o.scales.y.ticks.callback = (v) => nf2.format(v) + (taxa ? "%" : "");
+    o.scales.y.ticks.callback = (v) => nf2.format(v) + (taxa || modoComp ? "%" : "");
     o.interaction = { mode: "nearest", axis: "x", intersect: false };
     o.plugins.tooltip.callbacks.title = (it) => it.length ? new Date(it[0].parsed.x).toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "";
-    o.plugins.tooltip.callbacks.label = (ctx) => `${ctx.dataset.label}: ${fv(ctx.parsed.y / f)}`;
-    graficoModal = new Chart(el, { type: "line", data: { datasets: ds }, options: o, plugins: taxa ? [] : [PLUGIN_MEDIR] });
-    if (!taxa) ativarMedicao(graficoModal, el, pre.trim());
+    o.plugins.tooltip.callbacks.label = (ctx) => `${ctx.dataset.label}: ${modoComp ? pctTxt(ctx.parsed.y / 100) : fv(ctx.parsed.y / f)}`;
+    if (modoComp) o.plugins.legend = { ...(o.plugins.legend || {}), display: false };   // as cores já estão nas caixas de seleção
+    graficoModal = new Chart(el, { type: "line", data: { datasets: ds }, options: o, plugins: taxa || modoComp ? [] : [PLUGIN_MEDIR] });
+    if (!taxa && !modoComp) ativarMedicao(graficoModal, el, pre.trim());
   };
   $$("#merc-per button").forEach((b) => b.onclick = () => { per = b.dataset.p; desenhar(); });
   desenhar();
@@ -3349,7 +3414,7 @@ function faixaMercado() {
   const taxa = (x, campo = "valor") => x && ok(x[campo]) ? { v: nf2.format(x[campo] * 100) + "%" } : null;
   const venc = m.ntnb_longa && m.ntnb_longa.vencimento ? m.ntnb_longa.vencimento.slice(0, 4) : "";
   const itens = [
-    ["Ibovespa", pts(m.ibovespa), "pts", "ibovespa"], ["SMLL", pts(m.smll), "pts", "smll"], ["IFIX", pts(m.ifix), "pts", "ifix"], ["S&P 500", pts(m.sp500), "pts", "sp500"], ["Nasdaq", pts(m.nasdaq), "pts", "nasdaq"], ["EWZ", pts(m.ewz, "US$ "), "", "ewz"],
+    ["Ibovespa", pts(m.ibovespa), "pts", "ibovespa"], ["IDIV", pts(m.idiv), "pts", "idiv"], ["SMLL", pts(m.smll), "pts", "smll"], ["IFIX", pts(m.ifix), "pts", "ifix"], ["S&P 500", pts(m.sp500), "pts", "sp500"], ["Nasdaq", pts(m.nasdaq), "pts", "nasdaq"], ["EWZ", pts(m.ewz, "US$ "), "", "ewz"],
     ["Dólar", pts(m.dolar, "R$ "), "", "dolar"], ["Euro", pts(m.euro, "R$ "), "", "euro"], ["Bitcoin", pts(m.bitcoin_brl, "R$ "), "", "bitcoin_brl"],
     ["Brent", pts(m.brent, "US$ "), "", "brent"], ["Ouro", pts(m.ouro, "US$ "), "onça", "ouro"],
     ["Selic", taxa(m.selic), "a.a.", "selic"], ["CDI", taxa(m.cdi), "a.a.", "cdi"], ["IPCA 12m", taxa(m.ipca_12m), "", "ipca_12m"],

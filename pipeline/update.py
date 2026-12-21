@@ -203,7 +203,7 @@ def macro() -> dict:
 
 
 # índices e ativos exibidos na faixa de mercado do site (ticker yfinance -> chave em macro.json)
-MERCADO_FAIXA = {"SMLL.SA": "smll", "EWZ": "ewz", "IFIX.SA": "ifix", "^IXIC": "nasdaq", "BRL=X": "dolar", "EURBRL=X": "euro", "BZ=F": "brent", "GC=F": "ouro"}
+MERCADO_FAIXA = {"IDIV.SA": "idiv", "SMLL.SA": "smll", "EWZ": "ewz", "IFIX.SA": "ifix", "^IXIC": "nasdaq", "BRL=X": "dolar", "EURBRL=X": "euro", "BZ=F": "brent", "GC=F": "ouro"}
 
 
 # ===================================================================== proventos

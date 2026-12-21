@@ -1,7 +1,7 @@
 """Histórico dos itens da faixa de cotações (data/mercado/<chave>.json), aberto ao clicar no item.
 
 Fontes:
-  - B3 (estatísticas de índices, fechamento diário oficial): Ibovespa, SMLL e IFIX.
+  - B3 (estatísticas de índices, fechamento diário oficial): Ibovespa, IDIV, SMLL e IFIX.
   - Yahoo Finance: S&P 500, Nasdaq, EWZ, dólar, euro, Brent, ouro e bitcoin (BTC em dólar x dólar em reais).
   - Banco Central (SGS): Selic meta, CDI e IPCA 12 meses.
   - Tesouro Direto: taxa de compra do Tesouro IPCA+ de maior vencimento.
@@ -32,6 +32,7 @@ UA = {"User-Agent": "Mozilla/5.0"}
 
 ITENS = {
     "ibovespa": {"nome": "Ibovespa", "unidade": "pts", "b3": "IBOV"},
+    "idiv": {"nome": "Índice Dividendos (IDIV)", "unidade": "pts", "b3": "IDIV"},
     "smll": {"nome": "Índice Small Cap (SMLL)", "unidade": "pts", "b3": "SMLL"},
     "ifix": {"nome": "IFIX", "unidade": "pts", "b3": "IFIX"},
     "sp500": {"nome": "S&P 500", "unidade": "pts", "yf": "^GSPC"},
@@ -214,11 +215,14 @@ def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     falhas = []
     fim_mes = {}
+    so = set(sys.argv[1:])   # opcional: só os itens pedidos (ex.: python pipeline/mercado_hist.py idiv)
     for k, c in ITENS.items():
+        if so and k not in so:
+            continue
         extra = {}
         try:
             if "b3" in c:
-                serie, fonte = b3_indice(c["b3"], 1994 if c["b3"] == "IBOV" else 2008), "B3, estatísticas do índice (fechamento diário)"
+                serie, fonte = b3_indice(c["b3"], {"IBOV": 1994, "IDIV": 2005}.get(c["b3"], 2008)), "B3, estatísticas do índice (fechamento diário)"
             elif "yf" in c:
                 s = yahoo(c["yf"])
                 if c.get("x_dolar"):
