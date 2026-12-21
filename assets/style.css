@@ -1343,3 +1343,5 @@ a.al-acao:hover b { text-decoration: underline; }
 .merc-comp label.desab small { font-size: 11px; }
 .merc-comp input { accent-color: var(--acento); margin: 0; }
 .merc-nums small { font-weight: 400; color: var(--txt-2); font-size: 11px; }
+.merc-datas { margin: 0 0 6px; }
+.merc-nums small.aa { display: block; margin-top: 2px; white-space: nowrap; }

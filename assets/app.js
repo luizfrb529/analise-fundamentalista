@@ -1908,6 +1908,7 @@ async function modalMercado(k) {
       <label><input type="checkbox" data-c="idx"><i style="background:${cor("--serie")}"></i>Com reinvestimento de dividendos</label>
       <label class="desab" data-tip="${esc(`A B3 calcula o ${MERC_COMP_IDX[k]} como índice de retorno total, com os proventos reinvestidos. A versão sem reinvestimento não tem série histórica nas estatísticas públicas da B3; sem fonte oficial, a opção fica desativada.`)}"><input type="checkbox" disabled>Sem reinvestimento <small>(sem fonte oficial)</small></label>
       ${bench ? MERC_COMP.map(([c, n, , cc]) => `<label><input type="checkbox" data-c="${c}"><i style="background:${cc}"></i>${n}</label>`).join("") : '<span class="sub">CDI e IPCA indisponíveis no momento.</span>'}</div>` : ""}
+    <p class="sub merc-datas" id="merc-datas"></p>
     <div class="merc-nums" id="merc-nums"></div>
     <div class="grafico"><canvas id="g-modal"></canvas></div>
     ${proj ? `<div class="merc-proj"><div class="merc-proj-t">Projeção do mercado (Boletim Focus de ${dataBR(proj.data)})</div><div class="merc-proj-l">${proj.pontos.map(([d, v]) => `<div>Fim de ${d.slice(0, 4)}<b>${fv(v)}</b></div>`).join("")}</div></div>` : ""}
@@ -1934,7 +1935,7 @@ async function modalMercado(k) {
     const dv = taxa ? v1 - v0 : v1 / v0 - 1;
     const varTxt = `${dv >= 0 ? "+" : ""}${nf2.format(dv * 100)}${taxa ? " p.p." : "%"}`;
     const anosS = (Date.parse(s[s.length - 1][0]) - Date.parse(s[0][0])) / 3.156e10;
-    const anual = !taxa && anosS >= 2 ? `<div>Variação média por ano<b>${nf2.format((Math.pow(v1 / v0, 1 / anosS) - 1) * 100)}%</b></div>` : "";
+    const anual = !taxa && anosS >= 2 ? `<div>Média por ano<b>${nf2.format((Math.pow(v1 / v0, 1 / anosS) - 1) * 100)}%</b></div>` : "";
     // comparações (CDI e IPCA + X%): fator acumulado em cada data do gráfico, desde o início do período
     const comps = bench ? MERC_COMP.filter(([c]) => sel.has(c)).map(([c, n, x, cc]) => {
       const lista = x || c !== "cdi" ? bench.ipca : bench.cdi;
@@ -1944,9 +1945,10 @@ async function modalMercado(k) {
     const modoComp = comps.length > 0;
     const verIdx = sel.has("idx");
     const pctTxt = (x) => `${x >= 0 ? "+" : ""}${nf2.format(x * 100)}%`;
-    const aaTxt = (fim) => (anosS >= 2 ? ` <small>(${nf2.format((Math.pow(fim, 1 / anosS) - 1) * 100)}% a.a.)</small>` : "");
-    $("#merc-nums").innerHTML = (verIdx || !modoComp ? `<div>Variação no período <small>(${modoComp ? esc(MERC_COMP_IDX[k]) + ", " : ""}${dataBR(s[0][0])} a ${dataBR(s[s.length - 1][0])})</small><b class="${sinal(dv)}">${varTxt}</b></div><div>Mínima<b>${fv(Math.min(...vs))}</b></div><div>Máxima<b>${fv(Math.max(...vs))}</b></div>${anual}` : "")
-      + comps.map((x) => { const fim = x.fat[x.fat.length - 1]; return `<div>${esc(x.n)} no período <small>(${dataBR(s[0][0])} a ${dataBR(s[s.length - 1][0])})</small><b class="${sinal(fim - 1)}">${pctTxt(fim - 1)}${aaTxt(fim)}</b></div>`; }).join("");
+    const aaTxt = (fim) => (anosS >= 2 ? `<small class="aa">${nf2.format((Math.pow(fim, 1 / anosS) - 1) * 100)}% a.a.</small>` : "");
+    $("#merc-datas").textContent = `Período: ${dataBR(s[0][0])} a ${dataBR(s[s.length - 1][0])}`;
+    $("#merc-nums").innerHTML = (verIdx || !modoComp ? `<div>${modoComp ? esc(MERC_COMP_IDX[k]) : "Variação no período"}<b class="${sinal(dv)}">${varTxt}</b></div><div>Mínima<b>${fv(Math.min(...vs))}</b></div><div>Máxima<b>${fv(Math.max(...vs))}</b></div>${anual}` : "")
+      + comps.map((x) => { const fim = x.fat[x.fat.length - 1]; return `<div>${esc(x.n)}<b class="${sinal(fim - 1)}">${pctTxt(fim - 1)}</b>${aaTxt(fim)}</div>`; }).join("");
     if (graficoModal) { try { graficoModal.destroy(); } catch (e) {} graficoModal = null; }
     if (!window.Chart) return;
     const el = $("#g-modal"), f = taxa ? 100 : 1;
