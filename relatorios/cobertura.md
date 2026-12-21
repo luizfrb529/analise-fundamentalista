@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 20/12/2026 10:46 | Preços de fechamento de 2026-12-18 | Balanços até 3T2026
+Gerado em 21/12/2026 17:32 | Preços de fechamento de 2026-12-18 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -61,7 +61,7 @@ Gerado em 20/12/2026 10:46 | Preços de fechamento de 2026-12-18 | Balanços at�
 | GMAT3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 95/102 | 7 |
 | AZZA3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 100/102 | 2 |
 | GRND3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
-| LREN3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
+| LREN3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 100/102 | 2 |
 | VIVA3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 101/102 | 1 |
 | CEAB3 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 96/102 | 6 |
 | TFCO4 | GERAL | 2026-09-30 | CVM (DFP/ITR, consolidado) | 99/102 | 3 |
@@ -1608,6 +1608,7 @@ Avisos do pipeline:
 
 Indicadores sem valor e motivo:
 
+- CAGR dividendo por ação 10a (`cagr_dpa_10a`): sem proventos no ano inicial ou final (CAGR exige valores positivos nos dois extremos)
 - Participação do controlador (`controlador_pct`): FRE sem acionista marcado como controlador (controle difuso)
 
 ## VIVA3
@@ -6009,7 +6010,7 @@ Indicadores sem valor e motivo:
 ## V1ST34
 
 Avisos do pipeline:
-- proporção declarada 14 difere da implícita pelo preço 16.90
+- proporção declarada 14 difere da implícita pelo preço 16.89
 
 Indicadores sem valor e motivo:
 
@@ -7416,8 +7417,6 @@ Indicadores sem valor e motivo:
 
 ## KMIC34
 
-Avisos do pipeline:
-- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Kinder+Morgan%22+OR+KMIC34%29+%28a%C3%A7%C3%B5es+OR+resultado+OR+lucro+OR+preju%C3%ADzo+OR+receita+OR+dividendos+OR+balan%C3%A7o+OR+trimestre+OR+d%C3%ADvida+OR+aquisi%C3%A7%C3%A3o+OR+bolsa%29&hl=pt-BR&gl=BR&ceid=BR:pt-419
 
 Indicadores sem valor e motivo:
 
@@ -8193,7 +8192,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (191,525,129) incompatíveis com o valor de mercado do Yahoo; usadas 252,060,604 (fator 1.316, classes ou ADR)
+- ações da SEC (191,525,129) incompatíveis com o valor de mercado do Yahoo; usadas 228,091,662 (fator 1.191, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -8804,8 +8803,6 @@ Indicadores sem valor e motivo:
 
 ## IREN
 
-Avisos do pipeline:
-- ações da SEC (357,378,674) incompatíveis com o valor de mercado do Yahoo; usadas 424,357,362 (fator 1.187, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9218,7 +9215,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 201,157,895 (fator 4.189, classes ou ADR)
+- ações da SEC (48,020,885) incompatíveis com o valor de mercado do Yahoo; usadas 196,000,007 (fator 4.082, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -9681,7 +9678,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 267,894,233 (fator 5.881, classes ou ADR)
+- ações da SEC (45,555,575) incompatíveis com o valor de mercado do Yahoo; usadas 265,124,291 (fator 5.82, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -10070,7 +10067,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 400,728,004 (fator 1.287, classes ou ADR)
+- ações da SEC (311,349,798) incompatíveis com o valor de mercado do Yahoo; usadas 467,848,544 (fator 1.503, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -11082,7 +11079,7 @@ Indicadores sem valor e motivo:
 ## TARA
 
 Avisos do pipeline:
-- ações da SEC (61,570,351) incompatíveis com o valor de mercado do Yahoo; usadas 88,572,826 (fator 1.439, classes ou ADR)
+- ações da SEC (61,570,351) incompatíveis com o valor de mercado do Yahoo; usadas 92,263,352 (fator 1.499, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -11178,7 +11175,7 @@ Indicadores sem valor e motivo:
 ## USAR
 
 Avisos do pipeline:
-- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 375,319,929 (fator 2.83, classes ou ADR)
+- ações da SEC (132,638,561) incompatíveis com o valor de mercado do Yahoo; usadas 383,430,954 (fator 2.891, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12327,7 +12324,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2016-06-30); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 179,051,555 (fator 1.564, classes ou ADR)
+- ações da SEC (114,454,221) incompatíveis com o valor de mercado do Yahoo; usadas 170,299,042 (fator 1.488, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -12530,7 +12527,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 174,215,938 (fator 1.317, classes ou ADR)
+- ações da SEC (132,290,739) incompatíveis com o valor de mercado do Yahoo; usadas 165,687,886 (fator 1.252, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -13681,7 +13678,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 19,916,161,749 (fator 10.72, classes ou ADR)
+- ações da SEC (1,858,037,427) incompatíveis com o valor de mercado do Yahoo; usadas 20,173,328,651 (fator 10.86, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14012,7 +14009,7 @@ Indicadores sem valor e motivo:
 ## KMB
 
 Avisos do pipeline:
-- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 613,675,312 (fator 1.845, classes ou ADR)
+- ações da SEC (332,614,474) incompatíveis com o valor de mercado do Yahoo; usadas 612,243,007 (fator 1.841, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14059,7 +14056,7 @@ Indicadores sem valor e motivo:
 Avisos do pipeline:
 - ações da SEC desatualizadas (última em 2024-04-23); usado o número do Yahoo
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 457,703,635 (fator 1.314, classes ou ADR)
+- ações da SEC (348,350,731) incompatíveis com o valor de mercado do Yahoo; usadas 456,772,872 (fator 1.311, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14093,7 +14090,7 @@ Indicadores sem valor e motivo:
 ## SKYD
 
 Avisos do pipeline:
-- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,044,222,298 (fator 4.707, classes ou ADR)
+- ações da SEC (1,071,666,977) incompatíveis com o valor de mercado do Yahoo; usadas 5,092,550,190 (fator 4.752, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14130,6 +14127,8 @@ Indicadores sem valor e motivo:
 
 ## LVWR
 
+Avisos do pipeline:
+- ações da SEC (205,413,649) incompatíveis com o valor de mercado do Yahoo; usadas 152,046,375 (fator 0.7402, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14242,7 +14241,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - ações da SEC (67,585,452, em 2026-11-19) ajustadas por desdobramento/grupamento posterior (fator 0.04)
-- ações da SEC (2,703,418) incompatíveis com o valor de mercado do Yahoo; usadas 1,445,639 (fator 0.5347, classes ou ADR)
+- ações da SEC (2,703,418) incompatíveis com o valor de mercado do Yahoo; usadas 1,495,147 (fator 0.5531, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14403,8 +14402,6 @@ Indicadores sem valor e motivo:
 
 ## TE
 
-Avisos do pipeline:
-- ações da SEC (300,601,542) incompatíveis com o valor de mercado do Yahoo; usadas 360,366,099 (fator 1.199, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -14844,7 +14841,7 @@ Indicadores sem valor e motivo:
 ## LOOP
 
 Avisos do pipeline:
-- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 87,551,688 (fator 1.794, classes ou ADR)
+- ações da SEC (48,812,574) incompatíveis com o valor de mercado do Yahoo; usadas 87,196,749 (fator 1.786, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15130,7 +15127,7 @@ Indicadores sem valor e motivo:
 ## ACHR
 
 Avisos do pipeline:
-- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 958,160,239 (fator 1.224, classes ou ADR)
+- ações da SEC (782,557,115) incompatíveis com o valor de mercado do Yahoo; usadas 964,612,473 (fator 1.233, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -15607,7 +15604,7 @@ Indicadores sem valor e motivo:
 ## MEDS
 
 Avisos do pipeline:
-- ações da SEC (5,724,857) incompatíveis com o valor de mercado do Yahoo; usadas 7,745,713 (fator 1.353, classes ou ADR)
+- ações da SEC (5,724,857) incompatíveis com o valor de mercado do Yahoo; usadas 8,164,191 (fator 1.426, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16225,7 +16222,7 @@ Indicadores sem valor e motivo:
 ## SUPN
 
 Avisos do pipeline:
-- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 207,724,097 (fator 1.76, classes ou ADR)
+- ações da SEC (118,035,272) incompatíveis com o valor de mercado do Yahoo; usadas 216,186,682 (fator 1.832, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16349,7 +16346,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 523,373,107 (fator 2.701, classes ou ADR)
+- ações da SEC (193,793,395) incompatíveis com o valor de mercado do Yahoo; usadas 524,314,440 (fator 2.706, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -16458,7 +16455,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 606,282,476 (fator 4.636, classes ou ADR)
+- ações da SEC (130,791,113) incompatíveis com o valor de mercado do Yahoo; usadas 612,690,563 (fator 4.684, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17065,7 +17062,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 168,826,241 (fator 1.662, classes ou ADR)
+- ações da SEC (101,602,621) incompatíveis com o valor de mercado do Yahoo; usadas 193,350,211 (fator 1.903, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17397,6 +17394,8 @@ Indicadores sem valor e motivo:
 
 ## SANA
 
+Avisos do pipeline:
+- ações da SEC (299,634,951) incompatíveis com o valor de mercado do Yahoo; usadas 395,093,864 (fator 1.319, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -17821,7 +17820,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - SEC sem trimestrais em XBRL (emissor estrangeiro, 6-K); LTM pelo yfinance
-- ações da SEC (147,831,814) incompatíveis com o valor de mercado do Yahoo; usadas 1,752,435 (fator 0.01185, classes ou ADR)
+- ações da SEC (147,831,814) incompatíveis com o valor de mercado do Yahoo; usadas 1,758,276 (fator 0.01189, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -18029,7 +18028,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - empresa sem resultados trimestrais (divulga por semestre); indicadores pelo exercício encerrado em 2025-12-31
-- ações da SEC (1,256,010,314) incompatíveis com o valor de mercado do Yahoo; usadas 1,626,497,674 (fator 1.295, classes ou ADR)
+- ações da SEC (1,256,010,314) incompatíveis com o valor de mercado do Yahoo; usadas 1,657,460,314 (fator 1.32, classes ou ADR)
 
 Indicadores sem valor e motivo:
 
@@ -19047,7 +19046,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
-- ações da SEC (143,295,698) incompatíveis com o valor de mercado do Yahoo; usadas 194,794,896 (fator 1.359, classes ou ADR)
+- ações da SEC (143,295,698) incompatíveis com o valor de mercado do Yahoo; usadas 196,429,332 (fator 1.371, classes ou ADR)
 
 Indicadores sem valor e motivo:
 

@@ -3,16 +3,16 @@
  "empresas": [
   {
    "ticker": "MSTR",
-   "btc": 853500.0,
-   "data": "2026-12-13",
-   "fonte": "Strategy, 8-K de 14/12/2026 (SEC), tabela BTC Update",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm",
-   "custo_medio": 75392.0,
-   "custo_total": 64349999999.99999,
+   "btc": 855000.0,
+   "data": "2026-12-20",
+   "fonte": "Strategy, 8-K de 21/12/2026 (SEC), tabela BTC Update",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+   "custo_medio": 75340.0,
+   "custo_total": 64420000000.0,
    "custo_moeda": "USD",
-   "custo_data": "2026-12-13",
-   "custo_fonte": "Strategy, 8-K de 14/12/2026 (SEC): Average Purchase Price, com taxas e despesas",
-   "custo_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm"
+   "custo_data": "2026-12-20",
+   "custo_fonte": "Strategy, 8-K de 21/12/2026 (SEC): Average Purchase Price, com taxas e despesas",
+   "custo_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm"
   },
   {
    "ticker": "OBTC3",
