@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21T21:48:14",
+ "atualizado_em": "2026-12-21T23:34:23",
  "empresas": [
   {
    "ticker": "MSTR",
@@ -34,8 +34,8 @@
    "divida_bruta": 379417000.0,
    "caixa": 161769000.0,
    "balanco_ate": null,
-   "btc_balanco": 3950.006027565078,
-   "data_btc_balanco": "2026-09-30",
+   "btc_balanco": null,
+   "data_btc_balanco": null,
    "custo_medio": 562238.52,
    "custo_total": 2220852000.0,
    "custo_moeda": "BRL",
