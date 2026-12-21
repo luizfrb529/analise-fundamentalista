@@ -1945,18 +1945,19 @@ async function modalMercado(k) {
     const verIdx = sel.has("idx");
     const pctTxt = (x) => `${x >= 0 ? "+" : ""}${nf2.format(x * 100)}%`;
     const aaTxt = (fim) => (anosS >= 2 ? ` <small>(${nf2.format((Math.pow(fim, 1 / anosS) - 1) * 100)}% a.a.)</small>` : "");
-    $("#merc-nums").innerHTML = (verIdx || !modoComp ? `<div>Variação no período${modoComp ? ` <small>(${esc(MERC_COMP_IDX[k])})</small>` : ""}<b class="${sinal(dv)}">${varTxt}</b></div><div>Mínima<b>${fv(Math.min(...vs))}</b></div><div>Máxima<b>${fv(Math.max(...vs))}</b></div>${anual}` : "")
-      + comps.map((x) => { const fim = x.fat[x.fat.length - 1]; return `<div>${esc(x.n)} no período<b class="${sinal(fim - 1)}">${pctTxt(fim - 1)}${aaTxt(fim)}</b></div>`; }).join("");
+    $("#merc-nums").innerHTML = (verIdx || !modoComp ? `<div>Variação no período <small>(${modoComp ? esc(MERC_COMP_IDX[k]) + ", " : ""}${dataBR(s[0][0])} a ${dataBR(s[s.length - 1][0])})</small><b class="${sinal(dv)}">${varTxt}</b></div><div>Mínima<b>${fv(Math.min(...vs))}</b></div><div>Máxima<b>${fv(Math.max(...vs))}</b></div>${anual}` : "")
+      + comps.map((x) => { const fim = x.fat[x.fat.length - 1]; return `<div>${esc(x.n)} no período <small>(${dataBR(s[0][0])} a ${dataBR(s[s.length - 1][0])})</small><b class="${sinal(fim - 1)}">${pctTxt(fim - 1)}${aaTxt(fim)}</b></div>`; }).join("");
     if (graficoModal) { try { graficoModal.destroy(); } catch (e) {} graficoModal = null; }
     if (!window.Chart) return;
     const el = $("#g-modal"), f = taxa ? 100 : 1;
     const pontos = s.map(([d, v]) => ({ x: Date.parse(d), y: v * f }));
     const linha = taxa ? cor("--serie") : dv >= 0 ? cor("--pos") : cor("--neg");
     const g = el.getContext("2d").createLinearGradient(0, 0, 0, 300); g.addColorStop(0, linha + "40"); g.addColorStop(1, linha + "00");
-    let ds = [{ label: h.nome, data: pontos, borderColor: linha, backgroundColor: g, borderWidth: 1.6, pointRadius: 0, fill: true, tension: 0.1 }];
+    const fimPt = (c) => (c.dataIndex === s.length - 1 ? 3.5 : 0);
+    let ds = [{ label: h.nome, data: pontos, borderColor: linha, backgroundColor: g, borderWidth: 1.6, pointRadius: fimPt, pointBackgroundColor: linha, fill: true, tension: 0.1 }];
     if (modoComp) {   // retorno acumulado em % desde o início do período, para o índice e cada comparação marcada
-      ds = verIdx ? [{ label: `${MERC_COMP_IDX[k]} (com reinvestimento)`, data: s.map(([d, v]) => ({ x: Date.parse(d), y: (v / v0 - 1) * 100 })), borderColor: cor("--serie"), backgroundColor: cor("--serie"), borderWidth: 1.8, pointRadius: 0, fill: false, tension: 0.1 }] : [];
-      comps.forEach((x) => ds.push({ label: x.n, data: s.map(([d], i) => ({ x: Date.parse(d), y: (x.fat[i] - 1) * 100 })), borderColor: x.cc, backgroundColor: x.cc, borderWidth: 1.6, borderDash: [5, 3], pointRadius: 0, fill: false, tension: 0.1 }));
+      ds = verIdx ? [{ label: `${MERC_COMP_IDX[k]} (com reinvestimento)`, data: s.map(([d, v]) => ({ x: Date.parse(d), y: (v / v0 - 1) * 100 })), borderColor: cor("--serie"), backgroundColor: cor("--serie"), borderWidth: 1.8, pointRadius: fimPt, fill: false, tension: 0.1 }] : [];
+      comps.forEach((x) => ds.push({ label: x.n, data: s.map(([d], i) => ({ x: Date.parse(d), y: (x.fat[i] - 1) * 100 })), borderColor: x.cc, backgroundColor: x.cc, borderWidth: 1.6, borderDash: [5, 3], pointRadius: fimPt, fill: false, tension: 0.1 }));
     }
     if (!modoComp && proj && (!anos || anos >= 1)) ds.push({ label: "Projeção Focus", data: [pontos[pontos.length - 1], ...proj.pontos.map(([d, v]) => ({ x: Date.parse(d), y: v * f }))],
       borderColor: cor("--txt-2"), borderDash: [5, 4], borderWidth: 1.6, pointRadius: 3, pointBackgroundColor: cor("--txt-2"), fill: false, tension: 0 });
