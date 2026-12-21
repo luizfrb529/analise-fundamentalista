@@ -3718,6 +3718,13 @@ function diValorEm(serie, alvo) {   // taxa no último pregão até a data alvo
   for (const [d, x] of serie || []) { if (d <= alvo) v = x; else break; }
   return v;
 }
+// prazo em anos (fração) escrito como "2 anos e 11 meses"
+const prazoAnosMeses = (x) => {
+  const m = Math.round(x * 12), a = Math.floor(m / 12), r = m % 12;
+  if (!m) return "menos de 1 mês";
+  const ta = a ? `${a} ${a === 1 ? "ano" : "anos"}` : "", tm = r ? `${r} ${r === 1 ? "mês" : "meses"}` : "";
+  return ta && tm ? `${ta} e ${tm}` : ta || tm;
+};
 const diPP = (v) => ok(v) ? `<span class="${sinal(v)}">${v > 0 ? "+" : ""}${nf2.format(v)}%</span>` : ND;
 const diTaxa = (v) => ok(v) ? `${nf2.format(v)}%` : ND;
 async function pgJuros(app, q = {}) {
@@ -3798,7 +3805,7 @@ async function pgJuros(app, q = {}) {
       o.interaction = { mode: "nearest", intersect: false };
       o.scales.x = { ...o.scales.x, type: "linear", min: 0, max: 11, ticks: { ...o.scales.x.ticks, stepSize: 1, maxTicksLimit: 12, autoSkip: false, callback: (v) => Number.isInteger(v) ? `${v} ${v === 1 ? "ano" : "anos"}` : "" } };
       o.scales.y.ticks.callback = (v) => `${nf2.format(v)}%`;
-      o.plugins.tooltip.callbacks = { title: (it) => `Prazo de ${nf2.format(it[0].parsed.x)} anos`, label: (ctx) => `${ctx.dataset.label}: ${nf2.format(ctx.parsed.y)}%` };
+      o.plugins.tooltip.callbacks = { title: (it) => `Prazo: ${prazoAnosMeses(it[0].parsed.x)}`, label: (ctx) => `${ctx.dataset.label}: ${nf2.format(ctx.parsed.y)}%` };
       o.plugins.tooltip.itemSort = undefined;
       charts.push(new Chart(el, { type: "scatter", data: { datasets: ds }, options: o }));
     }
