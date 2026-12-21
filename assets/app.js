@@ -2661,7 +2661,7 @@ function pgSuperciclo(app) {
         <div class="sc-pils">${ts.map(pilula).join("")}</div>
       </div>
       <div class="sc-rodape"><p class="sc-txt">${esc(txt)}</p><button class="sc-exp" aria-expanded="false"><span>Expandir</span><i class="seta"></i></button></div>
-      <div class="sc-det" hidden>${tabela(ts, cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>
+      <div class="sc-det" hidden>${tabela([...ts].sort((x, y) => (ok(val(y, "valor_mercado_brl")) ? val(y, "valor_mercado_brl") : -1) - (ok(val(x, "valor_mercado_brl")) ? val(x, "valor_mercado_brl") : -1)), cols)}${nota ? `<p class="sub" style="margin-top:8px">${esc(nota)}</p>` : ""}</div>
     </section>`;
   };
   app.innerHTML = `${trilha([["Próximos superciclos"]])}<div class="cab-pagina"><div><h1>Próximos superciclos</h1>
