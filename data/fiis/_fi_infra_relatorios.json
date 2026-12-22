@@ -2203,5 +2203,276 @@
     "fonte": "XP Asset"
    }
   ]
+ },
+ "BODB11": {
+  "anos": [
+   2024,
+   2025
+  ],
+  "vazios": {},
+  "recusados": [
+   "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-07-23T09-32-55-500-pdf"
+  ],
+  "itens": [
+   {
+    "ref": "2026-11",
+    "entrega": "2026-12-16",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB-2026-12-16T19-12-58-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-10",
+    "entrega": "2026-11-19",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB-2026-11-19T14-56-44-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-10",
+    "entrega": "2026-11-18",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB-2026-11-18T18-51-48-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-09",
+    "entrega": "2026-10-15",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB-2026-10-15T12-06-50-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-08",
+    "entrega": "2026-09-14",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB-2026-09-14T14-44-35-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-07",
+    "entrega": "2026-08-18",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB-2026-08-18T19-14-23-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-06",
+    "entrega": "2026-07-16",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-07-16T16-26-37-933-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-05",
+    "entrega": "2026-06-17",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-06-17T18-19-14-960-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-04",
+    "entrega": "2026-05-13",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-05-13T14-27-34-110-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-03",
+    "entrega": "2026-04-17",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-04-20T09-33-23-080-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-02",
+    "entrega": "2026-03-12",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-03-13T09-19-50-063-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2026-01",
+    "entrega": "2026-02-11",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-02-11T17-25-24-323-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-12",
+    "entrega": "2026-01-23",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2026-01-23T10-12-54-050-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-11",
+    "entrega": "2025-12-23",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-12-23T12-17-45-023-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-10",
+    "entrega": "2025-11-11",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-11-12T10-03-38-103-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-09",
+    "entrega": "2025-10-08",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-10-08T09-23-32-393-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-08",
+    "entrega": "2025-09-11",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-09-12T11-09-52-617-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-07",
+    "entrega": "2025-08-08",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-08-08T09-14-24-133-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-06",
+    "entrega": "2025-07-24",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-07-24T15-23-48-857-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-05",
+    "entrega": "2025-06-18",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-06-18T13-00-43-433-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-04",
+    "entrega": "2025-05-26",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-05-26T15-20-38-583-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-03",
+    "entrega": "2025-04-28",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-04-28T18-09-02-363-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-02",
+    "entrega": "2025-03-24",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-03-25T08-42-47-007-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2025-01",
+    "entrega": "2025-03-05",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-03-05T11-38-13-507-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-12",
+    "entrega": "2025-01-22",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-01-22T15-41-02-690-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-11",
+    "entrega": "2024-12-19",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-12-19T13-09-17-423-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-10",
+    "entrega": "2024-11-18",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-11-19T09-55-43-700-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-09",
+    "entrega": "2024-10-25",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-10-25T09-10-40-467-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-08",
+    "entrega": "2024-09-13",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-09-13T08-40-35-093-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-07",
+    "entrega": "2024-08-20",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-08-20T16-39-58-783-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-06",
+    "entrega": "2024-08-20",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-08-20T16-32-23-650-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-05",
+    "entrega": "2024-06-18",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-06-18T09-51-46-163-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-04",
+    "entrega": "2024-05-24",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-05-24T19-18-51-963-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-03",
+    "entrega": "2024-04-24",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-04-24T17-05-08-900-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-02",
+    "entrega": "2024-03-25",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-03-25T16-55-37-770-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2024-01",
+    "entrega": "2024-02-22",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-02-22T11-40-36-647-pdf",
+    "fonte": "B3"
+   },
+   {
+    "ref": "2023-12",
+    "entrega": "2024-01-18",
+    "tipo": "Relatório gerencial",
+    "link": "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2024-01-19T09-49-40-637-pdf",
+    "fonte": "B3"
+   }
+  ]
  }
 }
