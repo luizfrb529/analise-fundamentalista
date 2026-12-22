@@ -626,5 +626,21 @@
    "fonte": "Regulamento do fundo na CVM, 01/10/2026",
    "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_44437_204967_2026_10_1xCQHB.pdf"
   }
+ },
+ {
+  "ticker": "BODB11",
+  "nome": "Bocaina Infra",
+  "tipo": "infra",
+  "cnpj": "41771670000199",
+  "nome_cvm": "BOCAINA INFRA FI EM COTAS DE FUNDOS INCENTIVADOS DE INVESTIMENTO EM INFRAESTRUTURA RENDA FIXA",
+  "setor": "FI-Infra",
+  "administrador": "BTG Pactual Serviços Financeiros DTVM",
+  "gestor": "Bocaina Capital",
+  "inicio": "2021-12-29",
+  "objetivo": {
+   "texto": "Valorizar as cotas comprando cotas de fundos incentivados de infraestrutura (Lei 12.431) que investem em ativos de longo prazo, com prazo médio acima de um ano. O regulamento não fixa um índice como meta de retorno; a taxa de performance usa como referência o IMA-B mais 2% ao ano. O objetivo não é promessa nem garantia de retorno.",
+   "fonte": "Regulamento do fundo na CVM, 22/12/2025",
+   "link": "https://web.cvm.gov.br/app/fundosweb/fundos/regulamento/obter/por/arquivo/DOC_REGUL_48559_172641_2025_12.pdf"
+  }
  }
 ]
