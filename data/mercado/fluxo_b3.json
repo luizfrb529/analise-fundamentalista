@@ -1,27 +1,27 @@
 {
- "atualizado_em": "2026-12-23T07:55:36",
- "pregao": "2026-12-18",
- "pregao_anterior": "2026-12-17",
+ "atualizado_em": "2026-12-23T19:52:07",
+ "pregao": "2026-12-21",
+ "pregao_anterior": "2026-12-18",
  "dia": {
-  "institucional": 996824000.0,
-  "instituicao_financeira": -4187220000.0,
-  "estrangeiro": 2556440000.0,
-  "pessoa_fisica": 451568000.0,
-  "outros": 182386000.0
+  "institucional": 172497000.0,
+  "instituicao_financeira": 183260000.0,
+  "estrangeiro": -407964000.0,
+  "pessoa_fisica": -17909000.0,
+  "outros": 70116000.0
  },
  "mes": {
-  "institucional": 9273654000.0,
-  "instituicao_financeira": -945448000.0,
-  "estrangeiro": -16145878000.0,
-  "pessoa_fisica": 5557350000.0,
-  "outros": 2260321000.0
+  "institucional": 9446151000.0,
+  "instituicao_financeira": -762188000.0,
+  "estrangeiro": -16553842000.0,
+  "pessoa_fisica": 5539441000.0,
+  "outros": 2330437000.0
  },
  "ano": {
-  "institucional": -38040060000.0,
-  "instituicao_financeira": 1751609000.0,
-  "estrangeiro": 10486376000.0,
-  "pessoa_fisica": 24122482000.0,
-  "outros": 1679593000.0
+  "institucional": -37867563000.0,
+  "instituicao_financeira": 1934869000.0,
+  "estrangeiro": 10078412000.0,
+  "pessoa_fisica": 24104573000.0,
+  "outros": 1749709000.0
  },
  "meses_faltando": [],
  "por_mes": {
@@ -103,22 +103,14 @@
    "outros": -294654000.0
   },
   "2026-12": {
-   "institucional": 9273654000.0,
-   "instituicao_financeira": -945448000.0,
-   "estrangeiro": -16145878000.0,
-   "pessoa_fisica": 5557350000.0,
-   "outros": 2260321000.0
+   "institucional": 9446151000.0,
+   "instituicao_financeira": -762188000.0,
+   "estrangeiro": -16553842000.0,
+   "pessoa_fisica": 5539441000.0,
+   "outros": 2330437000.0
   }
  },
  "diario": [
-  {
-   "data": "2026-11-25",
-   "institucional": 927628000.0,
-   "instituicao_financeira": 474449000.0,
-   "estrangeiro": -1465506000.0,
-   "pessoa_fisica": 9083000.0,
-   "outros": 54345000.0
-  },
   {
    "data": "2026-11-26",
    "institucional": 190052000.0,
@@ -254,6 +246,14 @@
    "estrangeiro": 2556440000.0,
    "pessoa_fisica": 451568000.0,
    "outros": 182386000.0
+  },
+  {
+   "data": "2026-12-21",
+   "institucional": 172497000.0,
+   "instituicao_financeira": 183260000.0,
+   "estrangeiro": -407964000.0,
+   "pessoa_fisica": -17909000.0,
+   "outros": 70116000.0
   }
  ],
  "conferencia": {
