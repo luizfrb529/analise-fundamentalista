@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T21:38:36",
+ "atualizado_em": "2026-12-24T02:55:04",
  "pregao": "2026-12-21",
  "pregao_anterior": "2026-12-18",
  "dia": {
@@ -257,9 +257,9 @@
   }
  ],
  "conferencia": {
-  "publicado": "2026-12-22",
-  "pdf_ate": "2026-12-18",
-  "regra": "2026-12-18",
+  "publicado": "2026-12-23",
+  "pdf_ate": "2026-12-21",
+  "regra": "2026-12-21",
   "ok": true
  },
  "fonte": "B3, Boletim Diário do Mercado (BDI), tabela Participação dos investidores: compras e vendas acumuladas no mês, em R$ mil. Pregões recentes pela API do BDI; meses fechados pelos PDFs do BDI publicados logo após o fim de cada mês.",
