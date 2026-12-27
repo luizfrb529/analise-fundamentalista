@@ -1,0 +1,129 @@
+{
+ "ticker": "ITSA4",
+ "ultimo_resultado": "3T26",
+ "revisado_em": "2026-12-27",
+ "resumo": "Holding que detém 37,5% do Itaú Unibanco, origem de cerca de 90% do resultado das investidas no 3T26. O restante vem de infraestrutura, saneamento, energia e consumo.",
+ "modelo": "A Itaúsa não tem operação própria: ganha com a equivalência patrimonial e os proventos das empresas em que investe. Além do Itaú Unibanco (37,5%), tem participação em Copa Energia (48,9%), Dexco (37,7%), Alpargatas (30,6%), Aegea (14,0%), Motiva (10,4%) e NTS (8,5%), posição de 30/09/2026. A prática da companhia é repassar aos acionistas integralmente os proventos recebidos do Itaú relativos a cada exercício.",
+ "segmentos": [
+  {
+   "nome": "Itaú Unibanco",
+   "peso_receita": 0.895,
+   "periodo": "3T26",
+   "obs": "R$ 4.693 mi, alta de 14,9% sobre o 3T25."
+  },
+  {
+   "nome": "NTS (gasodutos)",
+   "peso_receita": 0.041,
+   "periodo": "3T26",
+   "obs": "R$ 213 mi, com efeito da variação do valor justo do ativo."
+  },
+  {
+   "nome": "Aegea (saneamento)",
+   "peso_receita": 0.03,
+   "periodo": "3T26",
+   "obs": "R$ 158 mi, com efeito positivo da capitalização feita no trimestre."
+  },
+  {
+   "nome": "Copa Energia (gás de cozinha)",
+   "peso_receita": 0.018,
+   "periodo": "3T26",
+   "obs": "R$ 96 mi, alta de 8,7%."
+  },
+  {
+   "nome": "Motiva (rodovias e trilhos)",
+   "peso_receita": 0.015,
+   "periodo": "3T26",
+   "obs": "R$ 78 mi, alta de 9,6%."
+  },
+  {
+   "nome": "Alpargatas (Havaianas)",
+   "peso_receita": 0.01,
+   "periodo": "3T26",
+   "obs": "R$ 55 mi, alta de 9,1%. A Dexco teve resultado negativo de R$ 10 mi e não aparece na divisão."
+  }
+ ],
+ "segmentos_base": "Resultado recorrente das empresas investidas (R$ 5.241 mi no 3T26)",
+ "geografia": {
+  "brasil_pct": null,
+  "exterior_pct": null,
+  "periodo": "3T26",
+  "base": null,
+  "texto": "As investidas atuam principalmente no Brasil. A exposição ao exterior é indireta, pelas operações do Itaú na América Latina e pelas vendas da Alpargatas fora do país. A holding não divulga essa divisão por região."
+ },
+ "moeda": {
+  "receita_em_dolar": "baixa",
+  "divida_em_dolar": "nenhuma",
+  "texto": "O resultado vem quase todo de empresas com receita em reais. A dívida da holding tem custo médio de CDI + 1,11% ao ano, então uma alta do dólar tem efeito direto pequeno."
+ },
+ "momento": "No 3T26, divulgado em 09/11/2026, o lucro líquido recorrente foi de R$ 5.062 mi, alta de 25% sobre o 3T25, com ROE recorrente de 21,1%. O lucro líquido contábil foi de R$ 4.955 mi, alta de 20% sobre a base de 2025 reapresentada pela companhia (R$ 4.145 mi; antes, R$ 4.207 mi). A dívida líquida da holding era de R$ 901 mi em 30/09/2026, com prazo médio de 6,4 anos. Em agosto de 2026, a Itaúsa aportou R$ 732 mi na Aegea e elevou a participação de 13,3% para 14,0%. A partir de janeiro de 2027, deixa de incidir PIS e Cofins sobre os juros sobre capital próprio recebidos, despesa que somou R$ 530 mi nos 9M26. Pelo cálculo da companhia, que inclui os ativos não listados, o desconto de holding era de 17,9% em 30/09/2026. O dividend yield de 12 meses caiu em dezembro de 2026 porque o provento de R$ 0,78 por ação, com data ex em 10/12/2025, saiu da conta.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-09",
+  "positivos": [
+   "Lucro líquido recorrente de R$ 5.062 mi, alta de 25% sobre o 3T25.",
+   "ROE recorrente de 21,1%, avanço de 3,3 pontos percentuais em um ano.",
+   "Resultado vindo do Itaú Unibanco de R$ 4.693 mi, alta de 14,9%.",
+   "Investidas não financeiras somaram R$ 593 mi, ante R$ 267 mi no 3T25."
+  ],
+  "negativos": [
+   "Dívida líquida de R$ 901 mi, alta de 29% em 12 meses.",
+   "Dexco com resultado negativo de R$ 10 mi na Itaúsa, pressionada pelo custo financeiro.",
+   "Efeitos não recorrentes de R$ 107 mi negativos, ante R$ 88 mi positivos no 3T25."
+  ],
+  "atencao": [
+   "Parte da alta das não financeiras veio de efeitos contábeis: capitalização da Aegea e valor justo da NTS.",
+   "Concentração do resultado no Itaú Unibanco.",
+   "Fim do PIS e Cofins sobre juros sobre capital próprio recebidos, a partir de janeiro de 2027."
+  ]
+ },
+ "sensibilidade": {
+  "selic_caindo": {
+   "nota": 1,
+   "porque": "Reduz o custo da dívida de investidas como Aegea e Dexco e da própria holding, atrelada ao CDI; no Itaú, os efeitos tendem a se compensar."
+  },
+  "dolar_subindo": {
+   "nota": 0,
+   "porque": "Resultado quase todo em reais e dívida da holding atrelada ao CDI."
+  },
+  "commodities_subindo": {
+   "nota": 0,
+   "porque": "Efeito pequeno e indireto, por investidas de peso menor no resultado."
+  },
+  "pib_acelerando": {
+   "nota": 2,
+   "porque": "Mais atividade aumenta a demanda por crédito no Itaú e o consumo nas demais investidas."
+  },
+  "inflacao_subindo": {
+   "nota": 0,
+   "porque": "Contratos de infraestrutura têm reajuste, mas inflação maior costuma vir com juro alto, que pesa no crédito e na dívida das investidas."
+  },
+  "risco_fiscal_subindo": {
+   "nota": -1,
+   "porque": "Eleva os juros longos, o que afeta o crédito do Itaú e o custo financeiro das investidas endividadas."
+  }
+ },
+ "fontes": [
+  {
+   "titulo": "CVM: ITR do 3T26 da Itaúsa, com o Relatório da Administração",
+   "url": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=162174",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Let's Money: Itaúsa tem lucro recorrente de R$ 5,1 bi no 3º tri",
+   "url": "https://www.letsmoney.com.br/credito/itausa-lucro-recorrente-recorde-3t26/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Times Brasil: Itaúsa eleva lucro recorrente em 24,8% no terceiro trimestre",
+   "url": "https://timesbrasil.com.br/empresas-e-negocios/itausa-eleva-lucro-recorrente-em-248-no-terceiro-trimestre/",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Suno Notícias: Itaúsa, desempenho em 2026",
+   "url": "https://www.suno.com.br/noticias/itausa-itsa4-desempenho-2026-2027-81226/",
+   "data": "2026-12-24"
+  }
+ ],
+ "pendencias": "Divisão geográfica do resultado não divulgada pela holding.",
+ "revisao": "manual"
+}

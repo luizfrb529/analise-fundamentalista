@@ -128,6 +128,10 @@ def fluxos(dre: Contas, dfc: Contas, modelo: str) -> dict:
             f["rec_servicos"] = dre.somar(r"prestacao de servicos", nivel_min=3)
             f["desp_pessoal"] = dre.somar(r"pessoal", prefixo="3.04", nivel_min=3)
             f["desp_adm"] = dre.somar(r"administrativas", prefixo="3.04", nivel_min=3, excluir=r"pessoal")
+        elif modelo == "HOLDING_FIN":
+            # holding financeira (Itaúsa): receita, EBIT, caixa e dívida do consolidado são da controlada industrial
+            # (Dexco) e não descrevem a holding; ficam só lucro, patrimônio e o que deriva deles
+            f["res_fin"] = dre.val(r"^resultado financeiro", nivel=2)
         elif modelo == "SEGURADORA" and not (dre.cod("3.01") or 0):
             # holding de seguros (BB Seguridade): receita = comissões + equivalência patrimonial
             com = dre.val(r"receitas? de comiss") or 0
@@ -145,7 +149,7 @@ def fluxos(dre: Contas, dfc: Contas, modelo: str) -> dict:
             f["res_fin"] = dre.val(r"^resultado financeiro", nivel=2)
             f["rec_fin"] = dre.val(r"^receitas financeiras", nivel=3)
             f["desp_fin"] = dre.val(r"^despesas financeiras", nivel=3)
-    if dfc and modelo not in ("BANCO",):
+    if dfc and modelo not in ("BANCO", "HOLDING_FIN"):
         f["fco"] = dfc.cod("6.01")
         f["da"] = dfc.somar(r"deprecia|amortiza|exaust", prefixo="6.01", nivel_min=3,
                             excluir=r"custo|captac|emprestimo|juros|debenture|agio|desagio|premio|ajuste a valor")

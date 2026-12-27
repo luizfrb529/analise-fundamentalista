@@ -29,7 +29,7 @@ CACHE = Path(__file__).resolve().parent / ".cache"
 HOJE = dt.date.today()
 TIPOS_DIVIDA = ("debêntures", "nota comercial", "notas comerciais", "nota promissória", "notas promissórias",
                 "certificados de recebíveis", "certificado de recebíveis", "debentures")
-FORA = ("BANCO", "SEGURADORA")
+FORA = ("BANCO", "SEGURADORA", "HOLDING_FIN")
 SEC_ANOS = [("LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths", "12 meses"),
             ("LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo", "2º ano"),
             ("LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree", "3º ano"),

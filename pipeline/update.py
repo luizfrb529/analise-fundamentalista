@@ -35,7 +35,7 @@ DATA = RAIZ / "data"
 REL = RAIZ / "relatorios"
 TZ = ZoneInfo("America/Sao_Paulo")
 AGORA = dt.datetime.now(TZ)
-FIN = ("BANCO", "SEGURADORA")
+FIN = ("BANCO", "SEGURADORA", "HOLDING_FIN")
 
 AVISOS: dict[str, list[str]] = {}
 
@@ -696,7 +696,7 @@ def montar_feed(pasta: Path, tickers: list, n_noticias: int = 150, n_comunicados
 
 
 def grupo_modelo(m):
-    return "BANCO" if m == "BANCO" else ("SEGURADORA" if m == "SEGURADORA" else "GERAL")
+    return m if m in FIN else "GERAL"
 
 
 def media_ult(series: dict, chave: str, n: int = 5):
@@ -919,7 +919,7 @@ def processar(ativo: dict, ctx: dict) -> dict:
                 aviso(t, f"SEC: {e}")
         if not res.get("trimestral"):
             qy = sec.trimestres_yfinance(ext)
-            if gm in ("BANCO", "SEGURADORA"):
+            if gm in ("BANCO", "SEGURADORA", "HOLDING_FIN"):
                 qy.pop("receita", None)   # "Total Revenue" do Yahoo não é comparável para instituições financeiras
             res["trimestral"] = I.serie_trimestral(qy)
         res["agenda"] = agenda_yfinance(ext, res.get("trimestral") or [])
@@ -984,7 +984,7 @@ def processar(ativo: dict, ctx: dict) -> dict:
                     hist_sh = [(e, v * fc) for e, v in hist_sh]
             except Exception as e:
                 aviso(t, f"conferência do número de ações: {e}")
-        if ltm and moeda_rep == "USD" and gm not in ("BANCO", "SEGURADORA") and data_ref:
+        if ltm and moeda_rep == "USD" and gm not in ("BANCO", "SEGURADORA", "HOLDING_FIN") and data_ref:
             # dívida conferida com o balanço trimestral do Yahoo: a SEC tem dezenas de contas de dívida e às vezes
             # a empresa usa uma que não lemos (conversíveis, notas). Se a SEC mostrar bem menos, vale o Yahoo. Vale para a stock e para o BDR: a empresa é a mesma e os números têm de ser iguais.
             try:
@@ -1184,7 +1184,7 @@ def processar(ativo: dict, ctx: dict) -> dict:
     ind["consist_lucro"] = I.consistencia_crescimento([hist[a].get("lucro_liq") for a in ult10])
     ind["anos_historico"] = len(hist)
     # Piotroski F-Score: dois últimos exercícios anuais (não se aplica a bancos e seguradoras)
-    if gm not in ("BANCO", "SEGURADORA") and len(hist) >= 2:
+    if gm not in ("BANCO", "SEGURADORA", "HOLDING_FIN") and len(hist) >= 2:
         a1, a0 = sorted(hist)[-1], sorted(hist)[-2]
         pts, testes = I.piotroski(hist[a1], hist[a0])
         ind["piotroski"] = pts
@@ -1473,7 +1473,7 @@ def main():
         vm_h = r["ind"].get("valor_mercado")
         soma = soma if completo else None
         r["holding"] = {"partes": partes, "soma_partes": soma, "completo": completo,
-                        "nota": "Soma das partes listadas pelo valor de mercado de hoje e a participação declarada no Formulário de Referência "
+                        "nota": a.get("nota_holding") or "Soma das partes listadas pelo valor de mercado de hoje e a participação declarada no Formulário de Referência "
                                 "(participação direta). Não inclui ativos não listados nem a dívida da holding. Se alguma participação estiver "
                                 "em veículo intermediário, o desconto fica n/d até ser informada em notes.json."}
         r["ind"]["soma_partes"] = soma
@@ -1701,7 +1701,7 @@ def aplicar_criterios(fundamentals: dict, mac: dict, univ: dict):
         kd = base_kd + CFG.get("spread_divida", 0.02) if base_kd is not None else None
         ir = CFG.get("ir_eua", 0.21) if usd else CFG.get("ir_brasil", 0.34)
         infl = (mac.get("inflacao_lp_eua") if usd else mac.get("inflacao_lp_brasil")) or {}
-        fin = a.get("modelo_analise") in ("BANCO", "SEGURADORA")
+        fin = a.get("modelo_analise") in ("BANCO", "SEGURADORA", "HOLDING_FIN")
         r = I.criterios(i, (f.get("setor") or {}).get("mediana_grupo") or {}, i.get("taxa_referencia"), kd, ir, infl.get("valor"), fin)
         i["nota_criterios"] = r["nota"]
         i["wacc"] = r["wacc"]

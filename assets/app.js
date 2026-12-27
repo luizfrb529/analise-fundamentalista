@@ -125,7 +125,7 @@ function isBDR(t) { return A(t).tipo.startsWith("BDR"); }
 // empresas brasileiras listadas via BDR (Nu, Inter, XP...) aparecem junto das ações
 function emAcoes(t) { const a = A(t); return a.tipo === "ACAO_BR" || a.grupo_site === "acoes"; }
 function isStock(t) { return (A(t) || {}).tipo === "STOCK_US"; }
-function isFin(t) { return ["BANCO", "SEGURADORA"].includes(A(t).modelo_analise); }
+function isFin(t) { return ["BANCO", "SEGURADORA", "HOLDING_FIN"].includes(A(t).modelo_analise); }
 function isRec(t) { return A(t).modelo_analise === "RECUPERACAO"; }
 function isCripto(t) { return A(t).modelo_analise === "TESOURARIA_CRIPTO"; }
 function semValuation(t) { return isRec(t) || isCripto(t); }
@@ -1278,6 +1278,7 @@ async function pgAtivo(app, t) {
 
   <section class="secao" id="sec-indicadores">
     <div class="secao-cab"><h2 class="titulo-barra">Indicadores fundamentalistas</h2><span class="sub">Últimos 12 meses · ${baseResultado(t)} · comparação com a mediana de ${esc(st.grupo_nome || "o setor")}</span></div>
+    ${a.nota_indicadores ? `<p class="sub">${esc(a.nota_indicadores)}</p>` : ""}
     ${pts.length ? `<div class="atencao" style="margin-bottom:16px">${pts.map((x) => `<span class="badge ${x.tipo}" data-tip="${esc(x.det)}">${esc(x.rot)}</span>`).join("")}</div>` : ""}
     ${grupos.map((g) => { const cards = g.ks.map((k) => cartaoInd(t, k, h)).join(""); return cards ? `<h4>${esc(g.nome)}</h4><div class="ind-grade">${cards}</div>` : ""; }).join("")}
   </section>
@@ -1569,6 +1570,7 @@ function blocoPrecoHoje(t) {
 }
 function blocoPiotroski(t) {
   const pz = D.fund[t].piotroski, testes = (pz && pz.testes) || {}, nomes = D.imeta.piotroski_testes || {};
+  if (A(t).modelo_analise === "HOLDING_FIN") return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">O Piotroski F-Score usa margem bruta, giro do ativo e liquidez corrente. No balanço consolidado desta holding, esses números são da empresa industrial controlada, por isso o teste não se aplica.</p></div>`;
   if (isFin(t)) return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">O Piotroski F-Score usa margem bruta, giro do ativo e liquidez corrente, que não existem no balanço de bancos e seguradoras.</p></div>`;
   if (!pz || !ok(pz.pontos)) return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">Piotroski F-Score indisponível: faltam dois exercícios anuais completos.</p></div>`;
   return `<div class="cartao"><div class="cartao-cab"><div><h3>Qualidade contábil</h3><p class="sub">Nota de 0 a 9: quantos testes de saúde contábil a empresa passou em ${pz.anos[1]} contra ${pz.anos[0]} (método Piotroski F-Score).</p></div><div class="placar"><b>${pz.pontos}</b><span>de 9</span></div></div>

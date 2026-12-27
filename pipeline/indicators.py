@@ -299,7 +299,7 @@ def calcular(f: dict, m: dict, modelo: str = "GERAL") -> dict:
     divida_bruta = soma(g("divida_cp"), g("divida_lp")) if (ok(g("divida_cp")) or ok(g("divida_lp"))) else None
     caixa = g("caixa")
     divida_liq = divida_bruta - caixa if ok(divida_bruta, caixa) else None
-    financeiro = modelo in ("BANCO", "SEGURADORA")
+    financeiro = modelo in ("BANCO", "SEGURADORA", "HOLDING_FIN")
     ebitda = soma(g("ebit"), g("da")) if ok(g("ebit")) and ok(g("da")) else None
     fcl = g("fco") - abs(g("capex")) if ok(g("fco"), g("capex")) else None
     if financeiro:
