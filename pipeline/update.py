@@ -605,7 +605,7 @@ def agenda_yfinance(simbolo: str, trimestral: list) -> dict:
         datas = []
     fim = None
     if trimestral:   # fim do próximo trimestre: último dia do mês três meses depois
-        f0 = dt.date.fromisoformat(trimestral[-1]["fim"])
+        f0 = dt.date.fromisoformat(I.fim_civil(trimestral[-1]["fim"]))
         m = f0.month + 3
         ano, mes = f0.year + (m - 1) // 12, (m - 1) % 12 + 1
         fim = (dt.date(ano + (mes == 12), mes % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
@@ -954,6 +954,13 @@ def processar(ativo: dict, ctx: dict) -> dict:
                     fonte_fund = "SEC EDGAR (XBRL anual) + yfinance (LTM trimestral)"
             except Exception as e:
                 aviso(t, f"LTM pelo yfinance: {e}")
+        if stock and cik and ativo.get("acoes_da_capa"):
+            try:
+                capa = S.sec_acoes_capa(cik)
+                if capa:
+                    acoes, hist_sh = capa[0], [(capa[1], capa[0])]
+            except Exception as e:
+                aviso(t, f"ações na capa do relatório da SEC: {e}")
         yx = S.acoes_yf(ext)
         if stock and acoes and hist_sh and (dt.date.today() - dt.date.fromisoformat(hist_sh[-1][0])).days > 540:
             # a SEC parou de receber o número de ações nesse formato (ex.: Comcast, só até 2009): descarta e usa o Yahoo
@@ -1513,6 +1520,7 @@ def main():
     data_fech = max(set(datas_px), key=datas_px.count) if datas_px else None
     trims = [r.get("data_balanco") for t, r in resultados.items() if r.get("data_balanco")]
     def tri(d):
+        d = I.fim_civil(d)
         y, m = int(d[:4]), int(d[5:7])
         return f"{(m - 1) // 3 + 1}T{y}"
     ref_bal = max(set(trims), key=trims.count) if trims else None

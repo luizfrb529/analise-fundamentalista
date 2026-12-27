@@ -1,0 +1,127 @@
+{
+ "ticker": "OUST",
+ "revisado_em": "2026-12-27",
+ "resumo": "Fabrica sensores que dão visão 3D a máquinas: lidar digital e câmeras para robôs, veículos industriais, defesa e cidades. A receita cresceu 50% no 3T26, sem dívida financeira, mas a empresa ainda dá prejuízo.",
+ "modelo": "A Ouster vende sensores lidar (medem distância com laser), câmeras 3D da Stereolabs, computadores de IA e software de percepção. Os clientes são das áreas industrial, de robótica, automotiva e de infraestrutura inteligente. Quase toda a receita vem da venda de produtos, reconhecida na entrega; os royalties de patentes foram 6% no 3T26. A fabricação é terceirizada, principalmente com a Benchmark Electronics e a Fabrinet.",
+ "segmentos": [
+  {
+   "nome": "Produtos (lidar, câmeras e software)",
+   "peso_receita": 0.94,
+   "periodo": "3T26",
+   "obs": "US$ 56,0 mi, alta de 42% em um ano"
+  },
+  {
+   "nome": "Royalties",
+   "peso_receita": 0.06,
+   "periodo": "3T26",
+   "obs": "US$ 3,3 mi, licenças de patentes"
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 0.55,
+  "exterior_pct": 0.45,
+  "periodo": "3T26",
+  "texto": "Os Estados Unidos responderam por 55% da receita do 3T26. Por região, Américas somaram US$ 34,8 mi, Ásia e Pacífico US$ 15,3 mi e Europa, Oriente Médio e África US$ 9,3 mi."
+ },
+ "temas": [
+  {
+   "tema": "Robótica e IA física",
+   "relacao": "Os sensores são os olhos de robôs e máquinas autônomas. As câmeras da Stereolabs, comprada em 2026, tiveram recorde de entregas no 3T26, puxadas pela robótica, segundo a empresa."
+  },
+  {
+   "tema": "Defesa",
+   "relacao": "A empresa cita defesa entre os usos que puxaram a receita de produtos no 3T26, ao lado de automação de armazéns, construção e mapeamento."
+  }
+ ],
+ "diferencial": {
+  "texto": "O lidar da Ouster é digital: um chip próprio substitui centenas a milhares de componentes, o que simplifica a fabricação. A família Rev8, lançada em maio de 2026, é apresentada pela empresa como o primeiro lidar com cor nativa. A empresa tem carteira de patentes, reforçada pela fusão com a Velodyne em 2023, e já recebe royalties. O ponto fraco é a concorrência: há muitos fabricantes, e o relatório anual cita rivais com mais recursos e preços que a empresa acredita estarem abaixo do custo.",
+  "vantagem": {
+   "nivel": "fraca",
+   "resumo": "Chip próprio e patentes ajudam, mas o mercado de lidar tem muitos concorrentes, pressão de preços e tecnologia que muda rápido."
+  },
+  "concorrentes": [
+   "Hesai",
+   "RoboSense",
+   "MicroVision",
+   "Aeva",
+   "Innoviz",
+   "SICK"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa projeta receita de US$ 61 mi a US$ 64 mi no 4T26 e diz que centenas de clientes já escolheram o Rev8, cuja produção ainda está em fase inicial. Segundo a Ouster, o ritmo de entregas deve acelerar ao longo de 2027. O crescimento depende de aumentar a produção do Rev8, de integrar a Stereolabs e da adoção de robôs e máquinas autônomas pelos clientes.",
+  "metricas": [
+   {
+    "rotulo": "Projeção de receita",
+    "valor": "US$ 61 mi a US$ 64 mi",
+    "periodo": "4T26"
+   },
+   {
+    "rotulo": "Sensores entregues",
+    "valor": "mais de 27 mil",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Crescimento da receita",
+    "valor": "52%",
+    "periodo": "9M26"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "O prejuízo foi de US$ 49,7 mi em nove meses de 2026, menor que os US$ 64,4 mi de um ano antes. No período, a operação consumiu US$ 49,4 mi e os investimentos em equipamentos, US$ 10,9 mi. Nesse ritmo, os US$ 421 mi em caixa e aplicações cobririam cerca de 20 trimestres. O dinheiro veio da emissão de ações: cerca de US$ 290 mi em nove meses, o que dilui os acionistas.",
+  "caixa": "US$ 421 mi",
+  "queima_anual": "US$ 60,3 mi em nove meses",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Concentração: um único cliente respondeu por 15% da receita no 3T26 e 25% em nove meses.",
+  "Concorrência intensa em lidar, com queda do preço médio de venda.",
+  "Diluição por emissões frequentes de ações.",
+  "Dependência de fabricantes terceirizados e exposição a tarifas de importação."
+ ],
+ "momento": "No 3T26, divulgado em 03/11/2026, a receita subiu 50%, para US$ 59,3 mi, com ajuda da Stereolabs, que não fazia parte da empresa um ano antes. O prejuízo caiu de US$ 21,7 mi para US$ 14,2 mi. A margem bruta foi de 43%, contra 49% no 2T26, trimestre que teve um reembolso não recorrente. No trimestre, a empresa levantou US$ 191,4 mi líquidos numa oferta de ações.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-03",
+  "positivos": [
+   "Receita de US$ 59,3 mi no 3T26, alta de 50% em um ano e de 9% sobre o 2T26.",
+   "Receita de produtos de US$ 56,0 mi, 15º trimestre seguido de crescimento.",
+   "Prejuízo de US$ 14,2 mi, contra US$ 21,7 mi no 3T25."
+  ],
+  "negativos": [
+   "Margem bruta de 43%, abaixo dos 49% do 2T26, que teve reembolso não recorrente.",
+   "A operação consumiu US$ 49,4 mi em nove meses, contra US$ 24,5 mi um ano antes."
+  ],
+  "atencao": [
+   "Aumento da produção do Rev8 ao longo de 2027.",
+   "Receita projetada de US$ 61 mi a US$ 64 mi no 4T26."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Ouster: resultados do 3T26 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816581/000162828026069487/exhibit991-9302026.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Ouster: 10-Q do 3T26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816581/000162828026069640/oust-20260930.htm",
+   "data": "2026-11-03"
+  },
+  {
+   "titulo": "Ouster: 10-K de 2025 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1816581/000162828026013313/oust-20251231.htm",
+   "data": "2026-03-02"
+  },
+  {
+   "titulo": "AI Insider: Ouster reports 50% revenue growth",
+   "url": "https://theaiinsider.tech/2026/11/04/ouster-reports-50-revenue-growth-as-sensor-shipments-top-27000-in-third-quarter/",
+   "data": "2026-11-04"
+  }
+ ],
+ "pendencias": "",
+ "ultimo_resultado": "3T26"
+}

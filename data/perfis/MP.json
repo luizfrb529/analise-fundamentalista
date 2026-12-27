@@ -1,0 +1,148 @@
+{
+ "ticker": "MP",
+ "revisado_em": "2026-12-27",
+ "resumo": "Dona de Mountain Pass, na Califórnia, única mina de terras raras em escala na América do Norte. Produz NdPr e começa a vender ímãs. Tem preço mínimo garantido pelo governo dos EUA e US$ 1,34 bi em caixa, mas ainda dá prejuízo.",
+ "modelo": "A MP Materials extrai e refina terras raras em Mountain Pass e vende sobretudo óxido e metal de neodímio e praseodímio (NdPr), matéria-prima dos ímãs mais potentes. No Texas, a fábrica Independence faz materiais precursores e ímãs, com a GM como cliente inicial. A receita depende do volume e do preço do NdPr, com um piso de US$ 110 por quilo garantido pelo Departamento de Guerra dos EUA até 2035. Em julho de 2025, a empresa parou de vender para a China.",
+ "segmentos": [
+  {
+   "nome": "Óxido e metal de NdPr",
+   "peso_receita": 0.65,
+   "periodo": "3T26",
+   "obs": "US$ 96,5 mi, já sem as vendas entre segmentos"
+  },
+  {
+   "nome": "Outros produtos de terras raras",
+   "peso_receita": 0.22,
+   "periodo": "3T26",
+   "obs": "US$ 32,6 mi, quase tudo de uma venda única de SEG+"
+  },
+  {
+   "nome": "Precursores de ímãs",
+   "peso_receita": 0.13,
+   "periodo": "3T26",
+   "obs": "US$ 18,6 mi"
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": null,
+  "exterior_pct": null,
+  "periodo": null,
+  "texto": "Toda a produção fica nos EUA: mina e refino na Califórnia e ímãs no Texas. As exportações vão principalmente para a Ásia, e a Sumitomo distribui os produtos de NdPr no Japão."
+ },
+ "temas": [
+  {
+   "tema": "Terras raras e minerais críticos",
+   "relacao": "É a única operação integrada de mineração e refino de terras raras em escala na América do Norte, alternativa à China, que domina o setor."
+  },
+  {
+   "tema": "Defesa e política industrial",
+   "relacao": "O Departamento de Guerra garante preço mínimo para o NdPr e se comprometeu por dez anos a comprar os ímãs da futura fábrica 10X, com Ebitda mínimo de US$ 140 mi por ano."
+  },
+  {
+   "tema": "Eletrificação e eletrônicos",
+   "relacao": "Os ímãs vão para motores elétricos da GM, e a Apple assumiu compromisso de US$ 500 mi em ímãs feitos nos EUA, com material reciclado."
+  }
+ ],
+ "diferencial": {
+  "texto": "A empresa reúne no mesmo país a mina, o refino, a produção de metal e a fábrica de ímãs, o que quase nenhuma rival fora da China tem. Uma mina com refino próprio leva anos para licenciar e construir, e os contratos com o governo, a GM e a Apple dão demanda e proteção de preço. O ponto fraco é a escala diante dos produtores chineses, que influenciam o preço mundial. Além disso, toda a mineração e o refino dependem de um só local.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Única mina com refino em escala na América do Norte, com preço mínimo garantido pelo governo dos EUA; difícil de copiar, mas dependente desse apoio."
+  },
+  "concorrentes": [
+   "Lynas",
+   "China Northern Rare Earth",
+   "USA Rare Earth",
+   "Energy Fuels",
+   "Neo Performance Materials"
+  ]
+ },
+ "potencial": {
+  "texto": "A empresa concluiu a qualificação dos ímãs na GM e informou que as entregas com receita começam no 4T26. A fábrica 10X, em Northlake (Texas), deve começar os testes em 2028 e somar 7 mil toneladas de ímãs por ano às 3 mil da Independence. Segundo a imprensa, a direção espera produzir NdPr a um ritmo acima de 5 mil toneladas por ano em 2027 e um ganho modesto com ímãs naquele ano. A separação de térbio e disprósio era prevista para o fim de 2026. Tudo isso depende de concluir obras e dominar processos ainda novos para a empresa.",
+  "metricas": [
+   {
+    "rotulo": "Produção de NdPr",
+    "valor": "1.018 toneladas, alta de 41%",
+    "periodo": "3T26"
+   },
+   {
+    "rotulo": "Capacidade de ímãs prevista",
+    "valor": "10 mil toneladas por ano",
+    "periodo": "após a fábrica 10X"
+   },
+   {
+    "rotulo": "Preço mínimo do NdPr",
+    "valor": "US$ 110 por quilo",
+    "periodo": "até 2035"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "prejuízo com caixa",
+  "texto": "O prejuízo foi de US$ 49,0 mi em nove meses de 2026, contra US$ 95,3 mi um ano antes. A operação consumiu só US$ 7,8 mi, mas as obras levaram US$ 420,3 mi. Nesse ritmo, o US$ 1,34 bi em caixa e aplicações cobriria cerca de nove trimestres. A dívida de longo prazo é de US$ 936 mi, e há US$ 414 mi em ações preferenciais conversíveis, que podem diluir os acionistas.",
+  "caixa": "US$ 1,34 bi",
+  "queima_anual": "US$ 428 mi em nove meses, quase tudo em obras",
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Preço das terras raras, muito influenciado pela China; o piso reduz, mas não elimina, essa exposição.",
+  "Dependência do apoio do governo dos EUA e de poucos clientes: três somaram 77% da receita do 3T26.",
+  "Atrasos ou custos maiores nas fábricas de ímãs e na separação de terras raras pesadas.",
+  "Mineração e refino concentrados em um único local."
+ ],
+ "momento": "No 3T26, divulgado em 05/11/2026, a receita subiu 176%, para US$ 147,7 mi, com mais volume e preço de NdPr e uma venda de US$ 31,6 mi de SEG+ (concentrado de terras raras médias e pesadas) a um cliente de defesa, que a direção não considera recorrente. O acordo de preço mínimo com o governo rendeu mais US$ 8,1 mi. O prejuízo caiu pela metade, para US$ 20,7 mi. Em 17/12/2026, Joseph Gorder, ex-presidente da Valero, entrou no conselho.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-05",
+  "positivos": [
+   "Receita de US$ 147,7 mi no 3T26, alta de 176% em um ano.",
+   "Produção de NdPr de 1.018 toneladas, alta de 41%; vendas de 1.020 toneladas, alta de 94%.",
+   "Ebitda ajustado de US$ 41,1 mi, contra resultado negativo de US$ 12,6 mi no 3T25.",
+   "Qualificação dos ímãs concluída na GM."
+  ],
+  "negativos": [
+   "Prejuízo de US$ 20,7 mi, embora menor que os US$ 41,8 mi do 3T25.",
+   "Receita de precursores de ímãs caiu 15%, para US$ 18,6 mi.",
+   "Produção de concentrado caiu 3%, para 12.887 toneladas."
+  ],
+  "atencao": [
+   "US$ 31,6 mi da receita vieram de uma venda de SEG+ não recorrente.",
+   "Primeiras entregas de ímãs à GM com receita no 4T26."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "MP Materials: resultados do 3T26 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+   "data": "2026-11-05"
+  },
+  {
+   "titulo": "MP Materials: 10-Q do 3T26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+   "data": "2026-11-06"
+  },
+  {
+   "titulo": "MP Materials: 10-K de 2025 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm",
+   "data": "2026-02-26"
+  },
+  {
+   "titulo": "Apple: compromisso de US$ 500 mi com a MP Materials",
+   "url": "https://www.apple.com/newsroom/2025/07/apple-expands-us-supply-chain-with-500-million-usd-commitment/",
+   "data": "2025-07-15"
+  },
+  {
+   "titulo": "Zacks: destaques da teleconferência do 3T26",
+   "url": "https://zacks.com/stock/news/3026486/mp-q3-earnings-call-highlights-measured-magnet-ramp-up-and-10x-demand",
+   "data": "2026-11-09"
+  },
+  {
+   "titulo": "Goldinvest: receita da MP Materials quase triplica",
+   "url": "https://goldinvest.de/en/rare-earths-mp-materials-nearly-triples-revenue-surprising-jump-in-profits",
+   "data": "2026-11"
+  }
+ ],
+ "pendencias": "A empresa não publica no resultado trimestral a divisão da receita entre EUA e exterior de forma direta.",
+ "ultimo_resultado": "3T26"
+}

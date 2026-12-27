@@ -360,6 +360,23 @@ def sec_submissions(cik: int) -> dict:
     return cache_json(f"sec_sub_{cik}.json", 6, lambda: get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json())
 
 
+def sec_acoes_capa(cik: int) -> tuple[float, str] | None:
+    """Ações em circulação na capa do último 10-K ou 10-Q, somando as classes. Para empresas com mais de uma classe
+    (ex.: Moog, A e B), que a API companyfacts não traz porque o número vem separado por classe."""
+    r = sec_submissions(cik)["filings"]["recent"]
+    i = next((k for k, f in enumerate(r["form"]) if f in ("10-K", "10-Q")), None)
+    if i is None:
+        return None
+    acc = r["accessionNumber"][i].replace("-", "")
+
+    def baixar():
+        t = get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{r['primaryDocument'][i]}", headers={"User-Agent": UA}).text
+        vs = re.findall(r'<ix:nonFraction[^>]*name="dei:EntityCommonStockSharesOutstanding"[^>]*>\s*([\d,]+)\s*<', t)
+        return [float(v.replace(",", "")) for v in vs]
+    vals = cache_json(f"sec_capa_{acc}.json", 24 * 30, baixar)
+    return (sum(vals), r["filingDate"][i]) if vals else None
+
+
 # ------------------------------------------------------------------ notícias
 def google_news(consulta: str, lingua: str = "pt-BR", pais: str = "BR", limite: int = 15) -> list[dict]:
     ceid = f"{pais}:{lingua.split('-')[0]}" if lingua != "pt-BR" else "BR:pt-419"

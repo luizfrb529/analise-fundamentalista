@@ -317,3 +317,12 @@ def test_trimestres_diferentes_nao_repetem():
 
 
 # ------------------------------------------------------------------ receita e P/L semanal
+
+
+def test_rotulo_trimestre_52_53_semanas():
+    assert I.rotulo_trimestre("2026-09-30") == "3T26"
+    assert I.rotulo_trimestre("2026-10-03") == "3T26"   # Moog, Disney
+    assert I.rotulo_trimestre("2026-04-03") == "1T26"   # Coca-Cola
+    assert I.rotulo_trimestre("2027-01-02") == "4T26"
+    assert I.rotulo_trimestre("2026-10-31") == "4T26"
+    assert I.rotulo_trimestre("2026-11-01") == "4T26"

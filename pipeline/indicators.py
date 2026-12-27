@@ -699,8 +699,17 @@ def controlador_estatal(controladores: list) -> Optional[str]:
 CONTAS_TRI = ("receita", "rec_interm", "ebit", "da", "lucro_liq", "fco", "capex")
 
 
+def fim_civil(fim: str) -> str:
+    """Empresas de 52/53 semanas (Coca-Cola, Disney, Moog) fecham o trimestre nos primeiros dias do mês seguinte
+    (ex.: 03/10/2026). Data até o dia 10 vale pelo trimestre que acabou de terminar; as demais não mudam."""
+    from datetime import date, timedelta
+    d = date.fromisoformat(fim[:10])
+    return (d - timedelta(days=d.day)).isoformat() if d.day <= 10 and d.month in (1, 4, 7, 10) else fim[:10]
+
+
 def rotulo_trimestre(fim: str) -> str:
     """'2026-09-30' -> '3T26' (trimestre do calendário da data de encerramento)."""
+    fim = fim_civil(fim)
     return f"{(int(fim[5:7]) - 1) // 3 + 1}T{fim[2:4]}"
 
 

@@ -4,9 +4,9 @@
  "resumo": "Fabricante americana de chips de potência (inclusive carbeto de silício), analógicos e sensores de imagem para carros, indústria e data centers de IA. Lucrativa, com caixa livre forte e crescimento retomado puxado por IA.",
  "modelo": "A onsemi projeta e fabrica, em grande parte em fábricas próprias, semicondutores que controlam e convertem energia (MOSFETs, IGBTs, carbeto de silício), chips analógicos e sensores de imagem, vendidos a montadoras, fabricantes industriais, de energia solar e de servidores para IA.",
  "segmentos": [
-  {"nome": "Soluções de potência (PSG)", "peso_receita": 0.52, "periodo": "4T26", "obs": "Receita de US$ 890 mi (+21%)."},
-  {"nome": "Analógicos e sinais mistos (AMG)", "peso_receita": 0.35, "periodo": "4T26", "obs": "Receita de US$ 597 mi (+2%)."},
-  {"nome": "Sensores inteligentes (ISG)", "peso_receita": 0.14, "periodo": "4T26", "obs": "Receita de US$ 235 mi (+2%)."}
+  {"nome": "Soluções de potência (PSG)", "peso_receita": 0.52, "periodo": "3T26", "obs": "Receita de US$ 890 mi (+21%)."},
+  {"nome": "Analógicos e sinais mistos (AMG)", "peso_receita": 0.35, "periodo": "3T26", "obs": "Receita de US$ 597 mi (+2%)."},
+  {"nome": "Sensores inteligentes (ISG)", "peso_receita": 0.14, "periodo": "3T26", "obs": "Receita de US$ 235 mi (+2%)."}
  ],
  "segmentos_base": "Receita",
  "geografia": {"eua_pct": null, "exterior_pct": null, "periodo": null, "texto": "Sede em Scottsdale, Arizona (EUA); fábricas nos EUA, Europa e Ásia e vendas no mundo todo, com peso relevante da China."},
@@ -42,7 +42,7 @@
  ],
  "momento": "No 3T26 (divulgado em 02/11/2026), a receita subiu 11%, para US$ 1,72 bi, com data centers de IA crescendo 175%, enquanto o automotivo caiu levemente; o CEO é Hassane El-Khoury.",
  "destaques_resultado": {
-  "trimestre": "4T26",
+  "trimestre": "3T26",
   "divulgado_em": "2026-11-02",
   "positivos": [
    "Receita subiu 11%.",
@@ -62,5 +62,5 @@
   {"titulo": "onsemi: reports third quarter 2026 results", "url": "https://www.onsemi.com/company/newsroom/news-and-insights/onsemi-reports-third-quarter-2026-results", "data": "2026-11-02"},
   {"titulo": "StockStory: onsemi Q3 beats on revenue", "url": "https://stockstory.org/us/stocks/nasdaq/on/news/earnings/onsemi-nasdaqon-q3-beats-on-revenue", "data": "2026-11"}
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }

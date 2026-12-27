@@ -1,0 +1,143 @@
+{
+ "ticker": "MOG-A",
+ "revisado_em": "2026-12-27",
+ "resumo": "Fabrica sistemas de controle de movimento de alta precisão para aviões, mísseis, satélites e indústria. Teve vendas recordes de US$ 4,5 bi no ano fiscal de 2026, mas informou uma fraqueza relevante nos controles internos.",
+ "modelo": "A Moog projeta e fabrica peças que movem e controlam equipamentos críticos: comandos de voo de aviões civis e militares, direção de mísseis, componentes de satélites, bombas médicas e bombas de refrigeração para data centers. Vende a fabricantes de aviões, governos e indústrias, em geral por contratos longos. A manutenção e as peças de reposição foram 14% das vendas de 2026. As ações MOG.A têm um décimo de voto na maioria dos assuntos; as MOG.B têm um voto.",
+ "segmentos": [
+  {
+   "nome": "Espaço e defesa",
+   "peso_receita": 0.3,
+   "periodo": "Ano fiscal 2026",
+   "obs": "US$ 1,36 bi, alta de 22%"
+  },
+  {
+   "nome": "Industrial",
+   "peso_receita": 0.24,
+   "periodo": "Ano fiscal 2026",
+   "obs": "US$ 1,09 bi, alta de 15%"
+  },
+  {
+   "nome": "Aviões comerciais",
+   "peso_receita": 0.23,
+   "periodo": "Ano fiscal 2026",
+   "obs": "US$ 1,05 bi, alta de 17%"
+  },
+  {
+   "nome": "Aviões militares",
+   "peso_receita": 0.22,
+   "periodo": "Ano fiscal 2026",
+   "obs": "US$ 1,01 bi, alta de 14%"
+  }
+ ],
+ "segmentos_base": "Receita",
+ "geografia": {
+  "eua_pct": 0.62,
+  "exterior_pct": 0.38,
+  "periodo": "Ano fiscal 2026",
+  "texto": "Os Estados Unidos foram 62% das vendas do ano fiscal de 2026, e a Alemanha, 7%, pela localização do cliente. A empresa tem 14 mil funcionários em mais de 20 países."
+ },
+ "temas": [
+  {
+   "tema": "Defesa",
+   "relacao": "Contratos com o governo dos EUA foram 37% das vendas de 2026. A demanda por controles de mísseis e componentes de satélites puxou o segmento de espaço e defesa, que cresceu 27% no último trimestre."
+  },
+  {
+   "tema": "Data centers de IA",
+   "relacao": "A empresa fabrica bombas para refrigeração líquida de data centers, citadas como o principal motor do segmento industrial em 2026."
+  },
+  {
+   "tema": "Aviação comercial",
+   "relacao": "Fornece comandos de voo para aviões civis; o segmento cresceu 17% em 2026 com mais produção, preços e peças de reposição."
+  }
+ ],
+ "diferencial": {
+  "texto": "As peças da Moog são críticas para a segurança e passam por anos de projeto e certificação junto com o avião ou o míssil. Depois de escolhido, o fornecedor costuma acompanhar o programa por décadas, com contratos longos e venda de reposição. O relatório anual reconhece, porém, que alguns concorrentes são maiores e mais diversificados, sobretudo nas áreas industrial e médica. A dependência de poucos clientes também pesa: os cinco maiores somaram 36% das vendas.",
+  "vantagem": {
+   "nivel": "moderada",
+   "resumo": "Peças críticas e certificadas, presentes no projeto de aviões e mísseis por décadas, com custo de troca alto para o cliente."
+  },
+  "concorrentes": [
+   "Parker Hannifin",
+   "RTX (Collins Aerospace)",
+   "Honeywell",
+   "Curtiss-Wright",
+   "Woodward"
+  ]
+ },
+ "potencial": {
+  "texto": "Para o ano fiscal de 2027, a empresa projeta vendas de US$ 4,95 bi, 9% acima de 2026, e lucro ajustado de US$ 13,30 por ação, com variação de US$ 0,25 para mais ou para menos. A carteira de pedidos para 12 meses era de US$ 3,4 bi em outubro de 2026, alta de 14%. A geração de caixa livre deve cair para US$ 250 mi, porque a empresa prevê US$ 120 mi em instalações para atender o crescimento já contratado.",
+  "metricas": [
+   {
+    "rotulo": "Carteira de pedidos (12 meses)",
+    "valor": "US$ 3,4 bi",
+    "periodo": "out/2026"
+   },
+   {
+    "rotulo": "Projeção de vendas",
+    "valor": "US$ 4,95 bi",
+    "periodo": "Ano fiscal 2027"
+   },
+   {
+    "rotulo": "Projeção de lucro ajustado por ação",
+    "valor": "US$ 13,30",
+    "periodo": "Ano fiscal 2027"
+   }
+  ]
+ },
+ "saude": {
+  "situacao": "lucrativa",
+  "texto": "O lucro foi de US$ 419,9 mi no ano fiscal de 2026, alta de 79%, com ajuda de US$ 43 mi em benefícios fiscais não recorrentes e de US$ 30 mi em pedidos de reembolso de tarifas. O caixa livre foi de US$ 307 mi. A dívida financeira somava cerca de US$ 859 mi, sem contar arrendamentos, contra US$ 76 mi em caixa, e havia US$ 1,04 bi em linhas de crédito não usadas. A empresa pagou US$ 38 mi em dividendos e recomprou US$ 50 mi em ações no ano.",
+  "caixa": "US$ 75,6 mi",
+  "queima_anual": null,
+  "periodo": "3T26"
+ },
+ "riscos": [
+  "Fraqueza relevante nos controles internos sobre os relatórios financeiros, informada no 10-K de 2026 e ainda não corrigida.",
+  "Dependência de contratos com o governo dos EUA, 37% das vendas, que podem ser cortados ou adiados.",
+  "Concentração em poucos clientes: a Boeing foi 12% das vendas e a Lockheed Martin, 8%.",
+  "Exposição aos ciclos da aviação e a atrasos de fornecedores."
+ ],
+ "momento": "No 3T26 (4º trimestre fiscal de 2026 da empresa, encerrado em 03/10/2026), as vendas subiram 20%, para US$ 1,25 bi, com recorde nos quatro segmentos. O lucro subiu 66%, para US$ 107,2 mi, em parte porque o ano anterior teve despesa com um acordo judicial. Em março de 2026, a empresa emitiu US$ 500 mi em títulos com vencimento em 2034 para resgatar os que venciam em 2027. No 10-K de novembro, informou uma fraqueza relevante nos controles internos.",
+ "destaques_resultado": {
+  "trimestre": "3T26",
+  "divulgado_em": "2026-11-20",
+  "positivos": [
+   "Vendas de US$ 1,25 bi, alta de 20% em um ano, com recorde nos quatro segmentos.",
+   "Lucro de US$ 107,2 mi, contra US$ 64,4 mi um ano antes.",
+   "Margem operacional dos segmentos de 14,2%, contra 11,9% um ano antes.",
+   "Carteira de pedidos para 12 meses de US$ 3,4 bi, alta de 14%."
+  ],
+  "negativos": [
+   "Caixa livre de US$ 156 mi no trimestre, contra US$ 199 mi um ano antes.",
+   "Margem ajustada de espaço e defesa caiu de 15,1% para 13,7%."
+  ],
+  "atencao": [
+   "Correção da fraqueza nos controles internos.",
+   "Caixa livre projetado de US$ 250 mi no ano fiscal de 2027, abaixo dos US$ 307 mi de 2026."
+  ]
+ },
+ "fontes": [
+  {
+   "titulo": "Moog: resultados do ano fiscal de 2026 (8-K, Exhibit 99.1, SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/67887/000162828026075170/ex991-112026.htm",
+   "data": "2026-11-20"
+  },
+  {
+   "titulo": "Moog: 10-K do ano fiscal de 2026 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/67887/000162828026075202/mog-20261003.htm",
+   "data": "2026-11-20"
+  },
+  {
+   "titulo": "Pulse 2.0: Moog reports record fiscal 2026 growth",
+   "url": "https://pulse2.com/moog-reports-defense-programs-and-data-center-cooling-demand-drives-record-fiscal-2026-growth/",
+   "data": "2026-11"
+  },
+  {
+   "titulo": "Panabee: Moog sales rise 17% in fiscal 2026",
+   "url": "https://www.panabee.com/news/moog-earnings-q4-2026",
+   "data": "2026-11"
+  }
+ ],
+ "pendencias": "O 10-K descreve os tipos de concorrentes, sem citar nomes; a lista reúne fabricantes conhecidos de controles de voo e de movimento.",
+ "ultimo_resultado": "3T26"
+}

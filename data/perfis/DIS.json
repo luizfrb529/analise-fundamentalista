@@ -4,9 +4,9 @@
  "resumo": "Gigante americana de entretenimento, dona de estúdios (Disney, Pixar, Marvel, Lucasfilm), streaming (Disney+, Hulu), ESPN e parques e cruzeiros. Lucrativa, com lucro operacional crescendo 43% no último trimestre e dividendo elevado em 33%.",
  "modelo": "A Disney ganha com três negócios: Entretenimento (filmes, séries, streaming Disney+ e Hulu, canais de TV), Esportes (ESPN, inclusive o novo streaming ESPN Unlimited) e Experiências (parques temáticos, hotéis, cruzeiros e produtos licenciados). As marcas e personagens alimentam todos os negócios ao mesmo tempo.",
  "segmentos": [
-  {"nome": "Experiências (parques e cruzeiros)", "peso_receita": 0.45, "periodo": "4T26", "obs": "Lucro operacional de US$ 2,25 bi, alta de 20%."},
-  {"nome": "Esportes (ESPN)", "peso_receita": 0.28, "periodo": "4T26", "obs": "Lucro operacional de US$ 1,39 bi, alta de 53%."},
-  {"nome": "Entretenimento (estúdios e streaming)", "peso_receita": 0.27, "periodo": "4T26", "obs": "Lucro operacional de US$ 1,33 bi, quase o dobro; streaming lucrou US$ 824 mi."}
+  {"nome": "Experiências (parques e cruzeiros)", "peso_receita": 0.45, "periodo": "3T26", "obs": "Lucro operacional de US$ 2,25 bi, alta de 20%."},
+  {"nome": "Esportes (ESPN)", "peso_receita": 0.28, "periodo": "3T26", "obs": "Lucro operacional de US$ 1,39 bi, alta de 53%."},
+  {"nome": "Entretenimento (estúdios e streaming)", "peso_receita": 0.27, "periodo": "3T26", "obs": "Lucro operacional de US$ 1,33 bi, quase o dobro; streaming lucrou US$ 824 mi."}
  ],
  "segmentos_base": "Lucro operacional por segmento",
  "geografia": {"eua_pct": null, "exterior_pct": null, "periodo": null, "texto": "Sede em Burbank, Califórnia (EUA); parques nos EUA, França, Japão, Hong Kong e China, e streaming no mundo todo, inclusive o Brasil."},
@@ -41,9 +41,9 @@
   "Parques sensíveis à economia.",
   "Execução da nova gestão."
  ],
- "momento": "No trimestre encerrado em outubro (4T26 no calendário, 4T fiscal da empresa, divulgado em 17/11/2026), a receita subiu 16%, para US$ 25,9 bi, e o lucro ajustado por ação 59%, acima do esperado, ajudado por uma semana a mais; a empresa elevou o dividendo em 33%.",
+ "momento": "No trimestre encerrado em outubro (3T26 no calendário, 4T fiscal da empresa, divulgado em 17/11/2026), a receita subiu 16%, para US$ 25,9 bi, e o lucro ajustado por ação 59%, acima do esperado, ajudado por uma semana a mais; a empresa elevou o dividendo em 33%.",
  "destaques_resultado": {
-  "trimestre": "4T26",
+  "trimestre": "3T26",
   "divulgado_em": "2026-11-17",
   "positivos": [
    "Lucro operacional dos segmentos subiu 43%.",
@@ -64,5 +64,5 @@
   {"titulo": "AP (WSLS): Disney theme parks and streaming thrive as new CEO seeks $3 billion in cost savings", "url": "https://www.wsls.com/business/2026/11/17/disney-theme-parks-and-streaming-services-thrive-as-new-ceo-seeks-3-billion-in-cost-savings/", "data": "2026-11-17"},
   {"titulo": "Crypto Briefing: Walt Disney Q4 revenue rises 16% to $25.9 billion", "url": "https://cryptobriefing.com/walt-disney-earnings-q4-fiscal-2026-2026-11/", "data": "2026-11"}
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }

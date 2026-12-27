@@ -69,9 +69,9 @@
   "Concorrência em HAMR.",
   "Substituição por memória flash."
  ],
- "momento": "No trimestre encerrado em outubro (4T26 no calendário, 1T27 fiscal da empresa, divulgado em 27/10/2026), a receita subiu 61%, para US$ 4,23 bi, acima do esperado, mas as ações caíram após o resultado, segundo a imprensa. A empresa elevou o dividendo em cerca de 3%.",
+ "momento": "No trimestre encerrado em outubro (3T26 no calendário, 1T27 fiscal da empresa, divulgado em 27/10/2026), a receita subiu 61%, para US$ 4,23 bi, acima do esperado, mas as ações caíram após o resultado, segundo a imprensa. A empresa elevou o dividendo em cerca de 3%.",
  "destaques_resultado": {
-  "trimestre": "4T26",
+  "trimestre": "3T26",
   "divulgado_em": "2026-10-27",
   "positivos": [
    "Receita de US$ 4,23 bi, alta de 61%.",
@@ -108,5 +108,5 @@
    "data": "2026-10-29"
   }
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }

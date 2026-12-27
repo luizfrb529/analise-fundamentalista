@@ -52,7 +52,7 @@
    {
     "rotulo": "Exabytes vendidos",
     "valor": "248",
-    "periodo": "4T26"
+    "periodo": "3T26"
    }
   ]
  },
@@ -69,9 +69,9 @@
   "Concorrência da Seagate em HAMR.",
   "Substituição por memória flash."
  ],
- "momento": "No trimestre encerrado em outubro (4T26 no calendário, 1T27 fiscal da empresa, divulgado em 22/10/2026), a receita subiu 55%, para US$ 4,38 bi, e o lucro ajustado por ação 161%, acima do esperado. A empresa projetou nova alta forte para o trimestre seguinte.",
+ "momento": "No trimestre encerrado em outubro (3T26 no calendário, 1T27 fiscal da empresa, divulgado em 22/10/2026), a receita subiu 55%, para US$ 4,38 bi, e o lucro ajustado por ação 161%, acima do esperado. A empresa projetou nova alta forte para o trimestre seguinte.",
  "destaques_resultado": {
-  "trimestre": "4T26",
+  "trimestre": "3T26",
   "divulgado_em": "2026-10-22",
   "positivos": [
    "Receita de US$ 4,38 bi, alta de 55%.",
@@ -108,5 +108,5 @@
    "data": "2026-10"
   }
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }

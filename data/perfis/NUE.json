@@ -4,9 +4,9 @@
  "resumo": "Maior siderúrgica dos EUA, que produz aço reciclando sucata em fornos elétricos, com custo flexível e baixa emissão. Lucrativa, com balanço sólido e histórico longo de dividendos crescentes.",
  "modelo": "A Nucor derrete sucata e ferro em minimills com fornos elétricos para produzir chapas, barras, vigas e perfis de aço, e também fabrica produtos acabados (estruturas, tubos, portas, torres e equipamentos para data centers e redes elétricas). Tem negócio próprio de sucata e ferro (David J. Joseph) que garante matéria-prima.",
  "segmentos": [
-  {"nome": "Usinas de aço", "peso_receita": 0.76, "periodo": "4T26", "obs": "Lucro antes de impostos de US$ 1,79 bi; utilização de 89%."},
-  {"nome": "Produtos de aço", "peso_receita": 0.20, "periodo": "4T26", "obs": "Lucro antes de impostos de US$ 465 mi."},
-  {"nome": "Matérias-primas", "peso_receita": 0.04, "periodo": "4T26", "obs": "Lucro antes de impostos de US$ 105 mi."}
+  {"nome": "Usinas de aço", "peso_receita": 0.76, "periodo": "3T26", "obs": "Lucro antes de impostos de US$ 1,79 bi; utilização de 89%."},
+  {"nome": "Produtos de aço", "peso_receita": 0.20, "periodo": "3T26", "obs": "Lucro antes de impostos de US$ 465 mi."},
+  {"nome": "Matérias-primas", "peso_receita": 0.04, "periodo": "3T26", "obs": "Lucro antes de impostos de US$ 105 mi."}
  ],
  "segmentos_base": "Lucro antes de impostos por segmento (antes de despesas corporativas)",
  "geografia": {"eua_pct": null, "exterior_pct": null, "periodo": null, "texto": "Sede em Charlotte, Carolina do Norte (EUA); usinas e clientes principalmente na América do Norte."},
@@ -42,7 +42,7 @@
  ],
  "momento": "No 3T26 (divulgado em 26/10/2026), as vendas subiram 32% e o lucro por ação foi de US$ 5,80, com preços maiores, e a empresa espera lucro estável ou um pouco maior no 4T26.",
  "destaques_resultado": {
-  "trimestre": "4T26",
+  "trimestre": "3T26",
   "divulgado_em": "2026-10-26",
   "positivos": [
    "Vendas subiram 32%.",
@@ -63,5 +63,5 @@
   {"titulo": "SteelOrbis: Nucor's net income up 14.1 percent in Q3 2026", "url": "https://www.steelorbis.com/steel-news/latest-news/nucors-net-income-up-141-percent-in-q3-2026-1486602.htm", "data": "2026-10"},
   {"titulo": "GMK Center: Nucor's profit beat forecasts thanks to rising steel prices", "url": "https://gmk.center/en/news/nucor-s-profit-beat-forecasts-thanks-to-rising-steel-prices/", "data": "2026-10-27"}
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }

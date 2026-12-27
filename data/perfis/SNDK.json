@@ -84,7 +84,7 @@
  ],
  "momento": "No 1T27 fiscal (julho a setembro de 2026, divulgado em 29/10/2026), a receita foi de US$ 11,0 bi, alta de 378% em um ano e de 23% no trimestre, acima dos US$ 10,7 bi esperados pelos analistas; mesmo assim a ação caiu até 11% no dia. A empresa anunciou desdobramento de 8 para 1, com negociação ajustada desde 20/11/2026, e recomprou US$ 5 bi em ações.",
  "destaques_resultado": {
-  "trimestre": "4T26 (1T27 fiscal da empresa)",
+  "trimestre": "3T26 (1T27 fiscal da empresa)",
   "divulgado_em": "2026-10-29",
   "positivos": [
    "Receita de US$ 11,0 bi, alta de 378% sobre o 1T26 fiscal e de 23% no trimestre.",
@@ -123,5 +123,5 @@
    "data": "2026-10-30"
   }
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }

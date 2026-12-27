@@ -73,9 +73,9 @@
   "Caixa livre negativo no trimestre com aumento de estoques.",
   "Troca do diretor de contabilidade em novembro de 2026."
  ],
- "momento": "No trimestre encerrado em outubro (4T26 no calendário, 1T27 fiscal da empresa, divulgado em 10/11/2026), a receita subiu 12,4%, para US$ 253,2 mi, os pedidos subiram 48%, para US$ 370,5 mi, e a empresa elevou a projeção do ano fiscal. Segundo a imprensa, o consumo de caixa moderou a reação ao resultado recorde.",
+ "momento": "No trimestre encerrado em outubro (3T26 no calendário, 1T27 fiscal da empresa, divulgado em 10/11/2026), a receita subiu 12,4%, para US$ 253,2 mi, os pedidos subiram 48%, para US$ 370,5 mi, e a empresa elevou a projeção do ano fiscal. Segundo a imprensa, o consumo de caixa moderou a reação ao resultado recorde.",
  "destaques_resultado": {
-  "trimestre": "4T26",
+  "trimestre": "3T26",
   "divulgado_em": "2026-11-10",
   "positivos": [
    "Pedidos recordes de US$ 370,5 mi (1,46 vez a receita).",
@@ -113,5 +113,5 @@
    "data": "2026-11"
   }
  ],
- "ultimo_resultado": "4T26"
+ "ultimo_resultado": "3T26"
 }
