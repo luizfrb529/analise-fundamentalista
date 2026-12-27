@@ -463,7 +463,16 @@ def b3_ultimo_pregao() -> str:
 def b3_aluguel(data: str | None = None) -> tuple[str, dict]:
     """Posições em aberto de empréstimo de ativos (Boletim Diário da B3, tabela BTBLendingOpenPosition).
     Devolve (data, {ticker: {"qtd": ações em aberto, "valor": R$}}), usando a linha 'Total' de cada ativo."""
-    data = data or b3_ultimo_pregao()
+    if data is None:
+        # em véspera de feriado a B3 informa como dia útil uma data sem pregão, com a tabela vazia: volta ao último dia com dados
+        ref = dt.date.fromisoformat(b3_ultimo_pregao())
+        for i in range(8):
+            dia = ref - dt.timedelta(days=i)
+            if dia.weekday() < 5:
+                achado = b3_aluguel(dia.isoformat())
+                if achado[1]:
+                    return achado
+        raise ValueError(f"tabela de aluguel vazia nos 8 dias até {ref}")
     corpo = {"Name": "BTBLendingOpenPosition", "Date": data, "FinalDate": data, "ClientId": "", "Filters": {}}
     r = requests.post(f"{B3_BDI}/table/export", json=corpo, timeout=90, headers={"Accept": "application/json"})
     r.raise_for_status()
