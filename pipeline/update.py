@@ -1297,6 +1297,10 @@ def processar(ativo: dict, ctx: dict) -> dict:
                   "tir_spread_ref", "earnings_yield"):
             ind[k] = None
         ind["suprimido_cripto"] = True
+    if ativo.get("base_comparavel_desde") and data_ref:
+        ind["base_nova"] = I.suspender_base_nova(ind, hist, res.get("medias_5a"), ativo["base_comparavel_desde"], str(data_ref)[:10])
+        if ind["base_nova"]:
+            res.pop("piotroski", None)
     ind["roic_spread"] = ind["roic"] - taxa_ref if I.ok(ind.get("roic"), taxa_ref) else None
 
     # bancos: carteira
@@ -1820,6 +1824,8 @@ def motivo(k, a, r):
     ind = r.get("ind", {})
     contas = r.get("ltm_contas", {})
     nhist = ind.get("anos_historico") or 0
+    if ind.get("base_nova") and (k in I.BASE_NOVA_ANUAL or k.startswith("cagr_") or k in ("cresc_receita_ltm", "cresc_lucro_ltm")):
+        return "empresa resultante de fusão: exercícios anteriores não são comparáveis"
     if k in ("basileia", "inadimplencia_90", "cobertura_pdd", "indice_combinado", "sinistralidade"):
         return "não existe nas demonstrações padronizadas da CVM/SEC; preencher a partir do release em notes.json (campo manuais)"
     if k.startswith("cagr_dpa"):

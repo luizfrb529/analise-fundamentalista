@@ -1559,6 +1559,7 @@ function blocoPrecoHoje(t) {
   if (isRec(t)) frase = "Empresa em recuperação: retorno e crescimento implícitos não são calculados.";
   else if (isCripto(t)) frase = "Tesouraria em bitcoin: TIR e crescimento implícito não se aplicam.";
   else if (ok(ci)) frase = `Para justificar o preço de hoje, a empresa precisa crescer <b>${nf2.format(ci * 100)}% ao ano</b> na perpetuidade.${ok(ch) ? ` Nos últimos 5 anos, ${fin ? "o lucro" : "a receita"} cresceu <b>${nf2.format(ch * 100)}% ao ano</b>.` : ""}`;
+  else if (i.base_nova) frase = "Retorno e crescimento implícitos não são calculados: usam a média de vários anos, e os exercícios anteriores à fusão não são comparáveis.";
   else frase = "Crescimento implícito não calculado: falta fluxo de caixa livre (ou ROE) positivo para a conta.";
   const ref = A(t).moeda_reporte === "USD" ? "Treasury 10 anos" : "NTN-B longa";
   return `<div class="cartao"><h3>Ao preço de hoje</h3><p class="sub">Retorno anual que o preço embute e o crescimento que ele exige.</p><div class="espaco" style="height:12px"></div>
@@ -1572,6 +1573,7 @@ function blocoPiotroski(t) {
   const pz = D.fund[t].piotroski, testes = (pz && pz.testes) || {}, nomes = D.imeta.piotroski_testes || {};
   if (A(t).modelo_analise === "HOLDING_FIN") return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">O Piotroski F-Score usa margem bruta, giro do ativo e liquidez corrente. No balanço consolidado desta holding, esses números são da empresa industrial controlada, por isso o teste não se aplica.</p></div>`;
   if (isFin(t)) return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">O Piotroski F-Score usa margem bruta, giro do ativo e liquidez corrente, que não existem no balanço de bancos e seguradoras.</p></div>`;
+  if (ind(t).base_nova) return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">O Piotroski F-Score compara dois exercícios anuais completos. Os exercícios anteriores à fusão não são comparáveis, por isso o teste volta quando houver dois anos da empresa combinada.</p></div>`;
   if (!pz || !ok(pz.pontos)) return `<div class="cartao"><h3>Qualidade contábil</h3><p class="sub">Piotroski F-Score indisponível: faltam dois exercícios anuais completos.</p></div>`;
   return `<div class="cartao"><div class="cartao-cab"><div><h3>Qualidade contábil</h3><p class="sub">Nota de 0 a 9: quantos testes de saúde contábil a empresa passou em ${pz.anos[1]} contra ${pz.anos[0]} (método Piotroski F-Score).</p></div><div class="placar"><b>${pz.pontos}</b><span>de 9</span></div></div>
   <ul class="checks">${Object.entries(testes).map(([k, v]) => `<li><span class="ic ${v === true ? "s" : v === false ? "n" : "x"}">${v === true ? "✓" : v === false ? "✕" : "?"}</span>${esc(nomes[k] || k)}${v === null ? ' <span class="muted">(sem dado)</span>' : ""}</li>`).join("")}</ul></div>`;
@@ -1755,6 +1757,8 @@ function blocoTrimestral(t, h) {
   const tri = h.trimestral || [], mo = moedaDe(t);
   if (tri.length < 2) return `<h3>Resultados trimestrais</h3><p class="sub">Sem demonstrações trimestrais suficientes para a comparação.</p>`;
   const ult = tri[tri.length - 1], ant = triAnterior(tri, ult);
+  const desde = A(t).base_comparavel_desde, velha = (x) => !!(desde && x && x.fim < desde);   // trimestre anterior à fusão: valor aparece, variação não
+  const semBase = '<span class="muted">base não comparável</span>';
   const receitaK = ok(ult.receita) ? "receita" : "rec_interm";
   const itens = [[receitaK, receitaK === "receita" ? "Receita líquida" : "Receita de intermediação", "din"], ["ebitda", "EBITDA", "din"], ["lucro_liq", "Lucro líquido", "din"], ["margem_liquida", "Margem líquida", "pct"]]
     .filter(([k]) => ok(ult[k]));
@@ -1778,17 +1782,17 @@ function blocoTrimestral(t, h) {
   const agu = ((D.fund[t] || {}).agenda || {}).ultima;
   const colunas = [[receitaK, receitaK === "receita" ? "Receita" : "Rec. intermediação", "din"], ["ebitda", "EBITDA", "din"], ["lucro_liq", "Lucro líquido", "din"], ["margem_liquida", "Margem líquida", "pct"]]
     .filter(([k]) => pares.some(([a, b]) => ok(a[k]) || ok(b[k])));
-  return `<div class="cartao-cab"><div><h3>Resultados trimestrais</h3><p class="sub">Os números consideram o último resultado trimestral divulgado: <b>${ult.rotulo}</b>, trimestre encerrado em ${dataBR(ult.fim)}${agu && agu.entrega && agu.fim === ult.fim ? `, entregue à CVM em ${dataBR(agu.entrega)}` : ""}. Comparação com o mesmo trimestre do ano anterior${ant ? ` (${ant.rotulo})` : ""}.</p></div></div>
+  return `<div class="cartao-cab"><div><h3>Resultados trimestrais</h3><p class="sub">Os números consideram o último resultado trimestral divulgado: <b>${ult.rotulo}</b>, trimestre encerrado em ${dataBR(ult.fim)}${agu && agu.entrega && agu.fim === ult.fim ? `, entregue à CVM em ${dataBR(agu.entrega)}` : ""}. Comparação com o mesmo trimestre do ano anterior${ant ? ` (${ant.rotulo})` : ""}.${velha(ant) && A(t).nota_resultados ? ` ${esc(A(t).nota_resultados)}` : ""}</p></div></div>
   <div class="ind-grade">${itens.map(([k, nm, u]) => `<div class="ind"><div class="rot">${nm} ${ult.rotulo}</div><div class="val">${vf(ult[k], u)}</div>
-    <div class="det">${ant ? `${ant.rotulo}: ${vf(ant[k], u)} · ${variacao(ult[k], ant[k], u)}` : "sem trimestre comparável"}</div></div>`).join("")}</div>
-  ${acc.length ? `<h4>Acumulado do ano (${rot9} contra ${rot9a})</h4><div class="ind-grade">${acc.filter(([, a, b]) => ok(a) || ok(b)).map(([nm, a, b]) => `<div class="ind"><div class="rot">${nm} ${rot9}</div><div class="val">${vf(a, "din")}</div><div class="det">${rot9a}: ${vf(b, "din")} · ${variacao(a, b, "din")}</div></div>`).join("")}</div>` : ""}
+    <div class="det">${ant ? `${ant.rotulo}: ${vf(ant[k], u)} · ${velha(ant) ? semBase : variacao(ult[k], ant[k], u)}` : "sem trimestre comparável"}</div></div>`).join("")}</div>
+  ${acc.length ? `<h4>Acumulado do ano (${rot9} contra ${rot9a})</h4><div class="ind-grade">${acc.filter(([, a, b]) => ok(a) || ok(b)).map(([nm, a, b]) => `<div class="ind"><div class="rot">${nm} ${rot9}</div><div class="val">${vf(a, "din")}</div><div class="det">${rot9a}: ${vf(b, "din")} · ${antAno.some(velha) ? semBase : variacao(a, b, "din")}</div></div>`).join("")}</div>` : ""}
   ${pares.length ? `<h4>Trimestre contra o mesmo trimestre do ano anterior</h4>
   <div class="linha entre" style="margin-bottom:8px"><span class="sub">Barra cinza: trimestre do ano anterior. Barra verde: trimestre mais recente.</span>
     <div class="abas" id="tri-met" style="margin:0">${colunas.map(([k, nm], i) => `<button data-k="${k}" class="${i === 0 ? "ativo" : ""}">${nm}</button>`).join("")}</div></div>
   <div class="grafico peq"><canvas id="g-tri"></canvas></div>
   <div class="tabela-wrap" style="margin-top:14px"><table class="tab-pares"><thead><tr><th>Trimestre</th>${colunas.map(([, nm]) => `<th class="n" colspan="3">${nm}</th>`).join("")}</tr>
     <tr class="sub-cab"><th></th>${colunas.map(() => '<th class="n">Ano anterior</th><th class="n">Atual</th><th class="n">Variação</th>').join("")}</tr></thead><tbody>
-    ${pares.map(([a, b]) => `<tr><td><span class="muted">${a.rotulo}</span> x <b>${b.rotulo}</b></td>${colunas.map(([k, , u]) => `<td class="n muted">${vf(a[k], u)}</td><td class="n"><b>${vf(b[k], u)}</b></td><td class="n">${variacao(b[k], a[k], u)}</td>`).join("")}</tr>`).join("")}
+    ${pares.map(([a, b]) => `<tr><td><span class="muted">${a.rotulo}</span> x <b>${b.rotulo}</b></td>${colunas.map(([k, , u]) => `<td class="n muted">${vf(a[k], u)}</td><td class="n"><b>${vf(b[k], u)}</b></td><td class="n">${velha(a) && !velha(b) ? semBase : variacao(b[k], a[k], u)}</td>`).join("")}</tr>`).join("")}
   </tbody></table></div>` : ""}`;
 }
 function graficoTrimestral(t, h, chave) {

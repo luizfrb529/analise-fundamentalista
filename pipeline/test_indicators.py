@@ -326,3 +326,20 @@ def test_rotulo_trimestre_52_53_semanas():
     assert I.rotulo_trimestre("2027-01-02") == "4T26"
     assert I.rotulo_trimestre("2026-10-31") == "4T26"
     assert I.rotulo_trimestre("2026-11-01") == "4T26"
+
+
+def test_base_nova_suspende_e_volta_sozinha():
+    def ano(): return {"acoes": 900.0, "lpa": 0.1, "vpa": 1.0, "acoes_estimadas": True, "receita": 10.0}
+    ind = {"cresc_receita_ltm": 1.02, "tir_lucro": 0.07, "piotroski": 7, "cagr_receita_5a": 0.1, "pl": 19.0}
+    hist, med = {"2024": ano(), "2025": ano()}, {"lpa": 0.1, "roe": 0.09}
+    assert I.suspender_base_nova(ind, hist, med, "2026-01-02", "2026-09-30")
+    assert ind["cresc_receita_ltm"] is None and ind["tir_lucro"] is None and ind["piotroski"] is None and ind["cagr_receita_5a"] is None
+    assert ind["pl"] == 19.0 and hist["2025"]["lpa"] is None and hist["2025"]["receita"] == 10.0 and med == {"roe": 0.09}
+    # dezembro de 2027: os 12 meses anteriores (2026) já são da empresa combinada
+    ind = {"cresc_receita_ltm": 0.08, "tir_lucro": 0.07}
+    I.suspender_base_nova(ind, {"2025": ano(), "2026": ano(), "2027": ano()}, {}, "2026-01-02", "2027-12-31")
+    assert ind["cresc_receita_ltm"] == 0.08 and ind["tir_lucro"] is None
+    # cinco exercícios completos depois da fusão: nada mais suspenso
+    ind = {"cresc_receita_ltm": 0.08, "tir_lucro": 0.07}
+    assert not I.suspender_base_nova(ind, {str(a): ano() for a in range(2025, 2031)}, {}, "2026-01-02", "2030-12-31")
+    assert ind["tir_lucro"] == 0.07

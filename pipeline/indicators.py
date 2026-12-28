@@ -100,6 +100,37 @@ def consistencia_crescimento(serie: list) -> Optional[int]:
     return sum(1 for a, b in zip(v[:-1], v[1:]) if b > a)
 
 
+BASE_NOVA_ANUAL = ("consist_receita", "consist_lucro", "diluicao_3a", "diluicao_5a", "estab_margem", "piotroski", "peg", "tir_lucro",
+                   "tir_caixa", "tir_dcf", "tir_implicita", "tir_spread_ref", "cresc_implicito", "cresc_historico_ref", "cresc_gap",
+                   "cresc_dcf_usado")
+
+
+def suspender_base_nova(ind: dict, hist: dict, medias: dict, base: str, data_ref: str) -> bool:
+    """Empresa que nasceu de fusão em `base` (AAAA-MM-DD): os exercícios anteriores são só da compradora contábil.
+    Suspende o que mistura as duas bases (crescimento, TIR por médias anuais, Piotroski, valores por ação antigos) e volta
+    a calcular sozinho quando os períodos usados forem todos posteriores à fusão. Devolve True enquanto houver suspensão."""
+    ano_base = int(base[:4]) + (0 if base[5:7] == "01" else 1)      # primeiro exercício inteiro da empresa combinada
+    for a, v in hist.items():
+        if int(a) < ano_base:
+            for k in ("acoes", "lpa", "vpa"):
+                v[k] = None
+            v["acoes_estimadas"] = False
+    ano, mes = int(data_ref[:4]), int(data_ref[5:7])
+    ltm = (ano - ano_base) * 12 + mes < 24      # os 12 meses anteriores aos últimos 12 ainda pegam o período antigo
+    if ltm:
+        for k in ("cresc_receita_ltm", "cresc_lucro_ltm"):
+            ind[k] = None
+    velhos = [a for a in sorted(hist)[-5:] if int(a) < ano_base]
+    if velhos:
+        for k in BASE_NOVA_ANUAL:
+            ind[k] = None
+        for k in [k for k in ind if k.startswith("cagr_")]:
+            ind[k] = None
+        for k in ("lpa", "vpa"):
+            (medias or {}).pop(k, None)
+    return bool(ltm or velhos)
+
+
 def anos_seguidos_positivos(serie: list) -> int:
     """Conta, a partir do ano mais recente para trás, quantos anos seguidos o valor foi > 0."""
     n = 0
