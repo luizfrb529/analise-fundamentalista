@@ -1564,6 +1564,10 @@ def main():
         idx_px[k] = atual
     for k, nome in MERCADO_FAIXA.items():
         mac[nome] = idx_px.get(k)
+    # bitcoin em dólar (faixa do topo)
+    if idx_px.get("BTC-USD") and len(idx_px["BTC-USD"]["_serie"]) > 1:
+        b = idx_px["BTC-USD"]["_serie"]
+        mac["bitcoin_usd"] = {"valor": float(b.iloc[-1]), "var_dia": float(b.iloc[-1] / b.iloc[-2] - 1), "data": str(b.index[-1])[:10]}
     # bitcoin em reais = BTC em US$ x dólar comercial do mesmo dia
     if idx_px.get("BTC-USD") and idx_px.get("BRL=X"):
         b, d = idx_px["BTC-USD"]["_serie"], idx_px["BRL=X"]["_serie"]

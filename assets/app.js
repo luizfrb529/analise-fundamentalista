@@ -3387,7 +3387,7 @@ async function cotacoesAoVivo() {
       const j = await r.json();
       const usa = (par, chave) => { const x = j[par]; if (x && isFinite(+x.bid)) m[chave] = { ...(m[chave] || {}), valor: +x.bid, var_dia: +x.pctChange / 100 }; };
       usa("USDBRL", "dolar"); usa("EURBRL", "euro"); usa("BTCBRL", "bitcoin_brl"); usa("BTCUSD", "bitcoin_usd");
-      for (const par of ["USDBRL", "EURBRL", "BTCBRL"]) if (j[par] && +j[par].timestamp) { const q = new Date(+j[par].timestamp * 1000); if (!hora || q > hora) hora = q; }   // o Bitcoin negocia 24h: o relógio mostra a cotação mais recente
+      for (const par of ["USDBRL", "EURBRL", "BTCUSD"]) if (j[par] && +j[par].timestamp) { const q = new Date(+j[par].timestamp * 1000); if (!hora || q > hora) hora = q; }   // o Bitcoin negocia 24h: o relógio mostra a cotação mais recente
     }
   } catch (e) { /* idem */ }
   FAIXA.hora = hora;
@@ -3420,7 +3420,7 @@ function faixaMercado() {
   const venc = m.ntnb_longa && m.ntnb_longa.vencimento ? m.ntnb_longa.vencimento.slice(0, 4) : "";
   const itens = [
     ["Ibovespa", pts(m.ibovespa), "pts", "ibovespa"], ["IDIV", pts(m.idiv), "pts", "idiv"], ["SMLL", pts(m.smll), "pts", "smll"], ["IFIX", pts(m.ifix), "pts", "ifix"], ["S&P 500", pts(m.sp500), "pts", "sp500"], ["Nasdaq", pts(m.nasdaq), "pts", "nasdaq"], ["EWZ", pts(m.ewz, "US$ "), "", "ewz"],
-    ["Dólar", pts(m.dolar, "R$ "), "", "dolar"], ["Euro", pts(m.euro, "R$ "), "", "euro"], ["Bitcoin", pts(m.bitcoin_brl, "R$ "), "", "bitcoin_brl"],
+    ["Dólar", pts(m.dolar, "R$ "), "", "dolar"], ["Euro", pts(m.euro, "R$ "), "", "euro"], ["Bitcoin", pts(m.bitcoin_usd, "US$ "), "", "bitcoin_usd"],
     ["Brent", pts(m.brent, "US$ "), "", "brent"], ["Ouro", pts(m.ouro, "US$ "), "onça", "ouro"],
     ["Selic", taxa(m.selic), "a.a.", "selic"], ["CDI", taxa(m.cdi), "a.a.", "cdi"], ["IPCA 12m", taxa(m.ipca_12m), "", "ipca_12m"],
     [`NTN-B ${venc}`, m.ntnb_longa && ok(m.ntnb_longa.taxa) ? { v: "IPCA + " + nf2.format(m.ntnb_longa.taxa * 100) + "%" } : null, "", "ntnb_longa"],

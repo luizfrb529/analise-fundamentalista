@@ -2,7 +2,7 @@
 
 Fontes:
   - B3 (estatísticas de índices, fechamento diário oficial): Ibovespa, IDIV, SMLL e IFIX.
-  - Yahoo Finance: S&P 500, Nasdaq, EWZ, dólar, euro, Brent, ouro e bitcoin (BTC em dólar x dólar em reais).
+  - Yahoo Finance: S&P 500, Nasdaq, EWZ, dólar, euro, Brent, ouro e bitcoin (em dólar).
   - Banco Central (SGS): Selic meta, CDI e IPCA 12 meses.
   - Tesouro Direto: taxa de compra do Tesouro IPCA+ de maior vencimento.
   - FRED: Treasury 10 e 20 anos.
@@ -40,7 +40,7 @@ ITENS = {
     "ewz": {"nome": "EWZ (ETF de ações brasileiras em Nova York)", "unidade": "US$", "yf": "EWZ"},
     "dolar": {"nome": "Dólar", "unidade": "R$", "yf": "BRL=X", "focus": "Câmbio"},
     "euro": {"nome": "Euro", "unidade": "R$", "yf": "EURBRL=X"},
-    "bitcoin_brl": {"nome": "Bitcoin", "unidade": "R$", "yf": "BTC-USD", "x_dolar": True},
+    "bitcoin_usd": {"nome": "Bitcoin", "unidade": "US$", "yf": "BTC-USD"},
     "brent": {"nome": "Petróleo Brent", "unidade": "US$", "yf": "BZ=F"},
     "ouro": {"nome": "Ouro (onça troy)", "unidade": "US$", "yf": "GC=F"},
     "selic": {"nome": "Selic meta", "unidade": "pct", "sgs": 432, "focus": "Selic"},
@@ -225,12 +225,7 @@ def main():
                 serie, fonte = b3_indice(c["b3"], {"IBOV": 1994, "IDIV": 2005}.get(c["b3"], 2008)), "B3, estatísticas do índice (fechamento diário)"
             elif "yf" in c:
                 s = yahoo(c["yf"])
-                if c.get("x_dolar"):
-                    usd = yahoo("BRL=X")
-                    s = (s * usd.reindex(s.index, method="ffill")).dropna()
-                    fonte = "Yahoo Finance (bitcoin em dólar convertido pelo dólar em reais do dia)"
-                else:
-                    fonte = "Yahoo Finance (fechamento diário)"
+                fonte = "Yahoo Finance (fechamento diário)"
                 serie = [[d.date().isoformat(), float(v)] for d, v in s.items()]
             elif "sgs" in c:
                 serie, fonte = sgs(c["sgs"], 26), f"Banco Central, SGS {c['sgs']}"
