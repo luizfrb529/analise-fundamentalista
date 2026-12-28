@@ -2613,8 +2613,8 @@ function pgSaudaveis(app, q) {
 /* ---------------- Próximo superciclo: temas de uma lista publicada por um investidor no X (dez/2026) */
 /* Ondas de tecnologia: temas de uma lista publicada por um investidor no X (dez/2026), enviada pelo usuário em 03/12/2026 */
 const SUPERCICLO = [
-  ["Robôs humanoides", "Robôs com forma humana movidos por IA", "#4a6fa5", ["TSLA", "SYM", "SERV", "FIG", "RBLX"],
-    "Robôs com forma humana para fábricas, armazéns e casas, comandados por modelos de IA, além de empresas de automação e de simulação ligadas ao tema. O setor ainda está em testes e primeiros pilotos.", ""],
+  ["Robôs humanoides", "Robôs com forma humana movidos por IA", "#4a6fa5", ["TSLA", "SYM", "SERV", "FIG", "RBLX", "OUST", "MOG-A", "MP"],
+    "Robôs com forma humana para fábricas, armazéns e casas, comandados por modelos de IA, além de empresas de automação, de simulação e de componentes ligadas ao tema, como sensores de visão 3D, controle de movimento e ímãs de terras raras para motores. O setor ainda está em testes e primeiros pilotos.", "Ouster (OUST), Moog (MOG-A) e MP Materials (MP) foram incluídas pelo site e não constam da lista original. São fornecedoras de componentes e materiais ligados ao tema; a presença aqui não indica receita relevante com robôs humanoides."],
   ["Baterias de estado sólido", "A próxima geração de baterias", "#2c7f8a", ["QS", "SLDP", "ENVX", "MVST", "TE"],
     "Baterias com eletrólito sólido no lugar do líquido, que prometem mais autonomia, recarga mais rápida e mais segurança para carros elétricos. A maioria dessas empresas ainda não produz em escala comercial.", "A lista original cita FREY (FREYR Battery), que hoje se chama T1 Energy (TE)."],
   ["Renascimento nuclear", "Reatores novos e usinas existentes", "#7a5bb5", ["SMR", "OKLO", "CEG", "VST", "BWXT"],
@@ -2648,7 +2648,7 @@ const ENERGIA_IA = [
 ];
 const SUPER_GRUPOS = [
   ["energia", "Energia para IA", "A infraestrutura de energia por trás da inteligência artificial, em sete camadas, da geração de eletricidade até o data center. Segue uma lista de estudo publicada no X em dezembro de 2026; as empresas são exemplos de cada classe, não fornecedoras confirmadas de projetos de IA.", "Camada", () => ENERGIA_IA.map(([a, b, c, d, e]) => [a, b, c, d, e, ""])],
-  ["tecnologia", "Ondas de tecnologia", "Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com cinco empresas americanas em cada um.", "Onda", () => SUPERCICLO],
+  ["tecnologia", "Ondas de tecnologia", "Oito temas de tecnologia que um investidor apontou, numa publicação no X em dezembro de 2026, como candidatos ao próximo grande ciclo de alta, com exemplos de empresas em cada um. Inclusões feitas pelo site estão indicadas em nota.", "Onda", () => SUPERCICLO],
 ];
 function pgSuperciclo(app) {
   const cols = ["setor_micro", "valor_mercado_brl", "preco", "var_ano", "var_12m", "pl", "psr", "margem_bruta", "margem_liquida", "divliq_ebitda"];
