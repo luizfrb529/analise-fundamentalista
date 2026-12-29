@@ -3672,7 +3672,7 @@ async function pgCommodities(app) {
     const pil = (n, v) => `<span class="cm-pil">${n} ${varHtml(v)}</span>`;
     const card = (x) => `<div class="cartao cm-card">
       <div class="cm-topo"><span class="cm-nome">${esc(x.nome)} <i class="info" data-tip="${esc(x.explicacao + " Fonte: " + x.fonte + (x.conferencia ? ". Conferência: " + x.conferencia : "") + ".")}">?</i></span>
-        <span class="cm-hora">${x.vivo ? "hoje " + FAIXA.hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : dataBR(x.data)}</span></div>
+        <span class="cm-hora">${x.vivo ? "hoje " + FAIXA.hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : (Date.now() - Date.parse(x.data) > 6 * 864e5 ? "última cotação: " : "") + dataBR(x.data)}</span></div>
       <div class="cm-preco"><b>${fmtPrecoCm(x)}</b> ${ok(x.var_dia) ? `<span class="cm-dia ${sinal(x.var_dia)}">${x.var_dia > 0 ? "▲" : x.var_dia < 0 ? "▼" : ""} ${nf2.format(Math.abs(x.var_dia) * 100)}%</span> <span class="muted">no dia</span>` : ""}</div>
       <div class="cm-sub">1 semana ${varHtml(x.var_sem)}</div>
       <div class="cm-sub muted">${esc(x.unidade)} · ${esc(x.praca)}</div>
@@ -3682,7 +3682,7 @@ async function pgCommodities(app) {
     app.innerHTML = `${trilha([["Commodities"]])}<div class="cab-pagina"><div><h1>Commodities</h1>
       <p>Petróleo, metais, celulose e agro: cotação, variação e gráfico de 12 meses. Petróleo, metais e celulose em dólar; agro em reais. Passe o mouse no <i class="info">?</i> para saber o que é cada uma e de onde vem o preço.</p></div></div>
       ${grupos.map((g) => `<h2 class="cm-grupo">${esc(g)}</h2><div class="cm-grade">${itens.filter((x) => x.grupo === g).map(card).join("")}</div>`).join("")}
-      <p class="sub" style="margin-top:14px">Fontes: Yahoo Finance (contratos futuros mais próximos, com atraso de até 15 minutos), LME pelo preço oficial à vista publicado pela Westmetall (alumínio, níquel e zinco), SHFE, a bolsa de futuros de Xangai (celulose, em yuan convertido para dólar) e indicadores CEPEA/Esalq publicados diariamente pelo Notícias Agrícolas (boi gordo, milho e soja, em reais), conferidos com o Boletim Diário da B3. Gráficos com fechamentos diários de 1 ano. Conteúdo informativo, não é recomendação.</p>`;
+      <p class="sub" style="margin-top:14px">Fontes: Yahoo Finance (contratos futuros mais próximos, com atraso de até 15 minutos), LME pelo preço oficial à vista publicado pela Westmetall (alumínio, níquel e zinco), SHFE, a bolsa de futuros de Xangai (celulose, em yuan convertido para dólar) Boletim Diário da B3 (boi gordo e milho, indicadores CEPEA/B3 em reais) e bolsa de Chicago pelo Yahoo Finance (soja, convertida para reais por saca). Gráficos com fechamentos diários de 1 ano. Conteúdo informativo, não é recomendação.</p>`;
   };
   desenhar();
   PAGINA_VIVA.fn = () => { if (rota().r === "commodities") desenhar(); };

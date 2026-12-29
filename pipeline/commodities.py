@@ -5,10 +5,15 @@ Fontes:
     aço laminado a quente (Comex, tonelada curta) e minério de ferro (SGX, via Comex TIO).
   LME (London Metal Exchange), preço oficial à vista "cash settlement", publicado pela Westmetall: alumínio,
     níquel e zinco (o Yahoo não tem a LME). O alumínio é conferido com o contrato da Comex.
-  B3, Boletim Diário (tabela EconomicIndicators): boi gordo (indicador de fechamento, R$/@) e milho (R$/60 kg).
+  B3, Boletim Diário (tabela EconomicIndicators): boi gordo (R$/@) e milho (R$/60 kg), os indicadores CEPEA/B3.
     O boletim só guarda os últimos 21 dias: a série é acumulada dia a dia em data/mercado/commodities_b3.json.
+    Os dias anteriores vêm de data/mercado/commodities_agro.json, histórico congelado em 14/12/2026: o Notícias
+    Agrícolas e o CEPEA passaram a bloquear robôs (HTTP 403), e bloqueio não se contorna.
+  Soja: contrato de Chicago (Yahoo) convertido em R$/60 kg, conferido com o ajuste que a B3 publica para o futuro SJC.
+Item que falhar numa rodada NÃO some: fica a última cotação publicada, com a data dela. `--conferir` termina com erro
+quando falta item ou a cotação parou no tempo (último passo do robô diário, para o GitHub avisar).
 Grava data/mercado/commodities.json. Preço ao vivo dos itens do Yahoo: pipeline/mercado.py (faixa).
-Uso: python pipeline/commodities.py
+Uso: python pipeline/commodities.py [--conferir]
 """
 import datetime as dt
 import json
@@ -26,8 +31,9 @@ SAIDA = RAIZ / "data" / "mercado" / "commodities.json"
 ACUM_B3 = RAIZ / "data" / "mercado" / "commodities_b3.json"
 ACUM_AGRO = RAIZ / "data" / "mercado" / "commodities_agro.json"
 ACUM_SHFE = RAIZ / "data" / "mercado" / "commodities_shfe.json"
-NA = "https://www.noticiasagricolas.com.br/cotacoes/"
 HOJE = dt.date.today()
+MAX_DIAS_PARADO = 10   # dias corridos sem cotação nova até o robô acusar (cobre feriados emendados)
+BUSHEL_SOJA_KG = 27.2155422
 
 ITENS = [
     # id, nome, grupo, fonte, código, unidade, praça, explicação curta
@@ -46,9 +52,9 @@ ITENS = [
     ("celulose", "Celulose", "Florestal", "shfe", "sp", "US$ por tonelada", "Xangai (SHFE), convertida do yuan", "Celulose de fibra longa branqueada negociada na bolsa de Xangai; a China é o maior comprador e o preço é referência para Suzano e Klabin, que vendem sobretudo fibra curta (eucalipto)."),
     ("pvc", "PVC", "Químicos", "china", "114.vm|V0", "US$ por tonelada", "Dalian (DCE), convertido do yuan", "Resina de PVC (policloreto de vinila), usada em tubos, conexões, fios e perfis da construção civil. A China é o maior produtor e consumidor, e o contrato de Dalian é a referência de preço do produto na Ásia; serve de termômetro para a Unipar e a Braskem. O cloro, matéria-prima do PVC, não tem cotação pública em bolsa."),
     ("soda", "Soda cáustica", "Químicos", "china", "115.SHM|SH0", "US$ por tonelada", "Zhengzhou (ZCE), convertida do yuan", "Soda cáustica líquida (32%), produzida junto com o cloro na eletrólise do sal. Usada na celulose, no alumínio e em químicos; referência para a Unipar. Contrato de Zhengzhou, convertido em dólar."),
-    ("boi", "Boi gordo", "Agro", "cepea", "boi-gordo/boi-gordo-indicador-esalq-bmf|RTBGI", "R$ por arroba", "São Paulo (indicador CEPEA/B3)", "Preço da arroba do boi pronto para abate em São Paulo."),
-    ("milho", "Milho", "Agro", "cepea", "milho/indicador-cepea-esalq-milho|RTCNI", "R$ por saca de 60 kg", "Campinas, SP (indicador CEPEA/B3)", "Preço do milho em Campinas (SP)."),
-    ("soja", "Soja", "Agro", "cepea", "soja/soja-indicador-cepea-esalq-porto-paranagua|", "R$ por saca de 60 kg", "Porto de Paranaguá, PR (indicador CEPEA)", "Preço da soja para exportação no porto de Paranaguá; referência do agro brasileiro."),
+    ("boi", "Boi gordo", "Agro", "b3", "boi-gordo/boi-gordo-indicador-esalq-bmf|RTBGI", "R$ por arroba", "São Paulo (indicador CEPEA/B3)", "Preço da arroba do boi pronto para abate em São Paulo."),
+    ("milho", "Milho", "Agro", "b3", "milho/indicador-cepea-esalq-milho|RTCNI", "R$ por saca de 60 kg", "Campinas, SP (indicador CEPEA/B3)", "Preço do milho em Campinas (SP)."),
+    ("soja", "Soja", "Agro", "cbot", "ZS=F", "R$ por saca de 60 kg", "Chicago (CBOT), convertida do dólar", "Preço internacional da soja na bolsa de Chicago, convertido para reais por saca. É a referência para a soja brasileira; o preço nos portos do Brasil varia em torno dele, conforme o prêmio de exportação."),
 ]
 
 
@@ -145,6 +151,19 @@ def sina_ultimo(simbolo: str):
     return float(campos[8]) if len(campos) > 8 and campos[8] else None
 
 
+def ajustes_soja(valores: dict, dia: dt.date) -> list:
+    """Ajuste (centavos de US$/bushel) dos dois vencimentos mais próximos da soja de Chicago no boletim da B3 ("YKF7 - Ajuste")."""
+    meses = {"F": 1, "H": 3, "K": 5, "N": 7, "Q": 8, "U": 9, "X": 11}
+    venc = []
+    for simb, v in valores.items():
+        m = re.fullmatch(r"YK([FHKNQUX])(\d) - Ajuste", str(simb))
+        if m:
+            ano = dia.year + (int(m.group(2)) - dia.year) % 10
+            if (ano, meses[m.group(1)]) >= (dia.year, dia.month):
+                venc.append((ano, meses[m.group(1)], float(v)))
+    return [v for *_, v in sorted(venc)[:2]]
+
+
 def b3_indicadores(dias: int = 21) -> dict:
     """Acumula os indicadores de commodities do Boletim Diário da B3 (últimos `dias` pregões disponíveis)."""
     import requests
@@ -152,7 +171,8 @@ def b3_indicadores(dias: int = 21) -> dict:
     d = HOJE
     for _ in range(dias + 12):
         d -= dt.timedelta(days=1)
-        if d.weekday() >= 5 or any(d.isoformat() in (acum.get(k) or {}) for k in ("RTBGI",)):
+        tem_soja = d.isoformat() in (acum.get("SOJA_CBOT") or {}) or (HOJE - d).days > 7
+        if d.weekday() >= 5 or (d.isoformat() in (acum.get("RTBGI") or {}) and tem_soja):
             continue
         corpo = {"Name": "EconomicIndicators", "Date": d.isoformat(), "FinalDate": d.isoformat(), "ClientId": "", "Filters": {}}
         try:
@@ -167,67 +187,54 @@ def b3_indicadores(dias: int = 21) -> dict:
         for row in j.get("values", []):
             if row[i_s] in ("RTBGI", "RTCNI") and row[i_v]:
                 acum.setdefault(row[i_s], {})[d.isoformat()] = float(row[i_v])
+        soja = ajustes_soja({row[i_s]: row[i_v] for row in j.get("values", []) if row[i_v]}, d)
+        if soja:
+            acum.setdefault("SOJA_CBOT", {})[d.isoformat()] = soja
     ACUM_B3.parent.mkdir(parents=True, exist_ok=True)
     ACUM_B3.write_text(json.dumps({k: dict(sorted(v.items())) for k, v in acum.items()}), encoding="utf-8")
     return acum
 
 
-def _num(t: str) -> float:
-    return float(t.replace(".", "").replace(",", "."))
+def serie_b3(slug: str, cod_b3: str, b3: dict) -> pd.Series:
+    """Indicador CEPEA/B3: histórico congelado até 14/12/2026 e, por cima, o Boletim Diário da B3."""
+    antigo = json.loads(ACUM_AGRO.read_text(encoding="utf-8")).get(slug, {}) if ACUM_AGRO.exists() else {}
+    return pd.Series({pd.Timestamp(k): v for k, v in {**antigo, **(b3.get(cod_b3) or {})}.items()}, dtype=float).sort_index()
 
 
-def na_pagina(slug: str, data: dt.date | None = None) -> dict:
-    """Indicador CEPEA publicado pelo Notícias Agrícolas: a página de uma data traz cerca de 10 dias até ela."""
-    url = NA + slug + (f"/{data.isoformat()}" if data else "")
-    h = S.get(url, headers={"User-Agent": "Mozilla/5.0"}).text
-    pontos = {}
-    for tab in re.findall(r"<table.*?</table>", h, re.S):
-        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", tab))
-        m = re.search(r"^ ?Data .*?(\d{2}/\d{2}/\d{4}) ([\d.]+,\d+) ", txt)
-        if m:
-            pontos[dt.datetime.strptime(m.group(1), "%d/%m/%Y").date().isoformat()] = _num(m.group(2))
-    return pontos
+def manter_anteriores(novos: list, anteriores: list) -> list:
+    """Completa a rodada com a última cotação publicada dos itens que falharam, na ordem de ITENS: nada some da página."""
+    n, a = {x["id"]: x for x in novos}, {x["id"]: x for x in anteriores}
+    saida = []
+    for id_, *_ in ITENS:
+        x = n.get(id_)
+        if x is None and id_ in a:
+            x = a[id_]
+            print(f"ATENÇÃO {x['nome']}: sem dado novo, mantida a cotação de {x['data']}")
+        if x is not None:
+            saida.append(x)
+    return saida
 
 
-def agro(slug: str) -> dict:
-    """Série diária do indicador CEPEA (cache em data/mercado/commodities_agro.json). A página de uma data traz
-    só aquele dia: na primeira vez busca dia útil a dia útil desde pouco mais de 1 ano atrás; depois, a página
-    principal (últimos ~10 dias) e só as datas que faltarem. Dias sem cotação (feriados) ficam anotados."""
-    import time
-    from concurrent.futures import ThreadPoolExecutor
-    acum = json.loads(ACUM_AGRO.read_text(encoding="utf-8")) if ACUM_AGRO.exists() else {}
-    serie = acum.setdefault(slug, {})
-    sem = set(acum.setdefault("_sem_cotacao", {}).setdefault(slug, []))
-    serie.update(na_pagina(slug))
-    alvo = dt.date(HOJE.year - 1, HOJE.month, 1) - dt.timedelta(days=40)   # 12 meses + início do ano com folga
-    faltam, d = [], alvo
-    while d < HOJE:
-        if d.weekday() < 5 and d.isoformat() not in serie and d.isoformat() not in sem and (HOJE - d).days > 3:
-            faltam.append(d)
-        d += dt.timedelta(days=1)
+def problemas(itens: list, hoje: dt.date) -> list:
+    """Itens que faltam ou cuja cotação está parada há mais de MAX_DIAS_PARADO dias."""
+    por_id, r = {x["id"]: x for x in itens}, []
+    for id_, nome, *_ in ITENS:
+        x = por_id.get(id_)
+        if x is None:
+            r.append(f"{nome}: fora da página")
+        elif (hoje - dt.date.fromisoformat(x["data"])).days > MAX_DIAS_PARADO:
+            r.append(f"{nome}: cotação parada em {x['data']}")
+    return r
 
-    def busca(dia):
-        for _ in range(3):
-            try:
-                time.sleep(0.2)
-                return dia, na_pagina(slug, dia)
-            except Exception:
-                time.sleep(2)
-        return dia, None
-    with ThreadPoolExecutor(4) as ex:
-        for dia, r in ex.map(busca, faltam):
-            if r is None:
-                continue
-            if dia.isoformat() in r:
-                serie[dia.isoformat()] = r[dia.isoformat()]
-            else:
-                sem.add(dia.isoformat())
-    acum[slug] = dict(sorted(serie.items()))
-    acum["_sem_cotacao"][slug] = sorted(sem)
-    ACUM_AGRO.parent.mkdir(parents=True, exist_ok=True)
-    ACUM_AGRO.write_text(json.dumps(acum), encoding="utf-8")
-    print(f"{slug}: {len(faltam)} datas buscadas, série com {len(serie)} dias")
-    return acum[slug]
+
+def conferir():
+    itens = json.loads(SAIDA.read_text(encoding="utf-8")).get("itens", []) if SAIDA.exists() else []
+    r = problemas(itens, HOJE)
+    for m in r:
+        print(f"::error title=Commodities::{m}")
+    if r:
+        sys.exit(1)
+    print(f"commodities: {len(itens)} itens conferidos, todos presentes e em dia")
 
 
 def variacoes(s: pd.Series) -> dict:
@@ -298,19 +305,24 @@ def main():
             elif fonte == "lme":
                 s = lme(cod)
                 nome_fonte = "LME, preço oficial à vista (Westmetall)"
+            elif fonte == "cbot":
+                z = S.precos_yf([cod, "BRL=X"], anos=2)
+                c, fx = z[cod]["Close"].dropna(), z["BRL=X"]["Close"].dropna()
+                for x in (c, fx):
+                    x.index = pd.to_datetime(x.index).tz_localize(None).normalize()
+                s = (c / 100 * 60 / BUSHEL_SOJA_KG * fx.reindex(c.index, method="ffill")).dropna()
+                nome_fonte = "Contrato futuro de soja mais próximo em Chicago, convertido pelo dólar (Yahoo Finance)"
+                b3s = b3.get("SOJA_CBOT") or {}
+                comuns = [k for k in b3s if pd.Timestamp(k) in c.index]
+                if comuns:
+                    dif = max(min(abs(c[pd.Timestamp(k)] / v - 1) for v in b3s[k]) for k in comuns)
+                    conf = f"preço em Chicago comparado ao ajuste publicado pela B3 em {len(comuns)} pregões (diferença máxima {dif:.2%})".replace(".", ",")
+                    if dif > 0.01:
+                        print(f"ATENÇÃO {nome}: Yahoo e B3 diferem até {dif:.1%}")
             else:
                 slug, cod_b3 = cod.split("|")
-                s = pd.Series({pd.Timestamp(k): v for k, v in agro(slug).items()}, dtype=float).sort_index()
-                nome_fonte = "Indicador CEPEA/Esalq publicado diariamente pelo Notícias Agrícolas"
-                conf = None
-                if cod_b3:   # conferência com o Boletim Diário da B3 nos dias em comum
-                    b3s = b3.get(cod_b3) or {}
-                    comuns = [k for k in b3s if pd.Timestamp(k) in s.index]
-                    if comuns:
-                        dif = max(abs(s[pd.Timestamp(k)] / b3s[k] - 1) for k in comuns)
-                        conf = f"igual ao Boletim Diário da B3 em {len(comuns)} pregões (diferença máxima {dif:.2%})".replace(".", ",")
-                        if dif > 0.01:
-                            print(f"ATENÇÃO {nome}: CEPEA e B3 diferem até {dif:.1%}")
+                s = serie_b3(slug, cod_b3, b3)
+                nome_fonte = "Indicador CEPEA/B3, Boletim Diário da B3"
         except Exception as e:
             print(f"{nome}: {e}")
             continue
@@ -318,7 +330,7 @@ def main():
             print(f"{nome}: sem dados")
             continue
         um_ano = s[s.index >= s.index[-1] - pd.Timedelta(days=366)]
-        extra = {"conferencia": conf} if fonte in ("cepea", "shfe", "china") and conf else {}
+        extra = {"conferencia": conf} if fonte in ("cbot", "shfe", "china") and conf else {}
         out.append({**extra, "id": id_, "nome": nome, "grupo": grupo, "unidade": unidade, "praca": praca, "explicacao": expl,
                     "fonte": nome_fonte, "codigo": cod, "ao_vivo": id_ if fonte == "yahoo" else None,
                     "historico_desde": s.index[0].strftime("%Y-%m-%d"),
@@ -334,19 +346,8 @@ def main():
                 print(f"ATENÇÃO alumínio: LME e Comex diferem {dif:+.1%}")
     except StopIteration:
         pass
-    # conferência: soja CEPEA (Paranaguá, R$) contra a soja de Chicago convertida em reais, na variação de 12 meses
-    try:
-        sj = next(x for x in out if x["id"] == "soja")
-        z = S.precos_yf(["ZS=F", "BRL=X"], anos=2)
-        cb = (z["ZS=F"]["Close"] * z["BRL=X"]["Close"]).dropna()
-        cb.index = pd.to_datetime(cb.index).tz_localize(None) if getattr(cb.index, "tz", None) else pd.to_datetime(cb.index)
-        v12 = variacoes(cb).get("var_12m")
-        if v12 is not None and sj.get("var_12m") is not None:
-            sj["conferencia"] = f"soja de Chicago (CBOT) em reais variou {v12:+.1%} em 12 meses, contra {sj["var_12m"]:+.1%} do CEPEA".replace(".", ",")
-            if abs(v12 - sj["var_12m"]) > 0.15:
-                print(f"ATENÇÃO soja: CEPEA e Chicago em reais divergem em 12 meses ({sj['var_12m']:+.1%} x {v12:+.1%})")
-    except Exception as e:
-        print(f"conferência da soja: {e}")
+    anteriores = json.loads(SAIDA.read_text(encoding="utf-8")).get("itens", []) if SAIDA.exists() else []
+    out = manter_anteriores(out, anteriores)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps({"atualizado_em": dt.datetime.now().isoformat(timespec="seconds"), "itens": out},
                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -354,4 +355,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    conferir() if "--conferir" in sys.argv else main()

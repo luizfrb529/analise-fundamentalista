@@ -148,3 +148,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Dados de $(date +%d/%m/%Y)"
           # se alguém publicou enquanto o robô rodava, junta antes de enviar (tenta até 3 vezes)
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
+
+      # fica por último, depois de publicar: se faltar commodity ou alguma parar no tempo, a rodada termina com erro e o GitHub avisa
+      - name: Conferir se nenhuma commodity sumiu
+        if: steps.checar.outputs.pular != 'sim'
+        run: python pipeline/commodities.py --conferir
