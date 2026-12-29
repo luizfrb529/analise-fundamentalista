@@ -3682,7 +3682,7 @@ async function pgCommodities(app) {
     app.innerHTML = `${trilha([["Commodities"]])}<div class="cab-pagina"><div><h1>Commodities</h1>
       <p>Petróleo, metais, celulose e agro: cotação, variação e gráfico de 12 meses. Petróleo, metais e celulose em dólar; agro em reais. Passe o mouse no <i class="info">?</i> para saber o que é cada uma e de onde vem o preço.</p></div></div>
       ${grupos.map((g) => `<h2 class="cm-grupo">${esc(g)}</h2><div class="cm-grade">${itens.filter((x) => x.grupo === g).map(card).join("")}</div>`).join("")}
-      <p class="sub" style="margin-top:14px">Fontes: Yahoo Finance (contratos futuros mais próximos, com atraso de até 15 minutos), LME pelo preço oficial à vista publicado pela Westmetall (alumínio, níquel e zinco), SHFE, a bolsa de futuros de Xangai (celulose, em yuan convertido para dólar) Boletim Diário da B3 (boi gordo e milho, indicadores CEPEA/B3 em reais) e bolsa de Chicago pelo Yahoo Finance (soja, convertida para reais por saca). Gráficos com fechamentos diários de 1 ano. Conteúdo informativo, não é recomendação.</p>`;
+      <p class="sub" style="margin-top:14px">Fontes: Yahoo Finance (contratos futuros mais próximos, com atraso de até 15 minutos), LME pelo preço oficial à vista publicado pela Westmetall (alumínio, níquel e zinco), SHFE, a bolsa de futuros de Xangai (celulose, em yuan convertido para dólar), Boletim Diário da B3 (boi gordo e milho, indicadores CEPEA/B3 em reais) e bolsa de Chicago pelo Yahoo Finance (soja, convertida para reais por saca). Gráficos com fechamentos diários de 1 ano. Conteúdo informativo, não é recomendação.</p>`;
   };
   desenhar();
   PAGINA_VIVA.fn = () => { if (rota().r === "commodities") desenhar(); };
