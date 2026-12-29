@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 29/12/2026 00:56 | Preços de fechamento de 2026-12-28 | Balanços até 3T2026
+Gerado em 29/12/2026 02:15 | Preços de fechamento de 2026-12-28 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -6247,6 +6247,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - dívida da SEC (0.00 bi) bem abaixo da do Yahoo (8.60 bi) em 2026-09-30; usada a do Yahoo
+- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Baxter+International%22+OR+BAX%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
 
 Indicadores sem valor e motivo:
 
@@ -16335,6 +16336,7 @@ Indicadores sem valor e motivo:
 
 Avisos do pipeline:
 - número de ações pelo yfinance (SEC sem dei:EntityCommonStockSharesOutstanding)
+- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Shopify%22+OR+SHOP%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
 
 Indicadores sem valor e motivo:
 
