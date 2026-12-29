@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-29T06:27:03",
+ "atualizado_em": "2026-12-29T15:46:39",
  "empresas": [
   {
    "ticker": "MSTR",
@@ -9,7 +9,7 @@
    "data_btc": "2026-12-20",
    "fonte_btc": "Strategy, 8-K de 21/12/2026 (SEC), tabela BTC Update",
    "url_btc": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
-   "acoes": 435632723.0,
+   "acoes": 440503488.0,
    "divida_bruta": 6715414000,
    "caixa": 2501456000,
    "balanco_ate": null,
