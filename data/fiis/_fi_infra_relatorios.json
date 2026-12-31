@@ -4,7 +4,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [],
   "itens": [
    {
@@ -259,7 +261,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [],
   "itens": [
    {
@@ -528,7 +532,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [],
   "itens": [
    {
@@ -797,7 +803,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [],
   "itens": [
    {
@@ -982,7 +990,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [
    "https://documentos-fundos.b3.com.br/documents/d/guest/BDIF_2024-01-16T16-00-21-793-pdf"
   ],
@@ -1248,7 +1258,8 @@
   ],
   "vazios": {
    "2024": 3,
-   "2025": 3
+   "2025": 3,
+   "2026": 1
   },
   "recusados": [],
   "itens": [
@@ -1266,7 +1277,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [],
   "itens": [
    {
@@ -1444,7 +1457,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [
    "https://documentos-fundos.b3.com.br/documents/d/guest/CPTI_2025-01-17T14-29-50-703-pdf"
   ],
@@ -1722,7 +1737,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [],
   "itens": [
    {
@@ -1909,7 +1926,8 @@
   ],
   "vazios": {
    "2024": 3,
-   "2025": 3
+   "2025": 3,
+   "2026": 1
   },
   "recusados": [],
   "itens": [
@@ -2216,7 +2234,9 @@
    2024,
    2025
   ],
-  "vazios": {},
+  "vazios": {
+   "2026": 1
+  },
   "recusados": [
    "https://documentos-fundos.b3.com.br/documents/d/guest/BODB_2025-07-23T09-32-55-500-pdf"
   ],
