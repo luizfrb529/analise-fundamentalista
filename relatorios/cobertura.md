@@ -1,6 +1,6 @@
 # Relatório de cobertura de dados
 
-Gerado em 01/01/2027 23:09 | Preços de fechamento de 2026-12-31 | Balanços até 3T2026
+Gerado em 02/01/2027 04:16 | Preços de fechamento de 2026-12-31 | Balanços até 3T2026
 
 | Ticker | Modelo | Balanço | Fonte | Indicadores com valor | Faltando |
 |---|---|---|---|---|---|
@@ -16226,6 +16226,8 @@ Indicadores sem valor e motivo:
 
 ## N1EM34
 
+Avisos do pipeline:
+- notícias: HTTP 429 em https://news.google.com/rss/search?q=%28%22Newmont%22+OR+NEM%29+%28stock+OR+earnings+OR+shares+OR+revenue+OR+profit%29&hl=en-US&gl=US&ceid=US:en
 
 Indicadores sem valor e motivo:
 
